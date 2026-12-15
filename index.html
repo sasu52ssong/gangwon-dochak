@@ -11,6 +11,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="강원도착">
 <meta name="apple-mobile-web-app-capable" content="yes">
+
+
 <title>강원도착</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; }
@@ -981,9 +983,167 @@ ul,ol { padding: 0; list-style: none; }
 @media (min-width: 980px) {
   .tabs #tab-rally { grid-column: 1 / -1; justify-content: center; }
 }
+
+/* ═══════════ v2: 스팟 사진·상세·검증 배지 ═══════════ */
+.spot-thumb {
+  position: relative; margin: -13px -14px 11px; aspect-ratio: 16 / 9;
+  background: var(--paper-2); border-radius: 15px 15px 0 0; overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.spot-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spot-thumb svg { width: 100%; height: 100%; display: block; }
+.spot-thumb .vf {
+  position: absolute; right: 9px; bottom: 9px;
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(18,54,43,.84); color: #F5F0E3;
+  font-family: var(--num); font-size: 10.5px; letter-spacing: .05em;
+  padding: 3px 8px; border-radius: 999px;
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+.spot-thumb .vf:before { content: "✓"; color: var(--gold); font-size: 10px; }
+.spot-desc { margin-top: 7px; font-size: 13px; line-height: 1.62; color: var(--ink-2); word-break: keep-all; }
+.spot-facts { margin-top: 9px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sf { display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--line); min-width: 0; }
+.sf:last-child { border-bottom: 0; }
+.sf-k { font-family: var(--round); font-size: 11px; color: var(--muted); line-height: 1.5; letter-spacing: .01em; }
+.sf-v { font-size: 12px; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+.spot-access {
+  margin-top: 8px; padding: 8px 10px; border-radius: 0 10px 10px 0;
+  border-left: 3px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 13%, transparent);
+  font-size: 12px; line-height: 1.6; color: var(--ink-2); word-break: keep-all;
+}
+.spot-access b { display: block; font-family: var(--round); font-weight: 400; font-size: 11.5px; color: var(--ink); margin-bottom: 2px; }
+.spot-leg {
+  margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px;
+  font-size: 11.5px; color: var(--muted); min-width: 0;
+}
+.spot-leg .lg-lbl { font-family: var(--round); }
+.spot-leg b { font-family: var(--num); font-size: 12px; color: var(--pine); font-weight: 700; }
+@media (prefers-color-scheme: dark) { .spot-leg b { color: var(--gold); } }
+.spot-verified {
+  margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--line);
+  font-family: var(--num); font-size: 10.5px; letter-spacing: .03em; color: var(--muted);
+}
+.spot-verified em { font-style: normal; color: var(--ink-2); }
+
+/* ═══════════ v2: 시·군 교통 안내 ═══════════ */
+.access {
+  margin-top: 12px; padding: 12px 13px;
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--card); box-shadow: var(--shadow-sm);
+}
+.access-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.access-h b { font-family: var(--round); font-weight: 400; font-size: 13px; color: var(--ink); }
+.access-h span { font-family: var(--num); font-size: 10.5px; letter-spacing: .06em; color: var(--muted); }
+.access-note { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+.access-list { margin-top: 9px; display: grid; gap: 6px; }
+.access-list li { display: grid; grid-template-columns: 58px 1fr; gap: 8px; font-size: 12px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+.access-list b { font-family: var(--round); font-weight: 400; font-size: 11.5px; color: var(--d); padding-top: 1px; }
+@media (prefers-color-scheme: dark) { .access-list b { color: var(--gold); } }
+
+/* ═══════════ v2: 자동 일정 ═══════════ */
+.planner {
+  margin-top: 18px; padding: 15px 15px 14px;
+  border: 1px solid var(--line-2); border-radius: 18px;
+  background: var(--card); box-shadow: var(--shadow);
+}
+.pl-kicker {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--pine); color: #F5F0E3;
+  font-family: var(--num); font-size: 10.5px; letter-spacing: .12em;
+  padding: 4px 10px; border-radius: 999px;
+}
+@media (prefers-color-scheme: dark) { .pl-kicker { background: var(--gold); color: #14211B; } }
+.planner h3 { margin-top: 10px; font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.3; letter-spacing: -.015em; }
+.pl-sub { margin-top: 6px; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+.pl-ctrl { margin-top: 13px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
+.pl-group { display: grid; gap: 5px; }
+.pl-lbl { font-family: var(--round); font-size: 11.5px; color: var(--muted); }
+.pl-go {
+  margin-left: auto; border: 0; cursor: pointer;
+  background: var(--pine); color: #F5F0E3; border-radius: 999px;
+  padding: 12px 18px; font-family: var(--round); font-size: 14px; line-height: 1;
+  box-shadow: var(--shadow-sm);
+}
+@media (prefers-color-scheme: dark) { .pl-go { background: var(--gold); color: #14211B; } }
+.pl-go:active { transform: scale(.98); }
+@media (max-width: 560px) { .pl-go { flex: 1 1 100%; margin-left: 0; justify-content: center; } }
+.pl-demo { margin-top: 9px; font-size: 10.5px; line-height: 1.55; color: var(--muted); }
+.pl-out { margin-top: 14px; padding-top: 13px; border-top: 1px dashed var(--line-2); }
+.pl-out[hidden] { display: none; }
+.pl-head2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.pl-tag { font-family: var(--round); font-size: 11.5px; color: var(--pine); }
+@media (prefers-color-scheme: dark) { .pl-tag { color: var(--gold); } }
+.pl-route { margin-top: 6px; font-family: var(--display); font-size: 15px; line-height: 1.55; word-break: keep-all; }
+.pl-route .ar { color: var(--gold); margin: 0 5px; }
+.pl-why { margin-top: 5px; font-size: 11px; color: var(--muted); }
+.pl-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.pl-stats span {
+  font-family: var(--num); font-size: 11.5px; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; background: var(--paper);
+}
+.pl-day {
+  display: inline-block; margin-top: 16px; padding: 6px 11px; border-radius: 9px;
+  background: var(--paper); font-family: var(--round); font-size: 12.5px; color: var(--ink);
+}
+.tl { margin-top: 10px; display: grid; gap: 2px; }
+.tl-row { display: grid; grid-template-columns: 46px 1fr; gap: 9px; align-items: start; min-width: 0; }
+.tl-t { font-family: var(--num); font-size: 12.5px; color: var(--ink-2); padding-top: 2px; letter-spacing: .01em; }
+.tl-body { min-width: 0; padding-bottom: 9px; }
+.tl-nm { font-family: var(--display); font-size: 15px; line-height: 1.3; }
+.tl-slot {
+  display: inline-block; font-family: var(--round); font-size: 10px; line-height: 1;
+  padding: 3px 6px; border-radius: 5px; margin-right: 6px; vertical-align: 1px;
+  background: var(--paper-2); color: var(--ink-2);
+}
+.tl-meta { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); word-break: keep-all; }
+.tl-ev .tl-nm:before { content: "📍"; margin-right: 5px; font-size: 12px; }
+.tl-leg .tl-body { padding-bottom: 8px; border-left: 2px dotted var(--line-2); padding-left: 10px; margin-left: 2px; }
+.tl-leg .lg-txt { font-size: 12px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; display: block; }
+.tl-leg .lg-txt b { font-family: var(--display); font-weight: 400; color: var(--ink); }
+.tl-leg .lg-meta { display: block; margin-top: 2px; font-family: var(--num); font-size: 11.5px; color: var(--muted); }
+.tl-leg em { font-style: normal; font-family: var(--num); color: var(--pine); font-weight: 700; }
+.tl-leg .lg-km { font-style: normal; color: var(--muted); font-family: var(--num); font-size: 10.5px; }
+@media (prefers-color-scheme: dark) { .tl-leg em { color: var(--gold); } }
+.tl-meal .tl-body, .tl-stay .tl-body, .tl-start .tl-body { padding-bottom: 8px; }
+.tl-meal .tl-txt, .tl-stay .tl-txt, .tl-start .tl-txt { font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.tl-stay .tl-txt b, .tl-start .tl-txt b { color: var(--ink-2); font-weight: 600; }
+.pl-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.pl-save {
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 10px 15px; font-family: var(--round); font-size: 13px; cursor: pointer;
+}
+.pl-ai {
+  display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+  background: var(--pine); color: #F5F0E3; border-radius: 999px; padding: 10px 15px;
+  font-family: var(--round); font-size: 13px;
+}
+@media (prefers-color-scheme: dark) { .pl-ai { background: var(--gold); color: #14211B; } }
+
+/* ═══════════ v2: 데모 경계 · 준비 중 기능 ═══════════ */
+.route-demo {
+  margin-top: 10px; padding: 8px 11px; border-radius: 10px;
+  border: 1px dashed var(--line-2); background: var(--card);
+  font-size: 11.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all;
+}
+.route-demo b { font-family: var(--round); font-weight: 400; color: var(--pine); }
+@media (prefers-color-scheme: dark) { .route-demo b { color: var(--gold); } }
+.soon { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+.soon-h { font-family: var(--round); font-size: 13px; color: var(--ink-2); }
+.soon-list { margin-top: 9px; display: grid; gap: 7px; }
+.soon-list li {
+  display: grid; grid-template-columns: 1fr; gap: 2px;
+  border: 1px solid var(--line); border-radius: 11px; background: var(--card);
+  padding: 9px 11px; font-size: 11.5px; line-height: 1.55; color: var(--muted);
+}
+.soon-list b { font-family: var(--round); font-weight: 400; font-size: 12.5px; color: var(--ink); }
+@media (min-width: 720px) { .soon-list { grid-template-columns: 1fr 1fr; } }
+
 </style>
 </head>
 <body>
+<svg class="th-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><symbol id="th-sea" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 98h320" stroke="var(--l)" stroke-width="1.6" opacity=".5"/><path d="M0 98h320v82H0z" fill="var(--l)" opacity=".42"/><path d="M0 118h320v62H0z" fill="var(--d)" opacity=".52"/><g stroke="#F5F0E3" stroke-width="2" opacity=".5" fill="none" stroke-linecap="round"><path d="M22 122q12-6 24 0t24 0"/><path d="M208 136q12-6 24 0t24 0"/><path d="M92 152q12-6 24 0t24 0"/></g><g transform="translate(152 110)"><path d="M-28 0h56l-9 13h-38z" fill="var(--d)"/><path d="M-2 0v-36" stroke="var(--d)" stroke-width="2.6"/><path d="M2 -34l22 32H2z" fill="#F5F0E3" opacity=".9"/><path d="M-4 -30l-18 28h18z" fill="#F5F0E3" opacity=".55"/></g><path d="M0 180v-20l18-8 20 10 12-8 12 8v18z" fill="var(--d)" opacity=".65"/><g stroke="var(--d)" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"><path d="M52 52q8-8 16 0M66 52q8-8 16 0"/><path d="M92 72q6-6 12 0"/></g></symbol><symbol id="th-lake" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 84q44-34 88-10t84 2q42-28 84 4l64 4v96H0z" fill="var(--l)" opacity=".35"/><path d="M0 112h320v68H0z" fill="var(--d)" opacity=".42"/><g stroke="#F5F0E3" stroke-width="2" opacity=".38" fill="none" stroke-linecap="round"><path d="M34 132h64"/><path d="M148 146h84"/><path d="M60 160h54"/></g><path d="M96 112h128" stroke="var(--d)" stroke-width="3" opacity=".85"/><g stroke="var(--d)" stroke-width="2" opacity=".6"><path d="M112 112v14"/><path d="M152 112v14"/><path d="M196 112v14"/></g><g transform="translate(236 96)"><path d="M-22 8h44l-7-14h-30z" fill="var(--d)"/><path d="M0 -6v-16" stroke="var(--d)" stroke-width="2"/><path d="M1 -22l16 12H1z" fill="#F5F0E3" opacity=".85"/></g></symbol><symbol id="th-mountain" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 126l62-62 42 36 46-52 56 60 40-32 74 58v46H0z" fill="var(--l)" opacity=".40"/><path d="M150 48l56 60-30-1-14 12-16-14-22 3z" fill="#F5F0E3" opacity=".5"/><path d="M104 100l42 36-22-3-14 12-18-16-24 5z" fill="#F5F0E3" opacity=".38"/><path d="M0 148l56-32 62 22 54-28 68 26 44-18 36 16v46H0z" fill="var(--d)" opacity=".72"/><g fill="var(--d)" opacity=".9"><path d="M58 148l12-22 12 22z"/><path d="M170 146l10-18 10 18z"/><path d="M256 150l11-20 11 20z"/></g></symbol><symbol id="th-forest" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 150h320v30H0z" fill="var(--d)" opacity=".38"/><g opacity=".9"><g fill="var(--d)"><path d="M34 150V96" stroke="var(--d)" stroke-width="5"/><path d="M34 66l26 32H8z"/><path d="M34 92l30 34H4z" opacity=".85"/></g><g fill="var(--d)" opacity=".92"><path d="M120 152V104" stroke="var(--d)" stroke-width="5"/><path d="M120 74l24 30h-48z"/><path d="M120 100l28 32h-56z" opacity=".85"/></g><g fill="var(--d)"><path d="M214 150V92" stroke="var(--d)" stroke-width="5"/><path d="M214 58l28 34h-56z"/><path d="M214 88l32 36h-64z" opacity=".85"/></g><g fill="var(--d)" opacity=".75"><path d="M292 150V110" stroke="var(--d)" stroke-width="4"/><path d="M292 88l20 24h-40z"/></g></g><g fill="var(--l)" opacity=".55"><path d="M76 150V116" stroke="var(--l)" stroke-width="4"/><path d="M76 98l18 22H58z"/><path d="M76 118l20 24H56z" opacity=".8"/></g><g fill="var(--l)" opacity=".45"><path d="M168 150V120" stroke="var(--l)" stroke-width="4"/><path d="M168 104l16 20h-32z"/></g><g stroke="#F5F0E3" stroke-width="2" opacity=".35" fill="none"><path d="M20 160h60"/><path d="M150 166h80"/></g></symbol><symbol id="th-market" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><rect y="126" width="320" height="54" fill="var(--d)" opacity=".14"/><g><path d="M18 96h120l-10-22H28z" fill="var(--d)"/><g fill="#F5F0E3" opacity=".9"><path d="M30 74h16l-3 22H27z"/><path d="M50 74h16l-3 22H47z"/><path d="M70 74h16l-3 22H67z"/><path d="M90 74h16l-3 22H87z"/><path d="M110 74h16l-3 22H107z"/></g><rect x="30" y="96" width="100" height="52" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="2" opacity=".95"/><g fill="var(--d)" opacity=".55"><rect x="40" y="106" width="30" height="12" rx="3"/><rect x="78" y="106" width="42" height="10" rx="3" opacity=".8"/><rect x="40" y="126" width="20" height="12" rx="3" opacity=".7"/><rect x="68" y="126" width="52" height="12" rx="3" opacity=".5"/></g></g><g><path d="M178 104h124l-9-20h-106z" fill="var(--l)" opacity=".9"/><path d="M178 104h124" stroke="var(--d)" stroke-width="2"/><rect x="190" y="104" width="100" height="44" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="2"/><g fill="var(--d)" opacity=".45"><rect x="200" y="114" width="34" height="10" rx="3"/><rect x="244" y="114" width="34" height="10" rx="3"/><rect x="200" y="132" width="78" height="8" rx="3"/></g></g></symbol><symbol id="th-temple" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 148h320v32H0z" fill="var(--d)" opacity=".22"/><g transform="translate(160 78)"><path d="M-96 4h192l-26-24H-70z" fill="var(--d)"/><path d="M-84 12h168" stroke="var(--d)" stroke-width="4"/><path d="M-64 24h128v44H-64z" fill="var(--card)" stroke="var(--d)" stroke-width="2"/><g stroke="var(--d)" stroke-width="3" opacity=".75"><path d="M-44 68V28"/><path d="M-16 68V28"/><path d="M12 68V28"/><path d="M40 68V28"/></g><path d="M-12 68V40h24v28" fill="var(--l)" opacity=".7"/><path d="M-96 4l-14-10M96 4l14-10" stroke="var(--d)" stroke-width="3" opacity=".6"/><g fill="var(--l)"><circle cx="-46" cy="12" r="4"/><circle cx="0" cy="8" r="5"/><circle cx="46" cy="12" r="4"/></g></g><g fill="var(--d)" opacity=".6"><path d="M20 148l10-20 10 20z"/><path d="M282 148l10-20 10 20z"/></g></symbol><symbol id="th-cave" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--d)" opacity=".85"/><path d="M0 180V88q44-40 96-24t70 44 74 26 80 10v36z" fill="var(--l)" opacity=".38"/><g fill="var(--d)"><path d="M56 0v46l12 26 12-26V0z"/><path d="M144 0v32l10 22 10-22V0z"/><path d="M238 0v44l13 24 13-24V0z"/></g><path d="M96 30l26 62-8 20-26-24z" fill="#F5F0E3" opacity=".12"/><path d="M188 26l20 54-10 18-18-22z" fill="#F5F0E3" opacity=".1"/><g fill="var(--l)" opacity=".6"><path d="M62 180v-44l12-20 12 20v44z"/><path d="M148 180v-34l10-16 10 16v34z"/><path d="M240 180v-40l12-18 12 18v40z"/></g><g fill="#F5F0E3" opacity=".35"><circle cx="196" cy="58" r="2.4"/><circle cx="112" cy="66" r="2"/><circle cx="266" cy="54" r="2"/></g></symbol><symbol id="th-bridge" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 132h320v48H0z" fill="var(--d)" opacity=".45"/><path d="M14 104h292" stroke="var(--l)" stroke-width="5" opacity=".85"/><g stroke="var(--d)" stroke-width="2.6" fill="none"><path d="M44 104v34"/><path d="M276 104v34"/><path d="M44 100q116 40 232 0"/><path d="M44 104q116 14 232 0"/></g><g stroke="var(--l)" stroke-width="2" opacity=".9"><path d="M86 106v18"/><path d="M124 112v16"/><path d="M160 115v14"/><path d="M198 112v16"/><path d="M236 106v18"/></g><g stroke="var(--d)" stroke-width="2" opacity=".6" fill="none"><path d="M0 132q30-8 60 0"/><path d="M240 144q30-8 60 0"/></g><g transform="translate(158 142)"><path d="M-16 6h32l-5-11h-22z" fill="var(--d)"/><circle cx="-5" cy="10" r="3" fill="#F5F0E3" opacity=".75"/><circle cx="6" cy="10" r="3" fill="#F5F0E3" opacity=".75"/></g></symbol><symbol id="th-harbor" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 108h320v72H0z" fill="var(--l)" opacity=".35"/><path d="M0 130h320v50H0z" fill="var(--d)" opacity=".48"/><g transform="translate(76 116)"><path d="M-38 0h76l-9 15h-58z" fill="var(--d)"/><path d="M-2 0v-44" stroke="var(--d)" stroke-width="3"/><path d="M2 -42l32 30H2z" fill="#F5F0E3" opacity=".85"/><path d="M-5 -38l-26 26h26z" fill="#F5F0E3" opacity=".55"/></g><g transform="translate(238 122)"><path d="M-30 0h60l-7 13h-46z" fill="var(--d)" opacity=".95"/><path d="M0 0v-32" stroke="var(--d)" stroke-width="2.6"/><path d="M2 -30l22 20H2z" fill="#F5F0E3" opacity=".7"/></g><g fill="var(--d)" opacity=".8"><rect x="16" y="84" width="9" height="24"/><rect x="150" y="92" width="7" height="18"/><rect x="288" y="88" width="9" height="22"/></g><g stroke="#F5F0E3" stroke-width="2" opacity=".4" fill="none"><path d="M20 146h56"/><path d="M196 154h60"/></g></symbol><symbol id="th-ski" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 74l84-30 58 24 62-20 116 32v100H0z" fill="var(--l)" opacity=".38"/><path d="M0 126l88-42 72 28 74-24 86 28v64H0z" fill="#F5F0E3" opacity=".5"/><path d="M0 152h320v28H0z" fill="var(--d)" opacity=".30"/><g stroke="var(--d)" stroke-width="1.8" opacity=".7" fill="none"><path d="M16 40h288"/></g><g transform="translate(154 40)"><rect x="-18" y="0" width="36" height="22" rx="5" fill="var(--d)"/><rect x="-12" y="5" width="24" height="9" rx="2" fill="#F5F0E3" opacity=".7"/><path d="M0 0v-8" stroke="var(--d)" stroke-width="2"/></g><g fill="var(--d)" opacity=".85"><path d="M56 150l12-24 12 24z"/><path d="M228 144l11-22 11 22z"/></g><g stroke="var(--d)" stroke-width="2" opacity=".45" fill="none"><path d="M86 150q26-10 48 2"/><path d="M196 158q22-8 40 2"/></g></symbol><symbol id="th-meadow" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 96q52-34 104-8t108-4 108 16v80H0z" fill="var(--l)" opacity=".42"/><path d="M0 128q58-24 116-2t104-6 100 10v50H0z" fill="var(--d)" opacity=".45"/><g stroke="var(--d)" stroke-width="2" opacity=".55"><path d="M0 150h320"/><path d="M40 150v-16"/><path d="M74 150v-16"/><path d="M108 150v-16"/><path d="M142 150v-16"/><path d="M176 150v-16"/><path d="M40 142h136"/></g><g fill="var(--card)"><ellipse cx="196" cy="126" rx="13" ry="9"/><circle cx="208" cy="120" r="5"/><ellipse cx="236" cy="138" rx="11" ry="8"/><circle cx="246" cy="133" r="4.5"/><ellipse cx="86" cy="120" rx="10" ry="7"/><circle cx="95" cy="116" r="4"/></g><g fill="var(--d)" opacity=".55"><circle cx="205" cy="118" r="1.2"/><circle cx="243" cy="131" r="1.1"/><circle cx="93" cy="114" r="1"/></g><g fill="var(--d)" opacity=".7"><path d="M268 150l8-22 8 22z"/><path d="M288 150l7-18 7 18z"/></g></symbol><symbol id="th-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><rect x="28" y="30" width="164" height="112" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="3"/><path d="M38 132l46-52 34 32 24-22 40 42z" fill="var(--l)" opacity=".55"/><circle cx="150" cy="60" r="12" fill="var(--d)" opacity=".5"/><g stroke="var(--line-2)" stroke-width="1" opacity=".5"><path d="M38 132h144"/></g><g transform="translate(238 104)"><path d="M-34 44h68l-9-58h-50z" fill="var(--d)" opacity=".85"/><circle cx="0" cy="-26" r="17" fill="var(--l)"/><path d="M-17 44h34" stroke="#F5F0E3" stroke-width="2" opacity=".4"/></g><g fill="var(--d)" opacity=".4"><circle cx="272" cy="30" r="6"/><circle cx="196" cy="24" r="4"/></g></symbol><symbol id="th-night" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--d)" opacity=".92"/><g fill="#F5F0E3"><circle cx="48" cy="34" r="2.6"/><circle cx="96" cy="62" r="2"/><circle cx="148" cy="26" r="2.8"/><circle cx="204" cy="54" r="2"/><circle cx="258" cy="30" r="2.6"/><circle cx="288" cy="74" r="1.8"/><circle cx="122" cy="92" r="1.6"/><circle cx="30" cy="78" r="1.8"/><circle cx="176" cy="86" r="1.4"/></g><path d="M0 146q54-24 112-6t116-2 92 6v36H0z" fill="var(--l)" opacity=".30"/><g transform="translate(214 128)"><path d="M-46 22h92l-7-22h-78z" fill="var(--l)" opacity=".85"/><path d="M-28 0a28 28 0 0 1 56 0z" fill="#F5F0E3" opacity=".92"/><rect x="-5" y="-2" width="10" height="24" fill="var(--d)"/><path d="M-20 22h40" stroke="var(--d)" stroke-width="2" opacity=".6"/></g><g transform="translate(74 132)"><path d="M-4 0l24-30" stroke="#F5F0E3" stroke-width="3" opacity=".8"/><circle cx="0" cy="4" r="6" fill="#F5F0E3" opacity=".85"/></g></symbol><symbol id="th-history" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 150h320v30H0z" fill="var(--d)" opacity=".26"/><g transform="translate(124 104)"><path d="M-74 2h148l-18-18H-56z" fill="var(--d)"/><path d="M-56 2h112" stroke="var(--d)" stroke-width="4"/><g stroke="var(--d)" stroke-width="6" opacity=".8"><path d="M-46 6v40"/><path d="M0 6v40"/><path d="M46 6v40"/></g><path d="M-64 50h128v7h-128z" fill="var(--d)"/><path d="M-8 6v40" stroke="var(--l)" stroke-width="6" opacity=".7"/></g><g transform="translate(258 118)"><path d="M-18 32h36l-5-34h-26z" fill="var(--l)" opacity=".55"/><path d="M-18 20h36" stroke="var(--d)" stroke-width="1.6" opacity=".35"/></g><path d="M0 98h320" stroke="var(--d)" stroke-width="1" opacity=".18"/><g fill="var(--d)" opacity=".35"><circle cx="42" cy="46" r="5"/><circle cx="286" cy="60" r="4"/></g></symbol><symbol id="th-festival" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--l)" opacity=".55"/><rect width="320" height="180" fill="var(--sea)" opacity=".55"/><g stroke="#F5F0E3" stroke-width="2" opacity=".65" fill="none"><circle cx="74" cy="84" r="30"/><circle cx="180" cy="112" r="24"/><circle cx="262" cy="66" r="20"/><path d="M0 44h320" opacity=".5"/><path d="M0 150h320" opacity=".5"/></g><g fill="var(--d)" opacity=".8"><path d="M58 92c10-9 20-9 30 0-10 9-20 9-30 0z"/><path d="M167 118c9-8 18-8 26 0-9 8-18 8-26 0z"/><path d="M252 74c7-7 15-7 22 0-7 7-15 7-22 0z"/></g><g stroke="var(--d)" stroke-width="3" opacity=".45" stroke-linecap="round"><path d="M132 26v18"/><path d="M40 156v16"/><path d="M212 30v14"/></g><g fill="var(--d)" opacity=".25"><rect x="0" y="160" width="320" height="20"/></g></symbol><symbol id="th-river" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 74l54-26 50 18 46-16 62 22 48-12 60 20v40H0z" fill="var(--l)" opacity=".32"/><path d="M0 108h320v72H0z" fill="var(--d)" opacity=".35"/><path d="M-10 180q40-30 78-26t70-26 74-30 58-6 60-10v48q-46 8-72 22t-76 28-72 22-58 18z" fill="var(--l)" opacity=".7"/><g stroke="#F5F0E3" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round"><path d="M118 120q18-10 36-2"/><path d="M182 104q18-10 36-2"/><path d="M64 148q18-10 36-2"/></g><g fill="var(--d)" opacity=".55"><path d="M222 60l14-18 14 18z"/><path d="M262 58l10-14 10 14z"/></g></symbol></defs></svg>
 
 <header class="top">
   <div class="wrap top-in">
@@ -1010,7 +1170,7 @@ ul,ol { padding: 0; list-style: none; }
     <p class="mast-line">일단 강원도착만 하면 여행 끝.</p>
     <p class="mast-lede">이름은 말장난으로, 정보는 진짜로. 지도에서 핀을 누르고, 마음에 드는 곳을 담으면 내 동선이 됩니다.</p>
     <div class="mast-meta">
-      <span>18개 시·군</span><span>56곳</span><span>2026 시안</span>
+      <span>18개 시·군</span><span>56곳</span><span>정보 검증 2026.12.15</span>
     </div>
     <div class="mast-rally">
       <button class="mast-rally-btn" type="button" id="mastRally">
@@ -1149,6 +1309,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">겉바속초의 본집. 주차·물회·해돋이까지 이미 정리해 둔 동네라, 이번엔 지도 위에서 바로 꺼내 쓰게 했습니다.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">서울에서 가장 빨리 닿는 동해안 — 고속버스·자가용 모두 2시간대</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 강릉역(서울~강릉 약 2시간)에서 시외버스 갈아타기 약 1시간</span></li><li><b>시외버스</b><span>동서울 → 속초 약 2시간 10분 (배차 20~30분)</span></li><li><b>자가용</b><span>서울 → 서울양양고속도로 → 속초 약 2시간 20분</span></li><li><b>환승 거점</b><span>속초고속버스터미널 · 시외버스터미널 → 시내버스 1·7·9번으로 해변·시장 10분</span></li></ul></div>
     <div class="r-flagship">
       <p>대표 시안 · <b>겉바속초</b> 정식 가이드(주차·물회·해돋이)와 같은 동네입니다.</p>
       <a href="prompt:겉바속초 미니앱에 강원도착 속초 동선까지 합쳐서 정리해줘">겉바속초와 잇기 →</a>
@@ -1163,12 +1324,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="sokcho-market" data-region="sokcho" style="--d:#0A2239;--tc:#C4452C">
+  <figure class="spot-thumb"><img src="img/market.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>속초관광수산시장</h3>
     <button class="save" type="button" data-save="sokcho-market" aria-pressed="false" aria-label="속초관광수산시장 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">닭강정·물회·아바이순대를 한 바퀴에.</p>
+  <p class="spot-desc">닭강정·아바이순대·물회를 한 번에 고르는 상설시장. 1층 수산, 2층 먹거리로 나뉘어 비 오는 날에도 돌기 좋습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">점포별 상이 · 대체로 08:00~21:00</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">입장 무료 (음식값 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 시장 공영주차장 534면(수복로 191)</span></div></div>
+  <p class="spot-leg" data-leg="sokcho-market">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>주차는 시장 대형주차장(수복로 191·534면). 만차면 설악로데오 제2(청초호반로 274)로.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>버스 &#x27;관광수산시장&#x27; 하차 — 1·1-1·7·7-1·9·9-1.</p>
   <p class="addr">강원특별자치도 속초시 중앙로147번길 16</p>
@@ -1180,14 +1344,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 속초시 중앙로147번길 16</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="sokcho-beach" data-region="sokcho" style="--d:#0A2239;--tc:#1F4E3D">
+  <figure class="spot-thumb"><img src="img/beach.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>속초해변</h3>
     <button class="save" type="button" data-save="sokcho-beach" aria-pressed="false" aria-label="속초해변 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">겨울엔 조용하고, 여름엔 제일 붐비는 모래밭.</p>
+  <p class="spot-desc">모래사장 뒤로 속초 시내가 바로 붙은 해변. 여름엔 물놀이, 겨울엔 산책과 일출 위주로 찾습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방 (해수욕장 운영 7~8월)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 해변 공영주차장 제1~3(성수기 만차 잦음)</span></div></div>
+  <p class="spot-leg" data-leg="sokcho-beach">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>해변 공영주차장 제1~3(조양동 1450 일대). 성수기엔 만차가 잦습니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>버스 &#x27;고속버스터미널&#x27; 하차 도보 10분 — 1·7·9.</p>
   <p class="addr">강원특별자치도 속초시 청호동 해오름로 186</p>
@@ -1199,14 +1368,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 속초시 청호동 해오름로 186</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="sokcho-cheongcho" data-region="sokcho" style="--d:#0A2239;--tc:#1F4E3D">
+  <figure class="spot-thumb"><img src="img/cheongcho.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>청초호 호수공원</h3>
     <button class="save" type="button" data-save="sokcho-cheongcho" aria-pressed="false" aria-label="청초호 호수공원 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">호수 한 바퀴 산책, 해질 무렵 조명이 켜집니다.</p>
+  <p class="spot-desc">청초호를 한 바퀴 도는 5km 산책로. 해 질 무렵부터 다리와 정자에 불이 들어옵니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방 · 야간 조명 점등</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 엑스포공원 공영주차장(200면대)</span></div></div>
+  <p class="spot-leg" data-leg="sokcho-cheongcho">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>엑스포공원 공영주차장 무료·24시간(200면대).</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>버스 &#x27;조양우체국·청초지구대&#x27; 하차 — 1·1-1·7·7-1·9·9-1.</p>
   <p class="addr">강원특별자치도 속초시 엑스포로 140</p>
@@ -1218,14 +1392,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 속초시 엑스포로 140</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="sokcho-yeongrang" data-region="sokcho" style="--d:#0A2239;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-lake"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>영랑호수윗길</h3>
     <button class="save" type="button" data-save="sokcho-yeongrang" aria-pressed="false" aria-label="영랑호수윗길 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">호수 위 부교를 건너는 산책로.</p>
+  <p class="spot-desc">영랑호 위로 난 부교와 데크 산책로. 철새철엔 호수 안쪽 조용한 구간이 좋습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 영랑호수윗길 주차장(금호동 600-28)</span></div></div>
+  <p class="spot-leg" data-leg="sokcho-yeongrang">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>영랑호수윗길 주차장 무료(금호동 600-28).</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>버스 &#x27;속초의료원·영랑교&#x27; 하차 — 1-1·7-1·9-1.</p>
   <p class="addr">강원특별자치도 속초시 금호동 600-12</p>
@@ -1237,14 +1416,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 속초시 금호동 600-12</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="sokcho-seorak" data-region="sokcho" style="--d:#0A2239;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-mountain"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>설악산 소공원</h3>
     <button class="save" type="button" data-save="sokcho-seorak" aria-pressed="false" aria-label="설악산 소공원 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">케이블카 타러 가는 설악산 입구.</p>
+  <p class="spot-desc">설악산 케이블카와 등산로 입구가 모인 곳. 케이블카로 권금성까지 5분, 주말 오전엔 대기가 깁니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">소공원 상시 · 케이블카 09:00~17:30(계절·기상에 따라 변동)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">공원 무료 · 케이블카 왕복 대인 16,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 소공원 주차장(주말 오전 만차 잦음)</span></div></div>
+  <p class="spot-leg" data-leg="sokcho-seorak">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>소공원 주차장(유료) — 주말엔 오전에 빨리 찹니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>7·7-1번 버스 종점 &#x27;설악산소공원&#x27;.</p>
   <p class="addr">강원특별자치도 속초시 설악동 109</p>
@@ -1256,6 +1440,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 속초시 설악동 109</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 속초(겉바속초) 코스를 겉바속초 앱이랑 이어서 본격적으로 짜줘">속초 코스 본격적으로 짜기 →</a>
@@ -1295,6 +1481,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">말은 사투리로, 숲은 진짜로. 자작나무숲과 내린천, 그리고 시장 한 바퀴.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">서울양양고속도로 인제IC가 가까워 차로 다니기 편한 내륙</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 춘천역(서울~춘천 약 1시간 10분)에서 시외버스 약 1시간</span></li><li><b>시외버스</b><span>동서울 → 인제 약 2시간</span></li><li><b>자가용</b><span>서울 → 서울양양고속도로 인제IC 약 1시간 50분</span></li><li><b>환승 거점</b><span>인제터미널 → 원대리·내린천 방면 농어촌버스(1일 6~10회, 렌터카 권장)</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -1306,12 +1493,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="inje-birch" data-region="inje" style="--d:#1F4E3D;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-forest"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>원대리 자작나무숲</h3>
     <button class="save" type="button" data-save="inje-birch" aria-pressed="false" aria-label="원대리 자작나무숲 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">안내소에서 1코스 0.9km, 약 50분.</p>
+  <p class="spot-desc">원대리 자작나무 1코스 0.9km, 왕복 50분 안팎. 주차장이 작아 오전 일찍 가는 편이 낫습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">일출~일몰 (겨울 단축)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 소형 주차장(약 30면)</span></div></div>
+  <p class="spot-leg" data-leg="inje-birch">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>안내소 앞 주차장은 좁습니다 — 주말엔 일찍 도착하세요.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>인제터미널(비봉로 43)에서 시내버스·택시. 노선·시간은 지도 앱 대중교통으로.</p>
   <p class="addr">강원특별자치도 인제군 인제읍 자작나무숲길 760</p>
@@ -1323,14 +1513,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 인제군 인제읍 자작나무숲길 760</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="inje-raft" data-region="inje" style="--d:#1F4E3D;--tc:#1D6F96">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">액티비티</span>
     <h3>내린천 래프팅</h3>
     <button class="save" type="button" data-save="inje-raft" aria-pressed="false" aria-label="내린천 래프팅 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">여름엔 래프팅, 가을엔 단풍 계곡.</p>
+  <p class="spot-desc">내린천 급류를 타는 래프팅. 업체마다 코스와 요금이 달라 예약할 때 확인이 필요합니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">4~10월 · 업체별 09:00~17:00</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">업체별 4만~6만원대</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 각 업체 주차장</span></div></div>
+  <p class="spot-leg" data-leg="inje-raft">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>업체별 주차장 — 예약할 때 주차 안내를 같이 받으세요.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>인제터미널에서 내린천 방면 택시.</p>
   <p class="addr">강원특별자치도 인제군 인제읍 내린천로 5703</p>
@@ -1342,14 +1537,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 인제군 인제읍 내린천로 5703</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="inje-market" data-region="inje" style="--d:#1F4E3D;--tc:#C4452C">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>인제시장</h3>
     <button class="save" type="button" data-save="inje-market" aria-pressed="false" aria-label="인제시장 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">5일장(4·9일) — 산채·곤드레·메밀.</p>
+  <p class="spot-desc">4·9일 장이 서는 인제 오일장. 곤드레·산채·메밀전이 인제의 맛입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상설 08:00~20:00 · 5일장 4·9일</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 시장 앞 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="inje-market">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>시장 주변 공영주차장 — 장날엔 이른 시간에.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>인제터미널에서 도보권(같은 상동리).</p>
   <p class="addr">강원특별자치도 인제군 인제읍 인제로 178번길 14</p>
@@ -1361,6 +1561,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 인제군 인제읍 인제로 178번길 14</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 인제(인제가자) 코스 본격적으로 짜줘">인제 코스 본격적으로 짜기 →</a>
@@ -1406,6 +1608,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">이름은 시끌벅적, 실제로는 조용한 동네. DMZ부터 청간정까지, 점심은 간성 장터에서.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">가장 북쪽 — 통일전망대는 차량 등록이 필수</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 강릉역에서 간성·대진 방면 시외버스 약 1시간 20분</span></li><li><b>시외버스</b><span>동서울 → 간성 약 2시간 40분, 대진은 간성에서 환승</span></li><li><b>자가용</b><span>서울 → 서울양양고속도로 → 7번 국도 약 2시간 50분</span></li><li><b>환승 거점</b><span>간성터미널 → 통일전망대 방면 버스(1일 소수) · 자가용·택시 권장</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -1417,12 +1620,16 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="goseong-tongil" data-region="goseong" style="--d:#0E5A6F;--tc:#1F4E3D">
+  <figure class="spot-thumb"><img src="img/tongil.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>통일전망대</h3>
     <button class="save" type="button" data-save="goseong-tongil" aria-pressed="false" aria-label="통일전망대 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">출입신고 후 입장 — 마감 시간을 꼭 확인하세요.</p>
+  <p class="spot-desc">민통선 북방에서 금강산·해금강을 바라보는 전망대. 등록한 차량으로만 들어갈 수 있습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">동절기(11~2월) 09:00~15:50 · 춘추 09:00~16:50 · 하절기 09:00~17:50 (출입신고소 출발 기준)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 3,000원 · 청소년·경로 1,500원 (6·25전쟁체험전시관 포함)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 통일안보공원 주차장 승용 5,000원</span></div></div>
+  <p class="spot-access"><b>출입 절차</b>통일안보공원 출입신고소에서 출입신고서 작성(대표자 신분증·차량번호 필수) → 8분 안보교육 → 검문소 통과 → 전망대. 도보·자전거·오토바이 출입 불가, 관람은 최대 4시간.</p>
+  <p class="spot-leg" data-leg="goseong-tongil">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>통일전망대 주차장은 통일전망대로 455.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>간성터미널에서 버스·택시. DMZ 출입 절차 때문에 시간 여유를 두세요.</p>
   <p class="addr">강원특별자치도 고성군 현내면 금강산로 481 (통일안보공원)</p>
@@ -1434,14 +1641,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 고성군 현내면 금강산로 481 (통일안보공원)</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="goseong-hwajinpo" data-region="goseong" style="--d:#0E5A6F;--tc:#1F4E3D">
+  <figure class="spot-thumb"><img src="img/hwajinpo.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>화진포 해양박물관·호수</h3>
     <button class="save" type="button" data-save="goseong-hwajinpo" aria-pressed="false" aria-label="화진포 해양박물관·호수 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">호수와 바다가 나란히, 박물관까지 한 번에.</p>
+  <p class="spot-desc">호수와 바다가 나란히 붙은 화진포, 그 옆 해양박물관. 실내 위주라 겨울 가족 여행에 무난합니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~18:00 (동절기 17:00까지 · 입장 마감 30분 전)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 5,000원 · 청소년·군인 4,000원 · 어린이 3,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 박물관 앞 넓은 주차장</span></div></div>
+  <p class="spot-leg" data-leg="goseong-hwajinpo">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>화진포 일대 주차장 — 호수 둘레 산책이 시작점.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>간성터미널에서 화진포 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 고성군 현내면 화진포길 412</p>
@@ -1453,14 +1665,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 고성군 현내면 화진포길 412</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="goseong-cheonggan" data-region="goseong" style="--d:#0E5A6F;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-sea"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>청간정</h3>
     <button class="save" type="button" data-save="goseong-cheonggan" aria-pressed="false" aria-label="청간정 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">절벽 위 정자에서 동해를 내려다봅니다.</p>
+  <p class="spot-desc">동해대로 절벽 위에 선 정자, 관동팔경의 하나. 아래로 부딪히는 파도가 시원합니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 청간정 주차장</span></div></div>
+  <p class="spot-leg" data-leg="goseong-cheonggan">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>청간정 주차장 있음(한국관광공사 안내 기준).</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>속초 시외버스터미널 → &#x27;한국전력&#x27; 정류장에서 1-1번 → 청간리·아야진항입구 하차, 도보 약 739m.</p>
   <p class="addr">강원특별자치도 고성군 토성면 동해대로 5110</p>
@@ -1472,6 +1689,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 고성군 토성면 동해대로 5110</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 고성(고성방가) 코스 본격적으로 짜줘">고성 코스 본격적으로 짜기 →</a>
@@ -1511,6 +1730,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">파도 타러 오는 동네. 보드 없이 와도 바다와 절, 그리고 양양 장터가 다 있습니다.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">고속도로 양양IC와 낙산·하조대 해안도로가 이어짐</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 강릉역에서 양양행 시외버스 약 40분</span></li><li><b>시외버스</b><span>동서울 → 양양 약 2시간 10분</span></li><li><b>자가용</b><span>서울 → 서울양양고속도로 양양IC 약 2시간</span></li><li><b>환승 거점</b><span>양양터미널 → 낙산·하조대 방면 군내버스 20~40분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -1522,12 +1742,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="yangyang-naksan" data-region="yangyang" style="--d:#C4452C;--tc:#1F4E3D">
+  <figure class="spot-thumb"><img src="img/naksansa.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>낙산사</h3>
     <button class="save" type="button" data-save="yangyang-naksan" aria-pressed="false" aria-label="낙산사 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">바다를 등진 천년 고찰, 의상대까지.</p>
+  <p class="spot-desc">의상대와 홍련암까지 한 번에 도는 천년 고찰. 입장은 무료이고 주차만 별도입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">06:00~18:00 (동절기 17:30까지)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (문화재 관람료 폐지)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 정문·후문 주차장 승용 4,000~5,000원</span></div></div>
+  <p class="spot-leg" data-leg="yangyang-naksan">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>낙산사 주차장 — 주말 오전부터 붐빕니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>양양터미널·속초에서 낙산사 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 양양군 강현면 낙산사로 100</p>
@@ -1539,14 +1762,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 양양군 강현면 낙산사로 100</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="yangyang-hajodae" data-region="yangyang" style="--d:#C4452C;--tc:#1F4E3D">
+  <figure class="spot-thumb"><img src="img/hajodae.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>하조대</h3>
     <button class="save" type="button" data-save="yangyang-hajodae" aria-pressed="false" aria-label="하조대 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">절벽 위 정자와 하얀 등대.</p>
+  <p class="spot-desc">절벽 위 정자와 하얀 등대, 그 아래 하조대 해변. 일출과 바다 사진이 잘 나오는 지점입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 하조대 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="yangyang-hajodae">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>하조대 주차장 — 데크길 따라 등대까지.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>양양터미널에서 하조대 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 양양군 현북면 조준길 99</p>
@@ -1558,14 +1786,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 양양군 현북면 조준길 99</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="yangyang-surfyy" data-region="yangyang" style="--d:#C4452C;--tc:#1D6F96">
+  <figure class="spot-thumb"><img src="img/surfyy.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">액티비티</span>
     <h3>서피비치</h3>
     <button class="save" type="button" data-save="yangyang-surfyy" aria-pressed="false" aria-label="서피비치 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">서핑 강습과 비치 라운지.</p>
+  <p class="spot-desc">서핑 강습과 비치 라운지가 붙은 해변. 여름 성수기엔 라운지 자리가 빨리 찹니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">해변 상시 · 라운지 10:00~19:00(성수기)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">입장 무료 · 강습·라운지 유료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 서피비치 주차장</span></div></div>
+  <p class="spot-leg" data-leg="yangyang-surfyy">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>서피비치 주차장 — 성수기엔 요금·만차를 확인하세요.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>양양터미널에서 하조대·서피 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 양양군 현북면 하조대해안길 119</p>
@@ -1577,6 +1810,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 양양군 현북면 하조대해안길 119</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 양양(의기양양) 코스 본격적으로 짜줘">양양 코스 본격적으로 짜기 →</a>
@@ -1612,6 +1847,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">금요일 밤에 번쩍 떠나는 동네. 일출, 스카이워크, 새벽 포장마차.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">동해고속도로 종점권 — 묵호·추암이 시내에서 15분</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 강릉역에서 동해행 열차·버스 약 50분</span></li><li><b>시외버스</b><span>동서울 → 동해 약 3시간</span></li><li><b>자가용</b><span>서울 → 영동고속도로 → 동해고속도로 약 3시간</span></li><li><b>환승 거점</b><span>동해역·터미널 → 묵호·추암 시내버스 15~25분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -1623,12 +1859,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="donghae-chuam" data-region="donghae" style="--d:#0C2D57;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-sea"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>추암촛대바위</h3>
     <button class="save" type="button" data-save="donghae-chuam" aria-pressed="false" aria-label="추암촛대바위 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">일출 명당 — 바위 사이로 해가 뜹니다.</p>
+  <p class="spot-desc">촛대바위 사이로 해가 뜨는 일출 명소. 추암해변과 출렁다리까지 이어서 걷습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 추암 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="donghae-chuam">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>추암 주차장 — 일출 무렵엔 일찍 만차.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>동해역에서 시내버스·택시.</p>
   <p class="addr">강원특별자치도 동해시 촛대바위길 28</p>
@@ -1640,14 +1879,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 동해시 촛대바위길 28</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="donghae-dojebi" data-region="donghae" style="--d:#0C2D57;--tc:#1D6F96">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-bridge"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">액티비티</span>
     <h3>도째비골 스카이밸리</h3>
     <button class="save" type="button" data-save="donghae-dojebi" aria-pressed="false" aria-label="도째비골 스카이밸리 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">스카이워크·스카이사이클·자이언트슬라이드.</p>
+  <p class="spot-desc">하늘산책로(스카이워크)·스카이사이클·자이언트슬라이드가 모인 해안 전망 단지. 월요일은 쉽니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">하절기(4~10월) 10:00~18:00 · 동절기(11~3월) 10:00~17:00 · 매주 월요일 휴무</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">입장 성인 3,000원 · 청소년 2,000원 · 스카이사이클 15,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 묵호등대·수변공원 주차장</span></div></div>
+  <p class="spot-leg" data-leg="donghae-dojebi">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>도째비골 주차장 — 묵호등대까지 이어 걷기 좋습니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>동해역에서 버스·택시.</p>
   <p class="addr">강원특별자치도 동해시 묵호진동 2-109</p>
@@ -1659,14 +1903,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 동해시 묵호진동 2-109</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="donghae-mukho" data-region="donghae" style="--d:#0C2D57;--tc:#C4452C">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-harbor"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>묵호항</h3>
     <button class="save" type="button" data-save="donghae-mukho" aria-pressed="false" aria-label="묵호항 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">곰치국·물회, 새벽까지 이어지는 포장마차.</p>
+  <p class="spot-desc">곰치국과 물회, 새벽까지 이어지는 포장마차. 어시장 안쪽 횟집은 저녁에 붐빕니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">점포별 상이 · 포장마차 18:00~새벽</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (식사 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 묵호항 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="donghae-mukho">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>묵호항 공영주차장 — 논골담길 입구.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>동해역에서 버스·택시.</p>
   <p class="addr">강원특별자치도 동해시 임항로 121</p>
@@ -1678,6 +1927,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 동해시 임항로 121</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 동해(동해번쩍) 코스 본격적으로 짜줘">동해 코스 본격적으로 짜기 →</a>
@@ -1723,6 +1974,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">산과 시장과 리조트가 한 동네에. 풍경이 선을 넘습니다.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">산악 노선 위주, 렌터카나 시외버스가 현실적</p><ul class="access-list"><li><b>KTX·철도</b><span>청량리 → 정선 아리랑열차 약 3시간(운행일 확인) / 강릉역 환승 시 버스 1시간 20분</span></li><li><b>시외버스</b><span>동서울 → 정선 약 3시간</span></li><li><b>자가용</b><span>서울 → 영동고속도로 → 42번 국도 약 3시간</span></li><li><b>환승 거점</b><span>정선터미널 → 아리랑시장 도보 10분 · 하이원리조트는 셔틀·버스 40분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -1734,12 +1986,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="jeongseon-market" data-region="jeongseon" style="--d:#3D315B;--tc:#C4452C">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>정선아리랑시장</h3>
     <button class="save" type="button" data-save="jeongseon-market" aria-pressed="false" aria-label="정선아리랑시장 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">곤드레밥·감자전, 상설장.</p>
+  <p class="spot-desc">곤드레밥과 감자전, 메밀부침이 있는 상설시장. 2·7일엔 5일장이 함께 섭니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상설 09:00~20:00 · 5일장 2·7일</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 시장 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="jeongseon-market">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>시장 공영주차장 — 장날엔 이른 시간에.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>정선터미널에서 도보권.</p>
   <p class="addr">강원특별자치도 정선군 정선읍 5일장길 40</p>
@@ -1751,14 +2006,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 정선군 정선읍 5일장길 40</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="jeongseon-byeongbang" data-region="jeongseon" style="--d:#3D315B;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-bridge"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>병방치 스카이워크</h3>
     <button class="save" type="button" data-save="jeongseon-byeongbang" aria-pressed="false" aria-label="병방치 스카이워크 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">발밑으로 아찔한 능선, 아리힐스 전망대.</p>
+  <p class="spot-desc">해발 583m 절벽 끝 유리 전망대. 동강이 180도로 감싸 도는 밤섬이 발아래 펼쳐집니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">하절기 09:00~18:00 · 동절기 10:00~17:00 (기상에 따라 관람 제한)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 2,000원 · 청소년·어린이 1,000원 (현장 발권)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">가능 · 병방치 전망대 주차장(주말 12~16시 혼잡)</span></div></div>
+  <p class="spot-leg" data-leg="jeongseon-byeongbang">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>스카이워크 주차장 — 정선읍에서 산길.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>정선터미널에서 택시.</p>
   <p class="addr">강원특별자치도 정선군 정선읍 병방치길 225</p>
@@ -1770,14 +2030,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 정선군 정선읍 병방치길 225</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="jeongseon-high1" data-region="jeongseon" style="--d:#3D315B;--tc:#5A4A8A">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-ski"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">숙박</span>
     <h3>하이원리조트</h3>
     <button class="save" type="button" data-save="jeongseon-high1" aria-pressed="false" aria-label="하이원리조트 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">슬로프·곤돌라·워터월드까지 한 단지.</p>
+  <p class="spot-desc">슬로프·곤돌라·워터월드가 한 단지에 모인 리조트. 겨울 스키, 여름 워터파크로 계절을 탑니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">리조트 상시 · 부대시설별 상이</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">객실·시설별 상이 (곤돌라 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 리조트 주차장</span></div></div>
+  <p class="spot-leg" data-leg="jeongseon-high1">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>리조트 주차장 — 겨울 성수기엔 혼잡합니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>정선터미널에서 버스·택시.</p>
   <p class="addr">강원특별자치도 정선군 고한읍 하이원길 265-1</p>
@@ -1789,6 +2054,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 정선군 고한읍 하이원길 265-1</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 정선(정선넘네) 코스 본격적으로 짜줘">정선 코스 본격적으로 짜기 →</a>
@@ -1831,6 +2098,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">동굴과 투명한 바다. 삼척동자도 아는 곳부터, 저녁은 중앙시장 골목에서.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">동해안 남단 — 장호항·환선굴은 시내에서 40분대</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 강릉역에서 삼척행 열차·버스 약 1시간</span></li><li><b>시외버스</b><span>동서울 → 삼척 약 3시간 10분</span></li><li><b>자가용</b><span>서울 → 영동고속도로 → 동해고속도로 약 3시간 20분</span></li><li><b>환승 거점</b><span>삼척터미널 → 장호항·환선굴 시내버스 30~60분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -1842,12 +2110,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="samcheok-jangho" data-region="samcheok" style="--d:#00706F;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-harbor"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>장호항</h3>
     <button class="save" type="button" data-save="samcheok-jangho" aria-pressed="false" aria-label="장호항 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">투명한 물에 배가 떠 있는 듯한 항구.</p>
+  <p class="spot-desc">물이 맑아 배가 떠 있는 듯 보이는 항구. 유리보트와 스노클링 업체가 몰려 있습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방 · 체험 09:00~17:00</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 · 유리보트·체험 유료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 장호항 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="samcheok-jangho">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>장호항 공영주차장 — 성수기 만차가 잦습니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>삼척터미널에서 장호 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 삼척시 근덕면 장호항길 111</p>
@@ -1859,14 +2130,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 삼척시 근덕면 장호항길 111</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="samcheok-hwanseon" data-region="samcheok" style="--d:#00706F;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-cave"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>환선굴</h3>
     <button class="save" type="button" data-save="samcheok-hwanseon" aria-pressed="false" aria-label="환선굴 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">여름엔 천연 에어컨, 동굴 석회암.</p>
+  <p class="spot-desc">국내 최대 석회동굴, 왕복 1.6km 관람에 1시간 안팎. 모노레일을 타면 입구까지 편합니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">하절기(3~10월) 09:00~17:00 · 동절기(11~2월) 09:00~16:00 · 매월 18일 휴무</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 4,500원 · 청소년 3,000원 · 모노레일 왕복 7,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 대이리 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="samcheok-hwanseon">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>환선굴 주차장.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>삼척터미널에서 환선굴 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 삼척시 신기면 환선로 800</p>
@@ -1878,14 +2154,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 삼척시 신기면 환선로 800</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="samcheok-jukseo" data-region="samcheok" style="--d:#00706F;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>죽서루</h3>
     <button class="save" type="button" data-save="samcheok-jukseo" aria-pressed="false" aria-label="죽서루 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">오십천 벼랑 위 누각, 삼척의 상징.</p>
+  <p class="spot-desc">오십천 벼랑 위에 걸린 누각, 삼척의 상징. 강과 시내가 한눈에 내려다보입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~18:00</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 죽서루 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="samcheok-jukseo">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>죽서루 주차장 — 시내라 자리가 적습니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>삼척터미널에서 도보권(시내).</p>
   <p class="addr">강원특별자치도 삼척시 죽서루길 37</p>
@@ -1897,6 +2178,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 삼척시 죽서루길 37</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 삼척(삼척동자) 코스 본격적으로 짜줘">삼척 코스 본격적으로 짜기 →</a>
@@ -1942,6 +2225,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">3.14처럼 이어지는 코스. 출렁다리에서 미술관, 시장까지.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">KTX 원주역이 있어 수도권 접근이 가장 수월</p><ul class="access-list"><li><b>KTX·철도</b><span>서울역·청량리 → 원주 KTX 약 1시간 5분</span></li><li><b>시외버스</b><span>동서울 → 원주 약 1시간 30분</span></li><li><b>자가용</b><span>서울 → 영동고속도로 원주IC 약 1시간 40분</span></li><li><b>환승 거점</b><span>원주역·터미널 → 지정면(소금산·뮤지엄산) 버스 40~50분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -1953,12 +2237,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="wonju-sogeum" data-region="wonju" style="--d:#2B2D42;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-bridge"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>소금산 출렁다리</h3>
     <button class="save" type="button" data-save="wonju-sogeum" aria-pressed="false" aria-label="소금산 출렁다리 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">간현관광지의 아찔한 출렁다리.</p>
+  <p class="spot-desc">통합권으로 출렁다리·스카이타워·울렁다리를 잇는 코스. 매표가 일찍 마감합니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">동절기(11~3월) 09:00~17:00 · 하절기(4~10월) 09:00~18:00 (매표 1시간 30분 전 마감) · 월요일 휴장</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">통합권 성인 18,000원 · 트레킹 코스 10,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 소금산 그랜드밸리 주차장</span></div></div>
+  <p class="spot-leg" data-leg="wonju-sogeum">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>소금산 출렁다리 주차장 — 주말 오전 만차.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>원주역·원주터미널에서 버스·택시.</p>
   <p class="addr">강원특별자치도 원주시 지정면 소금산길 12</p>
@@ -1970,14 +2257,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 원주시 지정면 소금산길 12</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="wonju-museum" data-region="wonju" style="--d:#2B2D42;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-art"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>뮤지엄산</h3>
     <button class="save" type="button" data-save="wonju-museum" aria-pressed="false" aria-label="뮤지엄산 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">건축과 정원 — 안도 타다오의 공간.</p>
+  <p class="spot-desc">안도 타다오가 설계한 미술관과 정원, 제임스 터렐관. 월요일은 휴관입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">10:00~18:00 (입장 마감 17:00) · 월요일 휴관</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">기본권 성인 23,000원 · 제임스터렐권 39,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 미술관 주차장</span></div></div>
+  <p class="spot-leg" data-leg="wonju-museum">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>뮤지엄산 주차장 — 넉넉한 편.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>원주역에서 버스·택시(지정면).</p>
   <p class="addr">강원특별자치도 원주시 지정면 오크밸리2길 260</p>
@@ -1989,14 +2281,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 원주시 지정면 오크밸리2길 260</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="wonju-market" data-region="wonju" style="--d:#2B2D42;--tc:#C4452C">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>원주중앙시장</h3>
     <button class="save" type="button" data-save="wonju-market" aria-pressed="false" aria-label="원주중앙시장 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">빈대떡·떡볶이, 원주 시내의 부엌.</p>
+  <p class="spot-desc">빈대떡과 떡볶이, 원주 시내의 부엌. 저녁 무렵 골목 간식이 가장 붐빕니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">점포별 상이 · 대체로 08:00~21:00</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 중앙시장 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="wonju-market">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>중앙시장 공영주차장.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>원주역에서 버스·택시, 시내는 도보권.</p>
   <p class="addr">강원특별자치도 원주시 중앙시장길 6</p>
@@ -2008,6 +2305,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 원주시 중앙시장길 6</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 원주(원주율) 코스 본격적으로 짜줘">원주 코스 본격적으로 짜기 →</a>
@@ -2056,6 +2355,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">오늘도 강릉해. 바다와 커피와 순두부, 셋이면 충분합니다.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">KTX 강릉역 중심 — 경포·안목은 시내버스 20분</p><ul class="access-list"><li><b>KTX·철도</b><span>서울역 → 강릉 KTX 약 2시간 (강릉역·경포역)</span></li><li><b>시외버스</b><span>동서울 → 강릉 약 2시간 30분</span></li><li><b>자가용</b><span>서울 → 영동고속도로 → 강릉 약 2시간 40분</span></li><li><b>환승 거점</b><span>강릉역 → 경포·안목 시내버스 20분 · 렌터카 권장</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -2067,12 +2367,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="gangneung-gyeongpo" data-region="gangneung" style="--d:#3B2820;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-sea"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>경포해변</h3>
     <button class="save" type="button" data-save="gangneung-gyeongpo" aria-pressed="false" aria-label="경포해변 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">동해안 최대 해변, 경포호와 나란히.</p>
+  <p class="spot-desc">동해안 최대 해변과 경포호가 나란히. 경포대와 호수 산책로까지 걸어서 이어집니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 경포해변 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="gangneung-gyeongpo">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>경포해변 공영주차장(안현동 89-47) — 강릉시 안내 기준 무료.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>강릉역·터미널에서 경포 방면 버스.</p>
   <p class="addr">강원특별자치도 강릉시 창해로 514</p>
@@ -2084,14 +2387,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 강릉시 창해로 514</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="gangneung-anmok" data-region="gangneung" style="--d:#3B2820;--tc:#C4452C">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-sea"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>안목해변 커피거리</h3>
     <button class="save" type="button" data-save="gangneung-anmok" aria-pressed="false" aria-label="안목해변 커피거리 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">바다 보고 마시는 커피 한 잔.</p>
+  <p class="spot-desc">바다를 보며 커피를 마시는 카페 거리. 주말 오후엔 주차 대기가 깁니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">카페별 09:00~22:00</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (음료 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 안목해변 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="gangneung-anmok">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>안목 공영주차장 — 주말 오후 혼잡.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>강릉역에서 버스·택시.</p>
   <p class="addr">강원특별자치도 강릉시 창해로14번길 20-1</p>
@@ -2103,14 +2411,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 강릉시 창해로14번길 20-1</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="gangneung-chodang" data-region="gangneung" style="--d:#3B2820;--tc:#C4452C">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>초당순두부마을</h3>
     <button class="save" type="button" data-save="gangneung-chodang" aria-pressed="false" aria-label="초당순두부마을 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">초당 순두부 한 그릇, 아침에 특히.</p>
+  <p class="spot-desc">초당 순두부마을, 아침 식사로 특히 좋습니다. 짬뽕순두부와 모둠 순두부가 기본입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">식당별 07:00~20:00</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (식사 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 마을 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="gangneung-chodang">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>마을 공영주차장 — 점심시간 혼잡.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>강릉역에서 버스·택시.</p>
   <p class="addr">강원특별자치도 강릉시 강문동 초당순두부길 47</p>
@@ -2122,6 +2435,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 강릉시 강문동 초당순두부길 47</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 강릉(강릉해) 코스 본격적으로 짜줘">강릉 코스 본격적으로 짜기 →</a>
@@ -2181,6 +2496,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">호수를 끼고 도는 동네. 스카이워크에서 케이블카, 저녁은 명동 닭갈비 골목까지 한 바퀴.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">KTX-이음 춘천역 — 소양강·삼악산이 시내권</p><ul class="access-list"><li><b>KTX·철도</b><span>용산·청량리 → 춘천 KTX-이음 약 1시간 10분</span></li><li><b>시외버스</b><span>동서울 → 춘천 약 1시간 20분</span></li><li><b>자가용</b><span>서울 → 서울양양고속도로 춘천IC 약 1시간 20분</span></li><li><b>환승 거점</b><span>춘천역 → 소양강·삼악산 시내버스 20~30분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -2192,12 +2508,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="chuncheon-skywalk" data-region="chuncheon" style="--d:#0F4A52;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-bridge"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>소양강스카이워크</h3>
     <button class="save" type="button" data-save="chuncheon-skywalk" aria-pressed="false" aria-label="소양강스카이워크 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">유리 바닥 아래로 소양강이 흐릅니다.</p>
+  <p class="spot-desc">소양강 위로 난 유리 바닥 전망대. 의암호 쪽으로 뻗은 데크 끝이 사진 자리입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~18:00 (동절기 17:00까지) · 시설 점검일 휴무</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 소양강 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="chuncheon-skywalk">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>스카이워크 앞 공영주차장 — 주말 오후엔 만차가 잦습니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>춘천역에서 시내버스로 근화동 하차. 노선은 지도 앱 대중교통으로.</p>
   <p class="addr">강원특별자치도 춘천시 영서로 2663</p>
@@ -2209,14 +2528,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 춘천시 영서로 2663</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="chuncheon-dakgalbi" data-region="chuncheon" style="--d:#0F4A52;--tc:#C4452C">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>춘천 명동 닭갈비골목</h3>
     <button class="save" type="button" data-save="chuncheon-dakgalbi" aria-pressed="false" aria-label="춘천 명동 닭갈비골목 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">닭갈비 한 판, 마무리는 볶음밥이나 막국수.</p>
+  <p class="spot-desc">명동 닭갈비골목, 한 판 뒤 볶음밥이나 막국수로 마무리합니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">식당별 11:00~22:00</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (식사 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 명동 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="chuncheon-dakgalbi">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>골목 안은 주차가 어렵습니다 — 시내 공영주차장에 대고 걸어 들어오세요.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>춘천역·시외버스터미널에서 명동까지 버스·택시, 시내라 도보도 됩니다.</p>
   <p class="addr">강원특별자치도 춘천시 금강로 62-1</p>
@@ -2228,14 +2552,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 춘천시 금강로 62-1</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="chuncheon-cablecar" data-region="chuncheon" style="--d:#0F4A52;--tc:#1D6F96">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-mountain"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">액티비티</span>
     <h3>삼악산 호수케이블카</h3>
     <button class="save" type="button" data-save="chuncheon-cablecar" aria-pressed="false" aria-label="삼악산 호수케이블카 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">의암호를 가로질러 삼악산 정상까지.</p>
+  <p class="spot-desc">의암호를 가로질러 삼악산 정상까지, 편도 10분 남짓. 6인 이상 동반 탑승 규정이 있습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">12~2월 09:00~18:00 · 5~10월 09:00~20:00 (매표는 1시간 전 마감)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">일반 캐빈 왕복 성인 24,000원 · 크리스탈 28,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 케이블카 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="chuncheon-cablecar">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>의암호정차장 주차장 — 주말 오전부터 붐빕니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>춘천역에서 시내버스·택시(삼천동 스포츠타운).</p>
   <p class="addr">강원특별자치도 춘천시 스포츠타운길 245</p>
@@ -2247,6 +2576,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 춘천시 스포츠타운길 245</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 춘천(춘천천히) 코스 본격적으로 짜줘">춘천 코스 본격적으로 짜기 →</a>
@@ -2284,6 +2615,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">겨울로 유명하지만, 양떼목장과 전나무숲은 사철 그대로입니다. 대관령 넘어 진부 한 바퀴.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">KTX 진부역에서 월정사·대관령·용평으로 갈림</p><ul class="access-list"><li><b>KTX·철도</b><span>서울역 → 진부(오대산) KTX 약 1시간 40분</span></li><li><b>시외버스</b><span>동서울 → 진부·평창 약 2시간</span></li><li><b>자가용</b><span>서울 → 영동고속도로 진부IC 약 2시간</span></li><li><b>환승 거점</b><span>진부역 → 월정사 버스 20분 · 대관령·용평 버스 30~40분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -2295,12 +2627,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="pyeongchang-sheep" data-region="pyeongchang" style="--d:#2A3D5C;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-meadow"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>대관령 양떼목장</h3>
     <button class="save" type="button" data-save="pyeongchang-sheep" aria-pressed="false" aria-label="대관령 양떼목장 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">언덕 위 양떼, 뒤로는 대관령 능선.</p>
+  <p class="spot-desc">언덕 위 양떼와 대관령 능선이 한 장에 담기는 목장. 겨울엔 양을 실내 축사에서 봅니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">11~12월 09:00~17:00 · 5~8월 09:00~18:30 (계절별 상이, 매표 1시간 전 마감)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 9,000원 · 소인 7,000원 · 먹이주기 건초 1,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 목장 주차장 약 200면</span></div></div>
+  <p class="spot-leg" data-leg="pyeongchang-sheep">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>목장 주차장 — 주말엔 입구부터 줄을 섭니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>진부역에서 대관령 방면 버스·택시. 노선·시간은 지도 앱으로.</p>
   <p class="addr">강원특별자치도 평창군 대관령면 대관령마루길 483-32</p>
@@ -2312,14 +2647,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 평창군 대관령면 대관령마루길 483-32</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="pyeongchang-woljeongsa" data-region="pyeongchang" style="--d:#2A3D5C;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-temple"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>월정사 전나무숲길</h3>
     <button class="save" type="button" data-save="pyeongchang-woljeongsa" aria-pressed="false" aria-label="월정사 전나무숲길 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">전나무 사이 1km, 걸으면 월정사가 나옵니다.</p>
+  <p class="spot-desc">1km 전나무숲길을 걸으면 월정사가 나옵니다. 입장은 무료지만 주차요금이 있습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">08:00~18:00 · 연중무휴</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (주차 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 승용 6,000원 · 경차·전기 3,000원</span></div></div>
+  <p class="spot-leg" data-leg="pyeongchang-woljeongsa">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>월정사 주차장(유료) — 오전이 한산합니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>진부역에서 월정사 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 평창군 진부면 동산리 63-3</p>
@@ -2331,14 +2671,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 평창군 진부면 동산리 63-3</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="pyeongchang-balwang" data-region="pyeongchang" style="--d:#2A3D5C;--tc:#1D6F96">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-ski"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">액티비티</span>
     <h3>발왕산 관광케이블카</h3>
     <button class="save" type="button" data-save="pyeongchang-balwang" aria-pressed="false" aria-label="발왕산 관광케이블카 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">용평리조트에서 발왕산 정상까지 한 번에.</p>
+  <p class="spot-desc">왕복 7.4km, 국내 최장 관광케이블카. 정상 발왕산 전망대까지 18분입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">08:30~17:00 (하행 18:00) · 강풍·낙뢰 시 운휴</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 왕복 27,000원 · 편도 23,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 용평리조트 주차장</span></div></div>
+  <p class="spot-leg" data-leg="pyeongchang-balwang">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>용평리조트 주차장 — 케이블카 승강장까지 차로.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>진부역에서 용평 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 평창군 대관령면 용산리 (용평리조트)</p>
@@ -2350,6 +2695,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 평창군 대관령면 용산리 (용평리조트)</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 평창(앞날평창) 코스 본격적으로 짜줘">평창 코스 본격적으로 짜기 →</a>
@@ -2384,6 +2731,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">해발 700m 고원 도시. 황지연못에서 태백산 당골까지, 숨이 조금 찬 대신 풍경이 시원합니다.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">철도·버스 모두 3시간대, 차로 오면 당골이 가까움</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 청량리 → 태백 무궁화 약 3시간 40분</span></li><li><b>시외버스</b><span>동서울 → 태백 약 3시간 30분</span></li><li><b>자가용</b><span>서울 → 중앙고속도로 → 38번 국도 약 3시간 40분</span></li><li><b>환승 거점</b><span>태백역·터미널 → 당골·황지 시내버스 15~30분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -2395,12 +2743,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="taebaek-hwangji" data-region="taebaek" style="--d:#1E3A5F;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-lake"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>황지연못</h3>
     <button class="save" type="button" data-save="taebaek-hwangji" aria-pressed="false" aria-label="황지연못 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">낙동강이 시작되는 연못, 도시 한복판에 있습니다.</p>
+  <p class="spot-desc">낙동강이 시작되는 연못, 도시 한복판에 있습니다. 황지천과 이어져 산책하기 좋습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 황지연못 주변 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="taebaek-hwangji">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>황지연못 주변 공영주차장 — 시내라 자리가 금방 찹니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>태백역·터미널에서 도보권(황지동 시내).</p>
   <p class="addr">강원특별자치도 태백시 황지연못길 12</p>
@@ -2412,14 +2763,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 태백시 황지연못길 12</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="taebaek-danggol" data-region="taebaek" style="--d:#1E3A5F;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-mountain"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>태백산 당골광장</h3>
     <button class="save" type="button" data-save="taebaek-danggol" aria-pressed="false" aria-label="태백산 당골광장 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">태백산 등산로 입구 — 겨울엔 눈꽃, 여름엔 계곡.</p>
+  <p class="spot-desc">태백산 등산로 입구, 겨울 눈꽃과 여름 계곡이 갈립니다. 유일사 코스가 가장 짧습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방 (탐방로 일출~일몰)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (국립공원 입장료 없음)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 당골 주차장</span></div></div>
+  <p class="spot-leg" data-leg="taebaek-danggol">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>당골광장 주차장 — 주말 오전에 빨리 찹니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>태백역에서 당골 방면 버스·택시. 노선·시간은 지도 앱으로.</p>
   <p class="addr">강원특별자치도 태백시 문곡동 (태백산도립공원)</p>
@@ -2431,14 +2787,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 태백시 문곡동 (태백산도립공원)</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="taebaek-museum" data-region="taebaek" style="--d:#1E3A5F;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-art"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>태백고생대자연사박물관</h3>
     <button class="save" type="button" data-save="taebaek-museum" aria-pressed="false" aria-label="태백고생대자연사박물관 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">고생대 바다였던 태백의 화석과 지질.</p>
+  <p class="spot-desc">고생대 바다였던 태백의 화석과 지질을 모은 박물관. 월요일 휴관입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~18:00 (매표 17:00까지) · 월요일 휴관</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 2,000원 · 청소년 1,500원 · 어린이 1,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 박물관 주차장</span></div></div>
+  <p class="spot-leg" data-leg="taebaek-museum">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>박물관 주차장 — 넉넉한 편.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>태백역에서 태백로 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 태백시 태백로 2249</p>
@@ -2450,6 +2811,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 태백시 태백로 2249</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 태백(태백점) 코스 본격적으로 짜줘">태백 코스 본격적으로 짜기 →</a>
@@ -2493,6 +2856,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">서울에서 가까운데 밤이 유난히 어두운 동네. 낮엔 강과 절, 밤엔 별을 봅니다.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">서울양양고속도로 축 — 수타사·비발디가 동쪽</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 춘천역에서 홍천행 버스 약 50분</span></li><li><b>시외버스</b><span>동서울 → 홍천 약 1시간 20분</span></li><li><b>자가용</b><span>서울 → 서울양양고속도로 → 홍천IC 약 1시간 20분</span></li><li><b>환승 거점</b><span>홍천터미널 → 수타사·비발디파크 군내버스 30~40분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -2504,12 +2868,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="hongcheon-sutaesa" data-region="hongcheon" style="--d:#151B3D;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-temple"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>수타사</h3>
     <button class="save" type="button" data-save="hongcheon-sutaesa" aria-pressed="false" aria-label="수타사 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">천년 고찰과 계곡 — 여름엔 물소리가 먼저 들립니다.</p>
+  <p class="spot-desc">천년 고찰과 계곡이 붙은 절, 수타사. 여름엔 물소리가 먼저 들립니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">일출~일몰</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (주차 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 수타사 주차장(2,000원대)</span></div></div>
+  <p class="spot-leg" data-leg="hongcheon-sutaesa">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>수타사 주차장(유료) — 주말 오전이 한산합니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>홍천터미널에서 수타사 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 홍천군 영귀미면 수타사로 473</p>
@@ -2521,14 +2888,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 홍천군 영귀미면 수타사로 473</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="hongcheon-vivaldi" data-region="hongcheon" style="--d:#151B3D;--tc:#5A4A8A">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-ski"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">숙박</span>
     <h3>비발디파크</h3>
     <button class="save" type="button" data-save="hongcheon-vivaldi" aria-pressed="false" aria-label="비발디파크 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">스키장과 워터파크, 1박으로 묶기 좋은 단지.</p>
+  <p class="spot-desc">스키장과 워터파크가 한 단지, 1박 묶기 좋은 리조트입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">리조트 상시 · 부대시설별 상이</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">객실·시설별 상이</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 리조트 주차장</span></div></div>
+  <p class="spot-leg" data-leg="hongcheon-vivaldi">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>리조트 주차장 — 겨울 주말엔 입구부터 줄 섭니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>홍천터미널에서 서면 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 홍천군 서면 한치골길 262</p>
@@ -2540,14 +2912,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 홍천군 서면 한치골길 262</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="hongcheon-market" data-region="hongcheon" style="--d:#151B3D;--tc:#C4452C">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>홍천중앙시장</h3>
     <button class="save" type="button" data-save="hongcheon-market" aria-pressed="false" aria-label="홍천중앙시장 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">5일장(2·7일) — 홍천의 부엌.</p>
+  <p class="spot-desc">2·7일 장이 서는 홍천중앙시장. 찰옥수수와 한우 골목이 함께 있습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상설 08:00~20:00 · 5일장 2·7일</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 시장 공영주차장</span></div></div>
+  <p class="spot-leg" data-leg="hongcheon-market">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>시장 공영주차장 — 장날엔 이른 시간에.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>홍천터미널에서 도보권(홍천읍).</p>
   <p class="addr">강원특별자치도 홍천군 홍천읍 신장대리 5-3</p>
@@ -2559,6 +2936,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 홍천군 홍천읍 신장대리 5-3</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 홍천(홍천만별) 코스 본격적으로 짜줘">홍천 코스 본격적으로 짜기 →</a>
@@ -2599,6 +2978,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">한우로 유명한 동네. 고기 한 점 먹고 나면 말이 저절로 많아집니다.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">영동고속도로 축 — 한우와 둔내 고원</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 원주역 KTX 하차 후 버스 약 40분</span></li><li><b>시외버스</b><span>동서울 → 횡성 약 1시간 40분</span></li><li><b>자가용</b><span>서울 → 영동고속도로 횡성IC 약 1시간 50분</span></li><li><b>환승 거점</b><span>횡성터미널 → 둔내·태기산 버스 30~50분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -2610,12 +2990,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="hoengseong-beef" data-region="hoengseong" style="--d:#4A3A22;--tc:#C4452C">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>횡성축협한우프라자 본점</h3>
     <button class="save" type="button" data-save="hoengseong-beef" aria-pressed="false" aria-label="횡성축협한우프라자 본점 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">횡성한우를 정육 코너에서 골라 바로 구워 먹습니다.</p>
+  <p class="spot-desc">정육 코너에서 고른 횡성한우를 바로 구워 먹는 식당. 주말 저녁엔 대기가 있습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">11:00~21:00 (브레이크 타임 15:00~17:00)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (식사 별도 · 1인 3만원대)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 한우프라자 주차장</span></div></div>
+  <p class="spot-leg" data-leg="hoengseong-beef">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>프라자 주차장 — 점심시간엔 만차가 잦습니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>횡성역·터미널에서 시내버스·택시(횡성읍).</p>
   <p class="addr">강원특별자치도 횡성군 횡성읍 횡성로 337</p>
@@ -2627,14 +3010,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 횡성군 횡성읍 횡성로 337</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="hoengseong-wellihilli" data-region="hoengseong" style="--d:#4A3A22;--tc:#5A4A8A">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-ski"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">숙박</span>
     <h3>웰리힐리파크</h3>
     <button class="save" type="button" data-save="hoengseong-wellihilli" aria-pressed="false" aria-label="웰리힐리파크 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">둔내 고원의 스키장·리조트 단지.</p>
+  <p class="spot-desc">둔내 고원의 스키장·리조트 단지. 겨울 슬로프와 여름 골프로 계절을 탑니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">리조트 상시 · 부대시설별 상이</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">객실·시설별 상이</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 리조트 주차장</span></div></div>
+  <p class="spot-leg" data-leg="hoengseong-wellihilli">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>리조트 주차장 — 겨울 성수기엔 혼잡합니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>횡성역에서 둔내 방면 버스·택시. 노선·시간은 지도 앱으로.</p>
   <p class="addr">강원특별자치도 횡성군 둔내면 고원로 451</p>
@@ -2646,14 +3034,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 횡성군 둔내면 고원로 451</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="hoengseong-taegi" data-region="hoengseong" style="--d:#4A3A22;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-mountain"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>태기산</h3>
     <button class="save" type="button" data-save="hoengseong-taegi" aria-pressed="false" aria-label="태기산 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">능선 따라 선 풍력발전기, 가을 억새가 특히.</p>
+  <p class="spot-desc">능선을 따라 선 풍력발전기와 가을 억새. 정상부 도로가 좁아 조심해야 합니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 (일몰 후 비권장)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 태기산 정상 주차장(협소)</span></div></div>
+  <p class="spot-leg" data-leg="hoengseong-taegi">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>태기산 진입로는 좁습니다 — 임도 길 상태를 확인하고 오세요.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>대중교통으로 오르기 어렵습니다 — 차나 택시로.</p>
   <p class="addr">강원특별자치도 횡성군 둔내면 태기산</p>
@@ -2665,6 +3058,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 횡성군 둔내면 태기산</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 횡성(횡성수설) 코스 본격적으로 짜줘">횡성 코스 본격적으로 짜기 →</a>
@@ -2715,6 +3110,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">동강이 감아 도는 동네. 단종이 머문 자리와 별 보는 천문대가 한 골에 있습니다.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">태백선 철도 여행과 잘 맞는 동강·별마로</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 청량리 → 영월 무궁화 약 2시간 30분</span></li><li><b>시외버스</b><span>동서울 → 영월 약 2시간 40분</span></li><li><b>자가용</b><span>서울 → 중앙고속도로 → 38번 국도 약 2시간 50분</span></li><li><b>환승 거점</b><span>영월역·터미널 → 청령포·한반도지형 버스 20~40분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -2726,12 +3122,16 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="yeongwol-cheongnyeongpo" data-region="yeongwol" style="--d:#2E3A3E;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>청령포</h3>
     <button class="save" type="button" data-save="yeongwol-cheongnyeongpo" aria-pressed="false" aria-label="청령포 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">삼면이 물, 배로만 들어가는 단종의 유배지.</p>
+  <p class="spot-desc">삼면이 강으로 둘러싸인 단종의 유배지. 배를 타고 5분이면 들어갑니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~18:00 (입장 마감 17:00) · 월요일 휴무</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 3,000원 (도선료 포함) · 청소년 2,500원 · 어린이 2,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 청령포 주차장</span></div></div>
+  <p class="spot-access"><b>출입 절차</b>매표는 영월강변저류지 기념관에서. 배는 인원이 차면 출발하며 대기 10분 안팎입니다.</p>
+  <p class="spot-leg" data-leg="yeongwol-cheongnyeongpo">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>청령포 주차장에서 배로 건너갑니다 — 배 시간을 확인하세요.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>영월역·터미널에서 청령포 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 영월군 남면 광천리 산 67-1</p>
@@ -2743,14 +3143,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 영월군 남면 광천리 산 67-1</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="yeongwol-bando" data-region="yeongwol" style="--d:#2E3A3E;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>영월 한반도 지형</h3>
     <button class="save" type="button" data-save="yeongwol-bando" aria-pressed="false" aria-label="영월 한반도 지형 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">동강이 만든 한반도 모양의 땅, 전망대에서 내려다봅니다.</p>
+  <p class="spot-desc">동강이 만든 한반도 모양의 땅, 전망대에서 내려다봅니다. 주차장에서 10분 오르막입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (주차 무료)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 한반도지형 주차장</span></div></div>
+  <p class="spot-leg" data-leg="yeongwol-bando">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>한반도지형 주차장 — 전망대까지 오르막 산책.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>영월역에서 한반도면 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 영월군 한반도면 한반도로 555</p>
@@ -2762,14 +3167,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 영월군 한반도면 한반도로 555</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="yeongwol-byulmaro" data-region="yeongwol" style="--d:#2E3A3E;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-night"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>별마로천문대</h3>
     <button class="save" type="button" data-save="yeongwol-byulmaro" aria-pressed="false" aria-label="별마로천문대 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">팔괘정 위 천문대 — 밤에 올라 별을 봅니다.</p>
+  <p class="spot-desc">팔괘정 위 천문대, 낮엔 태양 밤엔 별을 봅니다. 사전예약제로 운영합니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">하절기(4~9월) 15:00~23:00 · 동절기(10~3월) 14:00~22:00 · 월요일 휴무</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 7,000원 · 청소년 6,000원 · 어린이 5,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 천문대 주차장(셔틀 운행 시 이용)</span></div></div>
+  <p class="spot-leg" data-leg="yeongwol-byulmaro">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>천문대 주차장에서 셔틀·도보. 밤 운행 시간 확인.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>영월역에서 시내버스·택시(영월읍).</p>
   <p class="addr">강원특별자치도 영월군 영월읍 영흥리 154-3</p>
@@ -2781,6 +3191,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 영월군 영월읍 영흥리 154-3</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 영월(세월영월) 코스 본격적으로 짜줘">영월 코스 본격적으로 짜기 →</a>
@@ -2819,6 +3231,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">평야와 DMZ, 그리고 철새. 겨울 들판이 제일 넓게 보이는 동네입니다.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">한탄강 지질 명소 — 3번 국도로 접근</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 경원선 통근열차(소요산~철원) 또는 시외버스</span></li><li><b>시외버스</b><span>서울(수유) → 동송 약 2시간</span></li><li><b>자가용</b><span>서울 → 의정부 → 3번 국도 약 2시간 10분</span></li><li><b>환승 거점</b><span>동송터미널 → 고석정·노동당사 버스 15~25분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -2830,12 +3243,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="cheorwon-goseokjeong" data-region="cheorwon" style="--d:#3E3A20;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>고석정</h3>
     <button class="save" type="button" data-save="cheorwon-goseokjeong" aria-pressed="false" aria-label="고석정 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">한탄강 협곡 위 정자, 기암이 물에 걸려 있습니다.</p>
+  <p class="spot-desc">한탄강 협곡 위 정자, 기암이 물에 걸려 있습니다. 주변 짚와이어와 함께 둘러보기 좋습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방 (꽃밭은 계절 운영)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (꽃밭 시즌 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 고석정 국민관광지 주차장 소형 2,000원</span></div></div>
+  <p class="spot-leg" data-leg="cheorwon-goseokjeong">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>고석정 주차장 — 주말 오후엔 붐빕니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>신철원터미널에서 동송·고석정 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 철원군 동송읍 태봉로 1825</p>
@@ -2847,14 +3263,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 철원군 동송읍 태봉로 1825</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="cheorwon-nodong" data-region="cheorwon" style="--d:#3E3A20;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>철원 노동당사</h3>
     <button class="save" type="button" data-save="cheorwon-nodong" aria-pressed="false" aria-label="철원 노동당사 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">전쟁이 멈춘 자리에 남은 건물, 철원의 시간이 그대로.</p>
+  <p class="spot-desc">전쟁이 멈춘 자리에 남은 건물, 철원의 시간이 그대로입니다. 실내는 관람 시간이 정해져 있습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~17:00 (동절기 16:00까지)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 노동당사 주차장</span></div></div>
+  <p class="spot-leg" data-leg="cheorwon-nodong">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>노동당사 주차장 — 넉넉한 편.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>신철원터미널에서 철원읍 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 철원군 철원읍 금강산로 265</p>
@@ -2866,14 +3287,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 철원군 철원읍 금강산로 265</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="cheorwon-jiktang" data-region="cheorwon" style="--d:#3E3A20;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>직탕폭포</h3>
     <button class="save" type="button" data-save="cheorwon-jiktang" aria-pressed="false" aria-label="직탕폭포 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">한탄강이 넓게 쏟아지는 폭포 — 겨울엔 얼음.</p>
+  <p class="spot-desc">한탄강이 넓게 쏟아지는 폭포, 겨울엔 얼음 벽이 됩니다. 수량이 많을 때가 장관입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 직탕폭포 주차장</span></div></div>
+  <p class="spot-leg" data-leg="cheorwon-jiktang">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>직탕폭포 주차장 — 고석정에서 차로 잠깐.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>고석정에서 택시로 이어 붙이기 좋습니다.</p>
   <p class="addr">강원특별자치도 철원군 동송읍 장흥리</p>
@@ -2885,6 +3311,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 철원군 동송읍 장흥리</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 철원(철두철원) 코스 본격적으로 짜줘">철원 코스 본격적으로 짜기 →</a>
@@ -2918,6 +3346,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">물이 맑은 동네. 겨울 산천어축제로 유명하고, 나머지 계절엔 호수가 조용합니다.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">겨울 축제철엔 도로 정체, 평일 오전이 수월</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 춘천역에서 화천행 버스 약 50분</span></li><li><b>시외버스</b><span>동서울 → 화천 약 2시간</span></li><li><b>자가용</b><span>서울 → 서울양양고속도로 → 46번 국도 약 2시간</span></li><li><b>환승 거점</b><span>화천터미널 → 산천어축제장 도보 10분 · 파로호 버스 30분</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -2929,12 +3358,16 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="hwacheon-festival" data-region="hwacheon" style="--d:#12455C;--tc:#1D6F96">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-festival"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">액티비티</span>
     <h3>화천 산천어축제장</h3>
     <button class="save" type="button" data-save="hwacheon-festival" aria-pressed="false" aria-label="화천 산천어축제장 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">1월이면 화천천이 얼음 낚시터로 바뀝니다.</p>
+  <p class="spot-desc">1월이면 화천천이 얼음 낚시터로 바뀝니다. 얼음낚시는 사전 예매가 빠릅니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">축제 기간(1월 중순~2월 초) · 평일 09:00~18:00 · 주말 08:30~18:00</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">얼음낚시 일반 15,000원(농특산물 교환권 5,000원 포함) · 우대 10,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 축제장 임시주차장</span></div></div>
+  <p class="spot-access"><b>출입 절차</b>축제 기간에만 운영. 얼음낚시는 온라인 사전 예매(인터파크) 또는 현장 접수이며, 주말은 오전에 매진됩니다.</p>
+  <p class="spot-leg" data-leg="hwacheon-festival">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>축제 기간엔 임시주차장·셔틀 — 안내를 따라가세요.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>화천터미널에서 도보권(화천읍).</p>
   <p class="addr">강원특별자치도 화천군 화천읍 중리 196</p>
@@ -2946,14 +3379,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 화천군 화천읍 중리 196</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="hwacheon-paroho" data-region="hwacheon" style="--d:#12455C;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-lake"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>파로호 전망대</h3>
     <button class="save" type="button" data-save="hwacheon-paroho" aria-pressed="false" aria-label="파로호 전망대 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">호수를 한눈에 — 물빛이 계절마다 다릅니다.</p>
+  <p class="spot-desc">파로호를 한눈에 보는 전망대. 계절마다 물빛이 다르게 보입니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 전망대 주차장</span></div></div>
+  <p class="spot-leg" data-leg="hwacheon-paroho">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>전망대 주차장 — 산길이라 밤엔 천천히.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>화천터미널에서 간동면 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 화천군 간동면 파로호로 208</p>
@@ -2965,14 +3403,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 화천군 간동면 파로호로 208</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="hwacheon-peace" data-region="hwacheon" style="--d:#12455C;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>평화의 댐</h3>
     <button class="save" type="button" data-save="hwacheon-peace" aria-pressed="false" aria-label="평화의 댐 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">물 위로 난 길, 끝에는 전망대.</p>
+  <p class="spot-desc">물 위로 난 길 끝에 전망대가 있는 평화의 댐. 안보관광 코스로 묶어 다니기 좋습니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~17:00 (동절기 단축)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 평화의댐 주차장</span></div></div>
+  <p class="spot-leg" data-leg="hwacheon-peace">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>평화의댐 주차장 — 넉넉한 편.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>화천터미널에서 평화의댐 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 화천군 화천읍 동촌리 2917-4</p>
@@ -2984,6 +3427,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 화천군 화천읍 동촌리 2917-4</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 화천(화천만개) 코스 본격적으로 짜줘">화천 코스 본격적으로 짜기 →</a>
@@ -3022,6 +3467,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <div class="r-body">
     <p class="r-note">한반도 한가운데. 북녘 땅이 지척이라 풍경도 물도 유난히 맑습니다.</p>
+    <div class="access"><div class="access-h"><b>🚉 서울·수도권에서 오는 길</b><span>2026.12.15 확인</span></div><p class="access-note">민통선 안보관광은 예약·신분증이 먼저</p><ul class="access-list"><li><b>KTX·철도</b><span>KTX 없음 — 춘천역에서 양구행 버스 약 1시간</span></li><li><b>시외버스</b><span>동서울 → 양구 약 2시간 10분</span></li><li><b>자가용</b><span>서울 → 서울양양고속도로 → 46번 국도 약 2시간 20분</span></li><li><b>환승 거점</b><span>양구터미널 → 두타연·국토정중앙 버스 30~50분(운행 적음)</span></li></ul></div>
     
     <div class="mode-row">
       <div class="mode" role="group" aria-label="이동 수단">
@@ -3033,12 +3479,15 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="yanggu-center" data-region="yanggu" style="--d:#2A4038;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>국토정중앙 배꼽점</h3>
     <button class="save" type="button" data-save="yanggu-center" aria-pressed="false" aria-label="국토정중앙 배꼽점 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">한반도 정중앙 표지석 — 사진 한 장은 여기서.</p>
+  <p class="spot-desc">한반도 정중앙 표지석, 사진 한 장은 여기서. 주변 산책로가 짧게 이어집니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 배꼽점 주차장</span></div></div>
+  <p class="spot-leg" data-leg="yanggu-center">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>배꼽점 주차장 — 넉넉한 편.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>양구터미널에서 국토정중앙면 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 양구군 국토정중앙면 도촌리</p>
@@ -3050,14 +3499,20 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 양구군 국토정중앙면 도촌리</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="yanggu-dutayeon" data-region="yanggu" style="--d:#2A4038;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>두타연</h3>
     <button class="save" type="button" data-save="yanggu-dutayeon" aria-pressed="false" aria-label="두타연 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">민통선 안 계곡 — 물이 에메랄드빛.</p>
+  <p class="spot-desc">민통선 안 계곡, 물이 에메랄드빛으로 맑습니다. 시간대별 입장과 사전예약이 필요합니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~16:00 (시간대별 출발) · 월요일 휴무</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">일반 6,000원 · 청소년 3,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 두타연 주차장</span></div></div>
+  <p class="spot-access"><b>출입 절차</b>양구 안보관광 통합예약에서 사전예약(방문 14일 전~전날 16시) 또는 현장 접수. 전원 신분증 지참, 안내소 주차장에서 시간대별 출발(오전 09:00~10:30 · 오후 13:00~15:00).</p>
+  <p class="spot-leg" data-leg="yanggu-dutayeon">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>두타연 주차장에서 도보. 출입 절차·시간 확인 필수.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>양구터미널에서 방산면 방면 버스·택시, 이후 도보.</p>
   <p class="addr">강원특별자치도 양구군 방산면 건솔리 19</p>
@@ -3069,14 +3524,19 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 양구군 방산면 건솔리 19</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
       <li class="spot" data-spot="yanggu-park" data-region="yanggu" style="--d:#2A4038;--tc:#1F4E3D">
+  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-art"></use></svg><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>박수근미술관</h3>
     <button class="save" type="button" data-save="yanggu-park" aria-pressed="false" aria-label="박수근미술관 내 동선에 담기">+</button>
   </div>
-  <p class="spot-line">양구가 낳은 화가, 돌 하나 쌓은 미술관.</p>
+  <p class="spot-desc">양구가 낳은 화가 박수근, 돌을 쌓아 올린 미술관. 옆 현대미술관과 함께 봅니다.</p>
+  <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~18:00 · 월요일 휴관</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 6,000원 · 청소년 3,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 미술관 주차장</span></div></div>
+  <p class="spot-leg" data-leg="yanggu-park">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>미술관 주차장 — 넉넉한 편.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>양구터미널에서 시내버스·택시(양구읍).</p>
   <p class="addr">강원특별자치도 양구군 양구읍 박수근로 265-15</p>
@@ -3088,6 +3548,8 @@ ul,ol { padding: 0; list-style: none; }
     <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
     <p class="addr-copy">강원특별자치도 양구군 양구읍 박수근로 265-15</p>
   </div>
+  <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
+
 </li>
     </ul>
     <a class="build" href="prompt:강원도착에서 양구(양구만족) 코스 본격적으로 짜줘">양구 코스 본격적으로 짜기 →</a>
@@ -3135,7 +3597,7 @@ ul,ol { padding: 0; list-style: none; }
       <p>4명 전원이 <b>150점 이상</b>이면 전원 +1,000원과 모임장 보너스(초대한 사람 몫) 쿠폰이 함께 나옵니다.</p>
       <div class="rl-row" id="rlTeamRow"></div>
       <div id="rlBonusBox"></div>
-      <p class="rl-team-note">한 자리에 없어도 됩니다 — 링크로 초대한 친구도 같은 팀으로 칩니다. 지금은 이 폰에서 4명이 참여하면 계산되는 데모이고, 실제 팀 집계는 서버가 합니다.</p>
+      <p class="rl-team-note">한 자리에 없어도 됩니다 — 링크로 초대한 친구도 같은 팀으로 칩니다. <b>지금은 로컬 시안 데모</b>라 4명 점수를 이 기기에서만 합산하고, 실서비스에서는 서버 DB·계정 인증으로 실시간 팀 집계·정산이 이뤄집니다.</p>
     </div>
 
     <div class="rl-ref" id="rlRef">
@@ -3159,7 +3621,7 @@ ul,ol { padding: 0; list-style: none; }
         <button class="rl-ref-apply" type="button" id="rlRefApply">확인</button>
       </div>
       <p class="rl-ref-msg" id="rlRefMsg" role="status" aria-live="polite"></p>
-      <p class="rl-ref-note">지금은 데모예요. 실제 정산은 가입·본인인증 연동 후에 됩니다.</p>
+      <p class="rl-ref-note">로컬 시안 데모 — 초대 코드·같은 팀 묶기는 이 기기에서만 동작합니다. 실서비스에서는 서버 DB·가입·본인인증 연동 후 실제 정산이 이뤄집니다.</p>
     </div>
 
     <details class="rl-why">
@@ -3188,13 +3650,50 @@ ul,ol { padding: 0; list-style: none; }
       <h2>내 강원 여행 동선</h2>
       <p>담은 곳 <b id="routeCount">0</b>곳 · 지역 <b id="routeRegions">0</b>곳</p>
     </div>
+    <p class="route-demo"><b>저장 방식</b> 지금은 이 기기 저장(데모) · 정식 출시 시 계정 클라우드 동기화로 여러 기기에서 이어집니다.</p>
+
+    <div class="planner" id="planner">
+      <span class="pl-kicker">⚡ 내 동선 자동 일정</span>
+      <h3>담은 곳을 지리 순서로 줄 세워 일정표를 뽑습니다</h3>
+      <p class="pl-sub">담아 둔 스팟을 북→남·근접 순서로 다시 정렬하고, 구간마다 <b>자가용·대중교통 이동시간</b>과 체류시간을 계산해 오전·점심·오후·저녁 타임라인으로 만듭니다. 담은 곳이 없으면 지금 보고 있는 시·군 추천 4곳으로 만듭니다.</p>
+      <div class="pl-ctrl">
+        <div class="pl-group">
+          <span class="pl-lbl">이동수단</span>
+          <div class="mode pl-mode" role="group" aria-label="일정 이동수단">
+            <button type="button" data-plmode="car" aria-pressed="true">🚗 자가용</button>
+            <button type="button" data-plmode="walk" aria-pressed="false">🚌 뚜벅이</button>
+          </div>
+        </div>
+        <div class="pl-group">
+          <span class="pl-lbl">일정</span>
+          <div class="mode pl-mode" role="group" aria-label="일정 길이">
+            <button type="button" data-plday="1" aria-pressed="true">당일치기</button>
+            <button type="button" data-plday="2" aria-pressed="false">1박 2일</button>
+          </div>
+        </div>
+        <button class="pl-go" type="button" id="plGo">⚡ 자동 일정 만들기</button>
+      </div>
+      <p class="pl-demo">로컬 시안 데모 — 일정 저장·친구 초대·팀 집계는 이 기기에서만 동작합니다. 실서비스에서는 서버 DB·계정 인증으로 동기화됩니다.</p>
+      <div class="pl-out" id="plOut" aria-live="polite" hidden></div>
+    </div>
+
     <div class="route-list" id="routeList"></div>
     <p class="route-empty" id="routeEmpty">아직 비어 있어요. 지역을 고르고 <b>+</b>를 눌러 담아보세요.</p>
     <div class="route-foot">
       <a class="btn-primary" href="prompt:강원도착에 담아둔 동선으로 강원도 여행 계획 짜줘">이 동선으로 계획 짜기</a>
       <button class="btn-ghost" type="button" id="routeClear">동선 비우기</button>
     </div>
-    <p class="foot">주소·지도 링크는 2026년 12월 14일 확인한 값입니다. 요금·운영시간·주차 상황은 바뀔 수 있으니 출발 전에 지도 앱에서 한 번 더 확인하세요. 이 앱은 브랜드 시안이자 여행 도구입니다.</p>
+
+    <div class="soon" id="soon">
+      <p class="soon-h">🚧 서버 연동 때 열리는 기능 — 지금 화면은 프론트엔드 시안입니다</p>
+      <ul class="soon-list">
+        <li><b>일정 저장 · 여러 기기 동기화</b><span>지금은 이 기기 저장(데모) · 정식 출시 시 계정 클라우드 동기화, 링크로 같은 일정 공유</span></li>
+        <li><b>친구 초대 · 동행 랠리 팀 집계</b><span>지금은 로컬 시안 데모 · 서버 DB·인증 연동 시 4명 점수 실시간 합산·정산</span></li>
+        <li><b>방문자 후기 · 별점</b><span>서버 연동 시 방문 인증 후기, 별점·사진 후기, 지역별 평점 요약</span></li>
+        <li><b>실시간 지도 · 주차 잔여</b><span>지금은 주소·지도 링크만 · 서버 연동 시 실시간 길안내·혼잡도</span></li>
+      </ul>
+    </div>
+    <p class="foot">정보 검증일: <b>2026.12.15 기준</b> · 주소·지도 링크·운영시간·이용료는 2026년 12월 15일에 확인한 값입니다. 요금·운영시간·주차요금은 현장 사정으로 바뀔 수 있으니 출발 전에 시설 안내나 지도 앱에서 한 번 더 확인하세요. 여행 일정 저장·친구 초대·동행 랠리 팀 집계는 아직 서버·DB 없이 이 기기에서만 도는 로컬 시안 데모입니다. 이 앱은 브랜드 시안이자 여행 도구입니다.</p>
   </div>
 </section>
 
@@ -3472,7 +3971,7 @@ ul,ol { padding: 0; list-style: none; }
     zPerf: root.querySelector('#rlZPerf')
   };
 
-  el.today.textContent = TODAY.replace(/-/g, '.') + ' · 오늘 기록은 이 기기에만 저장';
+  el.today.textContent = TODAY.replace(/-/g, '.') + ' · 로컬 시안 데모(이 기기에만 저장)';
 
   /* zone bands */
   el.zOk.style.left = ((0.5 - OK) * 100) + "%";
@@ -3912,6 +4411,275 @@ ul,ol { padding: 0; list-style: none; }
 
   renderPanel();
   renderTeam();
+})();
+</script>
+
+<script>
+/* ══ 강원도착 v2 — 자동 일정 생성 · 구간 이동시간 ══ */
+(function () {
+  'use strict';
+  var META = {"sokcho-market":{"n":"속초관광수산시장","k":"먹거리","r":"sokcho","la":38.2045,"lo":128.594,"s":60},"sokcho-beach":{"n":"속초해변","k":"명소","r":"sokcho","la":38.1905,"lo":128.6035,"s":60},"sokcho-cheongcho":{"n":"청초호 호수공원","k":"명소","r":"sokcho","la":38.1905,"lo":128.5866,"s":60},"sokcho-yeongrang":{"n":"영랑호수윗길","k":"명소","r":"sokcho","la":38.219,"lo":128.574,"s":60},"sokcho-seorak":{"n":"설악산 소공원","k":"명소","r":"sokcho","la":38.173,"lo":128.464,"s":150},"inje-birch":{"n":"원대리 자작나무숲","k":"명소","r":"inje","la":38.096,"lo":128.152,"s":90},"inje-raft":{"n":"내린천 래프팅","k":"액티비티","r":"inje","la":38.048,"lo":128.19,"s":120},"inje-market":{"n":"인제시장","k":"먹거리","r":"inje","la":38.07,"lo":128.169,"s":50},"goseong-tongil":{"n":"통일전망대","k":"명소","r":"goseong","la":38.512,"lo":128.411,"s":90},"goseong-hwajinpo":{"n":"화진포 해양박물관·호수","k":"명소","r":"goseong","la":38.473,"lo":128.443,"s":80},"goseong-cheonggan":{"n":"청간정","k":"명소","r":"goseong","la":38.373,"lo":128.478,"s":30},"yangyang-naksan":{"n":"낙산사","k":"명소","r":"yangyang","la":38.125,"lo":128.628,"s":90},"yangyang-hajodae":{"n":"하조대","k":"명소","r":"yangyang","la":38.02,"lo":128.715,"s":40},"yangyang-surfyy":{"n":"서피비치","k":"액티비티","r":"yangyang","la":37.975,"lo":128.734,"s":120},"donghae-chuam":{"n":"추암촛대바위","k":"명소","r":"donghae","la":37.479,"lo":129.159,"s":40},"donghae-dojebi":{"n":"도째비골 스카이밸리","k":"액티비티","r":"donghae","la":37.552,"lo":129.114,"s":90},"donghae-mukho":{"n":"묵호항","k":"먹거리","r":"donghae","la":37.551,"lo":129.116,"s":60},"jeongseon-market":{"n":"정선아리랑시장","k":"먹거리","r":"jeongseon","la":37.38,"lo":128.66,"s":50},"jeongseon-byeongbang":{"n":"병방치 스카이워크","k":"명소","r":"jeongseon","la":37.395,"lo":128.628,"s":40},"jeongseon-high1":{"n":"하이원리조트","k":"숙박","r":"jeongseon","la":37.212,"lo":128.817,"s":180},"samcheok-jangho":{"n":"장호항","k":"명소","r":"samcheok","la":37.29,"lo":129.32,"s":60},"samcheok-hwanseon":{"n":"환선굴","k":"명소","r":"samcheok","la":37.317,"lo":129.025,"s":90},"samcheok-jukseo":{"n":"죽서루","k":"명소","r":"samcheok","la":37.441,"lo":129.16,"s":40},"wonju-sogeum":{"n":"소금산 출렁다리","k":"명소","r":"wonju","la":37.402,"lo":127.876,"s":120},"wonju-museum":{"n":"뮤지엄산","k":"명소","r":"wonju","la":37.403,"lo":127.807,"s":150},"wonju-market":{"n":"원주중앙시장","k":"먹거리","r":"wonju","la":37.349,"lo":127.948,"s":50},"gangneung-gyeongpo":{"n":"경포해변","k":"명소","r":"gangneung","la":37.805,"lo":128.908,"s":80},"gangneung-anmok":{"n":"안목해변 커피거리","k":"먹거리","r":"gangneung","la":37.771,"lo":128.947,"s":60},"gangneung-chodang":{"n":"초당순두부마을","k":"먹거리","r":"gangneung","la":37.787,"lo":128.906,"s":60},"chuncheon-skywalk":{"n":"소양강스카이워크","k":"명소","r":"chuncheon","la":37.899,"lo":127.723,"s":40},"chuncheon-dakgalbi":{"n":"춘천 명동 닭갈비골목","k":"먹거리","r":"chuncheon","la":37.881,"lo":127.728,"s":70},"chuncheon-cablecar":{"n":"삼악산 호수케이블카","k":"액티비티","r":"chuncheon","la":37.838,"lo":127.623,"s":120},"pyeongchang-sheep":{"n":"대관령 양떼목장","k":"명소","r":"pyeongchang","la":37.663,"lo":128.742,"s":80},"pyeongchang-woljeongsa":{"n":"월정사 전나무숲길","k":"명소","r":"pyeongchang","la":37.745,"lo":128.574,"s":90},"pyeongchang-balwang":{"n":"발왕산 관광케이블카","k":"액티비티","r":"pyeongchang","la":37.647,"lo":128.69,"s":120},"taebaek-hwangji":{"n":"황지연못","k":"명소","r":"taebaek","la":37.165,"lo":128.985,"s":30},"taebaek-danggol":{"n":"태백산 당골광장","k":"명소","r":"taebaek","la":37.107,"lo":128.915,"s":180},"taebaek-museum":{"n":"태백고생대자연사박물관","k":"명소","r":"taebaek","la":37.102,"lo":129.033,"s":70},"hongcheon-sutaesa":{"n":"수타사","k":"명소","r":"hongcheon","la":37.744,"lo":128.031,"s":80},"hongcheon-vivaldi":{"n":"비발디파크","k":"숙박","r":"hongcheon","la":37.649,"lo":127.686,"s":180},"hongcheon-market":{"n":"홍천중앙시장","k":"먹거리","r":"hongcheon","la":37.697,"lo":127.889,"s":50},"hoengseong-beef":{"n":"횡성축협한우프라자 본점","k":"먹거리","r":"hoengseong","la":37.49,"lo":127.985,"s":70},"hoengseong-wellihilli":{"n":"웰리힐리파크","k":"숙박","r":"hoengseong","la":37.489,"lo":128.255,"s":180},"hoengseong-taegi":{"n":"태기산","k":"명소","r":"hoengseong","la":37.555,"lo":128.27,"s":90},"yeongwol-cheongnyeongpo":{"n":"청령포","k":"명소","r":"yeongwol","la":37.169,"lo":128.446,"s":80},"yeongwol-bando":{"n":"영월 한반도 지형","k":"명소","r":"yeongwol","la":37.221,"lo":128.568,"s":40},"yeongwol-byulmaro":{"n":"별마로천문대","k":"명소","r":"yeongwol","la":37.185,"lo":128.464,"s":80},"cheorwon-goseokjeong":{"n":"고석정","k":"명소","r":"cheorwon","la":38.176,"lo":127.291,"s":50},"cheorwon-nodong":{"n":"철원 노동당사","k":"명소","r":"cheorwon","la":38.208,"lo":127.208,"s":40},"cheorwon-jiktang":{"n":"직탕폭포","k":"명소","r":"cheorwon","la":38.146,"lo":127.301,"s":30},"hwacheon-festival":{"n":"화천 산천어축제장","k":"액티비티","r":"hwacheon","la":38.107,"lo":127.706,"s":150},"hwacheon-paroho":{"n":"파로호 전망대","k":"명소","r":"hwacheon","la":38.043,"lo":127.814,"s":30},"hwacheon-peace":{"n":"평화의 댐","k":"명소","r":"hwacheon","la":38.2,"lo":127.733,"s":40},"yanggu-center":{"n":"국토정중앙 배꼽점","k":"명소","r":"yanggu","la":38.062,"lo":128.027,"s":30},"yanggu-dutayeon":{"n":"두타연","k":"명소","r":"yanggu","la":38.124,"lo":127.995,"s":110},"yanggu-park":{"n":"박수근미술관","k":"명소","r":"yanggu","la":38.101,"lo":127.986,"s":60}};
+  var HUBS = {"sokcho":[38.1918,128.5946,"속초고속버스터미널"],"inje":[38.0668,128.1706,"인제시외버스터미널"],"goseong":[38.3795,128.4678,"간성시외버스터미널"],"yangyang":[38.0717,128.6214,"양양시외버스터미널"],"donghae":[37.524,129.114,"동해역·동해시외버스터미널"],"jeongseon":[37.3805,128.6608,"정선시외버스터미널"],"samcheok":[37.45,129.165,"삼척시외버스터미널"],"wonju":[37.342,127.92,"원주역·원주고속버스터미널"],"gangneung":[37.764,128.899,"강릉역·강릉고속버스터미널"],"chuncheon":[37.8848,127.7175,"춘천역·춘천시외버스터미널"],"pyeongchang":[37.64,128.56,"진부(오대산)역"],"taebaek":[37.168,128.985,"태백역·태백시외버스터미널"],"hongcheon":[37.697,127.889,"홍천시외버스터미널"],"hoengseong":[37.49,127.985,"횡성시외버스터미널"],"yeongwol":[37.183,128.462,"영월역·영월시외버스터미널"],"cheorwon":[38.209,127.219,"동송시외버스터미널"],"hwacheon":[38.105,127.708,"화천시외버스터미널"],"yanggu":[38.1,127.99,"양구시외버스터미널"]};
+  var LS = window.localStorage;
+  var KEY = 'gw.save.';
+  var PLAN_KEY = 'gw.plan.v1';
+  var ORDER = [];
+  document.querySelectorAll('[data-spot]').forEach(function (el) { ORDER.push(el.getAttribute('data-spot')); });
+
+  function get(k) { try { return LS.getItem(k); } catch (e) { return null; } }
+  function saved(id) { return get(KEY + id) === '1'; }
+
+  /* ── 거리·시간 추정 (직선거리 × 도로계수 1.3, 시·군 도로 기준) ── */
+  function km(a, b) {
+    var A = META[a] || a, B = META[b] || b;
+    var R = 6371, dLa = (B.la - A.la) * Math.PI / 180, dLo = (B.lo - A.lo) * Math.PI / 180;
+    var la1 = A.la * Math.PI / 180, la2 = B.la * Math.PI / 180;
+    var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.asin(Math.sqrt(h)) * 1.3;
+  }
+  function carMin(k) {
+    if (k <= 1.2) return 3;
+    var sp = k < 6 ? 28 : (k < 18 ? 40 : 54);
+    return Math.max(4, Math.round(k / sp * 60) + (k > 4 ? 3 : 1));
+  }
+  function busMin(k) {
+    if (k <= 1.2) return 8;
+    return Math.max(11, Math.round(carMin(k) * 1.55) + 7);
+  }
+  function legPair(a, b) {
+    var d = km(a, b);
+    return { d: d, car: carMin(d), bus: busMin(d) };
+  }
+  function hhmm(m) {
+    m = Math.round(m);
+    var h = Math.floor(m / 60) % 24, mm = m % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm;
+  }
+  function dur(m) {
+    m = Math.round(m);
+    var h = Math.floor(m / 60), mm = m % 60;
+    return (h ? h + '시간 ' : '') + (mm ? mm + '분' : (h ? '' : '0분'));
+  }
+  function slotOf(m) {
+    var h = m / 60;
+    if (h < 11) return '오전';
+    if (h < 13.5) return '점심';
+    if (h < 17.5) return '오후';
+    if (h < 21) return '저녁';
+    return '야간';
+  }
+
+  /* ── 스팟 카드에 '이전 스팟/터미널 기준' 이동시간 표기 ── */
+  function fillLegs() {
+    var prev = {};
+    document.querySelectorAll('.spot').forEach(function (card) {
+      var id = card.getAttribute('data-spot');
+      var reg = card.getAttribute('data-region');
+      var box = card.querySelector('[data-leg]');
+      if (!box || !META[id]) return;
+      var html;
+      if (prev[reg]) {
+        var L = legPair(prev[reg], id);
+        html = '<span class="lg-lbl">↳ ' + META[prev[reg]].n + '에서</span>' +
+               '<span><b>🚗 약 ' + L.car + '분</b> · <b>🚌 약 ' + L.bus + '분</b> · ' + L.d.toFixed(1) + 'km</span>';
+      } else {
+        var hub = HUBS[reg];
+        if (!hub) return;
+        var L2 = legPair({ la: hub[0], lo: hub[1] }, id);
+        html = '<span class="lg-lbl">↳ ' + hub[2] + '에서</span>' +
+               '<span><b>🚗 약 ' + L2.car + '분</b> · <b>🚌 약 ' + L2.bus + '분</b></span>';
+      }
+      box.innerHTML = html;
+      prev[reg] = id;
+    });
+  }
+
+  /* ── 자동 일정 ── */
+  var plMode = 'car', plDays = 1;
+  var out = document.getElementById('plOut');
+  var goBtn = document.getElementById('plGo');
+
+  document.querySelectorAll('[data-plmode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      plMode = b.getAttribute('data-plmode');
+      document.querySelectorAll('[data-plmode]').forEach(function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      if (!out.hidden) run();
+    });
+  });
+  document.querySelectorAll('[data-plday]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      plDays = parseInt(b.getAttribute('data-plday'), 10);
+      document.querySelectorAll('[data-plday]').forEach(function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      if (!out.hidden) run();
+    });
+  });
+
+  function currentRegion() {
+    var p = document.querySelector('[data-region-panel]:not([hidden])');
+    var r = p ? p.getAttribute('data-region-panel') : 'sokcho';
+    return r === 'rally' ? 'sokcho' : r;
+  }
+  function pick() {
+    var ids = ORDER.filter(saved);
+    if (ids.length) return { ids: ids, auto: false };
+    var reg = currentRegion();
+    var local = ORDER.filter(function (id) { return META[id] && META[id].r === reg; });
+    return { ids: local.slice(0, 4), auto: true, region: reg };
+  }
+  function routeOrder(ids) {
+    var list = ids.slice();
+    if (list.length < 3) return list;
+    var start = 0, best = -99;
+    list.forEach(function (id, i) { if (META[id].la > best) { best = META[id].la; start = i; } });
+    var left = list.slice(), outIds = [left.splice(start, 1)[0]];
+    while (left.length) {
+      var last = outIds[outIds.length - 1], bi = 0, bd = 1e9;
+      left.forEach(function (id, i) { var d = km(last, id); if (d < bd) { bd = d; bi = i; } });
+      outIds.push(left.splice(bi, 1)[0]);
+    }
+    var improved = true, guard = 0;
+    while (improved && guard++ < 40) {
+      improved = false;
+      for (var i = 1; i < outIds.length - 1; i++) {
+        for (var j = i + 1; j < outIds.length; j++) {
+          var a = outIds[i - 1], b = outIds[i], c = outIds[j], d = outIds[j + 1] || null;
+          var before = km(a, b) + (d ? km(c, d) : 0);
+          var after = km(a, c) + (d ? km(b, d) : 0);
+          if (after < before - 0.6) {
+            var seg = outIds.slice(i, j + 1).reverse();
+            outIds = outIds.slice(0, i).concat(seg).concat(outIds.slice(j + 1));
+            improved = true;
+          }
+        }
+      }
+    }
+    return outIds;
+  }
+
+  function planDay(ids, dayNo, startMin, origin) {
+    var rows = [], t = startMin, prev = null, travel = 0, stay = 0, lunch = false, dinner = false;
+    rows.push('<li class="tl-row tl-start"><span class="tl-t">' + hhmm(t) + '</span>' +
+      '<div class="tl-body"><span class="tl-txt"><b>' + origin + '</b> 출발' +
+      (plMode === 'walk' ? ' · 버스 배차 20~40분 감안' : '') + '</span></div></li>');
+    ids.forEach(function (id, i) {
+      var L, fromName;
+      if (prev) {
+        L = legPair(prev, id); fromName = META[prev].n;
+      } else {
+        var hb = HUBS[META[id].r];
+        L = hb ? legPair({ la: hb[0], lo: hb[1] }, id) : null;
+        fromName = (origin === '숙소') ? '숙소 인근' : (hb ? hb[2] : origin);
+      }
+      if (L) {
+        t += (plMode === 'walk' ? L.bus : L.car);
+        travel += (plMode === 'walk' ? L.bus : L.car);
+        rows.push('<li class="tl-row tl-leg"><span class="tl-t">' + hhmm(t) + '</span>' +
+          '<div class="tl-body"><span class="lg-txt">' + fromName + ' → <b>' + META[id].n + '</b></span>' +
+          '<span class="lg-meta"><em>🚗 약 ' + L.car + '분</em> · <em>🚌 약 ' + L.bus + '분</em> · ' + L.d.toFixed(1) + 'km</span></div></li>');
+      }
+      if (!lunch && t >= 12 * 60) {
+        var foodSoon = false;
+        for (var q = i; q < ids.length; q++) {
+          if (META[ids[q]].k === '먹거리' && km(prev || id, ids[q]) < 22) { foodSoon = true; break; }
+        }
+        lunch = true;
+        if (!foodSoon) {
+          rows.push('<li class="tl-row tl-meal"><span class="tl-t">' + hhmm(t) + '</span>' +
+            '<div class="tl-body"><span class="tl-txt">🍽️ 점심 · 근처 식당에서 1시간 (지역 먹거리·시장)</span></div></li>');
+          t += 60; stay += 60;
+        }
+      }
+      if (!dinner && t >= 18 * 60) {
+        dinner = true;
+        rows.push('<li class="tl-row tl-meal"><span class="tl-t">' + hhmm(t) + '</span>' +
+          '<div class="tl-body"><span class="tl-txt">🍽️ 저녁 · 숙소 근처에서 1시간 10분</span></div></li>');
+        t += 70; stay += 70;
+      }
+      var s = META[id].s;
+      rows.push('<li class="tl-row tl-ev"><span class="tl-t">' + hhmm(t) + '</span>' +
+        '<div class="tl-body"><span class="tl-slot">' + slotOf(t) + '</span><span class="tl-nm">' + META[id].n +
+        '</span><span class="tl-meta">' + META[id].k + ' · 체류 약 ' + s + '분' +
+        (plMode === 'walk' ? ' · 대중교통 접근' : '') + '</span></div></li>');
+      t += s; stay += s;
+      prev = id;
+    });
+    return { rows: rows, end: t, travel: travel, stay: stay };
+  }
+
+  function run() {
+    var p = pick();
+    if (!p.ids.length) { out.hidden = false; out.innerHTML = '<p class="pl-why">담은 스팟도, 지금 시·군 스팟도 없어 일정을 만들 수 없어요.</p>'; return; }
+    var route = routeOrder(p.ids);
+    var groups = plDays === 2 ? [route.slice(0, Math.ceil(route.length / 2)), route.slice(Math.ceil(route.length / 2))] : [route];
+    var regionName = {};
+    route.forEach(function (id) { regionName[META[id].r] = 1; });
+    var totals = { travel: 0, stay: 0 };
+    var body = '';
+    groups.forEach(function (g, gi) {
+      if (!g.length) return;
+      var origin = (gi === 0)
+        ? (HUBS[META[g[0]].r] ? HUBS[META[g[0]].r][2] : '출발지')
+        : '숙소';
+      var d = planDay(g, gi + 1, gi === 0 ? (plDays === 2 ? 10 * 60 : 9 * 60) : 9 * 60, origin);
+      totals.travel += d.travel; totals.stay += d.stay;
+      body += '<div class="pl-day">DAY ' + (gi + 1) + ' · ' + g.length + '곳 · ' + hhmm(gi === 0 ? (plDays === 2 ? 600 : 540) : 540) + ' ~ ' + hhmm(d.end) + '</div>';
+      body += '<ol class="tl">' + d.rows.join('') + '</ol>';
+      if (plDays === 2 && gi === 0) {
+        var stayId = null;
+        g.forEach(function (id) { if (META[id].k === '숙박') stayId = id; });
+        body += '<div class="pl-day">🌙 1일차 마무리 · ' + (stayId ? META[stayId].n : (HUBS[META[g[0]].r] ? HUBS[META[g[0]].r][2].replace(/역.*$/, '') : '') + ' 인근 숙소') +
+          ' — 숙박은 시안 단계라 직접 예약이 필요합니다</div>';
+      }
+    });
+    var routeTxt = route.map(function (id) { return META[id].n; }).join('<span class="ar">→</span>');
+    var pickedTxt = p.ids.map(function (id) { return META[id].n; }).join(' → ');
+    var reordered = pickedTxt !== route.map(function (id) { return META[id].n; }).join(' → ');
+    var totalMin = totals.travel + totals.stay;
+    out.innerHTML =
+      '<div class="pl-head2"><span class="pl-tag">추천 순서 · ' + (plDays === 2 ? '1박 2일' : '당일치기') + ' · ' + (plMode === 'walk' ? '뚜벅이' : '자가용') + '</span></div>' +
+      '<p class="pl-route">' + routeTxt + '</p>' +
+      '<p class="pl-why">' + (p.auto ? '담은 스팟이 없어 지금 시·군 추천 ' + route.length + '곳으로 만들었어요. ' : '') +
+        (reordered ? '담은 순서를 지리(북→남·근접) 기준으로 다시 정렬했습니다. ' : '담은 순서가 이미 지리 순서와 비슷합니다. ') +
+        '이동시간은 직선거리에 도로 계수를 곱해 계산한 추정치예요.' +
+        (reordered ? '<br>담은 순서: ' + pickedTxt : '') + '</p>' +
+      '<div class="pl-stats"><span>' + route.length + '곳</span><span>이동 약 ' + dur(totals.travel) + '</span>' +
+        '<span>체류 약 ' + dur(totals.stay) + '</span><span>합계 약 ' + dur(totalMin) + '</span>' +
+        '<span>' + (plMode === 'walk' ? '🚌 뚜벅이' : '🚗 자가용') + ' 기준</span></div>' +
+      body +
+      '<div class="pl-acts">' +
+        '<button class="pl-save" type="button" id="plSave">이 일정 이 기기에 저장(데모)</button>' +
+        '<a class="pl-ai" href="prompt:강원도착에서 만든 자동 일정을 실제 예약까지 되게 다듬어줘 — 식당·숙소·주차까지 채워줘">AI에게 다듬기 →</a>' +
+      '</div>' +
+      '<p class="pl-demo">로컬 시안 데모 — 저장은 이 기기에만 남고, 친구 초대·팀 집계는 서버 DB·인증 연동 후에 동작합니다.</p>';
+    out.hidden = false;
+    out.setAttribute('data-plan', JSON.stringify({ route: route, mode: plMode, days: plDays }));
+    var y = out.getBoundingClientRect().top + window.pageYOffset - 74;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+
+  if (goBtn) goBtn.addEventListener('click', run);
+
+  if (out) {
+    out.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.id === 'plSave') {
+        var raw = out.getAttribute('data-plan');
+        try { LS.setItem(PLAN_KEY, raw); } catch (err) {}
+        var toastEl = document.getElementById('toast');
+        if (toastEl) {
+          toastEl.textContent = '일정을 이 기기에 저장했어요 (데모)';
+          toastEl.classList.add('on');
+          setTimeout(function () { toastEl.classList.remove('on'); }, 2200);
+        }
+      }
+    });
+  }
+
+  fillLegs();
 })();
 </script>
 

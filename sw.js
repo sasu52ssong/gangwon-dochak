@@ -1,5 +1,5 @@
 /* 강원도착 PWA 서비스워커 — 앱 셸 오프라인 캐시 */
-const CACHE = 'gangwon-dochak-v2';
+const CACHE = 'gangwon-dochak-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,15 @@ const ASSETS = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon-180.png',
-  './icons/favicon-32.png'
+  './icons/favicon-32.png',
+  './img/beach.jpg',
+  './img/cheongcho.jpg',
+  './img/hajodae.jpg',
+  './img/hwajinpo.jpg',
+  './img/market.jpg',
+  './img/naksansa.jpg',
+  './img/surfyy.jpg',
+  './img/tongil.jpg'
 ];
 
 self.addEventListener('install', (event) => {
