@@ -1140,6 +1140,181 @@ ul,ol { padding: 0; list-style: none; }
 .soon-list b { font-family: var(--round); font-weight: 400; font-size: 12.5px; color: var(--ink); }
 @media (min-width: 720px) { .soon-list { grid-template-columns: 1fr 1fr; } }
 
+/* ═══════════ v3: 권역 필터 칩 줄 ═══════════ */
+.rgf { margin-bottom: 11px; min-width: 0; }
+.rgf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+.rgf-k {
+  font-family: var(--num); font-size: 10.5px; letter-spacing: .14em;
+  color: var(--muted); white-space: nowrap;
+}
+.rgf-sum {
+  margin: 0; min-width: 0; text-align: right;
+  font-family: var(--num); font-size: 11.5px; letter-spacing: .02em; color: var(--ink-2);
+}
+.rgf-sum b { font-weight: 700; color: var(--pine); }
+.rgf-sum em { font-style: normal; font-family: var(--round); color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  .rgf-sum b { color: var(--gold); }
+  .rgf-sum em { color: var(--ink); }
+}
+.rgf-row {
+  display: flex; gap: 6px; min-width: 0; max-width: 100%;
+  overflow-x: auto; overflow-y: hidden;
+  padding: 1px 1px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.rgf-row::-webkit-scrollbar { display: none; }
+@media (min-width: 980px) { .rgf-row { flex-wrap: wrap; overflow: visible; } }
+.rgc {
+  flex: 0 0 auto; display: grid; gap: 1px; justify-items: start; text-align: left;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink);
+  border-radius: 11px; padding: 6px 10px 7px; cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+.rgc-nm { font-family: var(--round); font-size: 13px; line-height: 1.15; letter-spacing: -.01em; white-space: nowrap; }
+.rgc-n { font-family: var(--num); font-size: 10.5px; letter-spacing: .02em; color: var(--muted); white-space: nowrap; }
+.rgc-n b { font-weight: 700; }
+.rgc:hover { border-color: var(--pine); transform: translateY(-1px); }
+.rgc:active { transform: translateY(0); }
+.rgc[aria-pressed="true"] {
+  background: var(--pine); border-color: transparent; color: #F5F0E3; box-shadow: var(--shadow-sm);
+}
+.rgc[aria-pressed="true"] .rgc-n { color: rgba(245,240,227,.8); }
+@media (prefers-color-scheme: dark) {
+  .rgc:hover { border-color: var(--gold); }
+  .rgc[aria-pressed="true"] { background: var(--gold); color: #14211B; }
+  .rgc[aria-pressed="true"] .rgc-n { color: rgba(20,33,27,.74); }
+}
+@media (max-width: 380px) {
+  .rgc { padding: 5px 9px 6px; }
+  .rgc-nm { font-size: 12.5px; }
+  .rgc-n { font-size: 10px; }
+}
+
+/* 권역 밖 시·군 탭은 숨김 (.tab 의 display:inline-flex 를 이기려면 명시 필요) */
+.tab[hidden] { display: none; }
+
+/* 권역 밖 지도 핀은 흐리게 — 360px 겹침 배치는 그대로 두고 투명도만 낮춘다 */
+.pin { transition: opacity .18s ease; }
+.pin[data-rg-out="1"] { opacity: .18; }
+.pin[data-rg-out="1"]:hover, .pin[data-rg-out="1"]:focus-visible { opacity: .62; }
+
+/* ══ v3: 카드 이미지 규격·표기 통일 ══ */
+.spot-thumb .thumb-kind {
+  position: absolute; left: 9px; top: 9px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 999px;
+  font-family: var(--round); font-size: 10.5px; line-height: 1.2; letter-spacing: .01em;
+  color: #F5F0E3; background: rgba(18,54,43,.82);
+  border: 1px solid rgba(245,240,227,.3);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+.spot-thumb.kind-ill .thumb-kind {
+  color: var(--ink); background: color-mix(in srgb, var(--card) 82%, transparent);
+  border-color: var(--line-2);
+}
+.spot-thumb .thumb-tone {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--d) 7%, transparent) 0%, color-mix(in srgb, var(--d) 16%, transparent) 55%, color-mix(in srgb, var(--d) 42%, transparent) 100%);
+}
+.spot-thumb.kind-ill .thumb-tone {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--d) 6%, transparent) 0%, color-mix(in srgb, var(--d) 20%, transparent) 100%);
+}
+.spot-thumb svg.th-alt { transform: scaleX(-1); }
+
+/* ══ v3: 스팟별 동절기 주의 ══ */
+.winter-flag {
+  margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #2F5F86 34%, transparent);
+  background: color-mix(in srgb, #2F5F86 9%, transparent);
+  font-size: 11.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all;
+}
+.winter-flag b { font-family: var(--round); font-weight: 400; margin-right: 6px; color: #2F5F86; }
+@media (prefers-color-scheme: dark) {
+  .winter-flag { border-color: rgba(150,196,236,.34); background: rgba(120,170,215,.13); }
+  .winter-flag b { color: #A8CDE8; }
+}
+
+/* ══ v3: 첫 화면 동절기 안내 (히어로 안, 항상 어두운 배경) ══ */
+.winter {
+  margin-top: 16px; max-width: 660px; overflow: hidden;
+  border: 1px solid rgba(224,166,59,.42); border-radius: 14px;
+  background: rgba(245,240,227,.055);
+}
+.winter-btn {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 10px 12px; border: 0; background: none; cursor: pointer; text-align: left;
+  color: #F7F2E6; font-family: var(--round); font-size: 14px; line-height: 1.2;
+}
+.winter-btn:hover { background: rgba(224,166,59,.1); }
+.winter-btn .wseason {
+  font-family: var(--num); font-size: 11px; letter-spacing: .06em; color: var(--gold);
+  border: 1px solid rgba(224,166,59,.5); border-radius: 999px; padding: 2px 7px;
+}
+.winter-btn .wmore { margin-left: auto; font-family: var(--num); font-size: 11px; letter-spacing: .04em; color: rgba(245,240,227,.72); }
+.winter-body { padding: 0 13px 12px; }
+.winter-body[hidden] { display: none; }
+.winter-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.winter-list li {
+  display: grid; grid-template-columns: 38px 1fr; gap: 8px; min-width: 0;
+  font-size: 12px; line-height: 1.55; color: rgba(245,240,227,.88); word-break: keep-all;
+}
+.winter-list b { font-family: var(--round); font-weight: 400; font-size: 11.5px; color: var(--gold); padding-top: 1px; }
+.winter-src {
+  margin-top: 9px; padding-top: 8px; border-top: 1px dashed rgba(245,240,227,.22);
+  font-family: var(--num); font-size: 10.5px; line-height: 1.5; letter-spacing: .02em; color: rgba(245,240,227,.66);
+}
+@media (max-width: 430px) {
+  .winter-list li { grid-template-columns: 32px 1fr; gap: 6px; }
+  .winter-btn { font-size: 13.5px; }
+}
+
+/* ══ v3: 내 동선 — 요약·순서·평문 복사 ══ */
+.route-sum { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.route-sum:empty { display: none; }
+.route-sum span {
+  font-family: var(--num); font-size: 11.5px; letter-spacing: .02em; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; background: var(--card);
+}
+.route-sum span.rs-g { font-family: var(--round); font-size: 11.5px; color: var(--ink); border-color: var(--line-2); }
+.route-sum b { font-weight: 700; color: var(--ink); }
+.ri .rn {
+  flex: 0 0 auto; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--paper-2); color: var(--ink-2); font-family: var(--num); font-size: 11px; font-weight: 700;
+}
+.ri .g { margin-top: 2px; font-family: var(--round); font-size: 10.5px; color: var(--muted); }
+.ri-act { display: flex; flex: 0 0 auto; gap: 4px; }
+.ri-act button {
+  width: 26px; height: 26px; border-radius: 8px;
+  border: 1px solid var(--line); background: transparent; color: var(--ink-2);
+  cursor: pointer; font-size: 10px; line-height: 1; padding: 0;
+}
+.ri-act button:disabled { opacity: .32; cursor: default; }
+.ri-act button[data-del] { color: #C4452C; font-size: 14px; }
+.route-copy { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 12px; }
+.route-copy[hidden] { display: none; }
+.route-copy .ch { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.route-copy .ch b { font-family: var(--round); font-weight: 400; font-size: 12.5px; color: var(--ink); }
+.copy-hint { font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.route-copy pre.copybox {
+  margin: 8px 0 0; padding: 10px 11px; max-height: 340px; overflow: auto;
+  border: 1px dashed var(--line-2); border-radius: 10px; background: var(--paper);
+  font-family: var(--body); font-size: 12px; line-height: 1.62; color: var(--ink-2);
+  white-space: pre-wrap; word-break: break-word;
+  -webkit-user-select: text; user-select: text;
+}
+.route-winter {
+  margin-top: 14px; padding: 8px 11px; border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #2F5F86 30%, transparent);
+  background: color-mix(in srgb, #2F5F86 8%, transparent);
+  font-size: 11.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all;
+}
+.pl-src {
+  margin-top: 9px; font-size: 10.5px; line-height: 1.55; color: var(--muted);
+  border-top: 1px dashed var(--line); padding-top: 7px;
+}
+.tl-cut .tl-body { border-left: 2px dotted color-mix(in srgb, #2F5F86 45%, transparent); padding-left: 10px; margin-left: 2px; }
+.tl-cut .tl-txt { font-size: 11.5px; color: var(--ink-2); line-height: 1.55; word-break: keep-all; }
+
 </style>
 </head>
 <body>
@@ -1179,6 +1354,15 @@ ul,ol { padding: 0; list-style: none; }
         <span class="mr-arw" aria-hidden="true">→</span>
       </button>
     </div>
+    <div class="winter" id="winterNotice" data-season="winter">
+      <button class="winter-btn" type="button" id="winterBtn" aria-expanded="true" aria-controls="winterBody">
+        <span aria-hidden="true">❄️</span><span>동절기 안내</span><span class="wseason">12~2월</span><span class="wmore" id="winterMore">접기</span>
+      </button>
+      <div class="winter-body" id="winterBody">
+        <ul class="winter-list"><li><b>도로</b><span>결빙·블랙아이스가 잦습니다 — 체인·월동장비를 미리 챙기세요</span></li><li><b>해</b><span>일몰이 이릅니다(12월 하순 17:20 전후) — 오후 일정은 16시 전에 마무리</span></li><li><b>산</b><span>산악 케이블카·모노레일은 결빙·강풍에 결항할 수 있습니다</span></li><li><b>길</b><span>눈 덮인 탐방로·계단은 아이젠 없이 위험합니다</span></li><li><b>새벽</b><span>해돋이 명소는 새벽 도로가 얼어 있어 서행이 필요합니다</span></li></ul>
+        <p class="winter-src">확인일 2026.12.15 · 기상·운영은 변동 가능 · 이동시간은 겨울 노면 기준 15% 여유(동절기 감속 반영)</p>
+      </div>
+    </div>
   </div>
   <div class="mast-stamp" aria-hidden="true"><small>GANGWON</small><b>강원도착</b><small>ARRIVAL 2026</small></div>
   </div>
@@ -1190,6 +1374,7 @@ ul,ol { padding: 0; list-style: none; }
 <main class="wrap shell">
   <div class="cols">
     <aside class="map-col">
+      <div class="rgf" id="rgFilter"><div class="rgf-head"><span class="rgf-k">권역으로 거르기</span><p class="rgf-sum" id="rgSum" aria-live="polite"><b>18</b>개 시·군 · <b>56</b>곳</p></div><div class="rgf-row" role="group" aria-label="권역 고르기"><button class="rgc" type="button" data-rg="all" aria-pressed="true"><span class="rgc-nm">전체</span><span class="rgc-n"><b>18</b>개 시·군 · <b>56</b>곳</span></button><button class="rgc" type="button" data-rg="yw-n" aria-pressed="false"><span class="rgc-nm">영서 북부</span><span class="rgc-n"><b>6</b>개 시·군 · <b>18</b>곳</span></button><button class="rgc" type="button" data-rg="yw-s" aria-pressed="false"><span class="rgc-nm">영서 남부</span><span class="rgc-n"><b>5</b>개 시·군 · <b>15</b>곳</span></button><button class="rgc" type="button" data-rg="yd-n" aria-pressed="false"><span class="rgc-nm">영동 북부</span><span class="rgc-n"><b>3</b>개 시·군 · <b>11</b>곳</span></button><button class="rgc" type="button" data-rg="yd-s" aria-pressed="false"><span class="rgc-nm">영동 남부</span><span class="rgc-n"><b>4</b>개 시·군 · <b>12</b>곳</span></button></div></div>
       <div class="map-card">
         <div class="map-inner" id="mapInner">
           <svg class="map-svg" viewBox="0 -64 928.0 952.0" role="img" aria-label="강원특별자치도 지도, 18개 시·군 핀">
@@ -1221,52 +1406,52 @@ ul,ol { padding: 0; list-style: none; }
     <text x="0" y="-23" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="12" fill="#4E6B58">N</text>
   </g>
 </svg>
-          <button class="pin" type="button" data-pin="sokcho" data-side="r" aria-pressed="false" style="left:63.502%;top:32.511%;--c:#0A2239;--dx:0px;--dy:0px" aria-label="속초 — 겉바속초 시안 보기"><i aria-hidden="true"></i><b>겉바속초</b></button>
-  <button class="pin" type="button" data-pin="inje" data-side="d" aria-pressed="false" style="left:47.381%;top:38.992%;--c:#1F4E3D;--dx:0px;--dy:0px" aria-label="인제 — 인제가자 시안 보기"><i aria-hidden="true"></i><b>인제가자</b></button>
-  <button class="pin" type="button" data-pin="goseong" data-side="r" aria-pressed="false" style="left:58.761%;top:24.317%;--c:#0E5A6F;--dx:0px;--dy:0px" aria-label="고성 — 고성방가 시안 보기"><i aria-hidden="true"></i><b>고성방가</b></button>
-  <button class="pin" type="button" data-pin="yangyang" data-side="r" aria-pressed="false" style="left:64.537%;top:38.708%;--c:#C4452C;--dx:0px;--dy:0px" aria-label="양양 — 의기양양 시안 보기"><i aria-hidden="true"></i><b>의기양양</b></button>
-  <button class="pin" type="button" data-pin="donghae" data-side="r" aria-pressed="false" style="left:83.470%;top:64.674%;--c:#0C2D57;--dx:0px;--dy:-4px" aria-label="동해 — 동해번쩍 시안 보기"><i aria-hidden="true"></i><b>동해번쩍</b></button>
-  <button class="pin" type="button" data-pin="jeongseon" data-side="u" aria-pressed="false" style="left:66.185%;top:71.712%;--c:#3D315B;--dx:0px;--dy:0px" aria-label="정선 — 정선넘네 시안 보기"><i aria-hidden="true"></i><b>정선넘네</b></button>
-  <button class="pin" type="button" data-pin="samcheok" data-side="d" aria-pressed="false" style="left:85.420%;top:68.214%;--c:#00706F;--dx:-6px;--dy:0px" aria-label="삼척 — 삼척동자 시안 보기"><i aria-hidden="true"></i><b>삼척동자</b></button>
-  <button class="pin" type="button" data-pin="wonju" data-side="l" aria-pressed="false" style="left:37.802%;top:73.309%;--c:#2B2D42;--dx:0px;--dy:0px" aria-label="원주 — 원주율 3.14 시안 보기"><i aria-hidden="true"></i><b>원주율</b></button>
-  <button class="pin" type="button" data-pin="gangneung" data-side="r" aria-pressed="false" style="left:74.353%;top:53.971%;--c:#3B2820;--dx:0px;--dy:0px" aria-label="강릉 — 강릉해(江陵海) 시안 보기"><i aria-hidden="true"></i><b>강릉해</b></button>
-  <button class="pin" type="button" data-pin="chuncheon" data-side="d" aria-pressed="false" style="left:30.550%;top:47.868%;--c:#0F4A52;--dx:0px;--dy:0px" aria-label="춘천 — 춘천천히 시안 보기"><i aria-hidden="true"></i><b>춘천천히</b></button>
-  <button class="pin" type="button" data-pin="pyeongchang" data-side="d" aria-pressed="false" style="left:55.797%;top:71.954%;--c:#2A3D5C;--dx:0px;--dy:-2px" aria-label="평창 — 앞날평창 시안 보기"><i aria-hidden="true"></i><b>앞날평창</b></button>
-  <button class="pin" type="button" data-pin="taebaek" data-side="r" aria-pressed="false" style="left:78.545%;top:81.702%;--c:#1E3A5F;--dx:0px;--dy:0px" aria-label="태백 — 태백점 시안 보기"><i aria-hidden="true"></i><b>태백점</b></button>
-  <button class="pin" type="button" data-pin="hongcheon" data-side="r" aria-pressed="false" style="left:36.616%;top:56.565%;--c:#151B3D;--dx:0px;--dy:6px" aria-label="홍천 — 홍천만별 시안 보기"><i aria-hidden="true"></i><b>홍천만별</b></button>
-  <button class="pin" type="button" data-pin="hoengseong" data-side="r" aria-pressed="false" style="left:40.291%;top:66.239%;--c:#4A3A22;--dx:0px;--dy:-2px" aria-label="횡성 — 횡성수설 시안 보기"><i aria-hidden="true"></i><b>횡성수설</b></button>
-  <button class="pin" type="button" data-pin="yeongwol" data-side="d" aria-pressed="false" style="left:58.524%;top:80.788%;--c:#2E3A3E;--dx:0px;--dy:0px" aria-label="영월 — 세월영월 시안 보기"><i aria-hidden="true"></i><b>세월영월</b></button>
-  <button class="pin" type="button" data-pin="cheorwon" data-side="u" aria-pressed="false" style="left:14.591%;top:35.357%;--c:#3E3A20;--dx:0px;--dy:0px" aria-label="철원 — 철두철원 시안 보기"><i aria-hidden="true"></i><b>철두철원</b></button>
-  <button class="pin" type="button" data-pin="hwacheon" data-side="d" aria-pressed="false" style="left:29.709%;top:37.258%;--c:#12455C;--dx:0px;--dy:0px" aria-label="화천 — 화천만개 시안 보기"><i aria-hidden="true"></i><b>화천만개</b></button>
-  <button class="pin" type="button" data-pin="yanggu" data-side="u" aria-pressed="false" style="left:40.496%;top:37.080%;--c:#2A4038;--dx:0px;--dy:0px" aria-label="양구 — 양구만족 시안 보기"><i aria-hidden="true"></i><b>양구만족</b></button>
+          <button class="pin" type="button" data-pin="sokcho" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:63.502%;top:32.511%;--c:#0A2239;--dx:0px;--dy:0px" aria-label="속초 — 겉바속초 시안 보기"><i aria-hidden="true"></i><b>겉바속초</b></button>
+  <button class="pin" type="button" data-pin="inje" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:47.381%;top:38.992%;--c:#1F4E3D;--dx:0px;--dy:0px" aria-label="인제 — 인제가자 시안 보기"><i aria-hidden="true"></i><b>인제가자</b></button>
+  <button class="pin" type="button" data-pin="goseong" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:58.761%;top:24.317%;--c:#0E5A6F;--dx:0px;--dy:0px" aria-label="고성 — 고성방가 시안 보기"><i aria-hidden="true"></i><b>고성방가</b></button>
+  <button class="pin" type="button" data-pin="yangyang" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:64.537%;top:38.708%;--c:#C4452C;--dx:0px;--dy:0px" aria-label="양양 — 의기양양 시안 보기"><i aria-hidden="true"></i><b>의기양양</b></button>
+  <button class="pin" type="button" data-pin="donghae" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:83.470%;top:64.674%;--c:#0C2D57;--dx:0px;--dy:-4px" aria-label="동해 — 동해번쩍 시안 보기"><i aria-hidden="true"></i><b>동해번쩍</b></button>
+  <button class="pin" type="button" data-pin="jeongseon" data-rgrp="yw-s" data-side="u" aria-pressed="false" style="left:66.185%;top:71.712%;--c:#3D315B;--dx:0px;--dy:0px" aria-label="정선 — 정선넘네 시안 보기"><i aria-hidden="true"></i><b>정선넘네</b></button>
+  <button class="pin" type="button" data-pin="samcheok" data-rgrp="yd-s" data-side="d" aria-pressed="false" style="left:85.420%;top:68.214%;--c:#00706F;--dx:-6px;--dy:0px" aria-label="삼척 — 삼척동자 시안 보기"><i aria-hidden="true"></i><b>삼척동자</b></button>
+  <button class="pin" type="button" data-pin="wonju" data-rgrp="yw-s" data-side="l" aria-pressed="false" style="left:37.802%;top:73.309%;--c:#2B2D42;--dx:0px;--dy:0px" aria-label="원주 — 원주율 3.14 시안 보기"><i aria-hidden="true"></i><b>원주율</b></button>
+  <button class="pin" type="button" data-pin="gangneung" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:74.353%;top:53.971%;--c:#3B2820;--dx:0px;--dy:0px" aria-label="강릉 — 강릉해(江陵海) 시안 보기"><i aria-hidden="true"></i><b>강릉해</b></button>
+  <button class="pin" type="button" data-pin="chuncheon" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:30.550%;top:47.868%;--c:#0F4A52;--dx:0px;--dy:0px" aria-label="춘천 — 춘천천히 시안 보기"><i aria-hidden="true"></i><b>춘천천히</b></button>
+  <button class="pin" type="button" data-pin="pyeongchang" data-rgrp="yw-s" data-side="d" aria-pressed="false" style="left:55.797%;top:71.954%;--c:#2A3D5C;--dx:0px;--dy:-2px" aria-label="평창 — 앞날평창 시안 보기"><i aria-hidden="true"></i><b>앞날평창</b></button>
+  <button class="pin" type="button" data-pin="taebaek" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:78.545%;top:81.702%;--c:#1E3A5F;--dx:0px;--dy:0px" aria-label="태백 — 태백점 시안 보기"><i aria-hidden="true"></i><b>태백점</b></button>
+  <button class="pin" type="button" data-pin="hongcheon" data-rgrp="yw-n" data-side="r" aria-pressed="false" style="left:36.616%;top:56.565%;--c:#151B3D;--dx:0px;--dy:6px" aria-label="홍천 — 홍천만별 시안 보기"><i aria-hidden="true"></i><b>홍천만별</b></button>
+  <button class="pin" type="button" data-pin="hoengseong" data-rgrp="yw-s" data-side="r" aria-pressed="false" style="left:40.291%;top:66.239%;--c:#4A3A22;--dx:0px;--dy:-2px" aria-label="횡성 — 횡성수설 시안 보기"><i aria-hidden="true"></i><b>횡성수설</b></button>
+  <button class="pin" type="button" data-pin="yeongwol" data-rgrp="yw-s" data-side="d" aria-pressed="false" style="left:58.524%;top:80.788%;--c:#2E3A3E;--dx:0px;--dy:0px" aria-label="영월 — 세월영월 시안 보기"><i aria-hidden="true"></i><b>세월영월</b></button>
+  <button class="pin" type="button" data-pin="cheorwon" data-rgrp="yw-n" data-side="u" aria-pressed="false" style="left:14.591%;top:35.357%;--c:#3E3A20;--dx:0px;--dy:0px" aria-label="철원 — 철두철원 시안 보기"><i aria-hidden="true"></i><b>철두철원</b></button>
+  <button class="pin" type="button" data-pin="hwacheon" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:29.709%;top:37.258%;--c:#12455C;--dx:0px;--dy:0px" aria-label="화천 — 화천만개 시안 보기"><i aria-hidden="true"></i><b>화천만개</b></button>
+  <button class="pin" type="button" data-pin="yanggu" data-rgrp="yw-n" data-side="u" aria-pressed="false" style="left:40.496%;top:37.080%;--c:#2A4038;--dx:0px;--dy:0px" aria-label="양구 — 양구만족 시안 보기"><i aria-hidden="true"></i><b>양구만족</b></button>
         </div>
         <p class="map-hint">이름을 누르면 그 동네가 열립니다</p>
       </div>
       <div class="tabs" role="tablist" aria-label="시·군 고르기">
-    <button class="tab" type="button" role="tab" id="tab-sokcho" data-tab="sokcho" aria-controls="r-sokcho" aria-selected="false" aria-label="속초 · 겉바속초" style="--c:#0A2239"><i></i>겉바속초<span class="n">01</span><span class="cnt" data-tabcnt="sokcho" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-inje" data-tab="inje" aria-controls="r-inje" aria-selected="false" aria-label="인제 · 인제가자" style="--c:#1F4E3D"><i></i>인제가자<span class="n">02</span><span class="cnt" data-tabcnt="inje" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-goseong" data-tab="goseong" aria-controls="r-goseong" aria-selected="false" aria-label="고성 · 고성방가" style="--c:#0E5A6F"><i></i>고성방가<span class="n">03</span><span class="cnt" data-tabcnt="goseong" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-yangyang" data-tab="yangyang" aria-controls="r-yangyang" aria-selected="false" aria-label="양양 · 의기양양" style="--c:#C4452C"><i></i>의기양양<span class="n">04</span><span class="cnt" data-tabcnt="yangyang" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-donghae" data-tab="donghae" aria-controls="r-donghae" aria-selected="false" aria-label="동해 · 동해번쩍" style="--c:#0C2D57"><i></i>동해번쩍<span class="n">05</span><span class="cnt" data-tabcnt="donghae" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-jeongseon" data-tab="jeongseon" aria-controls="r-jeongseon" aria-selected="false" aria-label="정선 · 정선넘네" style="--c:#3D315B"><i></i>정선넘네<span class="n">06</span><span class="cnt" data-tabcnt="jeongseon" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-samcheok" data-tab="samcheok" aria-controls="r-samcheok" aria-selected="false" aria-label="삼척 · 삼척동자" style="--c:#00706F"><i></i>삼척동자<span class="n">07</span><span class="cnt" data-tabcnt="samcheok" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-wonju" data-tab="wonju" aria-controls="r-wonju" aria-selected="false" aria-label="원주 · 원주율 3.14" style="--c:#2B2D42"><i></i>원주율<span class="n">08</span><span class="cnt" data-tabcnt="wonju" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-gangneung" data-tab="gangneung" aria-controls="r-gangneung" aria-selected="false" aria-label="강릉 · 강릉해(江陵海)" style="--c:#3B2820"><i></i>강릉해<span class="n">09</span><span class="cnt" data-tabcnt="gangneung" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-chuncheon" data-tab="chuncheon" aria-controls="r-chuncheon" aria-selected="false" aria-label="춘천 · 춘천천히" style="--c:#0F4A52"><i></i>춘천천히<span class="n">10</span><span class="cnt" data-tabcnt="chuncheon" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-pyeongchang" data-tab="pyeongchang" aria-controls="r-pyeongchang" aria-selected="false" aria-label="평창 · 앞날평창" style="--c:#2A3D5C"><i></i>앞날평창<span class="n">11</span><span class="cnt" data-tabcnt="pyeongchang" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-taebaek" data-tab="taebaek" aria-controls="r-taebaek" aria-selected="false" aria-label="태백 · 태백점" style="--c:#1E3A5F"><i></i>태백점<span class="n">12</span><span class="cnt" data-tabcnt="taebaek" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-hongcheon" data-tab="hongcheon" aria-controls="r-hongcheon" aria-selected="false" aria-label="홍천 · 홍천만별" style="--c:#151B3D"><i></i>홍천만별<span class="n">13</span><span class="cnt" data-tabcnt="hongcheon" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-hoengseong" data-tab="hoengseong" aria-controls="r-hoengseong" aria-selected="false" aria-label="횡성 · 횡성수설" style="--c:#4A3A22"><i></i>횡성수설<span class="n">14</span><span class="cnt" data-tabcnt="hoengseong" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-yeongwol" data-tab="yeongwol" aria-controls="r-yeongwol" aria-selected="false" aria-label="영월 · 세월영월" style="--c:#2E3A3E"><i></i>세월영월<span class="n">15</span><span class="cnt" data-tabcnt="yeongwol" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-cheorwon" data-tab="cheorwon" aria-controls="r-cheorwon" aria-selected="false" aria-label="철원 · 철두철원" style="--c:#3E3A20"><i></i>철두철원<span class="n">16</span><span class="cnt" data-tabcnt="cheorwon" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-hwacheon" data-tab="hwacheon" aria-controls="r-hwacheon" aria-selected="false" aria-label="화천 · 화천만개" style="--c:#12455C"><i></i>화천만개<span class="n">17</span><span class="cnt" data-tabcnt="hwacheon" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-yanggu" data-tab="yanggu" aria-controls="r-yanggu" aria-selected="false" aria-label="양구 · 양구만족" style="--c:#2A4038"><i></i>양구만족<span class="n">18</span><span class="cnt" data-tabcnt="yanggu" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-sokcho" data-tab="sokcho" data-rgrp="yd-n" aria-controls="r-sokcho" aria-selected="false" aria-label="속초 · 겉바속초" style="--c:#0A2239"><i></i>겉바속초<span class="n">01</span><span class="cnt" data-tabcnt="sokcho" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-inje" data-tab="inje" data-rgrp="yw-n" aria-controls="r-inje" aria-selected="false" aria-label="인제 · 인제가자" style="--c:#1F4E3D"><i></i>인제가자<span class="n">02</span><span class="cnt" data-tabcnt="inje" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-goseong" data-tab="goseong" data-rgrp="yd-n" aria-controls="r-goseong" aria-selected="false" aria-label="고성 · 고성방가" style="--c:#0E5A6F"><i></i>고성방가<span class="n">03</span><span class="cnt" data-tabcnt="goseong" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-yangyang" data-tab="yangyang" data-rgrp="yd-n" aria-controls="r-yangyang" aria-selected="false" aria-label="양양 · 의기양양" style="--c:#C4452C"><i></i>의기양양<span class="n">04</span><span class="cnt" data-tabcnt="yangyang" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-donghae" data-tab="donghae" data-rgrp="yd-s" aria-controls="r-donghae" aria-selected="false" aria-label="동해 · 동해번쩍" style="--c:#0C2D57"><i></i>동해번쩍<span class="n">05</span><span class="cnt" data-tabcnt="donghae" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-jeongseon" data-tab="jeongseon" data-rgrp="yw-s" aria-controls="r-jeongseon" aria-selected="false" aria-label="정선 · 정선넘네" style="--c:#3D315B"><i></i>정선넘네<span class="n">06</span><span class="cnt" data-tabcnt="jeongseon" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-samcheok" data-tab="samcheok" data-rgrp="yd-s" aria-controls="r-samcheok" aria-selected="false" aria-label="삼척 · 삼척동자" style="--c:#00706F"><i></i>삼척동자<span class="n">07</span><span class="cnt" data-tabcnt="samcheok" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-wonju" data-tab="wonju" data-rgrp="yw-s" aria-controls="r-wonju" aria-selected="false" aria-label="원주 · 원주율 3.14" style="--c:#2B2D42"><i></i>원주율<span class="n">08</span><span class="cnt" data-tabcnt="wonju" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-gangneung" data-tab="gangneung" data-rgrp="yd-s" aria-controls="r-gangneung" aria-selected="false" aria-label="강릉 · 강릉해(江陵海)" style="--c:#3B2820"><i></i>강릉해<span class="n">09</span><span class="cnt" data-tabcnt="gangneung" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-chuncheon" data-tab="chuncheon" data-rgrp="yw-n" aria-controls="r-chuncheon" aria-selected="false" aria-label="춘천 · 춘천천히" style="--c:#0F4A52"><i></i>춘천천히<span class="n">10</span><span class="cnt" data-tabcnt="chuncheon" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-pyeongchang" data-tab="pyeongchang" data-rgrp="yw-s" aria-controls="r-pyeongchang" aria-selected="false" aria-label="평창 · 앞날평창" style="--c:#2A3D5C"><i></i>앞날평창<span class="n">11</span><span class="cnt" data-tabcnt="pyeongchang" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-taebaek" data-tab="taebaek" data-rgrp="yd-s" aria-controls="r-taebaek" aria-selected="false" aria-label="태백 · 태백점" style="--c:#1E3A5F"><i></i>태백점<span class="n">12</span><span class="cnt" data-tabcnt="taebaek" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-hongcheon" data-tab="hongcheon" data-rgrp="yw-n" aria-controls="r-hongcheon" aria-selected="false" aria-label="홍천 · 홍천만별" style="--c:#151B3D"><i></i>홍천만별<span class="n">13</span><span class="cnt" data-tabcnt="hongcheon" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-hoengseong" data-tab="hoengseong" data-rgrp="yw-s" aria-controls="r-hoengseong" aria-selected="false" aria-label="횡성 · 횡성수설" style="--c:#4A3A22"><i></i>횡성수설<span class="n">14</span><span class="cnt" data-tabcnt="hoengseong" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-yeongwol" data-tab="yeongwol" data-rgrp="yw-s" aria-controls="r-yeongwol" aria-selected="false" aria-label="영월 · 세월영월" style="--c:#2E3A3E"><i></i>세월영월<span class="n">15</span><span class="cnt" data-tabcnt="yeongwol" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-cheorwon" data-tab="cheorwon" data-rgrp="yw-n" aria-controls="r-cheorwon" aria-selected="false" aria-label="철원 · 철두철원" style="--c:#3E3A20"><i></i>철두철원<span class="n">16</span><span class="cnt" data-tabcnt="cheorwon" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-hwacheon" data-tab="hwacheon" data-rgrp="yw-n" aria-controls="r-hwacheon" aria-selected="false" aria-label="화천 · 화천만개" style="--c:#12455C"><i></i>화천만개<span class="n">17</span><span class="cnt" data-tabcnt="hwacheon" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-yanggu" data-tab="yanggu" data-rgrp="yw-n" aria-controls="r-yanggu" aria-selected="false" aria-label="양구 · 양구만족" style="--c:#2A4038"><i></i>양구만족<span class="n">18</span><span class="cnt" data-tabcnt="yanggu" hidden>0</span></button>
 <button class="tab" type="button" role="tab" id="tab-rally" data-tab="rally" aria-controls="r-rally" aria-selected="false" aria-label="동행 랠리" style="--c:#B8562F"><i></i>동행 랠리<span class="n">🎟️</span></button>
       </div>
     </aside>
 
     <div class="regions" id="regions">
-<section class="region" id="r-sokcho" role="tabpanel" aria-labelledby="tab-sokcho" data-region-panel="sokcho" hidden style="--d:#0A2239;--l:#1D70A2">
+<section class="region" id="r-sokcho" role="tabpanel" aria-labelledby="tab-sokcho" data-region-panel="sokcho" data-rgrp="yd-n" hidden style="--d:#0A2239;--l:#1D70A2">
   <div class="r-hero" style="--d:#0A2239">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -1324,7 +1509,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="sokcho-market" data-region="sokcho" style="--d:#0A2239;--tc:#C4452C">
-  <figure class="spot-thumb"><img src="img/market.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-photo"><span class="thumb-kind">📷 검증 사진</span><img src="img/market.jpg" alt="속초관광수산시장 — 검증 사진" loading="lazy" decoding="async" width="640" height="360"><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>속초관광수산시장</h3>
@@ -1337,18 +1522,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>버스 &#x27;관광수산시장&#x27; 하차 — 1·1-1·7·7-1·9·9-1.</p>
   <p class="addr">강원특별자치도 속초시 중앙로147번길 16</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%86%8D%EC%B4%88%EA%B4%80%EA%B4%91%EC%88%98%EC%82%B0%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%86%8D%EC%B4%88%EA%B4%80%EA%B4%91%EC%88%98%EC%82%B0%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="sokcho-market">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-sokcho-market" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 속초시 중앙로147번길 16</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="sokcho-beach" data-region="sokcho" style="--d:#0A2239;--tc:#1F4E3D">
-  <figure class="spot-thumb"><img src="img/beach.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-photo"><span class="thumb-kind">📷 검증 사진</span><img src="img/beach.jpg" alt="속초해변 — 검증 사진" loading="lazy" decoding="async" width="640" height="360"><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>속초해변</h3>
@@ -1361,18 +1546,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>버스 &#x27;고속버스터미널&#x27; 하차 도보 10분 — 1·7·9.</p>
   <p class="addr">강원특별자치도 속초시 청호동 해오름로 186</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%86%8D%EC%B4%88%ED%95%B4%EB%B3%80" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%86%8D%EC%B4%88%ED%95%B4%EB%B3%80" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="sokcho-beach">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-sokcho-beach" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 속초시 청호동 해오름로 186</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="sokcho-cheongcho" data-region="sokcho" style="--d:#0A2239;--tc:#1F4E3D">
-  <figure class="spot-thumb"><img src="img/cheongcho.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-photo"><span class="thumb-kind">📷 검증 사진</span><img src="img/cheongcho.jpg" alt="청초호 호수공원 — 검증 사진" loading="lazy" decoding="async" width="640" height="360"><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>청초호 호수공원</h3>
@@ -1385,18 +1570,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>버스 &#x27;조양우체국·청초지구대&#x27; 하차 — 1·1-1·7·7-1·9·9-1.</p>
   <p class="addr">강원특별자치도 속초시 엑스포로 140</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%B2%AD%EC%B4%88%ED%98%B8%20%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%B2%AD%EC%B4%88%ED%98%B8%20%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="sokcho-cheongcho">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-sokcho-cheongcho" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 속초시 엑스포로 140</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="sokcho-yeongrang" data-region="sokcho" style="--d:#0A2239;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-lake"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-lake"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>영랑호수윗길</h3>
@@ -1409,18 +1594,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>버스 &#x27;속초의료원·영랑교&#x27; 하차 — 1-1·7-1·9-1.</p>
   <p class="addr">강원특별자치도 속초시 금호동 600-12</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%98%81%EB%9E%91%ED%98%B8%EC%88%98%EC%9C%97%EA%B8%B8" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%98%81%EB%9E%91%ED%98%B8%EC%88%98%EC%9C%97%EA%B8%B8" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="sokcho-yeongrang">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-sokcho-yeongrang" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 속초시 금호동 600-12</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="sokcho-seorak" data-region="sokcho" style="--d:#0A2239;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-mountain"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-mountain"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>설악산 소공원</h3>
@@ -1428,16 +1613,17 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">설악산 케이블카와 등산로 입구가 모인 곳. 케이블카로 권금성까지 5분, 주말 오전엔 대기가 깁니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">소공원 상시 · 케이블카 09:00~17:30(계절·기상에 따라 변동)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">공원 무료 · 케이블카 왕복 대인 16,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 소공원 주차장(주말 오전 만차 잦음)</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>설악산 케이블카 결빙·강풍 결항 가능</p>
   <p class="spot-leg" data-leg="sokcho-seorak">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>소공원 주차장(유료) — 주말엔 오전에 빨리 찹니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>7·7-1번 버스 종점 &#x27;설악산소공원&#x27;.</p>
   <p class="addr">강원특별자치도 속초시 설악동 109</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%84%A4%EC%95%85%EC%82%B0%20%EC%86%8C%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%84%A4%EC%95%85%EC%82%B0%20%EC%86%8C%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="sokcho-seorak">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-sokcho-seorak" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 속초시 설악동 109</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -1448,7 +1634,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-inje" role="tabpanel" aria-labelledby="tab-inje" data-region-panel="inje" hidden style="--d:#1F4E3D;--l:#8FB39A">
+<section class="region" id="r-inje" role="tabpanel" aria-labelledby="tab-inje" data-region-panel="inje" data-rgrp="yw-n" hidden style="--d:#1F4E3D;--l:#8FB39A">
   <div class="r-hero" style="--d:#1F4E3D">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -1493,7 +1679,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="inje-birch" data-region="inje" style="--d:#1F4E3D;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-forest"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-forest"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>원대리 자작나무숲</h3>
@@ -1501,23 +1687,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">원대리 자작나무 1코스 0.9km, 왕복 50분 안팎. 주차장이 작아 오전 일찍 가는 편이 낫습니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">일출~일몰 (겨울 단축)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 소형 주차장(약 30면)</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>자작나무 숲길 눈·결빙 — 아이젠 권장</p>
   <p class="spot-leg" data-leg="inje-birch">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>안내소 앞 주차장은 좁습니다 — 주말엔 일찍 도착하세요.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>인제터미널(비봉로 43)에서 시내버스·택시. 노선·시간은 지도 앱 대중교통으로.</p>
   <p class="addr">강원특별자치도 인제군 인제읍 자작나무숲길 760</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%9B%90%EB%8C%80%EB%A6%AC%20%EC%9E%90%EC%9E%91%EB%82%98%EB%AC%B4%EC%88%B2%20%EC%9D%B8%EC%A0%9C" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%9B%90%EB%8C%80%EB%A6%AC%20%EC%9E%90%EC%9E%91%EB%82%98%EB%AC%B4%EC%88%B2%20%EC%9D%B8%EC%A0%9C" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="inje-birch">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-inje-birch" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 인제군 인제읍 자작나무숲길 760</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="inje-raft" data-region="inje" style="--d:#1F4E3D;--tc:#1D6F96">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">액티비티</span>
     <h3>내린천 래프팅</h3>
@@ -1525,23 +1712,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">내린천 급류를 타는 래프팅. 업체마다 코스와 요금이 달라 예약할 때 확인이 필요합니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">4~10월 · 업체별 09:00~17:00</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">업체별 4만~6만원대</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 각 업체 주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>래프팅은 4~10월 운영 — 12~2월엔 쉼니다</p>
   <p class="spot-leg" data-leg="inje-raft">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>업체별 주차장 — 예약할 때 주차 안내를 같이 받으세요.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>인제터미널에서 내린천 방면 택시.</p>
   <p class="addr">강원특별자치도 인제군 인제읍 내린천로 5703</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EB%82%B4%EB%A6%B0%EC%B2%9C%20%EB%9E%98%ED%94%84%ED%8C%85%20%EC%9D%B8%EC%A0%9C" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EB%82%B4%EB%A6%B0%EC%B2%9C%20%EB%9E%98%ED%94%84%ED%8C%85%20%EC%9D%B8%EC%A0%9C" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="inje-raft">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-inje-raft" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 인제군 인제읍 내린천로 5703</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="inje-market" data-region="inje" style="--d:#1F4E3D;--tc:#C4452C">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>인제시장</h3>
@@ -1554,11 +1742,11 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>인제터미널에서 도보권(같은 상동리).</p>
   <p class="addr">강원특별자치도 인제군 인제읍 인제로 178번길 14</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%9D%B8%EC%A0%9C%EC%8B%9C%EC%9E%A5%20%EC%9D%B8%EC%A0%9C" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%9D%B8%EC%A0%9C%EC%8B%9C%EC%9E%A5%20%EC%9D%B8%EC%A0%9C" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="inje-market">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-inje-market" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 인제군 인제읍 인제로 178번길 14</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -1569,7 +1757,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-goseong" role="tabpanel" aria-labelledby="tab-goseong" data-region-panel="goseong" hidden style="--d:#0E5A6F;--l:#7FB3AE">
+<section class="region" id="r-goseong" role="tabpanel" aria-labelledby="tab-goseong" data-region-panel="goseong" data-rgrp="yd-n" hidden style="--d:#0E5A6F;--l:#7FB3AE">
   <div class="r-hero" style="--d:#0E5A6F">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -1620,7 +1808,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="goseong-tongil" data-region="goseong" style="--d:#0E5A6F;--tc:#1F4E3D">
-  <figure class="spot-thumb"><img src="img/tongil.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-photo"><span class="thumb-kind">📷 검증 사진</span><img src="img/tongil.jpg" alt="통일전망대 — 검증 사진" loading="lazy" decoding="async" width="640" height="360"><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>통일전망대</h3>
@@ -1629,23 +1817,24 @@ ul,ol { padding: 0; list-style: none; }
   <p class="spot-desc">민통선 북방에서 금강산·해금강을 바라보는 전망대. 등록한 차량으로만 들어갈 수 있습니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">동절기(11~2월) 09:00~15:50 · 춘추 09:00~16:50 · 하절기 09:00~17:50 (출입신고소 출발 기준)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 3,000원 · 청소년·경로 1,500원 (6·25전쟁체험전시관 포함)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 통일안보공원 주차장 승용 5,000원</span></div></div>
   <p class="spot-access"><b>출입 절차</b>통일안보공원 출입신고소에서 출입신고서 작성(대표자 신분증·차량번호 필수) → 8분 안보교육 → 검문소 통과 → 전망대. 도보·자전거·오토바이 출입 불가, 관람은 최대 4시간.</p>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>동절기 출입 09:00~15:50 단축 · 해 지기 전 통제</p>
   <p class="spot-leg" data-leg="goseong-tongil">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>통일전망대 주차장은 통일전망대로 455.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>간성터미널에서 버스·택시. DMZ 출입 절차 때문에 시간 여유를 두세요.</p>
   <p class="addr">강원특별자치도 고성군 현내면 금강산로 481 (통일안보공원)</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EA%B3%A0%EC%84%B1%20%ED%86%B5%EC%9D%BC%EC%A0%84%EB%A7%9D%EB%8C%80" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EA%B3%A0%EC%84%B1%20%ED%86%B5%EC%9D%BC%EC%A0%84%EB%A7%9D%EB%8C%80" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="goseong-tongil">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-goseong-tongil" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 고성군 현내면 금강산로 481 (통일안보공원)</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="goseong-hwajinpo" data-region="goseong" style="--d:#0E5A6F;--tc:#1F4E3D">
-  <figure class="spot-thumb"><img src="img/hwajinpo.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-photo"><span class="thumb-kind">📷 검증 사진</span><img src="img/hwajinpo.jpg" alt="화진포 해양박물관·호수 — 검증 사진" loading="lazy" decoding="async" width="640" height="360"><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>화진포 해양박물관·호수</h3>
@@ -1653,23 +1842,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">호수와 바다가 나란히 붙은 화진포, 그 옆 해양박물관. 실내 위주라 겨울 가족 여행에 무난합니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~18:00 (동절기 17:00까지 · 입장 마감 30분 전)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 5,000원 · 청소년·군인 4,000원 · 어린이 3,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 박물관 앞 넓은 주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>동절기 17:00 입장 마감</p>
   <p class="spot-leg" data-leg="goseong-hwajinpo">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>화진포 일대 주차장 — 호수 둘레 산책이 시작점.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>간성터미널에서 화진포 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 고성군 현내면 화진포길 412</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%99%94%EC%A7%84%ED%8F%AC%20%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%99%94%EC%A7%84%ED%8F%AC%20%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="goseong-hwajinpo">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-goseong-hwajinpo" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 고성군 현내면 화진포길 412</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="goseong-cheonggan" data-region="goseong" style="--d:#0E5A6F;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-sea"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-sea"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>청간정</h3>
@@ -1682,11 +1872,11 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>속초 시외버스터미널 → &#x27;한국전력&#x27; 정류장에서 1-1번 → 청간리·아야진항입구 하차, 도보 약 739m.</p>
   <p class="addr">강원특별자치도 고성군 토성면 동해대로 5110</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%B2%AD%EA%B0%84%EC%A0%95%20%EA%B3%A0%EC%84%B1" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%B2%AD%EA%B0%84%EC%A0%95%20%EA%B3%A0%EC%84%B1" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="goseong-cheonggan">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-goseong-cheonggan" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 고성군 토성면 동해대로 5110</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -1697,7 +1887,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-yangyang" role="tabpanel" aria-labelledby="tab-yangyang" data-region-panel="yangyang" hidden style="--d:#C4452C;--l:#16779E">
+<section class="region" id="r-yangyang" role="tabpanel" aria-labelledby="tab-yangyang" data-region-panel="yangyang" data-rgrp="yd-n" hidden style="--d:#C4452C;--l:#16779E">
   <div class="r-hero" style="--d:#C4452C">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -1742,7 +1932,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="yangyang-naksan" data-region="yangyang" style="--d:#C4452C;--tc:#1F4E3D">
-  <figure class="spot-thumb"><img src="img/naksansa.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-photo"><span class="thumb-kind">📷 검증 사진</span><img src="img/naksansa.jpg" alt="낙산사 — 검증 사진" loading="lazy" decoding="async" width="640" height="360"><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>낙산사</h3>
@@ -1750,23 +1940,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">의상대와 홍련암까지 한 번에 도는 천년 고찰. 입장은 무료이고 주차만 별도입니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">06:00~18:00 (동절기 17:30까지)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (문화재 관람료 폐지)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 정문·후문 주차장 승용 4,000~5,000원</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>계단·숲길 눈·결빙</p>
   <p class="spot-leg" data-leg="yangyang-naksan">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>낙산사 주차장 — 주말 오전부터 붐빕니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>양양터미널·속초에서 낙산사 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 양양군 강현면 낙산사로 100</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EB%82%99%EC%82%B0%EC%82%AC%20%EC%96%91%EC%96%91" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EB%82%99%EC%82%B0%EC%82%AC%20%EC%96%91%EC%96%91" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="yangyang-naksan">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-yangyang-naksan" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 양양군 강현면 낙산사로 100</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="yangyang-hajodae" data-region="yangyang" style="--d:#C4452C;--tc:#1F4E3D">
-  <figure class="spot-thumb"><img src="img/hajodae.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-photo"><span class="thumb-kind">📷 검증 사진</span><img src="img/hajodae.jpg" alt="하조대 — 검증 사진" loading="lazy" decoding="async" width="640" height="360"><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>하조대</h3>
@@ -1774,23 +1965,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">절벽 위 정자와 하얀 등대, 그 아래 하조대 해변. 일출과 바다 사진이 잘 나오는 지점입니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 하조대 공영주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>일출 보러 새벽에 가면 도로 결빙</p>
   <p class="spot-leg" data-leg="yangyang-hajodae">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>하조대 주차장 — 데크길 따라 등대까지.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>양양터미널에서 하조대 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 양양군 현북면 조준길 99</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%95%98%EC%A1%B0%EB%8C%80%20%EC%96%91%EC%96%91" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%95%98%EC%A1%B0%EB%8C%80%20%EC%96%91%EC%96%91" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="yangyang-hajodae">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-yangyang-hajodae" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 양양군 현북면 조준길 99</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="yangyang-surfyy" data-region="yangyang" style="--d:#C4452C;--tc:#1D6F96">
-  <figure class="spot-thumb"><img src="img/surfyy.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-photo"><span class="thumb-kind">📷 검증 사진</span><img src="img/surfyy.jpg" alt="서피비치 — 검증 사진" loading="lazy" decoding="async" width="640" height="360"><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">액티비티</span>
     <h3>서피비치</h3>
@@ -1803,11 +1995,11 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>양양터미널에서 하조대·서피 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 양양군 현북면 하조대해안길 119</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%84%9C%ED%94%BC%EB%B9%84%EC%B9%98%20%EC%96%91%EC%96%91" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%84%9C%ED%94%BC%EB%B9%84%EC%B9%98%20%EC%96%91%EC%96%91" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="yangyang-surfyy">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-yangyang-surfyy" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 양양군 현북면 하조대해안길 119</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -1818,7 +2010,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-donghae" role="tabpanel" aria-labelledby="tab-donghae" data-region-panel="donghae" hidden style="--d:#0C2D57;--l:#F7B538">
+<section class="region" id="r-donghae" role="tabpanel" aria-labelledby="tab-donghae" data-region-panel="donghae" data-rgrp="yd-s" hidden style="--d:#0C2D57;--l:#F7B538">
   <div class="r-hero" style="--d:#0C2D57">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -1859,7 +2051,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="donghae-chuam" data-region="donghae" style="--d:#0C2D57;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-sea"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-sea"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>추암촛대바위</h3>
@@ -1867,23 +2059,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">촛대바위 사이로 해가 뜨는 일출 명소. 추암해변과 출렁다리까지 이어서 걷습니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 추암 공영주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>일출 새벽 도로 결빙</p>
   <p class="spot-leg" data-leg="donghae-chuam">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>추암 주차장 — 일출 무렵엔 일찍 만차.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>동해역에서 시내버스·택시.</p>
   <p class="addr">강원특별자치도 동해시 촛대바위길 28</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%B6%94%EC%95%94%EC%B4%9B%EB%8C%80%EB%B0%94%EC%9C%84" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%B6%94%EC%95%94%EC%B4%9B%EB%8C%80%EB%B0%94%EC%9C%84" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="donghae-chuam">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-donghae-chuam" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 동해시 촛대바위길 28</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="donghae-dojebi" data-region="donghae" style="--d:#0C2D57;--tc:#1D6F96">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-bridge"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-bridge"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">액티비티</span>
     <h3>도째비골 스카이밸리</h3>
@@ -1891,23 +2084,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">하늘산책로(스카이워크)·스카이사이클·자이언트슬라이드가 모인 해안 전망 단지. 월요일은 쉽니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">하절기(4~10월) 10:00~18:00 · 동절기(11~3월) 10:00~17:00 · 매주 월요일 휴무</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">입장 성인 3,000원 · 청소년 2,000원 · 스카이사이클 15,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 묵호등대·수변공원 주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>동절기 10:00~17:00 · 월요일 휴무</p>
   <p class="spot-leg" data-leg="donghae-dojebi">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>도째비골 주차장 — 묵호등대까지 이어 걷기 좋습니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>동해역에서 버스·택시.</p>
   <p class="addr">강원특별자치도 동해시 묵호진동 2-109</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EB%8F%84%EC%A7%B8%EB%B9%84%EA%B3%A8%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%B0%B8%EB%A6%AC" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EB%8F%84%EC%A7%B8%EB%B9%84%EA%B3%A8%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%B0%B8%EB%A6%AC" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="donghae-dojebi">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-donghae-dojebi" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 동해시 묵호진동 2-109</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="donghae-mukho" data-region="donghae" style="--d:#0C2D57;--tc:#C4452C">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-harbor"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-harbor"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>묵호항</h3>
@@ -1920,11 +2114,11 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>동해역에서 버스·택시.</p>
   <p class="addr">강원특별자치도 동해시 임항로 121</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EB%AC%B5%ED%98%B8%ED%95%AD" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EB%AC%B5%ED%98%B8%ED%95%AD" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="donghae-mukho">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-donghae-mukho" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 동해시 임항로 121</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -1935,7 +2129,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-jeongseon" role="tabpanel" aria-labelledby="tab-jeongseon" data-region-panel="jeongseon" hidden style="--d:#3D315B;--l:#F2A541">
+<section class="region" id="r-jeongseon" role="tabpanel" aria-labelledby="tab-jeongseon" data-region-panel="jeongseon" data-rgrp="yw-s" hidden style="--d:#3D315B;--l:#F2A541">
   <div class="r-hero" style="--d:#3D315B">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -1986,7 +2180,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="jeongseon-market" data-region="jeongseon" style="--d:#3D315B;--tc:#C4452C">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>정선아리랑시장</h3>
@@ -1999,18 +2193,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>정선터미널에서 도보권.</p>
   <p class="addr">강원특별자치도 정선군 정선읍 5일장길 40</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%A0%95%EC%84%A0%EC%95%84%EB%A6%AC%EB%9E%91%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%A0%95%EC%84%A0%EC%95%84%EB%A6%AC%EB%9E%91%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="jeongseon-market">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-jeongseon-market" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 정선군 정선읍 5일장길 40</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="jeongseon-byeongbang" data-region="jeongseon" style="--d:#3D315B;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-bridge"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-bridge"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>병방치 스카이워크</h3>
@@ -2018,23 +2212,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">해발 583m 절벽 끝 유리 전망대. 동강이 180도로 감싸 도는 밤섬이 발아래 펼쳐집니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">하절기 09:00~18:00 · 동절기 10:00~17:00 (기상에 따라 관람 제한)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 2,000원 · 청소년·어린이 1,000원 (현장 발권)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">가능 · 병방치 전망대 주차장(주말 12~16시 혼잡)</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>동절기 10:00~17:00 · 기상 나쁘면 관람 제한</p>
   <p class="spot-leg" data-leg="jeongseon-byeongbang">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>스카이워크 주차장 — 정선읍에서 산길.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>정선터미널에서 택시.</p>
   <p class="addr">강원특별자치도 정선군 정선읍 병방치길 225</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EB%B3%91%EB%B0%A9%EC%B9%98%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EB%B3%91%EB%B0%A9%EC%B9%98%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="jeongseon-byeongbang">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-jeongseon-byeongbang" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 정선군 정선읍 병방치길 225</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="jeongseon-high1" data-region="jeongseon" style="--d:#3D315B;--tc:#5A4A8A">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-ski"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-ski"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">숙박</span>
     <h3>하이원리조트</h3>
@@ -2042,16 +2237,17 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">슬로프·곤돌라·워터월드가 한 단지에 모인 리조트. 겨울 스키, 여름 워터파크로 계절을 탑니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">리조트 상시 · 부대시설별 상이</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">객실·시설별 상이 (곤돌라 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 리조트 주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>고지대 도로 결빙 · 스키 성수기 혼잡</p>
   <p class="spot-leg" data-leg="jeongseon-high1">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>리조트 주차장 — 겨울 성수기엔 혼잡합니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>정선터미널에서 버스·택시.</p>
   <p class="addr">강원특별자치도 정선군 고한읍 하이원길 265-1</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%95%98%EC%9D%B4%EC%9B%90%EB%A6%AC%EC%A1%B0%ED%8A%B8" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%95%98%EC%9D%B4%EC%9B%90%EB%A6%AC%EC%A1%B0%ED%8A%B8" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="jeongseon-high1">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-jeongseon-high1" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 정선군 고한읍 하이원길 265-1</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -2062,7 +2258,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-samcheok" role="tabpanel" aria-labelledby="tab-samcheok" data-region-panel="samcheok" hidden style="--d:#00706F;--l:#8FD3CB">
+<section class="region" id="r-samcheok" role="tabpanel" aria-labelledby="tab-samcheok" data-region-panel="samcheok" data-rgrp="yd-s" hidden style="--d:#00706F;--l:#8FD3CB">
   <div class="r-hero" style="--d:#00706F">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -2110,7 +2306,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="samcheok-jangho" data-region="samcheok" style="--d:#00706F;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-harbor"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-harbor"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>장호항</h3>
@@ -2118,23 +2314,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">물이 맑아 배가 떠 있는 듯 보이는 항구. 유리보트와 스노클링 업체가 몰려 있습니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방 · 체험 09:00~17:00</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 · 유리보트·체험 유료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 장호항 공영주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>겨울엔 유리보트 운항이 제한될 수 있음</p>
   <p class="spot-leg" data-leg="samcheok-jangho">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>장호항 공영주차장 — 성수기 만차가 잦습니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>삼척터미널에서 장호 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 삼척시 근덕면 장호항길 111</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%9E%A5%ED%98%B8%ED%95%AD%20%EC%82%BC%EC%B2%99" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%9E%A5%ED%98%B8%ED%95%AD%20%EC%82%BC%EC%B2%99" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="samcheok-jangho">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-samcheok-jangho" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 삼척시 근덕면 장호항길 111</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="samcheok-hwanseon" data-region="samcheok" style="--d:#00706F;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-cave"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-cave"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>환선굴</h3>
@@ -2142,23 +2339,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">국내 최대 석회동굴, 왕복 1.6km 관람에 1시간 안팎. 모노레일을 타면 입구까지 편합니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">하절기(3~10월) 09:00~17:00 · 동절기(11~2월) 09:00~16:00 · 매월 18일 휴무</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 4,500원 · 청소년 3,000원 · 모노레일 왕복 7,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 대이리 공영주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>동절기 09:00~16:00 · 모노레일 결빙 운휴</p>
   <p class="spot-leg" data-leg="samcheok-hwanseon">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>환선굴 주차장.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>삼척터미널에서 환선굴 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 삼척시 신기면 환선로 800</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%99%98%EC%84%A0%EA%B5%B4" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%99%98%EC%84%A0%EA%B5%B4" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="samcheok-hwanseon">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-samcheok-hwanseon" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 삼척시 신기면 환선로 800</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="samcheok-jukseo" data-region="samcheok" style="--d:#00706F;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>죽서루</h3>
@@ -2171,11 +2369,11 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>삼척터미널에서 도보권(시내).</p>
   <p class="addr">강원특별자치도 삼척시 죽서루길 37</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%A3%BD%EC%84%9C%EB%A3%A8" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%A3%BD%EC%84%9C%EB%A3%A8" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="samcheok-jukseo">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-samcheok-jukseo" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 삼척시 죽서루길 37</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -2186,7 +2384,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-wonju" role="tabpanel" aria-labelledby="tab-wonju" data-region-panel="wonju" hidden style="--d:#2B2D42;--l:#D90429">
+<section class="region" id="r-wonju" role="tabpanel" aria-labelledby="tab-wonju" data-region-panel="wonju" data-rgrp="yw-s" hidden style="--d:#2B2D42;--l:#D90429">
   <div class="r-hero" style="--d:#2B2D42">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -2237,7 +2435,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="wonju-sogeum" data-region="wonju" style="--d:#2B2D42;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-bridge"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-bridge"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>소금산 출렁다리</h3>
@@ -2245,23 +2443,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">통합권으로 출렁다리·스카이타워·울렁다리를 잇는 코스. 매표가 일찍 마감합니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">동절기(11~3월) 09:00~17:00 · 하절기(4~10월) 09:00~18:00 (매표 1시간 30분 전 마감) · 월요일 휴장</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">통합권 성인 18,000원 · 트레킹 코스 10,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 소금산 그랜드밸리 주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>동절기 09:00~17:00 · 출렁다리 결빙 통제</p>
   <p class="spot-leg" data-leg="wonju-sogeum">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>소금산 출렁다리 주차장 — 주말 오전 만차.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>원주역·원주터미널에서 버스·택시.</p>
   <p class="addr">강원특별자치도 원주시 지정면 소금산길 12</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%86%8C%EA%B8%88%EC%82%B0%20%EC%B6%9C%EB%A0%81%EB%8B%A4%EB%A6%AC" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%86%8C%EA%B8%88%EC%82%B0%20%EC%B6%9C%EB%A0%81%EB%8B%A4%EB%A6%AC" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="wonju-sogeum">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-wonju-sogeum" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 원주시 지정면 소금산길 12</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="wonju-museum" data-region="wonju" style="--d:#2B2D42;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-art"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-art"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>뮤지엄산</h3>
@@ -2274,18 +2473,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>원주역에서 버스·택시(지정면).</p>
   <p class="addr">강원특별자치도 원주시 지정면 오크밸리2길 260</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EB%AE%A4%EC%A7%80%EC%97%84%EC%82%B0" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EB%AE%A4%EC%A7%80%EC%97%84%EC%82%B0" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="wonju-museum">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-wonju-museum" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 원주시 지정면 오크밸리2길 260</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="wonju-market" data-region="wonju" style="--d:#2B2D42;--tc:#C4452C">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>원주중앙시장</h3>
@@ -2298,11 +2497,11 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>원주역에서 버스·택시, 시내는 도보권.</p>
   <p class="addr">강원특별자치도 원주시 중앙시장길 6</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%9B%90%EC%A3%BC%EC%A4%91%EC%95%99%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%9B%90%EC%A3%BC%EC%A4%91%EC%95%99%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="wonju-market">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-wonju-market" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 원주시 중앙시장길 6</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -2313,7 +2512,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-gangneung" role="tabpanel" aria-labelledby="tab-gangneung" data-region-panel="gangneung" hidden style="--d:#3B2820;--l:#1D6F96">
+<section class="region" id="r-gangneung" role="tabpanel" aria-labelledby="tab-gangneung" data-region-panel="gangneung" data-rgrp="yd-s" hidden style="--d:#3B2820;--l:#1D6F96">
   <div class="r-hero" style="--d:#3B2820">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -2367,7 +2566,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="gangneung-gyeongpo" data-region="gangneung" style="--d:#3B2820;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-sea"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-sea"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>경포해변</h3>
@@ -2380,18 +2579,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>강릉역·터미널에서 경포 방면 버스.</p>
   <p class="addr">강원특별자치도 강릉시 창해로 514</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EA%B2%BD%ED%8F%AC%ED%95%B4%EB%B3%80" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EA%B2%BD%ED%8F%AC%ED%95%B4%EB%B3%80" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="gangneung-gyeongpo">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-gangneung-gyeongpo" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 강릉시 창해로 514</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="gangneung-anmok" data-region="gangneung" style="--d:#3B2820;--tc:#C4452C">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-sea"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="th-alt" aria-hidden="true" focusable="false"><use href="#th-sea"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>안목해변 커피거리</h3>
@@ -2404,18 +2603,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>강릉역에서 버스·택시.</p>
   <p class="addr">강원특별자치도 강릉시 창해로14번길 20-1</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%95%88%EB%AA%A9%ED%95%B4%EB%B3%80%20%EC%BB%A4%ED%94%BC%EA%B1%B0%EB%A6%AC" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%95%88%EB%AA%A9%ED%95%B4%EB%B3%80%20%EC%BB%A4%ED%94%BC%EA%B1%B0%EB%A6%AC" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="gangneung-anmok">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-gangneung-anmok" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 강릉시 창해로14번길 20-1</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="gangneung-chodang" data-region="gangneung" style="--d:#3B2820;--tc:#C4452C">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>초당순두부마을</h3>
@@ -2428,11 +2627,11 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>강릉역에서 버스·택시.</p>
   <p class="addr">강원특별자치도 강릉시 강문동 초당순두부길 47</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%B4%88%EB%8B%B9%EC%88%9C%EB%91%90%EB%B6%80%EB%A7%88%EC%9D%84" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%B4%88%EB%8B%B9%EC%88%9C%EB%91%90%EB%B6%80%EB%A7%88%EC%9D%84" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="gangneung-chodang">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-gangneung-chodang" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 강릉시 강문동 초당순두부길 47</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -2443,7 +2642,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-chuncheon" role="tabpanel" aria-labelledby="tab-chuncheon" data-region-panel="chuncheon" hidden style="--d:#0F4A52;--l:#63A8A6">
+<section class="region" id="r-chuncheon" role="tabpanel" aria-labelledby="tab-chuncheon" data-region-panel="chuncheon" data-rgrp="yw-n" hidden style="--d:#0F4A52;--l:#63A8A6">
   <div class="r-hero" style="--d:#0F4A52">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -2508,7 +2707,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="chuncheon-skywalk" data-region="chuncheon" style="--d:#0F4A52;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-bridge"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-bridge"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>소양강스카이워크</h3>
@@ -2516,23 +2715,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">소양강 위로 난 유리 바닥 전망대. 의암호 쪽으로 뻗은 데크 끝이 사진 자리입니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~18:00 (동절기 17:00까지) · 시설 점검일 휴무</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 소양강 공영주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>동절기 17:00까지 · 결빙 시 통제</p>
   <p class="spot-leg" data-leg="chuncheon-skywalk">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>스카이워크 앞 공영주차장 — 주말 오후엔 만차가 잦습니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>춘천역에서 시내버스로 근화동 하차. 노선은 지도 앱 대중교통으로.</p>
   <p class="addr">강원특별자치도 춘천시 영서로 2663</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%86%8C%EC%96%91%EA%B0%95%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%86%8C%EC%96%91%EA%B0%95%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="chuncheon-skywalk">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-chuncheon-skywalk" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 춘천시 영서로 2663</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="chuncheon-dakgalbi" data-region="chuncheon" style="--d:#0F4A52;--tc:#C4452C">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>춘천 명동 닭갈비골목</h3>
@@ -2545,18 +2745,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>춘천역·시외버스터미널에서 명동까지 버스·택시, 시내라 도보도 됩니다.</p>
   <p class="addr">강원특별자치도 춘천시 금강로 62-1</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%B6%98%EC%B2%9C%20%EB%AA%85%EB%8F%99%20%EB%8B%AD%EA%B0%88%EB%B9%84%EA%B3%A8%EB%AA%A9" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%B6%98%EC%B2%9C%20%EB%AA%85%EB%8F%99%20%EB%8B%AD%EA%B0%88%EB%B9%84%EA%B3%A8%EB%AA%A9" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="chuncheon-dakgalbi">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-chuncheon-dakgalbi" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 춘천시 금강로 62-1</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="chuncheon-cablecar" data-region="chuncheon" style="--d:#0F4A52;--tc:#1D6F96">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-mountain"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-mountain"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">액티비티</span>
     <h3>삼악산 호수케이블카</h3>
@@ -2564,16 +2764,17 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">의암호를 가로질러 삼악산 정상까지, 편도 10분 남짓. 6인 이상 동반 탑승 규정이 있습니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">12~2월 09:00~18:00 · 5~10월 09:00~20:00 (매표는 1시간 전 마감)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">일반 캐빈 왕복 성인 24,000원 · 크리스탈 28,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 케이블카 공영주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>12~2월 09:00~18:00 · 결빙 운휴</p>
   <p class="spot-leg" data-leg="chuncheon-cablecar">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>의암호정차장 주차장 — 주말 오전부터 붐빕니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>춘천역에서 시내버스·택시(삼천동 스포츠타운).</p>
   <p class="addr">강원특별자치도 춘천시 스포츠타운길 245</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%B6%98%EC%B2%9C%EC%82%BC%EC%95%85%EC%82%B0%ED%98%B8%EC%88%98%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%B6%98%EC%B2%9C%EC%82%BC%EC%95%85%EC%82%B0%ED%98%B8%EC%88%98%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="chuncheon-cablecar">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-chuncheon-cablecar" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 춘천시 스포츠타운길 245</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -2584,7 +2785,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-pyeongchang" role="tabpanel" aria-labelledby="tab-pyeongchang" data-region-panel="pyeongchang" hidden style="--d:#2A3D5C;--l:#A9C1D8">
+<section class="region" id="r-pyeongchang" role="tabpanel" aria-labelledby="tab-pyeongchang" data-region-panel="pyeongchang" data-rgrp="yw-s" hidden style="--d:#2A3D5C;--l:#A9C1D8">
   <div class="r-hero" style="--d:#2A3D5C">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -2627,7 +2828,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="pyeongchang-sheep" data-region="pyeongchang" style="--d:#2A3D5C;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-meadow"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-meadow"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>대관령 양떼목장</h3>
@@ -2635,23 +2836,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">언덕 위 양떼와 대관령 능선이 한 장에 담기는 목장. 겨울엔 양을 실내 축사에서 봅니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">11~12월 09:00~17:00 · 5~8월 09:00~18:30 (계절별 상이, 매표 1시간 전 마감)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 9,000원 · 소인 7,000원 · 먹이주기 건초 1,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 목장 주차장 약 200면</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>겨울엔 양을 실내 축사에서 봅니다</p>
   <p class="spot-leg" data-leg="pyeongchang-sheep">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>목장 주차장 — 주말엔 입구부터 줄을 섭니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>진부역에서 대관령 방면 버스·택시. 노선·시간은 지도 앱으로.</p>
   <p class="addr">강원특별자치도 평창군 대관령면 대관령마루길 483-32</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EB%8C%80%EA%B4%80%EB%A0%B9%20%EC%96%91%EB%96%BC%EB%AA%A9%EC%9E%A5" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EB%8C%80%EA%B4%80%EB%A0%B9%20%EC%96%91%EB%96%BC%EB%AA%A9%EC%9E%A5" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="pyeongchang-sheep">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-pyeongchang-sheep" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 평창군 대관령면 대관령마루길 483-32</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="pyeongchang-woljeongsa" data-region="pyeongchang" style="--d:#2A3D5C;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-temple"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-temple"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>월정사 전나무숲길</h3>
@@ -2659,23 +2861,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">1km 전나무숲길을 걸으면 월정사가 나옵니다. 입장은 무료지만 주차요금이 있습니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">08:00~18:00 · 연중무휴</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (주차 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 승용 6,000원 · 경차·전기 3,000원</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>전나무숲길 눈·결빙</p>
   <p class="spot-leg" data-leg="pyeongchang-woljeongsa">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>월정사 주차장(유료) — 오전이 한산합니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>진부역에서 월정사 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 평창군 진부면 동산리 63-3</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%9B%94%EC%A0%95%EC%82%AC%20%EC%A0%84%EB%82%98%EB%AC%B4%EC%88%B2%EA%B8%B8" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%9B%94%EC%A0%95%EC%82%AC%20%EC%A0%84%EB%82%98%EB%AC%B4%EC%88%B2%EA%B8%B8" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="pyeongchang-woljeongsa">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-pyeongchang-woljeongsa" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 평창군 진부면 동산리 63-3</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="pyeongchang-balwang" data-region="pyeongchang" style="--d:#2A3D5C;--tc:#1D6F96">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-ski"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-ski"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">액티비티</span>
     <h3>발왕산 관광케이블카</h3>
@@ -2683,16 +2886,17 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">왕복 7.4km, 국내 최장 관광케이블카. 정상 발왕산 전망대까지 18분입니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">08:30~17:00 (하행 18:00) · 강풍·낙뢰 시 운휴</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 왕복 27,000원 · 편도 23,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 용평리조트 주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>발왕산 케이블카 강풍·결빙 운휴</p>
   <p class="spot-leg" data-leg="pyeongchang-balwang">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>용평리조트 주차장 — 케이블카 승강장까지 차로.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>진부역에서 용평 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 평창군 대관령면 용산리 (용평리조트)</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EB%B0%9C%EC%99%95%EC%82%B0%20%EA%B4%80%EA%B4%91%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EB%B0%9C%EC%99%95%EC%82%B0%20%EA%B4%80%EA%B4%91%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="pyeongchang-balwang">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-pyeongchang-balwang" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 평창군 대관령면 용산리 (용평리조트)</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -2703,7 +2907,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-taebaek" role="tabpanel" aria-labelledby="tab-taebaek" data-region-panel="taebaek" hidden style="--d:#1E3A5F;--l:#8FB4D9">
+<section class="region" id="r-taebaek" role="tabpanel" aria-labelledby="tab-taebaek" data-region-panel="taebaek" data-rgrp="yd-s" hidden style="--d:#1E3A5F;--l:#8FB4D9">
   <div class="r-hero" style="--d:#1E3A5F">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -2743,7 +2947,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="taebaek-hwangji" data-region="taebaek" style="--d:#1E3A5F;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-lake"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-lake"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>황지연못</h3>
@@ -2756,18 +2960,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>태백역·터미널에서 도보권(황지동 시내).</p>
   <p class="addr">강원특별자치도 태백시 황지연못길 12</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%99%A9%EC%A7%80%EC%97%B0%EB%AA%BB%20%ED%83%9C%EB%B0%B1" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%99%A9%EC%A7%80%EC%97%B0%EB%AA%BB%20%ED%83%9C%EB%B0%B1" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="taebaek-hwangji">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-taebaek-hwangji" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 태백시 황지연못길 12</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="taebaek-danggol" data-region="taebaek" style="--d:#1E3A5F;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-mountain"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-mountain"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>태백산 당골광장</h3>
@@ -2775,23 +2979,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">태백산 등산로 입구, 겨울 눈꽃과 여름 계곡이 갈립니다. 유일사 코스가 가장 짧습니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방 (탐방로 일출~일몰)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (국립공원 입장료 없음)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 당골 주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>일몰 이른 시각 · 탐방로 결빙</p>
   <p class="spot-leg" data-leg="taebaek-danggol">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>당골광장 주차장 — 주말 오전에 빨리 찹니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>태백역에서 당골 방면 버스·택시. 노선·시간은 지도 앱으로.</p>
   <p class="addr">강원특별자치도 태백시 문곡동 (태백산도립공원)</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%83%9C%EB%B0%B1%EC%82%B0%20%EB%8B%B9%EA%B3%A8%EA%B4%91%EC%9E%A5" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%83%9C%EB%B0%B1%EC%82%B0%20%EB%8B%B9%EA%B3%A8%EA%B4%91%EC%9E%A5" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="taebaek-danggol">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-taebaek-danggol" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 태백시 문곡동 (태백산도립공원)</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="taebaek-museum" data-region="taebaek" style="--d:#1E3A5F;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-art"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-art"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>태백고생대자연사박물관</h3>
@@ -2804,11 +3009,11 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>태백역에서 태백로 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 태백시 태백로 2249</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%83%9C%EB%B0%B1%EA%B3%A0%EC%83%9D%EB%8C%80%EC%9E%90%EC%97%B0%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%83%9C%EB%B0%B1%EA%B3%A0%EC%83%9D%EB%8C%80%EC%9E%90%EC%97%B0%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="taebaek-museum">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-taebaek-museum" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 태백시 태백로 2249</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -2819,7 +3024,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-hongcheon" role="tabpanel" aria-labelledby="tab-hongcheon" data-region-panel="hongcheon" hidden style="--d:#151B3D;--l:#5E6FA8">
+<section class="region" id="r-hongcheon" role="tabpanel" aria-labelledby="tab-hongcheon" data-region-panel="hongcheon" data-rgrp="yw-n" hidden style="--d:#151B3D;--l:#5E6FA8">
   <div class="r-hero" style="--d:#151B3D">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -2868,7 +3073,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="hongcheon-sutaesa" data-region="hongcheon" style="--d:#151B3D;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-temple"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-temple"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>수타사</h3>
@@ -2876,23 +3081,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">천년 고찰과 계곡이 붙은 절, 수타사. 여름엔 물소리가 먼저 들립니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">일출~일몰</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (주차 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 수타사 주차장(2,000원대)</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>계곡·숲길 눈길 — 미끄럼 주의</p>
   <p class="spot-leg" data-leg="hongcheon-sutaesa">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>수타사 주차장(유료) — 주말 오전이 한산합니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>홍천터미널에서 수타사 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 홍천군 영귀미면 수타사로 473</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%88%98%ED%83%80%EC%82%AC%20%ED%99%8D%EC%B2%9C" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%88%98%ED%83%80%EC%82%AC%20%ED%99%8D%EC%B2%9C" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="hongcheon-sutaesa">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-hongcheon-sutaesa" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 홍천군 영귀미면 수타사로 473</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="hongcheon-vivaldi" data-region="hongcheon" style="--d:#151B3D;--tc:#5A4A8A">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-ski"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-ski"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">숙박</span>
     <h3>비발디파크</h3>
@@ -2900,23 +3106,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">스키장과 워터파크가 한 단지, 1박 묶기 좋은 리조트입니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">리조트 상시 · 부대시설별 상이</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">객실·시설별 상이</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 리조트 주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>진입로 결빙 · 스키 성수기 혼잡</p>
   <p class="spot-leg" data-leg="hongcheon-vivaldi">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>리조트 주차장 — 겨울 주말엔 입구부터 줄 섭니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>홍천터미널에서 서면 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 홍천군 서면 한치골길 262</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EB%B9%84%EB%B0%9C%EB%94%94%ED%8C%8C%ED%81%AC%20%ED%99%8D%EC%B2%9C" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EB%B9%84%EB%B0%9C%EB%94%94%ED%8C%8C%ED%81%AC%20%ED%99%8D%EC%B2%9C" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="hongcheon-vivaldi">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-hongcheon-vivaldi" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 홍천군 서면 한치골길 262</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="hongcheon-market" data-region="hongcheon" style="--d:#151B3D;--tc:#C4452C">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>홍천중앙시장</h3>
@@ -2929,11 +3136,11 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>홍천터미널에서 도보권(홍천읍).</p>
   <p class="addr">강원특별자치도 홍천군 홍천읍 신장대리 5-3</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%99%8D%EC%B2%9C%EC%A4%91%EC%95%99%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%99%8D%EC%B2%9C%EC%A4%91%EC%95%99%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="hongcheon-market">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-hongcheon-market" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 홍천군 홍천읍 신장대리 5-3</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -2944,7 +3151,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-hoengseong" role="tabpanel" aria-labelledby="tab-hoengseong" data-region-panel="hoengseong" hidden style="--d:#4A3A22;--l:#C39B5E">
+<section class="region" id="r-hoengseong" role="tabpanel" aria-labelledby="tab-hoengseong" data-region-panel="hoengseong" data-rgrp="yw-s" hidden style="--d:#4A3A22;--l:#C39B5E">
   <div class="r-hero" style="--d:#4A3A22">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -2990,7 +3197,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="hoengseong-beef" data-region="hoengseong" style="--d:#4A3A22;--tc:#C4452C">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-market"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">먹거리</span>
     <h3>횡성축협한우프라자 본점</h3>
@@ -3003,18 +3210,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>횡성역·터미널에서 시내버스·택시(횡성읍).</p>
   <p class="addr">강원특별자치도 횡성군 횡성읍 횡성로 337</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%9A%A1%EC%84%B1%EC%B6%95%ED%98%91%ED%95%9C%EC%9A%B0%ED%94%84%EB%9D%BC%EC%9E%90" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%9A%A1%EC%84%B1%EC%B6%95%ED%98%91%ED%95%9C%EC%9A%B0%ED%94%84%EB%9D%BC%EC%9E%90" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="hoengseong-beef">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-hoengseong-beef" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 횡성군 횡성읍 횡성로 337</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="hoengseong-wellihilli" data-region="hoengseong" style="--d:#4A3A22;--tc:#5A4A8A">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-ski"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-ski"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">숙박</span>
     <h3>웰리힐리파크</h3>
@@ -3022,23 +3229,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">둔내 고원의 스키장·리조트 단지. 겨울 슬로프와 여름 골프로 계절을 탑니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">리조트 상시 · 부대시설별 상이</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">객실·시설별 상이</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 리조트 주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>진입로 결빙 · 스키 성수기 혼잡</p>
   <p class="spot-leg" data-leg="hoengseong-wellihilli">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>리조트 주차장 — 겨울 성수기엔 혼잡합니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>횡성역에서 둔내 방면 버스·택시. 노선·시간은 지도 앱으로.</p>
   <p class="addr">강원특별자치도 횡성군 둔내면 고원로 451</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%9B%B0%EB%A6%AC%ED%9E%90%EB%A6%AC%ED%8C%8C%ED%81%AC" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%9B%B0%EB%A6%AC%ED%9E%90%EB%A6%AC%ED%8C%8C%ED%81%AC" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="hoengseong-wellihilli">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-hoengseong-wellihilli" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 횡성군 둔내면 고원로 451</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="hoengseong-taegi" data-region="hoengseong" style="--d:#4A3A22;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-mountain"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-mountain"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>태기산</h3>
@@ -3046,16 +3254,17 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">능선을 따라 선 풍력발전기와 가을 억새. 정상부 도로가 좁아 조심해야 합니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 (일몰 후 비권장)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 태기산 정상 주차장(협소)</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>정상부 협소 도로가 얼어 있습니다</p>
   <p class="spot-leg" data-leg="hoengseong-taegi">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>태기산 진입로는 좁습니다 — 임도 길 상태를 확인하고 오세요.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>대중교통으로 오르기 어렵습니다 — 차나 택시로.</p>
   <p class="addr">강원특별자치도 횡성군 둔내면 태기산</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%83%9C%EA%B8%B0%EC%82%B0%20%ED%9A%A1%EC%84%B1" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%83%9C%EA%B8%B0%EC%82%B0%20%ED%9A%A1%EC%84%B1" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="hoengseong-taegi">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-hoengseong-taegi" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 횡성군 둔내면 태기산</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -3066,7 +3275,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-yeongwol" role="tabpanel" aria-labelledby="tab-yeongwol" data-region-panel="yeongwol" hidden style="--d:#2E3A3E;--l:#96A9A4">
+<section class="region" id="r-yeongwol" role="tabpanel" aria-labelledby="tab-yeongwol" data-region-panel="yeongwol" data-rgrp="yw-s" hidden style="--d:#2E3A3E;--l:#96A9A4">
   <div class="r-hero" style="--d:#2E3A3E">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -3122,7 +3331,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="yeongwol-cheongnyeongpo" data-region="yeongwol" style="--d:#2E3A3E;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>청령포</h3>
@@ -3131,23 +3340,24 @@ ul,ol { padding: 0; list-style: none; }
   <p class="spot-desc">삼면이 강으로 둘러싸인 단종의 유배지. 배를 타고 5분이면 들어갑니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~18:00 (입장 마감 17:00) · 월요일 휴무</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 3,000원 (도선료 포함) · 청소년 2,500원 · 어린이 2,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 청령포 주차장</span></div></div>
   <p class="spot-access"><b>출입 절차</b>매표는 영월강변저류지 기념관에서. 배는 인원이 차면 출발하며 대기 10분 안팎입니다.</p>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>도선 운항이 결빙·기상에 막힐 수 있음</p>
   <p class="spot-leg" data-leg="yeongwol-cheongnyeongpo">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>청령포 주차장에서 배로 건너갑니다 — 배 시간을 확인하세요.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>영월역·터미널에서 청령포 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 영월군 남면 광천리 산 67-1</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%B2%AD%EB%A0%B9%ED%8F%AC%20%EC%98%81%EC%9B%94" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%B2%AD%EB%A0%B9%ED%8F%AC%20%EC%98%81%EC%9B%94" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="yeongwol-cheongnyeongpo">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-yeongwol-cheongnyeongpo" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 영월군 남면 광천리 산 67-1</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="yeongwol-bando" data-region="yeongwol" style="--d:#2E3A3E;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>영월 한반도 지형</h3>
@@ -3160,18 +3370,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>영월역에서 한반도면 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 영월군 한반도면 한반도로 555</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%98%81%EC%9B%94%20%ED%95%9C%EB%B0%98%EB%8F%84%20%EC%A7%80%ED%98%95" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%98%81%EC%9B%94%20%ED%95%9C%EB%B0%98%EB%8F%84%20%EC%A7%80%ED%98%95" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="yeongwol-bando">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-yeongwol-bando" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 영월군 한반도면 한반도로 555</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="yeongwol-byulmaro" data-region="yeongwol" style="--d:#2E3A3E;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-night"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-night"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>별마로천문대</h3>
@@ -3179,16 +3389,17 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">팔괘정 위 천문대, 낮엔 태양 밤엔 별을 봅니다. 사전예약제로 운영합니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">하절기(4~9월) 15:00~23:00 · 동절기(10~3월) 14:00~22:00 · 월요일 휴무</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">성인 7,000원 · 청소년 6,000원 · 어린이 5,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 천문대 주차장(셔틀 운행 시 이용)</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>동절기 14:00~22:00 · 월요일 휴무</p>
   <p class="spot-leg" data-leg="yeongwol-byulmaro">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>천문대 주차장에서 셔틀·도보. 밤 운행 시간 확인.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>영월역에서 시내버스·택시(영월읍).</p>
   <p class="addr">강원특별자치도 영월군 영월읍 영흥리 154-3</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EB%B3%84%EB%A7%88%EB%A1%9C%EC%B2%9C%EB%AC%B8%EB%8C%80" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EB%B3%84%EB%A7%88%EB%A1%9C%EC%B2%9C%EB%AC%B8%EB%8C%80" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="yeongwol-byulmaro">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-yeongwol-byulmaro" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 영월군 영월읍 영흥리 154-3</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -3199,7 +3410,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-cheorwon" role="tabpanel" aria-labelledby="tab-cheorwon" data-region-panel="cheorwon" hidden style="--d:#3E3A20;--l:#B7A96A">
+<section class="region" id="r-cheorwon" role="tabpanel" aria-labelledby="tab-cheorwon" data-region-panel="cheorwon" data-rgrp="yw-n" hidden style="--d:#3E3A20;--l:#B7A96A">
   <div class="r-hero" style="--d:#3E3A20">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -3243,7 +3454,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="cheorwon-goseokjeong" data-region="cheorwon" style="--d:#3E3A20;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>고석정</h3>
@@ -3251,23 +3462,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">한탄강 협곡 위 정자, 기암이 물에 걸려 있습니다. 주변 짚와이어와 함께 둘러보기 좋습니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">상시 개방 (꽃밭은 계절 운영)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료 (꽃밭 시즌 별도)</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 고석정 국민관광지 주차장 소형 2,000원</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>한탄강 결빙 · 짚와이어 겨울 운휴</p>
   <p class="spot-leg" data-leg="cheorwon-goseokjeong">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>고석정 주차장 — 주말 오후엔 붐빕니다.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>신철원터미널에서 동송·고석정 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 철원군 동송읍 태봉로 1825</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EA%B3%A0%EC%84%9D%EC%A0%95%20%EC%B2%A0%EC%9B%90" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EA%B3%A0%EC%84%9D%EC%A0%95%20%EC%B2%A0%EC%9B%90" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="cheorwon-goseokjeong">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-cheorwon-goseokjeong" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 철원군 동송읍 태봉로 1825</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="cheorwon-nodong" data-region="cheorwon" style="--d:#3E3A20;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>철원 노동당사</h3>
@@ -3275,23 +3487,24 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">전쟁이 멈춘 자리에 남은 건물, 철원의 시간이 그대로입니다. 실내는 관람 시간이 정해져 있습니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~17:00 (동절기 16:00까지)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 노동당사 주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>동절기 16:00까지 관람</p>
   <p class="spot-leg" data-leg="cheorwon-nodong">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>노동당사 주차장 — 넉넉한 편.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>신철원터미널에서 철원읍 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 철원군 철원읍 금강산로 265</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%B2%A0%EC%9B%90%20%EB%85%B8%EB%8F%99%EB%8B%B9%EC%82%AC" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%B2%A0%EC%9B%90%20%EB%85%B8%EB%8F%99%EB%8B%B9%EC%82%AC" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="cheorwon-nodong">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-cheorwon-nodong" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 철원군 철원읍 금강산로 265</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="cheorwon-jiktang" data-region="cheorwon" style="--d:#3E3A20;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>직탕폭포</h3>
@@ -3304,11 +3517,11 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>고석정에서 택시로 이어 붙이기 좋습니다.</p>
   <p class="addr">강원특별자치도 철원군 동송읍 장흥리</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EC%A7%81%ED%83%95%ED%8F%AD%ED%8F%AC%20%EC%B2%A0%EC%9B%90" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EC%A7%81%ED%83%95%ED%8F%AD%ED%8F%AC%20%EC%B2%A0%EC%9B%90" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="cheorwon-jiktang">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-cheorwon-jiktang" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 철원군 동송읍 장흥리</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -3319,7 +3532,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-hwacheon" role="tabpanel" aria-labelledby="tab-hwacheon" data-region-panel="hwacheon" hidden style="--d:#12455C;--l:#8FC9D9">
+<section class="region" id="r-hwacheon" role="tabpanel" aria-labelledby="tab-hwacheon" data-region-panel="hwacheon" data-rgrp="yw-n" hidden style="--d:#12455C;--l:#8FC9D9">
   <div class="r-hero" style="--d:#12455C">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -3358,7 +3571,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="hwacheon-festival" data-region="hwacheon" style="--d:#12455C;--tc:#1D6F96">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-festival"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-festival"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">액티비티</span>
     <h3>화천 산천어축제장</h3>
@@ -3367,23 +3580,24 @@ ul,ol { padding: 0; list-style: none; }
   <p class="spot-desc">1월이면 화천천이 얼음 낚시터로 바뀝니다. 얼음낚시는 사전 예매가 빠릅니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">축제 기간(1월 중순~2월 초) · 평일 09:00~18:00 · 주말 08:30~18:00</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">얼음낚시 일반 15,000원(농특산물 교환권 5,000원 포함) · 우대 10,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">유료 · 축제장 임시주차장</span></div></div>
   <p class="spot-access"><b>출입 절차</b>축제 기간에만 운영. 얼음낚시는 온라인 사전 예매(인터파크) 또는 현장 접수이며, 주말은 오전에 매진됩니다.</p>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>1월 중순~2월 초 개최 — 방문 전 일정 확인</p>
   <p class="spot-leg" data-leg="hwacheon-festival">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>축제 기간엔 임시주차장·셔틀 — 안내를 따라가세요.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>화천터미널에서 도보권(화천읍).</p>
   <p class="addr">강원특별자치도 화천군 화천읍 중리 196</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%99%94%EC%B2%9C%20%EC%82%B0%EC%B2%9C%EC%96%B4%EC%B6%95%EC%A0%9C" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%99%94%EC%B2%9C%20%EC%82%B0%EC%B2%9C%EC%96%B4%EC%B6%95%EC%A0%9C" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="hwacheon-festival">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-hwacheon-festival" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 화천군 화천읍 중리 196</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="hwacheon-paroho" data-region="hwacheon" style="--d:#12455C;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-lake"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-lake"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>파로호 전망대</h3>
@@ -3396,18 +3610,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>화천터미널에서 간동면 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 화천군 간동면 파로호로 208</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%8C%8C%EB%A1%9C%ED%98%B8%20%EC%A0%84%EB%A7%9D%EB%8C%80%20%ED%99%94%EC%B2%9C" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%8C%8C%EB%A1%9C%ED%98%B8%20%EC%A0%84%EB%A7%9D%EB%8C%80%20%ED%99%94%EC%B2%9C" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="hwacheon-paroho">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-hwacheon-paroho" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 화천군 간동면 파로호로 208</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="hwacheon-peace" data-region="hwacheon" style="--d:#12455C;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>평화의 댐</h3>
@@ -3415,16 +3629,17 @@ ul,ol { padding: 0; list-style: none; }
   </div>
   <p class="spot-desc">물 위로 난 길 끝에 전망대가 있는 평화의 댐. 안보관광 코스로 묶어 다니기 좋습니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~17:00 (동절기 단축)</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">무료</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 평화의댐 주차장</span></div></div>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>동절기 운영 시간 단축</p>
   <p class="spot-leg" data-leg="hwacheon-peace">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>평화의댐 주차장 — 넉넉한 편.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>화천터미널에서 평화의댐 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 화천군 화천읍 동촌리 2917-4</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%ED%8F%89%ED%99%94%EC%9D%98%20%EB%8C%90%20%ED%99%94%EC%B2%9C" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%ED%8F%89%ED%99%94%EC%9D%98%20%EB%8C%90%20%ED%99%94%EC%B2%9C" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="hwacheon-peace">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-hwacheon-peace" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 화천군 화천읍 동촌리 2917-4</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -3435,7 +3650,7 @@ ul,ol { padding: 0; list-style: none; }
   </div>
 </section>
 
-<section class="region" id="r-yanggu" role="tabpanel" aria-labelledby="tab-yanggu" data-region-panel="yanggu" hidden style="--d:#2A4038;--l:#8FB49E">
+<section class="region" id="r-yanggu" role="tabpanel" aria-labelledby="tab-yanggu" data-region-panel="yanggu" data-rgrp="yw-n" hidden style="--d:#2A4038;--l:#8FB49E">
   <div class="r-hero" style="--d:#2A4038">
     <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
@@ -3479,7 +3694,7 @@ ul,ol { padding: 0; list-style: none; }
     </div>
     <ul class="spots">
       <li class="spot" data-spot="yanggu-center" data-region="yanggu" style="--d:#2A4038;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-history"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>국토정중앙 배꼽점</h3>
@@ -3492,18 +3707,18 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>양구터미널에서 국토정중앙면 방면 버스·택시.</p>
   <p class="addr">강원특별자치도 양구군 국토정중앙면 도촌리</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EA%B5%AD%ED%86%A0%EC%A0%95%EC%A4%91%EC%95%99%20%EB%B0%B0%EA%BC%BD%EC%A0%90%20%EC%96%91%EA%B5%AC" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EA%B5%AD%ED%86%A0%EC%A0%95%EC%A4%91%EC%95%99%20%EB%B0%B0%EA%BC%BD%EC%A0%90%20%EC%96%91%EA%B5%AC" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="yanggu-center">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-yanggu-center" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 양구군 국토정중앙면 도촌리</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="yanggu-dutayeon" data-region="yanggu" style="--d:#2A4038;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-river"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>두타연</h3>
@@ -3512,23 +3727,24 @@ ul,ol { padding: 0; list-style: none; }
   <p class="spot-desc">민통선 안 계곡, 물이 에메랄드빛으로 맑습니다. 시간대별 입장과 사전예약이 필요합니다.</p>
   <div class="spot-facts"><div class="sf"><span class="sf-k">운영시간</span><span class="sf-v">09:00~16:00 (시간대별 출발) · 월요일 휴무</span></div><div class="sf"><span class="sf-k">이용료</span><span class="sf-v">일반 6,000원 · 청소년 3,000원</span></div><div class="sf"><span class="sf-k">주차</span><span class="sf-v">무료 · 두타연 주차장</span></div></div>
   <p class="spot-access"><b>출입 절차</b>양구 안보관광 통합예약에서 사전예약(방문 14일 전~전날 16시) 또는 현장 접수. 전원 신분증 지참, 안내소 주차장에서 시간대별 출발(오전 09:00~10:30 · 오후 13:00~15:00).</p>
+  <p class="winter-flag"><b>❄️ 동절기 주의</b>동절기 입장 시간대 축소 · 사전예약 필수</p>
   <p class="spot-leg" data-leg="yanggu-dutayeon">이동시간 계산 중…</p>
   <p class="tip tip-car"><b>🚗 자가용</b>두타연 주차장에서 도보. 출입 절차·시간 확인 필수.</p>
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>양구터미널에서 방산면 방면 버스·택시, 이후 도보.</p>
   <p class="addr">강원특별자치도 양구군 방산면 건솔리 19</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EB%91%90%ED%83%80%EC%97%B0%20%EC%96%91%EA%B5%AC" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EB%91%90%ED%83%80%EC%97%B0%20%EC%96%91%EA%B5%AC" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="yanggu-dutayeon">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-yanggu-dutayeon" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 양구군 방산면 건솔리 19</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
 
 </li>
       <li class="spot" data-spot="yanggu-park" data-region="yanggu" style="--d:#2A4038;--tc:#1F4E3D">
-  <figure class="spot-thumb"><svg aria-hidden="true" focusable="false"><use href="#th-art"></use></svg><span class="vf">2026.12.15 확인</span></figure>
+  <figure class="spot-thumb kind-ill"><span class="thumb-kind">일러스트</span><svg class="" aria-hidden="true" focusable="false"><use href="#th-art"></use></svg><span class="thumb-tone" aria-hidden="true"></span><span class="vf">2026.12.15 확인</span></figure>
   <div class="spot-head">
     <span class="badge">명소</span>
     <h3>박수근미술관</h3>
@@ -3541,11 +3757,11 @@ ul,ol { padding: 0; list-style: none; }
   <p class="tip tip-walk" hidden><b>🚌 뚜벅이</b>양구터미널에서 시내버스·택시(양구읍).</p>
   <p class="addr">강원특별자치도 양구군 양구읍 박수근로 265-15</p>
   <div class="acts">
-    <a class="naver" href="https://map.naver.com/p/search/%EB%B0%95%EC%88%98%EA%B7%BC%EB%AF%B8%EC%88%A0%EA%B4%80%20%EC%96%91%EA%B5%AC" target="_blank" rel="noopener">네이버지도</a>
+    <a class="naver" href="https://map.naver.com/p/search/%EB%B0%95%EC%88%98%EA%B7%BC%EB%AF%B8%EC%88%A0%EA%B4%80%20%EC%96%91%EA%B5%AC" target="_blank" rel="noopener">네이버지도로 열기</a>
     <button class="tmap" type="button" aria-expanded="false" data-tmap="yanggu-park">주소 복사</button>
   </div>
   <div class="tmap-box" id="tm-yanggu-park" hidden>
-    <p>아래 주소를 길게 눌러 복사 — 카카오맵·티맵 검색창에 붙여넣으세요</p>
+    <p class="copy-hint">주소를 길게 눌러 복사 → 카카오맵·티맵에 붙여넣기</p>
     <p class="addr-copy">강원특별자치도 양구군 양구읍 박수근로 265-15</p>
   </div>
   <p class="spot-verified"><em>정보 검증일 2026.12.15</em> · 요금·시간 변동 가능</p>
@@ -3650,6 +3866,7 @@ ul,ol { padding: 0; list-style: none; }
       <h2>내 강원 여행 동선</h2>
       <p>담은 곳 <b id="routeCount">0</b>곳 · 지역 <b id="routeRegions">0</b>곳</p>
     </div>
+    <div class="route-sum" id="routeSum" aria-live="polite"></div>
     <p class="route-demo"><b>저장 방식</b> 지금은 이 기기 저장(데모) · 정식 출시 시 계정 클라우드 동기화로 여러 기기에서 이어집니다.</p>
 
     <div class="planner" id="planner">
@@ -3679,6 +3896,11 @@ ul,ol { padding: 0; list-style: none; }
 
     <div class="route-list" id="routeList"></div>
     <p class="route-empty" id="routeEmpty">아직 비어 있어요. 지역을 고르고 <b>+</b>를 눌러 담아보세요.</p>
+    <div class="route-copy" id="routeCopyWrap" hidden>
+      <div class="ch"><b>일정을 평문으로</b><span class="copy-hint">일정을 길게 눌러 복사 → 카카오톡에 붙여넣기</span></div>
+      <pre class="copybox" id="routeCopy" tabindex="0" aria-label="내 동선 평문"></pre>
+    </div>
+    <p class="route-winter">❄️ 동절기(12~2월) 기준 — 일몰 17:20 전 마무리, 이동시간은 겨울 노면 15% 여유 반영 · 확인 2026.12.15 · 변동 가능</p>
     <div class="route-foot">
       <a class="btn-primary" href="prompt:강원도착에 담아둔 동선으로 강원도 여행 계획 짜줘">이 동선으로 계획 짜기</a>
       <button class="btn-ghost" type="button" id="routeClear">동선 비우기</button>
@@ -3780,8 +4002,129 @@ ul,ol { padding: 0; list-style: none; }
     b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
   });
 
-  /* ── 저장 ── */
+
+  /* ── 저장 · 내 동선 (v3: 순서·삭제·요약·평문 복사) ── */
+  var RKEY = 'gw.order.v1';
   function saved(id) { return get(KEY + id) === '1'; }
+  function orderRead() {
+    var arr = [];
+    try { arr = JSON.parse(get(RKEY) || '[]'); } catch (e) { arr = []; }
+    if (Object.prototype.toString.call(arr) !== '[object Array]') arr = [];
+    return arr;
+  }
+  function orderWrite(arr) {
+    try { LS.setItem(RKEY, JSON.stringify(arr)); return true; }
+    catch (e) { toast('순서를 저장하지 못했어요 — 기기 저장 공간을 확인해 주세요'); return false; }
+  }
+  function routeIds() {
+    var out = [], used = {};
+    orderRead().forEach(function (id) { if (SPOTS[id] && saved(id) && !used[id]) { used[id] = 1; out.push(id); } });
+    ORDER.forEach(function (id) { if (saved(id) && !used[id]) { used[id] = 1; out.push(id); } });
+    return out;
+  }
+  var GRPNAME = {}, CITYGRP = {}, CITYNAME = {};
+  REGIONS.forEach(function (r) { CITYNAME[r.id] = r.city; });
+  document.querySelectorAll('[data-rg]').forEach(function (b) {
+    var gid = b.getAttribute('data-rg');
+    if (gid === 'all') return;
+    var nm = b.querySelector('.rgc-nm');
+    GRPNAME[gid] = nm ? nm.textContent : gid;
+  });
+  document.querySelectorAll('[data-tab][data-rgrp]').forEach(function (b) {
+    CITYGRP[b.getAttribute('data-tab')] = b.getAttribute('data-rgrp');
+  });
+  function grpOf(rid) { var g = CITYGRP[rid]; return g ? (GRPNAME[g] || g) : ''; }
+  function cityOf(rid) { return CITYNAME[rid] || rid; }
+  function fmtDur(m) {
+    m = Math.round(m || 0);
+    var h = Math.floor(m / 60), mm = m % 60;
+    return (h ? h + '시간 ' : '') + (mm ? mm + '분' : (h ? '' : '0분'));
+  }
+  function routeSummary(ids) {
+    var gcount = {}, gorder = [];
+    ids.forEach(function (id) {
+      var g = CITYGRP[SPOTS[id].region];
+      if (!g) return;
+      if (gcount[g] === undefined) { gcount[g] = 0; gorder.push(g); }
+      gcount[g] += 1;
+    });
+    var geo = window.__gwGeo, travel = 0, stay = 0, ready = false;
+    if (geo && ids.length) {
+      ready = true;
+      ids.forEach(function (id, i) {
+        var m = geo.META[id];
+        if (!m) { ready = false; return; }
+        stay += m.s;
+        if (i === 0) {
+          var hb = geo.HUBS[SPOTS[id].region];
+          if (hb) travel += geo.carMin(geo.km({ la: hb[0], lo: hb[1] }, id));
+        } else if (geo.META[ids[i - 1]]) {
+          travel += geo.carMin(geo.km(ids[i - 1], id));
+        }
+      });
+    }
+    return { n: ids.length, gcount: gcount, gorder: gorder, travel: travel, stay: stay, ready: ready };
+  }
+  function routeCopyText(ids, sm) {
+    var geo = window.__gwGeo;
+    var lines = ['강원도착 · 내 동선 (담은 ' + ids.length + '곳)'];
+    ids.forEach(function (id, i) {
+      var m = geo && geo.META[id];
+      var tail = m ? ' · 체류 약 ' + m.s + '분' : '';
+      lines.push((i + 1) + '. ' + (m ? m.n : id) + ' — ' + grpOf(SPOTS[id].region) + ' ' + cityOf(SPOTS[id].region) + tail);
+    });
+    lines.push(sm.ready
+      ? ('이동 약 ' + fmtDur(sm.travel) + ' · 체류 약 ' + fmtDur(sm.stay) + ' · 합계 약 ' + fmtDur(sm.travel + sm.stay))
+      : '이동·체류 시간 계산 중');
+    lines.push('❄️ 동절기 기준 — 일몰 ' + '17:20' + ' 전 마무리, 이동시간 15% 여유(동절기 감속 반영)');
+    lines.push('확인 2026.12.15 · 요금·운영시간 변동 가능 · 강원도착');
+    return lines.join('\n');
+  }
+  function renderRoute() {
+    var list = document.getElementById('routeList');
+    var empty = document.getElementById('routeEmpty');
+    var ids = routeIds();
+    list.innerHTML = '';
+    empty.hidden = ids.length > 0;
+    ids.forEach(function (id, i) {
+      var s = SPOTS[id];
+      var nm = s.el.querySelector('h3').textContent;
+      var ad = s.el.querySelector('.addr');
+      var li = document.createElement('li');
+      li.className = 'ri';
+      li.setAttribute('data-id', id);
+      li.innerHTML = '<span class="rn">' + (i + 1) + '</span>' +
+        '<div class="tx"><div class="nm"></div><div class="ad"></div><div class="g"></div></div>' +
+        '<div class="ri-act">' +
+        '<button type="button" data-mv="-1" aria-label="한 칸 위로 옮기기"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+        '<button type="button" data-mv="1" aria-label="한 칸 아래로 옮기기"' + (i === ids.length - 1 ? ' disabled' : '') + '>▼</button>' +
+        '<button type="button" data-del="1" aria-label="동선에서 빼기">×</button>' +
+        '</div>';
+      li.querySelector('.nm').textContent = nm;
+      li.querySelector('.ad').textContent = ad ? ad.textContent : '';
+      li.querySelector('.g').textContent = grpOf(s.region) + ' · ' + cityOf(s.region);
+      list.appendChild(li);
+    });
+    var sm = routeSummary(ids);
+    var sumEl = document.getElementById('routeSum');
+    if (sumEl) {
+      if (!ids.length) { sumEl.innerHTML = ''; }
+      else {
+        var parts = ['<span><b>' + sm.n + '</b>곳</span>'];
+        sm.gorder.forEach(function (g) { parts.push('<span class="rs-g">' + GRPNAME[g] + ' <b>' + sm.gcount[g] + '</b></span>'); });
+        parts.push(sm.ready
+          ? '<span>이동 약 <b>' + fmtDur(sm.travel) + '</b></span><span>체류 약 <b>' + fmtDur(sm.stay) + '</b></span><span>합계 약 <b>' + fmtDur(sm.travel + sm.stay) + '</b> · 자가용 추정</span>'
+          : '<span>이동·체류 계산 중…</span>');
+        sumEl.innerHTML = parts.join('');
+      }
+    }
+    var wrap = document.getElementById('routeCopyWrap');
+    var pre = document.getElementById('routeCopy');
+    if (wrap && pre) {
+      if (!ids.length) { wrap.hidden = true; pre.textContent = ''; }
+      else { pre.textContent = routeCopyText(ids, sm); wrap.hidden = false; }
+    }
+  }
   function refresh() {
     var total = 0, regions = {};
     ORDER.forEach(function (id) {
@@ -3803,54 +4146,46 @@ ul,ol { padding: 0; list-style: none; }
       var panel = document.getElementById('r-' + r.id);
       if (panel) panel.classList.toggle('has-save', n > 0);
     });
-    renderRoute(regions);
+    renderRoute();
   }
-  function renderRoute(regionCounts) {
-    var list = document.getElementById('routeList');
-    var empty = document.getElementById('routeEmpty');
-    list.innerHTML = '';
-    var any = false;
-    REGIONS.forEach(function (r) {
-      var ids = ORDER.filter(function (id) { return SPOTS[id].region === r.id && saved(id); });
-      if (!ids.length) return;
-      any = true;
-      var wrap = document.createElement('div');
-      wrap.className = 'rg';
-      wrap.style.setProperty('--c', r.deep);
-      var head = document.createElement('div');
-      head.className = 'rg-head';
-      head.innerHTML = '<i></i><b>' + r.city + ' · ' + r.brand + '</b><span>' + ids.length + ' SPOT' + (ids.length > 1 ? 'S' : '') + '</span>';
-      var ul = document.createElement('ul');
-      ids.forEach(function (id) {
-        var el = SPOTS[id].el;
-        var name = el.querySelector('h3').textContent;
-        var addr = el.querySelector('.addr').textContent;
-        var li = document.createElement('li');
-        li.className = 'ri';
-        li.innerHTML = '<div class="tx"><div class="nm"></div><div class="ad"></div></div><button type="button" aria-label="빼기">×</button>';
-        li.querySelector('.nm').textContent = name;
-        li.querySelector('.ad').textContent = addr;
-        li.querySelector('button').addEventListener('click', function () {
-          set(KEY + id, '0');
-          refresh();
-          toast(name + ' 뺐어요');
-        });
-        ul.appendChild(li);
-      });
-      wrap.appendChild(head);
-      wrap.appendChild(ul);
-      list.appendChild(wrap);
+  var routeListEl = document.getElementById('routeList');
+  if (routeListEl) {
+    routeListEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      var li = b.closest('.ri');
+      if (!li) return;
+      var id = li.getAttribute('data-id');
+      if (b.hasAttribute('data-del')) {
+        set(KEY + id, '0');
+        refresh();
+        toast('동선에서 뺐어요');
+        return;
+      }
+      var mv = parseInt(b.getAttribute('data-mv'), 10);
+      var arr = routeIds();
+      var i = arr.indexOf(id), j = i + mv;
+      if (i < 0 || j < 0 || j >= arr.length) return;
+      arr.splice(i, 1);
+      arr.splice(j, 0, id);
+      if (orderWrite(arr)) {
+        refresh();
+        toast(mv < 0 ? '한 칸 위로 옮겼어요' : '한 칸 아래로 옮겼어요');
+      }
     });
-    empty.hidden = any;
   }
+  document.addEventListener('gw:geo', refresh);
   document.querySelectorAll('[data-save]').forEach(function (b) {
     b.addEventListener('click', function () {
       var id = b.getAttribute('data-save');
       var on = !saved(id);
-      set(KEY + id, on ? '1' : '0');
+      try { LS.setItem(KEY + id, on ? '1' : '0'); }
+      catch (e) { toast('저장하지 못했어요 — 기기 저장 공간을 확인해 주세요'); return; }
       refresh();
-      var name = b.closest('.spot').querySelector('h3').textContent;
-      toast(on ? name + ' 담았어요' : name + ' 뺐어요');
+      var el = b.closest('.spot');
+      var nm = el.querySelector('h3').textContent;
+      var reg = el.getAttribute('data-region');
+      toast(on ? nm + ' 담았어요 — ' + grpOf(reg) + ' · ' + cityOf(reg) : nm + ' 뺐어요');
     });
   });
 
@@ -3894,6 +4229,7 @@ ul,ol { padding: 0; list-style: none; }
     document.getElementById('route').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  window.__gwSelect = select;  /* v3 권역 필터가 지역 전환을 재사용 */
   /* ── 시작 상태 ── */
   var startRegion = 'sokcho';
   try { var ss = SS.getItem('gw.region'); if (ss) startRegion = ss; } catch (e) {}
@@ -4337,11 +4673,9 @@ ul,ol { padding: 0; list-style: none; }
 
   if (refEl.copy) {
     refEl.copy.addEventListener("click", function () {
-      copyText(MY_CODE).then(function (ok) {
-        if (!ok && refEl.codeBig) selectNode(refEl.codeBig);
-        rallyToast(ok ? "추천 코드를 복사했어요" : "코드를 골라 뒀어요 — 길게 눌러 복사하세요");
-        refMsg(ok ? "내 코드 " + MY_CODE + " — 복사했어요" : "내 코드는 " + MY_CODE + " — 아래에서 길게 눌러 복사하세요", ok ? "ok" : "");
-      });
+      if (refEl.codeBig) selectNode(refEl.codeBig);
+      rallyToast("추천 코드를 길게 눌러 복사 → 카카오톡에 붙여넣기");
+      refMsg("내 코드 " + MY_CODE + " — 아래 칸에서 길게 눌러 복사", "ok");
     });
   }
 
@@ -4354,18 +4688,14 @@ ul,ol { padding: 0; list-style: none; }
           refMsg("공유 창을 열었어요 — 친구가 링크를 열면 같은 팀이 됩니다", "ok");
         }, function (err) {
           if (err && err.name === "AbortError") return;
-          copyText(url).then(function (ok) {
-            if (!ok && refEl.link) selectNode(refEl.link);
-            rallyToast(ok ? "공유가 안 돼서 링크를 복사했어요" : "아래 링크를 길게 눌러 복사하세요");
-            if (ok) refMsg("링크를 복사했어요 — 카톡에 붙여넣으면 됩니다", "ok");
-          });
+          if (refEl.link) selectNode(refEl.link);
+          rallyToast("링크를 길게 눌러 복사 → 카카오톡에 붙여넣기");
+          refMsg("링크는 아래 칸에 그대로 있습니다 — 길게 눌러 복사", "ok");
         });
       } else {
-        copyText(url).then(function (ok) {
-          if (!ok && refEl.link) selectNode(refEl.link);
-          rallyToast(ok ? "링크를 복사했어요 — 카톡에 붙여넣기" : "아래 링크를 길게 눌러 복사하세요");
-          refMsg(ok ? "링크를 복사했어요 — 카톡에 붙여넣으면 됩니다" : "링크는 아래 칸에 그대로 있습니다 — 길게 눌러 복사하세요", ok ? "ok" : "");
-        });
+        if (refEl.link) selectNode(refEl.link);
+        rallyToast("링크를 길게 눌러 복사 → 카카오톡에 붙여넣기");
+        refMsg("링크는 아래 칸에 그대로 있습니다 — 길게 눌러 복사", "ok");
       }
     });
   }
@@ -4423,6 +4753,8 @@ ul,ol { padding: 0; list-style: none; }
   var LS = window.localStorage;
   var KEY = 'gw.save.';
   var PLAN_KEY = 'gw.plan.v1';
+  var SUNSET = '17:20';
+  var SUNSET_MIN = 17 * 60 + parseInt(SUNSET.split(':')[1], 10);
   var ORDER = [];
   document.querySelectorAll('[data-spot]').forEach(function (el) { ORDER.push(el.getAttribute('data-spot')); });
 
@@ -4440,6 +4772,7 @@ ul,ol { padding: 0; list-style: none; }
   function carMin(k) {
     if (k <= 1.2) return 3;
     var sp = k < 6 ? 28 : (k < 18 ? 40 : 54);
+    sp = sp * 0.85; /* 동절기 감속 반영 — 겨울 노면 기준 15% 여유 */
     return Math.max(4, Math.round(k / sp * 60) + (k > 4 ? 3 : 1));
   }
   function busMin(k) {
@@ -4562,10 +4895,12 @@ ul,ol { padding: 0; list-style: none; }
 
   function planDay(ids, dayNo, startMin, origin) {
     var rows = [], t = startMin, prev = null, travel = 0, stay = 0, lunch = false, dinner = false;
+    var cut = false, later = [];
     rows.push('<li class="tl-row tl-start"><span class="tl-t">' + hhmm(t) + '</span>' +
       '<div class="tl-body"><span class="tl-txt"><b>' + origin + '</b> 출발' +
       (plMode === 'walk' ? ' · 버스 배차 20~40분 감안' : '') + '</span></div></li>');
     ids.forEach(function (id, i) {
+      if (cut) { later.push(id); return; }
       var L, fromName;
       if (prev) {
         L = legPair(prev, id); fromName = META[prev].n;
@@ -4574,9 +4909,11 @@ ul,ol { padding: 0; list-style: none; }
         L = hb ? legPair({ la: hb[0], lo: hb[1] }, id) : null;
         fromName = (origin === '숙소') ? '숙소 인근' : (hb ? hb[2] : origin);
       }
+      var addMin = L ? (plMode === 'walk' ? L.bus : L.car) : 0;
+      if (t + addMin + META[id].s > SUNSET_MIN) { cut = true; later.push(id); return; }
       if (L) {
-        t += (plMode === 'walk' ? L.bus : L.car);
-        travel += (plMode === 'walk' ? L.bus : L.car);
+        t += addMin;
+        travel += addMin;
         rows.push('<li class="tl-row tl-leg"><span class="tl-t">' + hhmm(t) + '</span>' +
           '<div class="tl-body"><span class="lg-txt">' + fromName + ' → <b>' + META[id].n + '</b></span>' +
           '<span class="lg-meta"><em>🚗 약 ' + L.car + '분</em> · <em>🚌 약 ' + L.bus + '분</em> · ' + L.d.toFixed(1) + 'km</span></div></li>');
@@ -4607,7 +4944,13 @@ ul,ol { padding: 0; list-style: none; }
       t += s; stay += s;
       prev = id;
     });
-    return { rows: rows, end: t, travel: travel, stay: stay };
+    if (later.length) {
+      rows.push('<li class="tl-row tl-cut"><span class="tl-t">—</span>' +
+        '<div class="tl-body"><span class="tl-txt">❄️ 일몰 ' + SUNSET +
+        ' 전에 마무리하려고 넘긴 곳 — ' +
+        later.map(function (x) { return META[x] ? META[x].n : x; }).join(', ') + '</span></div></li>');
+    }
+    return { rows: rows, end: t, travel: travel, stay: stay, later: later };
   }
 
   function run() {
@@ -4617,7 +4960,7 @@ ul,ol { padding: 0; list-style: none; }
     var groups = plDays === 2 ? [route.slice(0, Math.ceil(route.length / 2)), route.slice(Math.ceil(route.length / 2))] : [route];
     var regionName = {};
     route.forEach(function (id) { regionName[META[id].r] = 1; });
-    var totals = { travel: 0, stay: 0 };
+    var totals = { travel: 0, stay: 0, later: 0 };
     var body = '';
     groups.forEach(function (g, gi) {
       if (!g.length) return;
@@ -4625,8 +4968,8 @@ ul,ol { padding: 0; list-style: none; }
         ? (HUBS[META[g[0]].r] ? HUBS[META[g[0]].r][2] : '출발지')
         : '숙소';
       var d = planDay(g, gi + 1, gi === 0 ? (plDays === 2 ? 10 * 60 : 9 * 60) : 9 * 60, origin);
-      totals.travel += d.travel; totals.stay += d.stay;
-      body += '<div class="pl-day">DAY ' + (gi + 1) + ' · ' + g.length + '곳 · ' + hhmm(gi === 0 ? (plDays === 2 ? 600 : 540) : 540) + ' ~ ' + hhmm(d.end) + '</div>';
+      totals.travel += d.travel; totals.stay += d.stay; totals.later += d.later.length;
+      body += '<div class="pl-day">DAY ' + (gi + 1) + ' · ' + (g.length - d.later.length) + '곳 · ' + hhmm(gi === 0 ? (plDays === 2 ? 600 : 540) : 540) + ' ~ ' + hhmm(d.end) + '</div>';
       body += '<ol class="tl">' + d.rows.join('') + '</ol>';
       if (plDays === 2 && gi === 0) {
         var stayId = null;
@@ -4640,20 +4983,22 @@ ul,ol { padding: 0; list-style: none; }
     var reordered = pickedTxt !== route.map(function (id) { return META[id].n; }).join(' → ');
     var why;
     if (p.auto) {
-      why = '담은 스팟이 없어 지금 시·군 추천 ' + route.length + '곳을 북→남·근접 순서로 세웠습니다. 이동시간은 직선거리에 도로 계수를 곱한 추정치예요.';
+      why = '담은 스팟이 없어 지금 시·군 추천 ' + route.length + '곳을 북→남·근접 순서로 세웠습니다. 이동시간은 직선거리에 도로 계수와 겨울 감속(15% 여유)을 반영한 추정치예요.';
     } else if (reordered) {
-      why = '담은 순서를 지리(북→남·근접) 기준으로 다시 정렬했습니다. 이동시간은 추정치예요.<br>담은 순서: ' + pickedTxt;
+      why = '담은 순서를 지리(북→남·근접) 기준으로 다시 정렬했습니다. 이동시간은 추정치(겨울 감속 15% 반영)예요.<br>담은 순서: ' + pickedTxt;
     } else {
-      why = '담은 순서가 이미 지리 순서와 비슷해 그대로 썼습니다. 이동시간은 추정치예요.';
+      why = '담은 순서가 이미 지리 순서와 비슷해 그대로 썼습니다. 이동시간은 추정치(겨울 감속 15% 반영)예요.';
     }
     var totalMin = totals.travel + totals.stay;
     out.innerHTML =
       '<div class="pl-head2"><span class="pl-tag">추천 순서 · ' + (plDays === 2 ? '1박 2일' : '당일치기') + ' · ' + (plMode === 'walk' ? '뚜벅이' : '자가용') + '</span></div>' +
       '<p class="pl-route">' + routeTxt + '</p>' +
       '<p class="pl-why">' + why + '</p>' +
-      '<div class="pl-stats"><span>' + route.length + '곳</span><span>이동 약 ' + dur(totals.travel) + '</span>' +
+      '<div class="pl-stats"><span>' + (route.length - totals.later) + '곳</span><span>이동 약 ' + dur(totals.travel) + '</span>' +
         '<span>체류 약 ' + dur(totals.stay) + '</span><span>합계 약 ' + dur(totalMin) + '</span>' +
+        (totals.later ? '<span>❄️ 일몰 전으로 ' + totals.later + '곳 넘김</span>' : '') +
         '<span>' + (plMode === 'walk' ? '🚌 뚜벅이' : '🚗 자가용') + ' 기준</span></div>' +
+      '<p class="pl-src">❄️ 동절기 기준 — 일몰 ' + SUNSET + ' 전에 마무리, 이동시간은 겨울 노면 15% 여유 반영(동절기 감속). 확인 2026.12.15 · 기상·운영 변동 가능</p>' +
       body +
       '<div class="pl-acts">' +
         '<button class="pl-save" type="button" id="plSave">이 일정 이 기기에 저장(데모)</button>' +
@@ -4684,7 +5029,115 @@ ul,ol { padding: 0; list-style: none; }
     });
   }
 
+  window.__gwGeo = { META: META, HUBS: HUBS, km: km, carMin: carMin, busMin: busMin, legPair: legPair, dur: dur, hhmm: hhmm };
+  try { document.dispatchEvent(new Event('gw:geo')); } catch (err) {}
+
   fillLegs();
+})();
+</script>
+
+<script>
+/* ══ 강원도착 v3 — 권역별 필터 ══ */
+(function () {
+  'use strict';
+  var RG = [{"id":"yw-n","name":"영서 북부","c":["chuncheon","hwacheon","cheorwon","yanggu","inje","hongcheon"],"n":18},{"id":"yw-s","name":"영서 남부","c":["wonju","hoengseong","yeongwol","pyeongchang","jeongseon"],"n":15},{"id":"yd-n","name":"영동 북부","c":["sokcho","goseong","yangyang"],"n":11},{"id":"yd-s","name":"영동 남부","c":["gangneung","donghae","taebaek","samcheok"],"n":12}];
+  var SS = window.sessionStorage;
+  var KEY = 'gw.rgroup';
+  var OF = {};
+  RG.forEach(function (g) { g.c.forEach(function (c) { OF[c] = g.id; }); });
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-rg]'));
+  var sum = document.getElementById('rgSum');
+  var state = 'all';
+  var ALL_CITY = RG.reduce(function (n, g) { return n + g.c.length; }, 0);
+  var ALL_SPOT = RG.reduce(function (n, g) { return n + g.n; }, 0);
+
+  function grp(id) {
+    for (var i = 0; i < RG.length; i++) { if (RG[i].id === id) return RG[i]; }
+    return null;
+  }
+  function curCity() {
+    var p = document.querySelector('[data-region-panel]:not([hidden])');
+    return p ? p.getAttribute('data-region-panel') : null;
+  }
+
+  function apply() {
+    var g = grp(state);
+    function inside(c) { return state === 'all' || (!!g && g.c.indexOf(c) >= 0); }
+    chips.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-rg') === state ? 'true' : 'false');
+    });
+    /* 시·군 탭: 권역 밖은 숨김(저장값은 건드리지 않음) */
+    document.querySelectorAll('[data-tab][data-rgrp]').forEach(function (b) {
+      b.hidden = !inside(b.getAttribute('data-tab'));
+    });
+    /* 지도 핀: 권역 밖은 흐리게(배치·클릭은 유지) */
+    document.querySelectorAll('[data-pin][data-rgrp]').forEach(function (b) {
+      if (inside(b.getAttribute('data-pin'))) b.removeAttribute('data-rg-out');
+      else b.setAttribute('data-rg-out', '1');
+    });
+    if (sum) {
+      if (state === 'all' || !g) {
+        sum.innerHTML = '<b>' + ALL_CITY + '</b>개 시·군 · <b>' + ALL_SPOT + '</b>곳';
+      } else {
+        sum.innerHTML = '<em>' + g.name + '</em> · <b>' + g.c.length + '</b>개 시·군 · <b>' + g.n + '</b>곳';
+      }
+    }
+    /* 숨겨진 시·군이 선택돼 있었으면 그 권역 첫 시·군으로 */
+    var cur = curCity();
+    if (state !== 'all' && g && cur && cur !== 'rally' && !inside(cur) && window.__gwSelect) {
+      window.__gwSelect(g.c[0], { tab: true });
+    }
+    try { SS.setItem(KEY, state); } catch (e) {}
+  }
+
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state = b.getAttribute('data-rg');
+      apply();
+    });
+  });
+
+  /* 흐린 핀을 누르면 그 시·군이 있는 권역으로 필터를 맞춰 준다 */
+  document.querySelectorAll('[data-pin][data-rgrp]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var g = OF[b.getAttribute('data-pin')];
+      if (g && state !== 'all' && g !== state) { state = g; apply(); }
+    });
+  });
+
+  var s = 'all';
+  try { s = SS.getItem(KEY) || 'all'; } catch (e) {}
+  if (s !== 'all' && !grp(s)) s = 'all';
+  state = s;
+  apply();
+
+  /* ❄️ 동절기 안내 — 계절에 따라 내용 교체, 접어도 버튼은 남는다 */
+  (function () {
+    var box = document.getElementById('winterNotice');
+    if (!box) return;
+    var btn = document.getElementById('winterBtn');
+    var body = document.getElementById('winterBody');
+    var more = document.getElementById('winterMore');
+    var S = {"winter":{"id":"winter","label":"12~2월","months":[12,1,2],"items":[["도로","결빙·블랙아이스가 잦습니다 — 체인·월동장비를 미리 챙기세요"],["해","일몰이 이릅니다(12월 하순 17:20 전후) — 오후 일정은 16시 전에 마무리"],["산","산악 케이블카·모노레일은 결빙·강풍에 결항할 수 있습니다"],["길","눈 덮인 탐방로·계단은 아이젠 없이 위험합니다"],["새벽","해돋이 명소는 새벽 도로가 얼어 있어 서행이 필요합니다"]]}};
+    var mth = new Date().getMonth() + 1;
+    var hit = null;
+    Object.keys(S).forEach(function (k) { if (S[k].months.indexOf(mth) >= 0) hit = S[k]; });
+    if (!hit) { box.hidden = true; return; }
+    box.setAttribute('data-season', hit.id);
+    var open = true;
+    try { open = SS.getItem('gw.winter') !== '0'; } catch (e) {}
+    function paint() {
+      if (body) body.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (more) more.textContent = open ? '접기' : '펼치기';
+    }
+    btn.addEventListener('click', function () {
+      open = !open;
+      try { SS.setItem('gw.winter', open ? '1' : '0'); } catch (e) {}
+      paint();
+    });
+    paint();
+  })();
 })();
 </script>
 
