@@ -4532,7 +4532,7 @@ ul,ol { padding: 0; list-style: none; }
   }
   function routeOrder(ids) {
     var list = ids.slice();
-    if (list.length < 3) return list;
+    if (list.length < 2) return list;
     var start = 0, best = -99;
     list.forEach(function (id, i) { if (META[id].la > best) { best = META[id].la; start = i; } });
     var left = list.slice(), outIds = [left.splice(start, 1)[0]];
@@ -4638,14 +4638,19 @@ ul,ol { padding: 0; list-style: none; }
     var routeTxt = route.map(function (id) { return META[id].n; }).join('<span class="ar">→</span>');
     var pickedTxt = p.ids.map(function (id) { return META[id].n; }).join(' → ');
     var reordered = pickedTxt !== route.map(function (id) { return META[id].n; }).join(' → ');
+    var why;
+    if (p.auto) {
+      why = '담은 스팟이 없어 지금 시·군 추천 ' + route.length + '곳을 북→남·근접 순서로 세웠습니다. 이동시간은 직선거리에 도로 계수를 곱한 추정치예요.';
+    } else if (reordered) {
+      why = '담은 순서를 지리(북→남·근접) 기준으로 다시 정렬했습니다. 이동시간은 추정치예요.<br>담은 순서: ' + pickedTxt;
+    } else {
+      why = '담은 순서가 이미 지리 순서와 비슷해 그대로 썼습니다. 이동시간은 추정치예요.';
+    }
     var totalMin = totals.travel + totals.stay;
     out.innerHTML =
       '<div class="pl-head2"><span class="pl-tag">추천 순서 · ' + (plDays === 2 ? '1박 2일' : '당일치기') + ' · ' + (plMode === 'walk' ? '뚜벅이' : '자가용') + '</span></div>' +
       '<p class="pl-route">' + routeTxt + '</p>' +
-      '<p class="pl-why">' + (p.auto ? '담은 스팟이 없어 지금 시·군 추천 ' + route.length + '곳으로 만들었어요. ' : '') +
-        (reordered ? '담은 순서를 지리(북→남·근접) 기준으로 다시 정렬했습니다. ' : '담은 순서가 이미 지리 순서와 비슷합니다. ') +
-        '이동시간은 직선거리에 도로 계수를 곱해 계산한 추정치예요.' +
-        (reordered ? '<br>담은 순서: ' + pickedTxt : '') + '</p>' +
+      '<p class="pl-why">' + why + '</p>' +
       '<div class="pl-stats"><span>' + route.length + '곳</span><span>이동 약 ' + dur(totals.travel) + '</span>' +
         '<span>체류 약 ' + dur(totals.stay) + '</span><span>합계 약 ' + dur(totalMin) + '</span>' +
         '<span>' + (plMode === 'walk' ? '🚌 뚜벅이' : '🚗 자가용') + ' 기준</span></div>' +
