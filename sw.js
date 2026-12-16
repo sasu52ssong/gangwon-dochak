@@ -1,5 +1,5 @@
 /* 강원도착 PWA 서비스워커 — 앱 셸 오프라인 캐시 */
-const CACHE = 'gangwon-dochak-v7';
+const CACHE = 'gangwon-dochak-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -16,7 +16,25 @@ const ASSETS = [
   './img/market.jpg',
   './img/naksansa.jpg',
   './img/surfyy.jpg',
-  './img/tongil.jpg'
+  './img/tongil.jpg',
+  './chars/cheorwon.webp',
+  './chars/chuncheon.webp',
+  './chars/donghae.webp',
+  './chars/gangneung.webp',
+  './chars/goseong.webp',
+  './chars/hoengseong.webp',
+  './chars/hongcheon.webp',
+  './chars/hwacheon.webp',
+  './chars/inje.webp',
+  './chars/jeongseon.webp',
+  './chars/pyeongchang.webp',
+  './chars/samcheok.webp',
+  './chars/sokcho.webp',
+  './chars/taebaek.webp',
+  './chars/wonju.webp',
+  './chars/yanggu.webp',
+  './chars/yangyang.webp',
+  './chars/yeongwol.webp'
 ];
 
 self.addEventListener('install', (event) => {

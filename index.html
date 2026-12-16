@@ -1525,6 +1525,61 @@ ul,ol { padding: 0; list-style: none; }
 }
 
 </style>
+<style id="gw-chars-style">
+/* ═══════════ v5: 18개 시·군 캐릭터 아바타 ═══════════ */
+.pin .pin-av {
+  flex: none; display: block; width: 22px; height: 22px; border-radius: 50%;
+  overflow: hidden; background: #FBF5E6;
+  box-shadow: 0 0 0 1.5px #FFFDF7, 0 1px 3px rgba(18,54,43,.5);
+}
+.pin .pin-av img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pin[aria-pressed="true"] .pin-av {
+  box-shadow: 0 0 0 2px var(--c), 0 2px 6px rgba(18,54,43,.5);
+}
+.pin[data-cat-hit="1"] .pin-av {
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--gold) 72%, transparent), 0 1px 3px rgba(18,54,43,.5);
+}
+.pin[data-side="r"] { transform: translate(calc(var(--dx, 0px) - 11px), calc(-50% + var(--dy, 0px))); }
+.pin[data-side="l"] { transform: translate(calc(-100% + var(--dx, 0px) + 11px), calc(-50% + var(--dy, 0px))); }
+.pin[data-side="u"] { transform: translate(calc(-50% + var(--dx, 0px)), calc(-100% + var(--dy, 0px) + 11px)); }
+.pin[data-side="d"] { transform: translate(calc(-50% + var(--dx, 0px)), calc(var(--dy, 0px) - 11px)); }
+.tab .tab-av {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+  background: #FBF5E6; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 34%, transparent);
+}
+.tab[aria-selected="true"] .tab-av { box-shadow: 0 0 0 1.5px #fff; }
+.r-charblock { display: flex; align-items: center; gap: 13px; }
+.r-char {
+  flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+  background: #FBF5E6;
+  box-shadow: 0 0 0 2.5px rgba(255,255,255,.88), 0 4px 14px rgba(0,0,0,.36);
+}
+.r-ctext { min-width: 0; }
+.r-charl {
+  display: inline-block; margin-top: 6px; padding: 3px 9px 3px 8px; border-radius: 999px;
+  background: rgba(8,20,16,.42); font-family: var(--round); font-size: 12px; line-height: 1.35;
+  color: #FFF9EA; word-break: keep-all;
+}
+@media (max-width: 430px) {
+  .pin .pin-av { width: 19px; height: 19px; }
+  .pin[data-side="r"] { transform: translate(calc(var(--dx, 0px) - 9.5px), calc(-50% + var(--dy, 0px))); }
+  .pin[data-side="l"] { transform: translate(calc(-100% + var(--dx, 0px) + 9.5px), calc(-50% + var(--dy, 0px))); }
+  .pin[data-side="u"] { transform: translate(calc(-50% + var(--dx, 0px)), calc(-100% + var(--dy, 0px) + 9.5px)); }
+  .pin[data-side="d"] { transform: translate(calc(-50% + var(--dx, 0px)), calc(var(--dy, 0px) - 9.5px)); }
+  .tab .tab-av { width: 21px; height: 21px; }
+  .r-char { width: 60px; height: 60px; }
+}
+@media (max-width: 380px) {
+  .pin .pin-av { width: 18px; height: 18px; }
+  .pin[data-side="r"] { transform: translate(calc(var(--dx, 0px) - 9px), calc(-50% + var(--dy, 0px))); }
+  .pin[data-side="l"] { transform: translate(calc(-100% + var(--dx, 0px) + 9px), calc(-50% + var(--dy, 0px))); }
+  .pin[data-side="u"] { transform: translate(calc(-50% + var(--dx, 0px)), calc(-100% + var(--dy, 0px) + 9px)); }
+  .pin[data-side="d"] { transform: translate(calc(-50% + var(--dx, 0px)), calc(var(--dy, 0px) - 9px)); }
+  .r-charblock { gap: 11px; }
+  .r-char { width: 56px; height: 56px; }
+  .r-charl { font-size: 11.5px; }
+}
+</style>
 </head>
 <body>
 <svg class="th-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><symbol id="th-sea" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 98h320" stroke="var(--l)" stroke-width="1.6" opacity=".5"/><path d="M0 98h320v82H0z" fill="var(--l)" opacity=".42"/><path d="M0 118h320v62H0z" fill="var(--d)" opacity=".52"/><g stroke="#F5F0E3" stroke-width="2" opacity=".5" fill="none" stroke-linecap="round"><path d="M22 122q12-6 24 0t24 0"/><path d="M208 136q12-6 24 0t24 0"/><path d="M92 152q12-6 24 0t24 0"/></g><g transform="translate(152 110)"><path d="M-28 0h56l-9 13h-38z" fill="var(--d)"/><path d="M-2 0v-36" stroke="var(--d)" stroke-width="2.6"/><path d="M2 -34l22 32H2z" fill="#F5F0E3" opacity=".9"/><path d="M-4 -30l-18 28h18z" fill="#F5F0E3" opacity=".55"/></g><path d="M0 180v-20l18-8 20 10 12-8 12 8v18z" fill="var(--d)" opacity=".65"/><g stroke="var(--d)" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"><path d="M52 52q8-8 16 0M66 52q8-8 16 0"/><path d="M92 72q6-6 12 0"/></g></symbol><symbol id="th-lake" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 84q44-34 88-10t84 2q42-28 84 4l64 4v96H0z" fill="var(--l)" opacity=".35"/><path d="M0 112h320v68H0z" fill="var(--d)" opacity=".42"/><g stroke="#F5F0E3" stroke-width="2" opacity=".38" fill="none" stroke-linecap="round"><path d="M34 132h64"/><path d="M148 146h84"/><path d="M60 160h54"/></g><path d="M96 112h128" stroke="var(--d)" stroke-width="3" opacity=".85"/><g stroke="var(--d)" stroke-width="2" opacity=".6"><path d="M112 112v14"/><path d="M152 112v14"/><path d="M196 112v14"/></g><g transform="translate(236 96)"><path d="M-22 8h44l-7-14h-30z" fill="var(--d)"/><path d="M0 -6v-16" stroke="var(--d)" stroke-width="2"/><path d="M1 -22l16 12H1z" fill="#F5F0E3" opacity=".85"/></g></symbol><symbol id="th-mountain" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 126l62-62 42 36 46-52 56 60 40-32 74 58v46H0z" fill="var(--l)" opacity=".40"/><path d="M150 48l56 60-30-1-14 12-16-14-22 3z" fill="#F5F0E3" opacity=".5"/><path d="M104 100l42 36-22-3-14 12-18-16-24 5z" fill="#F5F0E3" opacity=".38"/><path d="M0 148l56-32 62 22 54-28 68 26 44-18 36 16v46H0z" fill="var(--d)" opacity=".72"/><g fill="var(--d)" opacity=".9"><path d="M58 148l12-22 12 22z"/><path d="M170 146l10-18 10 18z"/><path d="M256 150l11-20 11 20z"/></g></symbol><symbol id="th-forest" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 150h320v30H0z" fill="var(--d)" opacity=".38"/><g opacity=".9"><g fill="var(--d)"><path d="M34 150V96" stroke="var(--d)" stroke-width="5"/><path d="M34 66l26 32H8z"/><path d="M34 92l30 34H4z" opacity=".85"/></g><g fill="var(--d)" opacity=".92"><path d="M120 152V104" stroke="var(--d)" stroke-width="5"/><path d="M120 74l24 30h-48z"/><path d="M120 100l28 32h-56z" opacity=".85"/></g><g fill="var(--d)"><path d="M214 150V92" stroke="var(--d)" stroke-width="5"/><path d="M214 58l28 34h-56z"/><path d="M214 88l32 36h-64z" opacity=".85"/></g><g fill="var(--d)" opacity=".75"><path d="M292 150V110" stroke="var(--d)" stroke-width="4"/><path d="M292 88l20 24h-40z"/></g></g><g fill="var(--l)" opacity=".55"><path d="M76 150V116" stroke="var(--l)" stroke-width="4"/><path d="M76 98l18 22H58z"/><path d="M76 118l20 24H56z" opacity=".8"/></g><g fill="var(--l)" opacity=".45"><path d="M168 150V120" stroke="var(--l)" stroke-width="4"/><path d="M168 104l16 20h-32z"/></g><g stroke="#F5F0E3" stroke-width="2" opacity=".35" fill="none"><path d="M20 160h60"/><path d="M150 166h80"/></g></symbol><symbol id="th-market" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><rect y="126" width="320" height="54" fill="var(--d)" opacity=".14"/><g><path d="M18 96h120l-10-22H28z" fill="var(--d)"/><g fill="#F5F0E3" opacity=".9"><path d="M30 74h16l-3 22H27z"/><path d="M50 74h16l-3 22H47z"/><path d="M70 74h16l-3 22H67z"/><path d="M90 74h16l-3 22H87z"/><path d="M110 74h16l-3 22H107z"/></g><rect x="30" y="96" width="100" height="52" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="2" opacity=".95"/><g fill="var(--d)" opacity=".55"><rect x="40" y="106" width="30" height="12" rx="3"/><rect x="78" y="106" width="42" height="10" rx="3" opacity=".8"/><rect x="40" y="126" width="20" height="12" rx="3" opacity=".7"/><rect x="68" y="126" width="52" height="12" rx="3" opacity=".5"/></g></g><g><path d="M178 104h124l-9-20h-106z" fill="var(--l)" opacity=".9"/><path d="M178 104h124" stroke="var(--d)" stroke-width="2"/><rect x="190" y="104" width="100" height="44" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="2"/><g fill="var(--d)" opacity=".45"><rect x="200" y="114" width="34" height="10" rx="3"/><rect x="244" y="114" width="34" height="10" rx="3"/><rect x="200" y="132" width="78" height="8" rx="3"/></g></g></symbol><symbol id="th-temple" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 148h320v32H0z" fill="var(--d)" opacity=".22"/><g transform="translate(160 78)"><path d="M-96 4h192l-26-24H-70z" fill="var(--d)"/><path d="M-84 12h168" stroke="var(--d)" stroke-width="4"/><path d="M-64 24h128v44H-64z" fill="var(--card)" stroke="var(--d)" stroke-width="2"/><g stroke="var(--d)" stroke-width="3" opacity=".75"><path d="M-44 68V28"/><path d="M-16 68V28"/><path d="M12 68V28"/><path d="M40 68V28"/></g><path d="M-12 68V40h24v28" fill="var(--l)" opacity=".7"/><path d="M-96 4l-14-10M96 4l14-10" stroke="var(--d)" stroke-width="3" opacity=".6"/><g fill="var(--l)"><circle cx="-46" cy="12" r="4"/><circle cx="0" cy="8" r="5"/><circle cx="46" cy="12" r="4"/></g></g><g fill="var(--d)" opacity=".6"><path d="M20 148l10-20 10 20z"/><path d="M282 148l10-20 10 20z"/></g></symbol><symbol id="th-cave" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--d)" opacity=".85"/><path d="M0 180V88q44-40 96-24t70 44 74 26 80 10v36z" fill="var(--l)" opacity=".38"/><g fill="var(--d)"><path d="M56 0v46l12 26 12-26V0z"/><path d="M144 0v32l10 22 10-22V0z"/><path d="M238 0v44l13 24 13-24V0z"/></g><path d="M96 30l26 62-8 20-26-24z" fill="#F5F0E3" opacity=".12"/><path d="M188 26l20 54-10 18-18-22z" fill="#F5F0E3" opacity=".1"/><g fill="var(--l)" opacity=".6"><path d="M62 180v-44l12-20 12 20v44z"/><path d="M148 180v-34l10-16 10 16v34z"/><path d="M240 180v-40l12-18 12 18v40z"/></g><g fill="#F5F0E3" opacity=".35"><circle cx="196" cy="58" r="2.4"/><circle cx="112" cy="66" r="2"/><circle cx="266" cy="54" r="2"/></g></symbol><symbol id="th-bridge" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 132h320v48H0z" fill="var(--d)" opacity=".45"/><path d="M14 104h292" stroke="var(--l)" stroke-width="5" opacity=".85"/><g stroke="var(--d)" stroke-width="2.6" fill="none"><path d="M44 104v34"/><path d="M276 104v34"/><path d="M44 100q116 40 232 0"/><path d="M44 104q116 14 232 0"/></g><g stroke="var(--l)" stroke-width="2" opacity=".9"><path d="M86 106v18"/><path d="M124 112v16"/><path d="M160 115v14"/><path d="M198 112v16"/><path d="M236 106v18"/></g><g stroke="var(--d)" stroke-width="2" opacity=".6" fill="none"><path d="M0 132q30-8 60 0"/><path d="M240 144q30-8 60 0"/></g><g transform="translate(158 142)"><path d="M-16 6h32l-5-11h-22z" fill="var(--d)"/><circle cx="-5" cy="10" r="3" fill="#F5F0E3" opacity=".75"/><circle cx="6" cy="10" r="3" fill="#F5F0E3" opacity=".75"/></g></symbol><symbol id="th-harbor" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 108h320v72H0z" fill="var(--l)" opacity=".35"/><path d="M0 130h320v50H0z" fill="var(--d)" opacity=".48"/><g transform="translate(76 116)"><path d="M-38 0h76l-9 15h-58z" fill="var(--d)"/><path d="M-2 0v-44" stroke="var(--d)" stroke-width="3"/><path d="M2 -42l32 30H2z" fill="#F5F0E3" opacity=".85"/><path d="M-5 -38l-26 26h26z" fill="#F5F0E3" opacity=".55"/></g><g transform="translate(238 122)"><path d="M-30 0h60l-7 13h-46z" fill="var(--d)" opacity=".95"/><path d="M0 0v-32" stroke="var(--d)" stroke-width="2.6"/><path d="M2 -30l22 20H2z" fill="#F5F0E3" opacity=".7"/></g><g fill="var(--d)" opacity=".8"><rect x="16" y="84" width="9" height="24"/><rect x="150" y="92" width="7" height="18"/><rect x="288" y="88" width="9" height="22"/></g><g stroke="#F5F0E3" stroke-width="2" opacity=".4" fill="none"><path d="M20 146h56"/><path d="M196 154h60"/></g></symbol><symbol id="th-ski" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 74l84-30 58 24 62-20 116 32v100H0z" fill="var(--l)" opacity=".38"/><path d="M0 126l88-42 72 28 74-24 86 28v64H0z" fill="#F5F0E3" opacity=".5"/><path d="M0 152h320v28H0z" fill="var(--d)" opacity=".30"/><g stroke="var(--d)" stroke-width="1.8" opacity=".7" fill="none"><path d="M16 40h288"/></g><g transform="translate(154 40)"><rect x="-18" y="0" width="36" height="22" rx="5" fill="var(--d)"/><rect x="-12" y="5" width="24" height="9" rx="2" fill="#F5F0E3" opacity=".7"/><path d="M0 0v-8" stroke="var(--d)" stroke-width="2"/></g><g fill="var(--d)" opacity=".85"><path d="M56 150l12-24 12 24z"/><path d="M228 144l11-22 11 22z"/></g><g stroke="var(--d)" stroke-width="2" opacity=".45" fill="none"><path d="M86 150q26-10 48 2"/><path d="M196 158q22-8 40 2"/></g></symbol><symbol id="th-meadow" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 96q52-34 104-8t108-4 108 16v80H0z" fill="var(--l)" opacity=".42"/><path d="M0 128q58-24 116-2t104-6 100 10v50H0z" fill="var(--d)" opacity=".45"/><g stroke="var(--d)" stroke-width="2" opacity=".55"><path d="M0 150h320"/><path d="M40 150v-16"/><path d="M74 150v-16"/><path d="M108 150v-16"/><path d="M142 150v-16"/><path d="M176 150v-16"/><path d="M40 142h136"/></g><g fill="var(--card)"><ellipse cx="196" cy="126" rx="13" ry="9"/><circle cx="208" cy="120" r="5"/><ellipse cx="236" cy="138" rx="11" ry="8"/><circle cx="246" cy="133" r="4.5"/><ellipse cx="86" cy="120" rx="10" ry="7"/><circle cx="95" cy="116" r="4"/></g><g fill="var(--d)" opacity=".55"><circle cx="205" cy="118" r="1.2"/><circle cx="243" cy="131" r="1.1"/><circle cx="93" cy="114" r="1"/></g><g fill="var(--d)" opacity=".7"><path d="M268 150l8-22 8 22z"/><path d="M288 150l7-18 7 18z"/></g></symbol><symbol id="th-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><rect x="28" y="30" width="164" height="112" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="3"/><path d="M38 132l46-52 34 32 24-22 40 42z" fill="var(--l)" opacity=".55"/><circle cx="150" cy="60" r="12" fill="var(--d)" opacity=".5"/><g stroke="var(--line-2)" stroke-width="1" opacity=".5"><path d="M38 132h144"/></g><g transform="translate(238 104)"><path d="M-34 44h68l-9-58h-50z" fill="var(--d)" opacity=".85"/><circle cx="0" cy="-26" r="17" fill="var(--l)"/><path d="M-17 44h34" stroke="#F5F0E3" stroke-width="2" opacity=".4"/></g><g fill="var(--d)" opacity=".4"><circle cx="272" cy="30" r="6"/><circle cx="196" cy="24" r="4"/></g></symbol><symbol id="th-night" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--d)" opacity=".92"/><g fill="#F5F0E3"><circle cx="48" cy="34" r="2.6"/><circle cx="96" cy="62" r="2"/><circle cx="148" cy="26" r="2.8"/><circle cx="204" cy="54" r="2"/><circle cx="258" cy="30" r="2.6"/><circle cx="288" cy="74" r="1.8"/><circle cx="122" cy="92" r="1.6"/><circle cx="30" cy="78" r="1.8"/><circle cx="176" cy="86" r="1.4"/></g><path d="M0 146q54-24 112-6t116-2 92 6v36H0z" fill="var(--l)" opacity=".30"/><g transform="translate(214 128)"><path d="M-46 22h92l-7-22h-78z" fill="var(--l)" opacity=".85"/><path d="M-28 0a28 28 0 0 1 56 0z" fill="#F5F0E3" opacity=".92"/><rect x="-5" y="-2" width="10" height="24" fill="var(--d)"/><path d="M-20 22h40" stroke="var(--d)" stroke-width="2" opacity=".6"/></g><g transform="translate(74 132)"><path d="M-4 0l24-30" stroke="#F5F0E3" stroke-width="3" opacity=".8"/><circle cx="0" cy="4" r="6" fill="#F5F0E3" opacity=".85"/></g></symbol><symbol id="th-history" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 150h320v30H0z" fill="var(--d)" opacity=".26"/><g transform="translate(124 104)"><path d="M-74 2h148l-18-18H-56z" fill="var(--d)"/><path d="M-56 2h112" stroke="var(--d)" stroke-width="4"/><g stroke="var(--d)" stroke-width="6" opacity=".8"><path d="M-46 6v40"/><path d="M0 6v40"/><path d="M46 6v40"/></g><path d="M-64 50h128v7h-128z" fill="var(--d)"/><path d="M-8 6v40" stroke="var(--l)" stroke-width="6" opacity=".7"/></g><g transform="translate(258 118)"><path d="M-18 32h36l-5-34h-26z" fill="var(--l)" opacity=".55"/><path d="M-18 20h36" stroke="var(--d)" stroke-width="1.6" opacity=".35"/></g><path d="M0 98h320" stroke="var(--d)" stroke-width="1" opacity=".18"/><g fill="var(--d)" opacity=".35"><circle cx="42" cy="46" r="5"/><circle cx="286" cy="60" r="4"/></g></symbol><symbol id="th-festival" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--l)" opacity=".55"/><rect width="320" height="180" fill="var(--sea)" opacity=".55"/><g stroke="#F5F0E3" stroke-width="2" opacity=".65" fill="none"><circle cx="74" cy="84" r="30"/><circle cx="180" cy="112" r="24"/><circle cx="262" cy="66" r="20"/><path d="M0 44h320" opacity=".5"/><path d="M0 150h320" opacity=".5"/></g><g fill="var(--d)" opacity=".8"><path d="M58 92c10-9 20-9 30 0-10 9-20 9-30 0z"/><path d="M167 118c9-8 18-8 26 0-9 8-18 8-26 0z"/><path d="M252 74c7-7 15-7 22 0-7 7-15 7-22 0z"/></g><g stroke="var(--d)" stroke-width="3" opacity=".45" stroke-linecap="round"><path d="M132 26v18"/><path d="M40 156v16"/><path d="M212 30v14"/></g><g fill="var(--d)" opacity=".25"><rect x="0" y="160" width="320" height="20"/></g></symbol><symbol id="th-river" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 74l54-26 50 18 46-16 62 22 48-12 60 20v40H0z" fill="var(--l)" opacity=".32"/><path d="M0 108h320v72H0z" fill="var(--d)" opacity=".35"/><path d="M-10 180q40-30 78-26t70-26 74-30 58-6 60-10v48q-46 8-72 22t-76 28-72 22-58 18z" fill="var(--l)" opacity=".7"/><g stroke="#F5F0E3" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round"><path d="M118 120q18-10 36-2"/><path d="M182 104q18-10 36-2"/><path d="M64 148q18-10 36-2"/></g><g fill="var(--d)" opacity=".55"><path d="M222 60l14-18 14 18z"/><path d="M262 58l10-14 10 14z"/></g></symbol></defs></svg>
@@ -1620,24 +1675,24 @@ ul,ol { padding: 0; list-style: none; }
     <text x="0" y="-23" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="12" fill="#4E6B58">N</text>
   </g>
 </svg>
-          <button class="pin" type="button" data-pin="sokcho" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:63.502%;top:32.511%;--c:#0A2239;--dx:0px;--dy:0px" aria-label="속초 — 겉바속초 시안 보기"><i aria-hidden="true"></i><b>겉바속초</b></button>
-  <button class="pin" type="button" data-pin="inje" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:47.381%;top:38.992%;--c:#1F4E3D;--dx:0px;--dy:0px" aria-label="인제 — 인제가자 시안 보기"><i aria-hidden="true"></i><b>인제가자</b></button>
-  <button class="pin" type="button" data-pin="goseong" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:58.761%;top:24.317%;--c:#0E5A6F;--dx:0px;--dy:0px" aria-label="고성 — 고성방가 시안 보기"><i aria-hidden="true"></i><b>고성방가</b></button>
-  <button class="pin" type="button" data-pin="yangyang" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:64.537%;top:38.708%;--c:#C4452C;--dx:0px;--dy:0px" aria-label="양양 — 의기양양 시안 보기"><i aria-hidden="true"></i><b>의기양양</b></button>
-  <button class="pin" type="button" data-pin="donghae" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:83.470%;top:64.674%;--c:#0C2D57;--dx:0px;--dy:-4px" aria-label="동해 — 동해번쩍 시안 보기"><i aria-hidden="true"></i><b>동해번쩍</b></button>
-  <button class="pin" type="button" data-pin="jeongseon" data-rgrp="yw-s" data-side="u" aria-pressed="false" style="left:66.185%;top:71.712%;--c:#3D315B;--dx:0px;--dy:0px" aria-label="정선 — 정선넘네 시안 보기"><i aria-hidden="true"></i><b>정선넘네</b></button>
-  <button class="pin" type="button" data-pin="samcheok" data-rgrp="yd-s" data-side="d" aria-pressed="false" style="left:85.420%;top:68.214%;--c:#00706F;--dx:-6px;--dy:0px" aria-label="삼척 — 삼척동자 시안 보기"><i aria-hidden="true"></i><b>삼척동자</b></button>
-  <button class="pin" type="button" data-pin="wonju" data-rgrp="yw-s" data-side="l" aria-pressed="false" style="left:37.802%;top:73.309%;--c:#2B2D42;--dx:0px;--dy:0px" aria-label="원주 — 원주율 3.14 시안 보기"><i aria-hidden="true"></i><b>원주율</b></button>
-  <button class="pin" type="button" data-pin="gangneung" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:74.353%;top:53.971%;--c:#3B2820;--dx:0px;--dy:0px" aria-label="강릉 — 강릉해(江陵海) 시안 보기"><i aria-hidden="true"></i><b>강릉해</b></button>
-  <button class="pin" type="button" data-pin="chuncheon" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:30.550%;top:47.868%;--c:#0F4A52;--dx:0px;--dy:0px" aria-label="춘천 — 춘천천히 시안 보기"><i aria-hidden="true"></i><b>춘천천히</b></button>
-  <button class="pin" type="button" data-pin="pyeongchang" data-rgrp="yw-s" data-side="d" aria-pressed="false" style="left:55.797%;top:71.954%;--c:#2A3D5C;--dx:0px;--dy:-2px" aria-label="평창 — 앞날평창 시안 보기"><i aria-hidden="true"></i><b>앞날평창</b></button>
-  <button class="pin" type="button" data-pin="taebaek" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:78.545%;top:81.702%;--c:#1E3A5F;--dx:0px;--dy:0px" aria-label="태백 — 태백점 시안 보기"><i aria-hidden="true"></i><b>태백점</b></button>
-  <button class="pin" type="button" data-pin="hongcheon" data-rgrp="yw-n" data-side="r" aria-pressed="false" style="left:36.616%;top:56.565%;--c:#151B3D;--dx:0px;--dy:6px" aria-label="홍천 — 홍천만별 시안 보기"><i aria-hidden="true"></i><b>홍천만별</b></button>
-  <button class="pin" type="button" data-pin="hoengseong" data-rgrp="yw-s" data-side="r" aria-pressed="false" style="left:40.291%;top:66.239%;--c:#4A3A22;--dx:0px;--dy:-2px" aria-label="횡성 — 횡성수설 시안 보기"><i aria-hidden="true"></i><b>횡성수설</b></button>
-  <button class="pin" type="button" data-pin="yeongwol" data-rgrp="yw-s" data-side="d" aria-pressed="false" style="left:58.524%;top:80.788%;--c:#2E3A3E;--dx:0px;--dy:0px" aria-label="영월 — 세월영월 시안 보기"><i aria-hidden="true"></i><b>세월영월</b></button>
-  <button class="pin" type="button" data-pin="cheorwon" data-rgrp="yw-n" data-side="u" aria-pressed="false" style="left:14.591%;top:35.357%;--c:#3E3A20;--dx:0px;--dy:0px" aria-label="철원 — 철두철원 시안 보기"><i aria-hidden="true"></i><b>철두철원</b></button>
-  <button class="pin" type="button" data-pin="hwacheon" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:29.709%;top:37.258%;--c:#12455C;--dx:0px;--dy:0px" aria-label="화천 — 화천만개 시안 보기"><i aria-hidden="true"></i><b>화천만개</b></button>
-  <button class="pin" type="button" data-pin="yanggu" data-rgrp="yw-n" data-side="u" aria-pressed="false" style="left:40.496%;top:37.080%;--c:#2A4038;--dx:0px;--dy:0px" aria-label="양구 — 양구만족 시안 보기"><i aria-hidden="true"></i><b>양구만족</b></button>
+          <button class="pin" type="button" data-pin="sokcho" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:63.502%;top:32.511%;--c:#0A2239;--dx:-2px;--dy:0px" aria-label="속초 — 겉바속초 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/sokcho.webp" alt="" width="224" height="224" decoding="async"></span><b>겉바속초</b></button>
+  <button class="pin" type="button" data-pin="inje" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:47.381%;top:38.992%;--c:#1F4E3D;--dx:-1px;--dy:9px" aria-label="인제 — 인제가자 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/inje.webp" alt="" width="224" height="224" decoding="async"></span><b>인제가자</b></button>
+  <button class="pin" type="button" data-pin="goseong" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:58.761%;top:24.317%;--c:#0E5A6F;--dx:0px;--dy:1px" aria-label="고성 — 고성방가 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/goseong.webp" alt="" width="224" height="224" decoding="async"></span><b>고성방가</b></button>
+  <button class="pin" type="button" data-pin="yangyang" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:64.537%;top:38.708%;--c:#C4452C;--dx:0px;--dy:1px" aria-label="양양 — 의기양양 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/yangyang.webp" alt="" width="224" height="224" decoding="async"></span><b>의기양양</b></button>
+  <button class="pin" type="button" data-pin="donghae" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:83.470%;top:64.674%;--c:#0C2D57;--dx:-7px;--dy:-5px" aria-label="동해 — 동해번쩍 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/donghae.webp" alt="" width="224" height="224" decoding="async"></span><b>동해번쩍</b></button>
+  <button class="pin" type="button" data-pin="jeongseon" data-rgrp="yw-s" data-side="u" aria-pressed="false" style="left:66.185%;top:71.712%;--c:#3D315B;--dx:13px;--dy:4px" aria-label="정선 — 정선넘네 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/jeongseon.webp" alt="" width="224" height="224" decoding="async"></span><b>정선넘네</b></button>
+  <button class="pin" type="button" data-pin="samcheok" data-rgrp="yd-s" data-side="d" aria-pressed="false" style="left:85.420%;top:68.214%;--c:#00706F;--dx:0px;--dy:7px" aria-label="삼척 — 삼척동자 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/samcheok.webp" alt="" width="224" height="224" decoding="async"></span><b>삼척동자</b></button>
+  <button class="pin" type="button" data-pin="wonju" data-rgrp="yw-s" data-side="l" aria-pressed="false" style="left:37.802%;top:73.309%;--c:#2B2D42;--dx:0px;--dy:0px" aria-label="원주 — 원주율 3.14 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/wonju.webp" alt="" width="224" height="224" decoding="async"></span><b>원주율</b></button>
+  <button class="pin" type="button" data-pin="gangneung" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:74.353%;top:53.971%;--c:#3B2820;--dx:0px;--dy:2px" aria-label="강릉 — 강릉해(江陵海) 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/gangneung.webp" alt="" width="224" height="224" decoding="async"></span><b>강릉해</b></button>
+  <button class="pin" type="button" data-pin="chuncheon" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:30.550%;top:47.868%;--c:#0F4A52;--dx:-2px;--dy:-3px" aria-label="춘천 — 춘천천히 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/chuncheon.webp" alt="" width="224" height="224" decoding="async"></span><b>춘천천히</b></button>
+  <button class="pin" type="button" data-pin="pyeongchang" data-rgrp="yw-s" data-side="d" aria-pressed="false" style="left:55.797%;top:71.954%;--c:#2A3D5C;--dx:-3px;--dy:-10px" aria-label="평창 — 앞날평창 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/pyeongchang.webp" alt="" width="224" height="224" decoding="async"></span><b>앞날평창</b></button>
+  <button class="pin" type="button" data-pin="taebaek" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:78.545%;top:81.702%;--c:#1E3A5F;--dx:-1px;--dy:2px" aria-label="태백 — 태백점 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/taebaek.webp" alt="" width="224" height="224" decoding="async"></span><b>태백점</b></button>
+  <button class="pin" type="button" data-pin="hongcheon" data-rgrp="yw-n" data-side="r" aria-pressed="false" style="left:36.616%;top:56.565%;--c:#151B3D;--dx:1px;--dy:8px" aria-label="홍천 — 홍천만별 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/hongcheon.webp" alt="" width="224" height="224" decoding="async"></span><b>홍천만별</b></button>
+  <button class="pin" type="button" data-pin="hoengseong" data-rgrp="yw-s" data-side="l" aria-pressed="false" style="left:40.291%;top:66.239%;--c:#4A3A22;--dx:2px;--dy:2px" aria-label="횡성 — 횡성수설 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/hoengseong.webp" alt="" width="224" height="224" decoding="async"></span><b>횡성수설</b></button>
+  <button class="pin" type="button" data-pin="yeongwol" data-rgrp="yw-s" data-side="d" aria-pressed="false" style="left:58.524%;top:80.788%;--c:#2E3A3E;--dx:0px;--dy:1px" aria-label="영월 — 세월영월 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/yeongwol.webp" alt="" width="224" height="224" decoding="async"></span><b>세월영월</b></button>
+  <button class="pin" type="button" data-pin="cheorwon" data-rgrp="yw-n" data-side="u" aria-pressed="false" style="left:14.591%;top:35.357%;--c:#3E3A20;--dx:0px;--dy:4px" aria-label="철원 — 철두철원 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/cheorwon.webp" alt="" width="224" height="224" decoding="async"></span><b>철두철원</b></button>
+  <button class="pin" type="button" data-pin="hwacheon" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:29.709%;top:37.258%;--c:#12455C;--dx:0px;--dy:-10px" aria-label="화천 — 화천만개 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/hwacheon.webp" alt="" width="224" height="224" decoding="async"></span><b>화천만개</b></button>
+  <button class="pin" type="button" data-pin="yanggu" data-rgrp="yw-n" data-side="r" aria-pressed="false" style="left:40.496%;top:37.080%;--c:#2A4038;--dx:-1px;--dy:-9px" aria-label="양구 — 양구만족 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/yanggu.webp" alt="" width="224" height="224" decoding="async"></span><b>양구만족</b></button>
         </div>
         <p class="map-hint">이름을 누르면 그 동네가 열립니다</p>
       </div>
@@ -1671,24 +1726,24 @@ ul,ol { padding: 0; list-style: none; }
         </div>
       </div>
       <div class="tabs" role="tablist" aria-label="시·군 고르기">
-    <button class="tab" type="button" role="tab" id="tab-sokcho" data-tab="sokcho" data-rgrp="yd-n" aria-controls="r-sokcho" aria-selected="false" aria-label="속초 · 겉바속초" style="--c:#0A2239"><i></i>겉바속초<span class="n">01</span><span class="cnt" data-tabcnt="sokcho" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-inje" data-tab="inje" data-rgrp="yw-n" aria-controls="r-inje" aria-selected="false" aria-label="인제 · 인제가자" style="--c:#1F4E3D"><i></i>인제가자<span class="n">02</span><span class="cnt" data-tabcnt="inje" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-goseong" data-tab="goseong" data-rgrp="yd-n" aria-controls="r-goseong" aria-selected="false" aria-label="고성 · 고성방가" style="--c:#0E5A6F"><i></i>고성방가<span class="n">03</span><span class="cnt" data-tabcnt="goseong" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-yangyang" data-tab="yangyang" data-rgrp="yd-n" aria-controls="r-yangyang" aria-selected="false" aria-label="양양 · 의기양양" style="--c:#C4452C"><i></i>의기양양<span class="n">04</span><span class="cnt" data-tabcnt="yangyang" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-donghae" data-tab="donghae" data-rgrp="yd-s" aria-controls="r-donghae" aria-selected="false" aria-label="동해 · 동해번쩍" style="--c:#0C2D57"><i></i>동해번쩍<span class="n">05</span><span class="cnt" data-tabcnt="donghae" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-jeongseon" data-tab="jeongseon" data-rgrp="yw-s" aria-controls="r-jeongseon" aria-selected="false" aria-label="정선 · 정선넘네" style="--c:#3D315B"><i></i>정선넘네<span class="n">06</span><span class="cnt" data-tabcnt="jeongseon" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-samcheok" data-tab="samcheok" data-rgrp="yd-s" aria-controls="r-samcheok" aria-selected="false" aria-label="삼척 · 삼척동자" style="--c:#00706F"><i></i>삼척동자<span class="n">07</span><span class="cnt" data-tabcnt="samcheok" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-wonju" data-tab="wonju" data-rgrp="yw-s" aria-controls="r-wonju" aria-selected="false" aria-label="원주 · 원주율 3.14" style="--c:#2B2D42"><i></i>원주율<span class="n">08</span><span class="cnt" data-tabcnt="wonju" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-gangneung" data-tab="gangneung" data-rgrp="yd-s" aria-controls="r-gangneung" aria-selected="false" aria-label="강릉 · 강릉해(江陵海)" style="--c:#3B2820"><i></i>강릉해<span class="n">09</span><span class="cnt" data-tabcnt="gangneung" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-chuncheon" data-tab="chuncheon" data-rgrp="yw-n" aria-controls="r-chuncheon" aria-selected="false" aria-label="춘천 · 춘천천히" style="--c:#0F4A52"><i></i>춘천천히<span class="n">10</span><span class="cnt" data-tabcnt="chuncheon" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-pyeongchang" data-tab="pyeongchang" data-rgrp="yw-s" aria-controls="r-pyeongchang" aria-selected="false" aria-label="평창 · 앞날평창" style="--c:#2A3D5C"><i></i>앞날평창<span class="n">11</span><span class="cnt" data-tabcnt="pyeongchang" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-taebaek" data-tab="taebaek" data-rgrp="yd-s" aria-controls="r-taebaek" aria-selected="false" aria-label="태백 · 태백점" style="--c:#1E3A5F"><i></i>태백점<span class="n">12</span><span class="cnt" data-tabcnt="taebaek" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-hongcheon" data-tab="hongcheon" data-rgrp="yw-n" aria-controls="r-hongcheon" aria-selected="false" aria-label="홍천 · 홍천만별" style="--c:#151B3D"><i></i>홍천만별<span class="n">13</span><span class="cnt" data-tabcnt="hongcheon" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-hoengseong" data-tab="hoengseong" data-rgrp="yw-s" aria-controls="r-hoengseong" aria-selected="false" aria-label="횡성 · 횡성수설" style="--c:#4A3A22"><i></i>횡성수설<span class="n">14</span><span class="cnt" data-tabcnt="hoengseong" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-yeongwol" data-tab="yeongwol" data-rgrp="yw-s" aria-controls="r-yeongwol" aria-selected="false" aria-label="영월 · 세월영월" style="--c:#2E3A3E"><i></i>세월영월<span class="n">15</span><span class="cnt" data-tabcnt="yeongwol" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-cheorwon" data-tab="cheorwon" data-rgrp="yw-n" aria-controls="r-cheorwon" aria-selected="false" aria-label="철원 · 철두철원" style="--c:#3E3A20"><i></i>철두철원<span class="n">16</span><span class="cnt" data-tabcnt="cheorwon" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-hwacheon" data-tab="hwacheon" data-rgrp="yw-n" aria-controls="r-hwacheon" aria-selected="false" aria-label="화천 · 화천만개" style="--c:#12455C"><i></i>화천만개<span class="n">17</span><span class="cnt" data-tabcnt="hwacheon" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tab-yanggu" data-tab="yanggu" data-rgrp="yw-n" aria-controls="r-yanggu" aria-selected="false" aria-label="양구 · 양구만족" style="--c:#2A4038"><i></i>양구만족<span class="n">18</span><span class="cnt" data-tabcnt="yanggu" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-sokcho" data-tab="sokcho" data-rgrp="yd-n" aria-controls="r-sokcho" aria-selected="false" aria-label="속초 · 겉바속초" style="--c:#0A2239"><img class="tab-av" src="chars/sokcho.webp" alt="" width="224" height="224" loading="lazy" decoding="async">겉바속초<span class="n">01</span><span class="cnt" data-tabcnt="sokcho" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-inje" data-tab="inje" data-rgrp="yw-n" aria-controls="r-inje" aria-selected="false" aria-label="인제 · 인제가자" style="--c:#1F4E3D"><img class="tab-av" src="chars/inje.webp" alt="" width="224" height="224" loading="lazy" decoding="async">인제가자<span class="n">02</span><span class="cnt" data-tabcnt="inje" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-goseong" data-tab="goseong" data-rgrp="yd-n" aria-controls="r-goseong" aria-selected="false" aria-label="고성 · 고성방가" style="--c:#0E5A6F"><img class="tab-av" src="chars/goseong.webp" alt="" width="224" height="224" loading="lazy" decoding="async">고성방가<span class="n">03</span><span class="cnt" data-tabcnt="goseong" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-yangyang" data-tab="yangyang" data-rgrp="yd-n" aria-controls="r-yangyang" aria-selected="false" aria-label="양양 · 의기양양" style="--c:#C4452C"><img class="tab-av" src="chars/yangyang.webp" alt="" width="224" height="224" loading="lazy" decoding="async">의기양양<span class="n">04</span><span class="cnt" data-tabcnt="yangyang" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-donghae" data-tab="donghae" data-rgrp="yd-s" aria-controls="r-donghae" aria-selected="false" aria-label="동해 · 동해번쩍" style="--c:#0C2D57"><img class="tab-av" src="chars/donghae.webp" alt="" width="224" height="224" loading="lazy" decoding="async">동해번쩍<span class="n">05</span><span class="cnt" data-tabcnt="donghae" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-jeongseon" data-tab="jeongseon" data-rgrp="yw-s" aria-controls="r-jeongseon" aria-selected="false" aria-label="정선 · 정선넘네" style="--c:#3D315B"><img class="tab-av" src="chars/jeongseon.webp" alt="" width="224" height="224" loading="lazy" decoding="async">정선넘네<span class="n">06</span><span class="cnt" data-tabcnt="jeongseon" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-samcheok" data-tab="samcheok" data-rgrp="yd-s" aria-controls="r-samcheok" aria-selected="false" aria-label="삼척 · 삼척동자" style="--c:#00706F"><img class="tab-av" src="chars/samcheok.webp" alt="" width="224" height="224" loading="lazy" decoding="async">삼척동자<span class="n">07</span><span class="cnt" data-tabcnt="samcheok" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-wonju" data-tab="wonju" data-rgrp="yw-s" aria-controls="r-wonju" aria-selected="false" aria-label="원주 · 원주율 3.14" style="--c:#2B2D42"><img class="tab-av" src="chars/wonju.webp" alt="" width="224" height="224" loading="lazy" decoding="async">원주율<span class="n">08</span><span class="cnt" data-tabcnt="wonju" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-gangneung" data-tab="gangneung" data-rgrp="yd-s" aria-controls="r-gangneung" aria-selected="false" aria-label="강릉 · 강릉해(江陵海)" style="--c:#3B2820"><img class="tab-av" src="chars/gangneung.webp" alt="" width="224" height="224" loading="lazy" decoding="async">강릉해<span class="n">09</span><span class="cnt" data-tabcnt="gangneung" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-chuncheon" data-tab="chuncheon" data-rgrp="yw-n" aria-controls="r-chuncheon" aria-selected="false" aria-label="춘천 · 춘천천히" style="--c:#0F4A52"><img class="tab-av" src="chars/chuncheon.webp" alt="" width="224" height="224" loading="lazy" decoding="async">춘천천히<span class="n">10</span><span class="cnt" data-tabcnt="chuncheon" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-pyeongchang" data-tab="pyeongchang" data-rgrp="yw-s" aria-controls="r-pyeongchang" aria-selected="false" aria-label="평창 · 앞날평창" style="--c:#2A3D5C"><img class="tab-av" src="chars/pyeongchang.webp" alt="" width="224" height="224" loading="lazy" decoding="async">앞날평창<span class="n">11</span><span class="cnt" data-tabcnt="pyeongchang" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-taebaek" data-tab="taebaek" data-rgrp="yd-s" aria-controls="r-taebaek" aria-selected="false" aria-label="태백 · 태백점" style="--c:#1E3A5F"><img class="tab-av" src="chars/taebaek.webp" alt="" width="224" height="224" loading="lazy" decoding="async">태백점<span class="n">12</span><span class="cnt" data-tabcnt="taebaek" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-hongcheon" data-tab="hongcheon" data-rgrp="yw-n" aria-controls="r-hongcheon" aria-selected="false" aria-label="홍천 · 홍천만별" style="--c:#151B3D"><img class="tab-av" src="chars/hongcheon.webp" alt="" width="224" height="224" loading="lazy" decoding="async">홍천만별<span class="n">13</span><span class="cnt" data-tabcnt="hongcheon" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-hoengseong" data-tab="hoengseong" data-rgrp="yw-s" aria-controls="r-hoengseong" aria-selected="false" aria-label="횡성 · 횡성수설" style="--c:#4A3A22"><img class="tab-av" src="chars/hoengseong.webp" alt="" width="224" height="224" loading="lazy" decoding="async">횡성수설<span class="n">14</span><span class="cnt" data-tabcnt="hoengseong" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-yeongwol" data-tab="yeongwol" data-rgrp="yw-s" aria-controls="r-yeongwol" aria-selected="false" aria-label="영월 · 세월영월" style="--c:#2E3A3E"><img class="tab-av" src="chars/yeongwol.webp" alt="" width="224" height="224" loading="lazy" decoding="async">세월영월<span class="n">15</span><span class="cnt" data-tabcnt="yeongwol" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-cheorwon" data-tab="cheorwon" data-rgrp="yw-n" aria-controls="r-cheorwon" aria-selected="false" aria-label="철원 · 철두철원" style="--c:#3E3A20"><img class="tab-av" src="chars/cheorwon.webp" alt="" width="224" height="224" loading="lazy" decoding="async">철두철원<span class="n">16</span><span class="cnt" data-tabcnt="cheorwon" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-hwacheon" data-tab="hwacheon" data-rgrp="yw-n" aria-controls="r-hwacheon" aria-selected="false" aria-label="화천 · 화천만개" style="--c:#12455C"><img class="tab-av" src="chars/hwacheon.webp" alt="" width="224" height="224" loading="lazy" decoding="async">화천만개<span class="n">17</span><span class="cnt" data-tabcnt="hwacheon" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tab-yanggu" data-tab="yanggu" data-rgrp="yw-n" aria-controls="r-yanggu" aria-selected="false" aria-label="양구 · 양구만족" style="--c:#2A4038"><img class="tab-av" src="chars/yanggu.webp" alt="" width="224" height="224" loading="lazy" decoding="async">양구만족<span class="n">18</span><span class="cnt" data-tabcnt="yanggu" hidden>0</span></button>
 <button class="tab" type="button" role="tab" id="tab-rally" data-tab="rally" aria-controls="r-rally" aria-selected="false" aria-label="동행 랠리" style="--c:#B8562F"><i></i>동행 랠리<span class="n">🎟️</span></button>
       </div>
     </aside>
@@ -1728,10 +1783,16 @@ ul,ol { padding: 0; list-style: none; }
 <path d="M0 196 q120 -26 240 -6 t240 2 t320 -14 V232 H0Z" fill="#0C2A42" opacity=".8"/>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>01</b> · 속초시 · 5곳</p>
-      <h2 class="r-name">겉바속초</h2>
-      <p class="r-tag">겉은 바다, 속은 속초</p>
-      <p class="r-sub">속초 · 겉바속초</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/sokcho.webp" alt="겉바속초 캐릭터 속초시" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>01</b> · 속초시 · 5곳</p>
+          <h2 class="r-name">겉바속초</h2>
+          <p class="r-tag">겉은 바다, 속은 속초</p>
+          <p class="r-sub">속초 · 겉바속초</p>
+          <p class="r-charl">바삭한 닭강정 모자 쓴 속초 수달</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>속초</b></div>
   </div>
@@ -1901,10 +1962,16 @@ ul,ol { padding: 0; list-style: none; }
 </g>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>02</b> · 인제군 · 3곳</p>
-      <h2 class="r-name">인제가자</h2>
-      <p class="r-tag">이제, 가자!</p>
-      <p class="r-sub">인제 · 인제가자</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/inje.webp" alt="인제가자 캐릭터 인제군" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>02</b> · 인제군 · 3곳</p>
+          <h2 class="r-name">인제가자</h2>
+          <p class="r-tag">이제, 가자!</p>
+          <p class="r-sub">인제 · 인제가자</p>
+          <p class="r-charl">자작나무 잎 망토 두른 인제 다람쥐</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>인제</b></div>
   </div>
@@ -2030,10 +2097,16 @@ ul,ol { padding: 0; list-style: none; }
 </g>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>03</b> · 고성군 · 3곳</p>
-      <h2 class="r-name">고성방가</h2>
-      <p class="r-tag">겉은 방가, 속은 힐링</p>
-      <p class="r-sub">고성 · 고성방가</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/goseong.webp" alt="고성방가 캐릭터 고성군" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>03</b> · 고성군 · 3곳</p>
+          <h2 class="r-name">고성방가</h2>
+          <p class="r-tag">겉은 방가, 속은 힐링</p>
+          <p class="r-sub">고성 · 고성방가</p>
+          <p class="r-charl">노란 확성기 들고 노래하는 고성 명태</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>고성</b></div>
   </div>
@@ -2154,10 +2227,16 @@ ul,ol { padding: 0; list-style: none; }
 </g>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>04</b> · 양양군 · 3곳</p>
-      <h2 class="r-name">의기양양</h2>
-      <p class="r-tag">파도 앞에서, 의기양양</p>
-      <p class="r-sub">양양 · 의기양양</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/yangyang.webp" alt="의기양양 캐릭터 양양군" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>04</b> · 양양군 · 3곳</p>
+          <h2 class="r-name">의기양양</h2>
+          <p class="r-tag">파도 앞에서, 의기양양</p>
+          <p class="r-sub">양양 · 의기양양</p>
+          <p class="r-charl">선글라스 끼고 서핑보드 든 양양 아기양</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>양양</b></div>
   </div>
@@ -2273,10 +2352,16 @@ ul,ol { padding: 0; list-style: none; }
 <path d="M0 320 L36 250 q8 -14 22 -8 q10 4 10 22 L80 320 Z" fill="#06182F"/>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>05</b> · 동해시 · 3곳</p>
-      <h2 class="r-name">동해번쩍</h2>
-      <p class="r-tag">주말엔, 동해번쩍</p>
-      <p class="r-sub">동해 · 동해번쩍</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/donghae.webp" alt="동해번쩍 캐릭터 동해시" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>05</b> · 동해시 · 3곳</p>
+          <h2 class="r-name">동해번쩍</h2>
+          <p class="r-tag">주말엔, 동해번쩍</p>
+          <p class="r-sub">동해 · 동해번쩍</p>
+          <p class="r-charl">번개 망토 두르고 등대 등불 든 동해 파랑새</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>동해</b></div>
   </div>
@@ -2402,10 +2487,16 @@ ul,ol { padding: 0; list-style: none; }
 <path d="M0 300 Q200 288 400 300 T800 292 V320 H0Z" fill="#1A1526" opacity=".8"/>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>06</b> · 정선군 · 3곳</p>
-      <h2 class="r-name">정선넘네</h2>
-      <p class="r-tag">풍경도 맛도, 선 넘네</p>
-      <p class="r-sub">정선 · 정선넘네</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/jeongseon.webp" alt="정선넘네 캐릭터 정선군" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>06</b> · 정선군 · 3곳</p>
+          <h2 class="r-name">정선넘네</h2>
+          <p class="r-tag">풍경도 맛도, 선 넘네</p>
+          <p class="r-sub">정선 · 정선넘네</p>
+          <p class="r-charl">구름 위를 폴짝 뛰는 정선 산양</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>정선</b></div>
   </div>
@@ -2528,10 +2619,16 @@ ul,ol { padding: 0; list-style: none; }
 </g>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>07</b> · 삼척시 · 3곳</p>
-      <h2 class="r-name">삼척동자</h2>
-      <p class="r-tag">삼척동자도 아는 명소</p>
-      <p class="r-sub">삼척 · 삼척동자</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/samcheok.webp" alt="삼척동자 캐릭터 삼척시" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>07</b> · 삼척시 · 3곳</p>
+          <h2 class="r-name">삼척동자</h2>
+          <p class="r-tag">삼척동자도 아는 명소</p>
+          <p class="r-sub">삼척 · 삼척동자</p>
+          <p class="r-charl">한복 입고 동굴 등불 든 삼척 꼬마</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>삼척</b></div>
   </div>
@@ -2657,10 +2754,16 @@ ul,ol { padding: 0; list-style: none; }
 <path d="M0 300 Q200 288 400 300 T800 292 V320 H0Z" fill="#141521" opacity=".7"/>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>08</b> · 원주시 · 3곳</p>
-      <h2 class="r-name">원주율 3.14</h2>
-      <p class="r-tag">원주는 3.14로 이어지니까</p>
-      <p class="r-sub">원주 · 원주율 3.14</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/wonju.webp" alt="원주율 캐릭터 원주시" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>08</b> · 원주시 · 3곳</p>
+          <h2 class="r-name">원주율 3.14</h2>
+          <p class="r-tag">원주는 3.14로 이어지니까</p>
+          <p class="r-sub">원주 · 원주율 3.14</p>
+          <p class="r-charl">안경 쓰고 π 배지 단 원주 부엉이</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>원주</b></div>
   </div>
@@ -2788,10 +2891,16 @@ ul,ol { padding: 0; list-style: none; }
 <path d="M0 300 Q200 288 400 298 T800 292 V320 H0Z" fill="#1B120C" opacity=".55"/>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>09</b> · 강릉시 · 3곳</p>
-      <h2 class="r-name">강릉해(江陵海)</h2>
-      <p class="r-tag">오늘도, 강릉해</p>
-      <p class="r-sub">강릉 · 강릉해(江陵海)</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/gangneung.webp" alt="강릉해 캐릭터 강릉시" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>09</b> · 강릉시 · 3곳</p>
+          <h2 class="r-name">강릉해(江陵海)</h2>
+          <p class="r-tag">오늘도, 강릉해</p>
+          <p class="r-sub">강릉 · 강릉해(江陵海)</p>
+          <p class="r-charl">해돋이 모자 쓰고 커피 든 강릉 해님</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>강릉</b></div>
   </div>
@@ -2929,10 +3038,16 @@ ul,ol { padding: 0; list-style: none; }
 </g>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>10</b> · 춘천시 · 3곳</p>
-      <h2 class="r-name">춘천천히</h2>
-      <p class="r-tag">천천히, 춘천천히</p>
-      <p class="r-sub">춘천 · 춘천천히</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/chuncheon.webp" alt="춘천천히 캐릭터 춘천시" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>10</b> · 춘천시 · 3곳</p>
+          <h2 class="r-name">춘천천히</h2>
+          <p class="r-tag">천천히, 춘천천히</p>
+          <p class="r-sub">춘천 · 춘천천히</p>
+          <p class="r-charl">나뭇잎 배 타고 차 마시는 춘천 거북이</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>춘천</b></div>
   </div>
@@ -3050,10 +3165,16 @@ ul,ol { padding: 0; list-style: none; }
 <circle cx="70" cy="44" r="2" fill="#FBFDFF" opacity=".75"/><circle cx="150" cy="26" r="1.6" fill="#FBFDFF" opacity=".75"/><circle cx="236" cy="58" r="2.2" fill="#FBFDFF" opacity=".75"/><circle cx="330" cy="22" r="1.6" fill="#FBFDFF" opacity=".75"/><circle cx="420" cy="50" r="2" fill="#FBFDFF" opacity=".75"/><circle cx="500" cy="30" r="1.6" fill="#FBFDFF" opacity=".75"/><circle cx="588" cy="56" r="2.2" fill="#FBFDFF" opacity=".75"/><circle cx="676" cy="24" r="1.6" fill="#FBFDFF" opacity=".75"/><circle cx="756" cy="48" r="2" fill="#FBFDFF" opacity=".75"/><circle cx="118" cy="82" r="1.4" fill="#FBFDFF" opacity=".75"/><circle cx="300" cy="88" r="1.6" fill="#FBFDFF" opacity=".75"/><circle cx="470" cy="82" r="1.4" fill="#FBFDFF" opacity=".75"/><circle cx="640" cy="90" r="1.5" fill="#FBFDFF" opacity=".75"/><circle cx="720" cy="84" r="1.3" fill="#FBFDFF" opacity=".75"/><circle cx="200" cy="114" r="1.4" fill="#FBFDFF" opacity=".75"/><circle cx="548" cy="108" r="1.5" fill="#FBFDFF" opacity=".75"/>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>11</b> · 평창군 · 3곳</p>
-      <h2 class="r-name">앞날평창</h2>
-      <p class="r-tag">앞날이 평창 열린다</p>
-      <p class="r-sub">평창 · 앞날평창</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/pyeongchang.webp" alt="앞날평창 캐릭터 평창군" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>11</b> · 평창군 · 3곳</p>
+          <h2 class="r-name">앞날평창</h2>
+          <p class="r-tag">앞날이 평창 열린다</p>
+          <p class="r-sub">평창 · 앞날평창</p>
+          <p class="r-charl">눈꽃 고글 올리고 앞날 가리키는 평창 사슴</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>평창</b></div>
   </div>
@@ -3169,10 +3290,16 @@ ul,ol { padding: 0; list-style: none; }
 </g>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>12</b> · 태백시 · 3곳</p>
-      <h2 class="r-name">태백점</h2>
-      <p class="r-tag">여행 만족도, 백점 말고 태백점</p>
-      <p class="r-sub">태백 · 태백점</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/taebaek.webp" alt="태백점 캐릭터 태백시" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>12</b> · 태백시 · 3곳</p>
+          <h2 class="r-name">태백점</h2>
+          <p class="r-tag">여행 만족도, 백점 말고 태백점</p>
+          <p class="r-sub">태백 · 태백점</p>
+          <p class="r-charl">정상석 앞에서 엄지 척한 태백 반달곰</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>태백</b></div>
   </div>
@@ -3295,10 +3422,16 @@ ul,ol { padding: 0; list-style: none; }
 </g>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>13</b> · 홍천군 · 3곳</p>
-      <h2 class="r-name">홍천만별</h2>
-      <p class="r-tag">밤하늘 별빛이 홍천만별</p>
-      <p class="r-sub">홍천 · 홍천만별</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/hongcheon.webp" alt="홍천만별 캐릭터 홍천군" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>13</b> · 홍천군 · 3곳</p>
+          <h2 class="r-name">홍천만별</h2>
+          <p class="r-tag">밤하늘 별빛이 홍천만별</p>
+          <p class="r-sub">홍천 · 홍천만별</p>
+          <p class="r-charl">별빛 망토 두르고 별을 든 홍천 여우</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>홍천</b></div>
   </div>
@@ -3419,10 +3552,16 @@ ul,ol { padding: 0; list-style: none; }
 </g>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>14</b> · 횡성군 · 3곳</p>
-      <h2 class="r-name">횡성수설</h2>
-      <p class="r-tag">한우 한 점에 말이 횡성수설</p>
-      <p class="r-sub">횡성 · 횡성수설</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/hoengseong.webp" alt="횡성수설 캐릭터 횡성군" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>14</b> · 횡성군 · 3곳</p>
+          <h2 class="r-name">횡성수설</h2>
+          <p class="r-tag">한우 한 점에 말이 횡성수설</p>
+          <p class="r-sub">횡성 · 횡성수설</p>
+          <p class="r-charl">마이크 잡고 신나는 횡성 한우 송아지</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>횡성</b></div>
   </div>
@@ -3553,10 +3692,16 @@ ul,ol { padding: 0; list-style: none; }
 </g>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>15</b> · 영월군 · 3곳</p>
-      <h2 class="r-name">세월영월</h2>
-      <p class="r-tag">가는 세월 잊고 쉬어가는, 세월영월</p>
-      <p class="r-sub">영월 · 세월영월</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/yeongwol.webp" alt="세월영월 캐릭터 영월군" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>15</b> · 영월군 · 3곳</p>
+          <h2 class="r-name">세월영월</h2>
+          <p class="r-tag">가는 세월 잊고 쉬어가는, 세월영월</p>
+          <p class="r-sub">영월 · 세월영월</p>
+          <p class="r-charl">갓 쓰고 망원경 든 영월 두루미 학자</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>영월</b></div>
   </div>
@@ -3676,10 +3821,16 @@ ul,ol { padding: 0; list-style: none; }
 </g>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>16</b> · 철원군 · 3곳</p>
-      <h2 class="r-name">철두철원</h2>
-      <p class="r-tag">철두철미하게 즐기는, 철두철원</p>
-      <p class="r-sub">철원 · 철두철원</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/cheorwon.webp" alt="철두철원 캐릭터 철원군" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>16</b> · 철원군 · 3곳</p>
+          <h2 class="r-name">철두철원</h2>
+          <p class="r-tag">철두철미하게 즐기는, 철두철원</p>
+          <p class="r-sub">철원 · 철두철원</p>
+          <p class="r-charl">체크리스트 들고 꼼꼼히 살피는 철원 흰 학</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>철원</b></div>
   </div>
@@ -3793,10 +3944,16 @@ ul,ol { padding: 0; list-style: none; }
 <g transform="translate(372 258) scale(1.35)" opacity="0.95"><ellipse cx="0" cy="0" rx="15" ry="6" fill="#12303C"/><path d="M-15 0 L-27 -8 L-27 8 Z" fill="#12303C"/><circle cx="7" cy="-1.5" r="1.6" fill="#EAF6F9"/><g fill="#EAF6F9" opacity=".55"><circle cx="-4" cy="-2.5" r="1"/><circle cx="0" cy="1.5" r="1"/><circle cx="-8" cy="1" r="1"/></g></g><g transform="translate(466 288) scale(1.0)" opacity="0.85"><ellipse cx="0" cy="0" rx="15" ry="6" fill="#12303C"/><path d="M-15 0 L-27 -8 L-27 8 Z" fill="#12303C"/><circle cx="7" cy="-1.5" r="1.6" fill="#EAF6F9"/><g fill="#EAF6F9" opacity=".55"><circle cx="-4" cy="-2.5" r="1"/><circle cx="0" cy="1.5" r="1"/><circle cx="-8" cy="1" r="1"/></g></g><g transform="translate(560 250) scale(1.5)" opacity="0.95"><ellipse cx="0" cy="0" rx="15" ry="6" fill="#12303C"/><path d="M-15 0 L-27 -8 L-27 8 Z" fill="#12303C"/><circle cx="7" cy="-1.5" r="1.6" fill="#EAF6F9"/><g fill="#EAF6F9" opacity=".55"><circle cx="-4" cy="-2.5" r="1"/><circle cx="0" cy="1.5" r="1"/><circle cx="-8" cy="1" r="1"/></g></g><g transform="translate(648 292) scale(0.9)" opacity="0.7"><ellipse cx="0" cy="0" rx="15" ry="6" fill="#12303C"/><path d="M-15 0 L-27 -8 L-27 8 Z" fill="#12303C"/><circle cx="7" cy="-1.5" r="1.6" fill="#EAF6F9"/><g fill="#EAF6F9" opacity=".55"><circle cx="-4" cy="-2.5" r="1"/><circle cx="0" cy="1.5" r="1"/><circle cx="-8" cy="1" r="1"/></g></g>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>17</b> · 화천군 · 3곳</p>
-      <h2 class="r-name">화천만개</h2>
-      <p class="r-tag">산천어와 물빛에 웃음이 화천만개</p>
-      <p class="r-sub">화천 · 화천만개</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/hwacheon.webp" alt="화천만개 캐릭터 화천군" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>17</b> · 화천군 · 3곳</p>
+          <h2 class="r-name">화천만개</h2>
+          <p class="r-tag">산천어와 물빛에 웃음이 화천만개</p>
+          <p class="r-sub">화천 · 화천만개</p>
+          <p class="r-charl">꽃바구니 안은 날개 달린 화천 산천어 요정</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>화천</b></div>
   </div>
@@ -3916,10 +4073,16 @@ ul,ol { padding: 0; list-style: none; }
 </g>
 </svg>
     <div class="r-copy">
-      <p class="r-kicker"><b>18</b> · 양구군 · 3곳</p>
-      <h2 class="r-name">양구만족</h2>
-      <p class="r-tag">한반도 정중앙에서 즐기는 양구만족</p>
-      <p class="r-sub">양구 · 양구만족</p>
+      <div class="r-charblock">
+        <img class="r-char" src="chars/yanggu.webp" alt="양구만족 캐릭터 양구군" width="64" height="64" loading="lazy" decoding="async">
+        <div class="r-ctext">
+    <p class="r-kicker"><b>18</b> · 양구군 · 3곳</p>
+          <h2 class="r-name">양구만족</h2>
+          <p class="r-tag">한반도 정중앙에서 즐기는 양구만족</p>
+          <p class="r-sub">양구 · 양구만족</p>
+          <p class="r-charl">양팔 활짝 벌린 만족스러운 양구 곰</p>
+        </div>
+      </div>
     </div>
     <div class="stamp" aria-hidden="true"><small>강원도착</small><b>양구</b></div>
   </div>
