@@ -1315,6 +1315,164 @@ ul,ol { padding: 0; list-style: none; }
 .tl-cut .tl-body { border-left: 2px dotted color-mix(in srgb, #2F5F86 45%, transparent); padding-left: 10px; margin-left: 2px; }
 .tl-cut .tl-txt { font-size: 11.5px; color: var(--ink-2); line-height: 1.55; word-break: keep-all; }
 
+
+/* ═══════════ v4: 편의 카테고리 · 아이콘 허브 ═══════════ */
+.catbar { margin: 0 0 9px; min-width: 0; scroll-margin-top: 68px; }
+.catbar-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px 5px; }
+.catbar-k { font-family: var(--round); font-size: 12.5px; color: var(--ink-2); letter-spacing: -.01em; }
+.catbar-v { font-size: 11px; color: var(--muted); }
+.catrow {
+  display: flex; gap: 6px; align-items: stretch;
+  overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+  padding: 2px 2px 7px; margin: 0 -2px; min-width: 0;
+  scrollbar-width: none; scroll-snap-type: x proximity;
+}
+.catrow::-webkit-scrollbar { display: none; }
+.cat {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 10px; border-radius: 999px; border: 1px solid var(--line-2);
+  background: var(--card); color: var(--ink-2); cursor: pointer;
+  font-size: 12.5px; line-height: 1.1; white-space: nowrap;
+  box-shadow: var(--shadow-sm); scroll-snap-align: start;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.cat:hover { border-color: var(--pine); }
+.cat[aria-pressed="true"] { background: var(--pine); color: #F7F2E4; border-color: var(--pine); }
+.cat-n {
+  font-family: var(--num); font-size: 11.5px; letter-spacing: .02em; padding: 2px 5px;
+  border-radius: 999px; background: color-mix(in srgb, var(--gold) 28%, transparent); color: var(--ink);
+}
+.cat[aria-pressed="true"] .cat-n { background: var(--gold); color: #14211B; }
+.catbar-note { font-size: 10.5px; line-height: 1.5; color: var(--muted); margin: 1px 2px 0; word-break: keep-all; }
+
+.pin[data-cat-out="1"] { opacity: .2; }
+.pin[data-cat-out="1"]:hover, .pin[data-cat-out="1"]:focus-visible { opacity: .66; }
+.pin[data-cat-hit="1"] { z-index: 4; }
+.pin[data-cat-hit="1"] b { box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--gold) 62%, transparent), 0 4px 10px -4px rgba(18,54,43,.7); }
+
+.panel { margin-top: 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); box-shadow: var(--shadow-sm); overflow: hidden; }
+.panel[hidden] { display: none; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 9px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--sea) 26%, var(--card)); }
+.panel-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.panel-t b { font-family: var(--round); font-weight: 400; font-size: 13.5px; color: var(--ink); line-height: 1.3; }
+.panel-t span { font-size: 11px; color: var(--muted); }
+.panel-x { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); cursor: pointer; font-size: 13px; line-height: 1; }
+.panel-list { max-height: 44vh; overflow-y: auto; padding: 8px 9px; display: grid; gap: 7px; }
+.poi { border: 1px solid var(--line); border-radius: 11px; padding: 8px 9px; background: color-mix(in srgb, var(--paper) 8%, var(--card)); }
+.poi-h { display: flex; align-items: flex-start; gap: 6px; }
+.poi-nm { flex: 1; min-width: 0; font-size: 12.8px; font-weight: 600; line-height: 1.4; color: var(--ink); word-break: keep-all; }
+.poi-tag { flex: none; font-size: 9.8px; line-height: 1.5; padding: 1px 6px; border-radius: 999px; background: color-mix(in srgb, var(--sea) 62%, transparent); color: var(--ink-2); white-space: nowrap; }
+.poi-addr { margin-top: 3px; font-size: 11.3px; line-height: 1.5; color: var(--muted); user-select: text; -webkit-user-select: text; word-break: break-all; }
+.poi-note { margin-top: 3px; font-size: 11.3px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.poi-acts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.poi-acts a, .poi-acts button {
+  font-size: 11px; line-height: 1.2; padding: 5px 8px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.poi-acts .na { background: var(--pine); color: #F7F2E4; border-color: var(--pine); }
+.poi-copy { margin-top: 6px; }
+.v4copy {
+  user-select: text; -webkit-user-select: text; margin: 0;
+  font-family: var(--body); font-size: 12.3px; line-height: 1.55; color: var(--ink);
+  padding: 8px 10px; border-radius: 9px; border: 1px dashed var(--line-2);
+  background: color-mix(in srgb, var(--sea) 24%, var(--card)); overflow-wrap: anywhere;
+}
+.panel-empty { padding: 14px 12px; font-size: 12px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+.panel-search { border-top: 1px solid var(--line); padding: 10px 12px 11px; background: color-mix(in srgb, var(--gold) 9%, var(--card)); }
+.ps-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ps-h b { font-family: var(--round); font-weight: 400; font-size: 12.5px; color: var(--ink); }
+.ps-h span { font-size: 10.5px; color: var(--muted); }
+.ps-note { margin-top: 4px; font-size: 10.8px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.ps-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.ps-acts a, .ps-acts button {
+  font-size: 11.5px; line-height: 1.2; padding: 6px 9px; border-radius: 8px;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2);
+  text-decoration: none; cursor: pointer;
+}
+.ps-acts .na { background: var(--pine); color: #F7F2E4; border-color: var(--pine); }
+.ps-copy { margin-top: 7px; }
+
+/* ── 아이콘 허브 ── */
+.hub { padding: 26px 0 10px; scroll-margin-top: 68px; }
+.hub-in { display: grid; gap: 2px; }
+.hub-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.hub-top h2 { font-family: var(--display); font-size: clamp(19px, 4.4vw, 23px); letter-spacing: -.01em; color: var(--ink); }
+.hub-top p { font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.hub-sec { margin-top: 16px; }
+.hub-sec h3 { font-family: var(--round); font-weight: 400; font-size: 14.2px; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+.hub-sec h3:before { content: ""; flex: none; width: 3.5px; height: 14px; border-radius: 2px; background: var(--gold); }
+.hub-sec > p { margin: 1px 0 8px 11px; font-size: 11px; color: var(--muted); }
+.hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 2px; }
+@media (min-width: 640px) { .hub-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px 6px; } }
+.hub-it {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 9px 1px 8px; border: 1px solid transparent; border-radius: 13px;
+  background: transparent; cursor: pointer; min-width: 0;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.hub-it:hover, .hub-it:focus-visible { background: color-mix(in srgb, var(--card) 92%, transparent); border-color: var(--line); }
+.hub-it:active { transform: scale(.97); }
+.hub-ic {
+  position: relative; flex: none; width: 42px; height: 42px; border-radius: 14px;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(120% 120% at 30% 18%, color-mix(in srgb, var(--ic) 20%, var(--card)) 0%, var(--card) 72%);
+  border: 1px solid color-mix(in srgb, var(--ic) 34%, transparent);
+  box-shadow: 0 7px 15px -11px color-mix(in srgb, var(--ic) 85%, transparent);
+}
+.hub-ic svg { width: 25px; height: 25px; }
+.hub-lb { font-size: 11px; line-height: 1.22; color: var(--ink-2); text-align: center; letter-spacing: -.02em; word-break: keep-all; }
+@media (min-width: 640px) { .hub-lb { font-size: 12px; } .hub-ic { width: 46px; height: 46px; } .hub-ic svg { width: 27px; height: 27px; } }
+.hub-bd {
+  position: absolute; top: -3px; right: -4px; z-index: 2;
+  font-size: 8.5px; line-height: 1; font-weight: 700; padding: 2px 4px; border-radius: 999px;
+  background: var(--gold); color: #14211B; border: 1px solid color-mix(in srgb, var(--card) 80%, transparent);
+}
+.hub-foot { margin-top: 14px; font-size: 10.8px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+
+/* ── 하단 안내판(시트) ── */
+.sheet { position: fixed; inset: 0; z-index: 130; display: flex; align-items: flex-end; justify-content: center; background: rgba(10,20,16,.48); }
+.sheet[hidden] { display: none; }
+.sheet-in {
+  width: 100%; max-width: 540px; max-height: 84vh; overflow-y: auto;
+  background: var(--card); border-radius: 20px 20px 0 0;
+  padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 -20px 44px -24px rgba(0,0,0,.6);
+}
+@media (min-width: 720px) { .sheet { align-items: center; } .sheet-in { border-radius: 20px; max-height: 76vh; } }
+.sheet-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sheet-h b { font-family: var(--round); font-weight: 400; font-size: 16.5px; color: var(--ink); }
+.sheet-x { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); cursor: pointer; font-size: 13px; }
+.sheet-lead { margin-top: 7px; font-size: 12.5px; line-height: 1.62; color: var(--ink-2); word-break: keep-all; }
+.sheet-list { margin-top: 11px; display: grid; gap: 7px; }
+.sheet-list li { display: grid; gap: 1px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 8%, var(--card)); }
+.sheet-list b { font-size: 10.8px; font-weight: 600; color: var(--muted); }
+.sheet-list span { font-size: 12.3px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.sheet-acts { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.sheet-acts a, .sheet-acts button {
+  font-size: 12px; line-height: 1.2; padding: 8px 11px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); text-decoration: none; cursor: pointer;
+}
+.sheet-acts .na { background: var(--pine); color: #F7F2E4; border-color: var(--pine); }
+.sheet-copy { margin-top: 9px; }
+.sheet-src { margin-top: 11px; font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+.v4flash { animation: v4flash 1.5s ease; }
+@keyframes v4flash {
+  0%, 100% { box-shadow: none; }
+  18%, 62% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 72%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .v4flash { animation: none; } .hub-it { transition: none; } }
+@media (prefers-color-scheme: dark) {
+  .hub-ic {
+    background: radial-gradient(120% 120% at 30% 18%, color-mix(in srgb, var(--ic) 34%, var(--card)) 0%, var(--card) 74%);
+    border-color: color-mix(in srgb, var(--ic) 46%, transparent);
+  }
+  .hub-ic svg { filter: brightness(1.14) saturate(1.05); }
+  .cat[aria-pressed="true"] { background: var(--gold); color: #14211B; border-color: var(--gold); }
+  .cat[aria-pressed="true"] .cat-n { background: rgba(20,33,27,.16); color: #14211B; }
+}
+
 </style>
 </head>
 <body>
@@ -1375,6 +1533,11 @@ ul,ol { padding: 0; list-style: none; }
   <div class="cols">
     <aside class="map-col">
       <div class="rgf" id="rgFilter"><div class="rgf-head"><span class="rgf-k">권역으로 거르기</span><p class="rgf-sum" id="rgSum" aria-live="polite"><b>18</b>개 시·군 · <b>56</b>곳</p></div><div class="rgf-row" role="group" aria-label="권역 고르기"><button class="rgc" type="button" data-rg="all" aria-pressed="true"><span class="rgc-nm">전체</span><span class="rgc-n"><b>18</b>개 시·군 · <b>56</b>곳</span></button><button class="rgc" type="button" data-rg="yw-n" aria-pressed="false"><span class="rgc-nm">영서 북부</span><span class="rgc-n"><b>6</b>개 시·군 · <b>18</b>곳</span></button><button class="rgc" type="button" data-rg="yw-s" aria-pressed="false"><span class="rgc-nm">영서 남부</span><span class="rgc-n"><b>5</b>개 시·군 · <b>15</b>곳</span></button><button class="rgc" type="button" data-rg="yd-n" aria-pressed="false"><span class="rgc-nm">영동 북부</span><span class="rgc-n"><b>3</b>개 시·군 · <b>11</b>곳</span></button><button class="rgc" type="button" data-rg="yd-s" aria-pressed="false"><span class="rgc-nm">영동 남부</span><span class="rgc-n"><b>4</b>개 시·군 · <b>12</b>곳</span></button></div></div>
+      <div class="catbar" id="catBar">
+        <div class="catbar-head"><span class="catbar-k">편의 카테고리로 거르기</span><span class="catbar-v" id="catbarV">권역과 함께 걸립니다</span></div>
+        <div class="catrow" id="catRow" role="group" aria-label="편의 카테고리 고르기"><button class="cat" type="button" data-cat="all" aria-pressed="true"><span class="cat-x">전체</span><span class="cat-n" data-catn="all">0</span></button><button class="cat" type="button" data-cat="park" aria-pressed="false"><span class="cat-x">🅿️ 무료·공영주차</span><span class="cat-n" data-catn="park">0</span></button><button class="cat" type="button" data-cat="ev" aria-pressed="false"><span class="cat-x">⚡ 전기차 충전</span><span class="cat-n" data-catn="ev">0</span></button><button class="cat" type="button" data-cat="fuel" aria-pressed="false"><span class="cat-x">⛽ 주유·휴게소</span><span class="cat-n" data-catn="fuel">0</span></button><button class="cat" type="button" data-cat="pet" aria-pressed="false"><span class="cat-x">🐾 반려견 동반</span><span class="cat-n" data-catn="pet">0</span></button><button class="cat" type="button" data-cat="eat" aria-pressed="false"><span class="cat-x">🍽️ 로컬 맛집·카페</span><span class="cat-n" data-catn="eat">0</span></button><button class="cat" type="button" data-cat="stay" aria-pressed="false"><span class="cat-x">🏨 숙소</span><span class="cat-n" data-catn="stay">0</span></button><button class="cat" type="button" data-cat="care" aria-pressed="false"><span class="cat-x">🏥 응급·약국</span><span class="cat-n" data-catn="care">0</span></button></div>
+        <p class="catbar-note">실시간 빈 주차면·충전기 사용 여부·유가는 연동 전이라, 주요 거점 정보와 네이버·티맵 주변 검색으로 안내합니다.</p>
+      </div>
       <div class="map-card">
         <div class="map-inner" id="mapInner">
           <svg class="map-svg" viewBox="0 -64 928.0 952.0" role="img" aria-label="강원특별자치도 지도, 18개 시·군 핀">
@@ -1426,6 +1589,26 @@ ul,ol { padding: 0; list-style: none; }
   <button class="pin" type="button" data-pin="yanggu" data-rgrp="yw-n" data-side="u" aria-pressed="false" style="left:40.496%;top:37.080%;--c:#2A4038;--dx:0px;--dy:0px" aria-label="양구 — 양구만족 시안 보기"><i aria-hidden="true"></i><b>양구만족</b></button>
         </div>
         <p class="map-hint">이름을 누르면 그 동네가 열립니다</p>
+      </div>
+      <div class="panel" id="catPanel" hidden>
+        <div class="panel-head">
+          <div class="panel-t"><b id="panelT">편의 거점</b><span id="panelS"></span></div>
+          <button class="panel-x" type="button" id="panelX" aria-label="거점 목록 닫기">✕</button>
+        </div>
+        <div class="panel-list" id="panelList"></div>
+        <div class="panel-search">
+          <div class="ps-h"><b id="psTitle">주변 검색</b><span>선택한 시·군 기준</span></div>
+          <p class="ps-note">네이버·티맵에서 지금 열려 있는 곳을 확인하세요. 티맵은 아래 검색어를 길게 눌러 복사해 붙여넣으면 됩니다.</p>
+          <div class="ps-acts">
+            <a class="na" id="psNaver" href="#" target="_blank" rel="noopener">네이버지도에서 보기</a>
+            <a id="psKakao" href="#" target="_blank" rel="noopener">카카오맵에서 보기</a>
+            <button type="button" id="psCopyBtn" aria-expanded="false">티맵 검색어</button>
+          </div>
+          <div class="ps-copy" id="psCopyWrap" hidden>
+            <p class="copy-hint">길게 눌러 복사 → 티맵·카카오맵 검색창에 붙여넣기</p>
+            <p class="v4copy" id="psCopy"></p>
+          </div>
+        </div>
       </div>
       <div class="tabs" role="tablist" aria-label="시·군 고르기">
     <button class="tab" type="button" role="tab" id="tab-sokcho" data-tab="sokcho" data-rgrp="yd-n" aria-controls="r-sokcho" aria-selected="false" aria-label="속초 · 겉바속초" style="--c:#0A2239"><i></i>겉바속초<span class="n">01</span><span class="cnt" data-tabcnt="sokcho" hidden>0</span></button>
@@ -3858,6 +4041,15 @@ ul,ol { padding: 0; list-style: none; }
 </section>
     </div>
   </div>
+<section class="hub" id="hub">
+  <div class="wrap hub-in">
+    <div class="hub-top"><h2>강원 여행 편의 메뉴</h2><p>주차·충전·응급 같은 현장 정보부터 동선·혜택까지, 눌러서 바로 거르거나 열립니다.</p></div>
+    <div class="hub-sec"><h3>이동 &amp; 현장 편의</h3><p>가기 전에, 가서 막힐 때</p><div class="hub-grid"><button class="hub-it" type="button" data-hub="nav" data-act="sheet:nav" style="--ic:#E0A63B" aria-label="길찾기"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 20.2 20.4 12 16.6 3.8 20.4Z" fill="#E0A63B"/><path d="M12 7.6 16 17 12 15.2 8 17Z" fill="#FFFDF7" opacity=".85"/></svg></span><span class="hub-lb">길찾기</span></button><button class="hub-it" type="button" data-hub="transit" data-act="jump:access" style="--ic:#3E8FA3" aria-label="KTX·버스"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="3.4" width="14.8" height="13.2" rx="4.4" fill="#3E8FA3"/><rect x="7" y="6.2" width="10" height="4.6" rx="1.6" fill="#FFFDF7" opacity=".9"/><circle cx="8.6" cy="13.6" r="1.25" fill="#FFFDF7"/><circle cx="15.4" cy="13.6" r="1.25" fill="#FFFDF7"/><path d="M8 18.4 6.2 21.4M16 18.4 17.8 21.4" stroke="#4A554C" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="hub-lb">KTX·버스</span></button><button class="hub-it" type="button" data-hub="park" data-act="cat:park" style="--ic:#2F6B52" aria-label="공영·무료주차"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2" fill="#2F6B52"/><path d="M9.8 17.4V6.9h3.5a3.4 3.4 0 0 1 0 6.8h-3.5" fill="none" stroke="#FFFDF7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hub-bd">무료</span></span><span class="hub-lb">공영·무료주차</span></button><button class="hub-it" type="button" data-hub="ev" data-act="cat:ev" style="--ic:#E0A63B" aria-label="전기차충전"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="4.4" width="12.2" height="16" rx="4" fill="#E0A63B"/><path d="M10.4 7.2 7.6 12.6h2.4l-1 4.2 3.4-5.6h-2.5Z" fill="#FFFDF7"/><path d="M16.4 9.4h2.4v3.2" stroke="#4A554C" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="19.2" cy="14.6" r="1.8" fill="#4A554C" opacity=".8"/></svg><span class="hub-bd">NEW</span></span><span class="hub-lb">전기차충전</span></button><button class="hub-it" type="button" data-hub="fuel" data-act="cat:fuel" style="--ic:#C4703F" aria-label="휴게소·주유"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.2" y="3.6" width="10" height="16.8" rx="2.6" fill="#C4703F"/><rect x="6" y="5.8" width="6.4" height="4.8" rx="1.2" fill="#FFFDF7" opacity=".92"/><path d="M14.2 8.6h2.6a2 2 0 0 1 2 2v5.2a1.7 1.7 0 0 0 3.4 0" stroke="#4A554C" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span><span class="hub-lb">휴게소·주유</span></button><button class="hub-it" type="button" data-hub="rentcar" data-act="sheet:rentcar" style="--ic:#3E8FA3" aria-label="렌터카·카셰어"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 15.4 5 10.2a2.6 2.6 0 0 1 2.5-1.8h8.4a2.6 2.6 0 0 1 2.5 1.8l1.6 5.2Z" fill="#3E8FA3"/><rect x="3.4" y="14.6" width="17.2" height="3.4" rx="1.7" fill="#4A554C" opacity=".85"/><circle cx="7.4" cy="18.6" r="1.6" fill="#4A554C"/><circle cx="16.6" cy="18.6" r="1.6" fill="#4A554C"/><circle cx="18.4" cy="6.6" r="2.6" fill="none" stroke="#E0A63B" stroke-width="1.9"/><path d="M16.4 8.4 14 10.8" stroke="#E0A63B" stroke-width="1.9" stroke-linecap="round"/></svg></span><span class="hub-lb">렌터카·카셰어</span></button><button class="hub-it" type="button" data-hub="locker" data-act="sheet:locker" style="--ic:#7A5C8E" aria-label="물품보관·짐"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="4.6" width="16.8" height="15.6" rx="3" fill="#7A5C8E"/><rect x="6" y="7" width="5.4" height="10.8" rx="1.6" fill="#FFFDF7" opacity=".9"/><rect x="12.6" y="7" width="5.4" height="10.8" rx="1.6" fill="#FFFDF7" opacity=".62"/><circle cx="10.1" cy="12.4" r=".95" fill="#7A5C8E"/><circle cx="15.3" cy="12.4" r=".95" fill="#7A5C8E"/></svg></span><span class="hub-lb">물품보관·짐</span></button><button class="hub-it" type="button" data-hub="care" data-act="cat:care" style="--ic:#C05B4D" aria-label="응급·약국·1330"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5.4" fill="#C05B4D"/><path d="M11 7h2v4h4v2h-4v4h-2v-4H7v-2h4Z" fill="#FFFDF7"/><path d="M5.6 17.6h3l1.4-2.2 1.8 3 1.5-2.4h3.9" stroke="#FFFDF7" stroke-width="1.3" fill="none" opacity=".55" stroke-linecap="round"/></svg></span><span class="hub-lb">응급·약국·1330</span></button></div></div>
+    <div class="hub-sec"><h3>강원 여행 실속 팁</h3><p>놓치기 쉬운 혜택과 안전</p><div class="hub-grid"><button class="hub-it" type="button" data-hub="tourcard" data-act="sheet:tourcard" style="--ic:#2F6B52" aria-label="관광주민증"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5.4" width="18.4" height="13.2" rx="3" fill="#2F6B52"/><path d="M4.6 16.4 9 10.6l2.6 3.2 1.8-2.2 3.8 4.8Z" fill="#E0A63B"/><circle cx="17.2" cy="9.4" r="1.5" fill="#FFFDF7"/><rect x="4.6" y="7" width="4.2" height="1.5" rx=".75" fill="#FFFDF7" opacity=".65"/></svg><span class="hub-bd">혜택</span></span><span class="hub-lb">관광주민증</span></button><button class="hub-it" type="button" data-hub="route" data-act="jump:route" style="--ic:#C4703F" aria-label="내 여행 동선"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="4.4" width="11.2" height="15.2" rx="2.6" fill="#EFE4C9"/><path d="M6 8.2h6M6 12h6M6 15.8h4" stroke="#4A554C" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><path d="M17.4 4.6a4.2 4.2 0 0 1 4.2 4.2c0 3-4.2 7.4-4.2 7.4s-4.2-4.4-4.2-7.4a4.2 4.2 0 0 1 4.2-4.2Z" fill="#C4703F"/><circle cx="17.4" cy="8.7" r="1.5" fill="#FFFDF7"/></svg></span><span class="hub-lb">내 여행 동선</span></button><button class="hub-it" type="button" data-hub="sun" data-act="jump:planner" style="--ic:#E0A63B" aria-label="시간·일몰 일정"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.4" r="4.4" fill="#E0A63B"/><path d="M12 3.6v2.2M12 19v2M3.6 12.4h2.2M18.2 12.4h2.2M6 6.4l1.6 1.6M16.4 16.8 18 18.4M18 6.4l-1.6 1.6M7.6 16.8 6 18.4" stroke="#E0A63B" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><path d="M2.8 21.2h18.4" stroke="#3E8FA3" stroke-width="2" stroke-linecap="round"/></svg></span><span class="hub-lb">시간·일몰 일정</span></button><button class="hub-it" type="button" data-hub="winter" data-act="jump:winter" style="--ic:#3E8FA3" aria-label="동절기·결빙"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6v18.8M4 7.2l16 9.6M20 7.2 4 16.8" stroke="#3E8FA3" stroke-width="1.9" stroke-linecap="round"/><path d="M12 5.4 9.6 3.2M12 5.4l2.4-2.2M12 18.6l-2.4 2.2M12 18.6l2.4 2.2" stroke="#9CC7D0" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="hub-lb">동절기·결빙</span></button><button class="hub-it" type="button" data-hub="pet" data-act="cat:pet" style="--ic:#C4703F" aria-label="반려견 동반"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.4" rx="4.6" ry="4" fill="#C4703F"/><ellipse cx="6.6" cy="10.4" rx="1.9" ry="2.3" fill="#C4703F"/><ellipse cx="10.2" cy="7.6" rx="1.9" ry="2.4" fill="#C4703F"/><ellipse cx="14.4" cy="7.6" rx="1.9" ry="2.4" fill="#C4703F"/><ellipse cx="18" cy="10.6" rx="1.9" ry="2.3" fill="#C4703F"/></svg></span><span class="hub-lb">반려견 동반</span></button><button class="hub-it" type="button" data-hub="indoor" data-act="theme:indoor" style="--ic:#3E8FA3" aria-label="비·눈 실내코스"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4a8.6 8.6 0 0 1 8.6 8.6H3.4A8.6 8.6 0 0 1 12 3.4Z" fill="#3E8FA3"/><path d="M12 12v6.2a2.2 2.2 0 0 0 4.4 0" stroke="#4A554C" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M12 3.4V12" stroke="#FFFDF7" stroke-width="1.2" opacity=".7"/></svg></span><span class="hub-lb">비·눈 실내코스</span></button><button class="hub-it" type="button" data-hub="gift" data-act="sheet:gift" style="--ic:#E0A63B" aria-label="강원상품권"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 8.6a2 2 0 0 1 2-2h13.2a2 2 0 0 1 2 2v1.4a2.2 2.2 0 0 0 0 4.4v1.4a2 2 0 0 1-2 2H5.4a2 2 0 0 1-2-2v-1.4a2.2 2.2 0 0 0 0-4.4Z" fill="#E0A63B"/><path d="M12.6 9.4v5.2" stroke="#FFFDF7" stroke-width="1.4" stroke-dasharray="1.6 1.8" stroke-linecap="round"/><path d="M8.6 10.4h2.2M8.6 13.6h2.2" stroke="#FFFDF7" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="hub-lb">강원상품권</span></button><button class="hub-it" type="button" data-hub="rally" data-act="rally" style="--ic:#C4703F" aria-label="동행 랠리"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 21V3.6" stroke="#4A554C" stroke-width="2" stroke-linecap="round"/><path d="M7.6 4.4h10.2l-2.6 4 2.6 4H7.6Z" fill="#C4703F"/><circle cx="6.4" cy="3.2" r="1.5" fill="#E0A63B"/></svg><span class="hub-bd">체험</span></span><span class="hub-lb">동행 랠리</span></button></div></div>
+    <div class="hub-sec"><h3>어디 갈까 · 추천</h3><p>목적별로 골라 보기</p><div class="hub-grid"><button class="hub-it" type="button" data-hub="nature" data-act="theme:nature" style="--ic:#2F6B52" aria-label="대표 명소"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.6" cy="7" r="2.6" fill="#E0A63B"/><path d="M2.6 19.6 8.8 9.6l4 6.4 2.6-3.6 6 7.2Z" fill="#2F6B52"/><path d="M2.6 19.6h18.8" stroke="#7FA98B" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="hub-lb">대표 명소</span></button><button class="hub-it" type="button" data-hub="food" data-act="cat:eat" style="--ic:#C4703F" aria-label="로컬 맛집"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 12.4h17.2a8.6 8.6 0 0 1-8.6 8 8.6 8.6 0 0 1-8.6-8Z" fill="#C4703F"/><path d="M2.6 12.4h18.8" stroke="#E0A63B" stroke-width="1.8" stroke-linecap="round"/><path d="M9 8.6c0-1.4 1.4-1.6 1.4-3M12.6 8.6c0-1.4 1.4-1.6 1.4-3" stroke="#4A554C" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".45"/></svg></span><span class="hub-lb">로컬 맛집</span></button><button class="hub-it" type="button" data-hub="cafe" data-act="theme:cafe" style="--ic:#3E8FA3" aria-label="뷰 맛집 카페"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 7.4h11.2v6.2a4.6 4.6 0 0 1-4.6 4.6H9.2a4.6 4.6 0 0 1-4.6-4.6Z" fill="#3E8FA3"/><path d="M15.8 8.8h1.8a2.6 2.6 0 0 1 0 5.2h-1.8" stroke="#4A554C" stroke-width="1.7" fill="none"/><path d="M3.6 20.4h13.2" stroke="#4A554C" stroke-width="1.8" stroke-linecap="round" opacity=".8"/><path d="M8 5.4c0-1.2 1.2-1.4 1.2-2.6M11.4 5.4c0-1.2 1.2-1.4 1.2-2.6" stroke="#9CC7D0" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></span><span class="hub-lb">뷰 맛집 카페</span></button><button class="hub-it" type="button" data-hub="festival" data-act="theme:festival" style="--ic:#C4703F" aria-label="축제·시즌행사"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.4 6 21" stroke="#4A554C" stroke-width="1.8" stroke-linecap="round"/><circle cx="12.4" cy="11.8" r="2.6" fill="#E0A63B"/><path d="M12.4 4v3M12.4 11.8h7.2M9.6 6.4l1.8 2M18.4 6.4l-1.8 2M19.6 15.4l-2.6-1.6" stroke="#C4703F" stroke-width="1.7" stroke-linecap="round"/><circle cx="20.4" cy="4.6" r="1.1" fill="#3E8FA3"/><circle cx="5.6" cy="8.4" r="1.1" fill="#3E8FA3"/></svg></span><span class="hub-lb">축제·시즌행사</span></button><button class="hub-it" type="button" data-hub="culture" data-act="theme:culture" style="--ic:#7A5C8E" aria-label="전시·박물관"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 21 8.4H3Z" fill="#7A5C8E"/><rect x="4.6" y="9.4" width="2.6" height="7.4" fill="#7A5C8E" opacity=".85"/><rect x="9" y="9.4" width="2.6" height="7.4" fill="#7A5C8E" opacity=".85"/><rect x="13.4" y="9.4" width="2.6" height="7.4" fill="#7A5C8E" opacity=".85"/><rect x="17.2" y="9.4" width="2.6" height="7.4" fill="#7A5C8E" opacity=".85"/><rect x="3.2" y="17.4" width="17.6" height="2.6" rx="1" fill="#C4703F"/></svg></span><span class="hub-lb">전시·박물관</span></button><button class="hub-it" type="button" data-hub="night" data-act="theme:night" style="--ic:#C4703F" aria-label="야시장·로컬펍"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6v2.2" stroke="#4A554C" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="12" cy="11.6" rx="6.4" ry="6.8" fill="#C4703F"/><path d="M12 4.8c2 2.4 2 11.2 0 13.6M12 4.8c-2 2.4-2 11.2 0 13.6" stroke="#F3CE86" stroke-width="1.2" fill="none" opacity=".85"/><path d="M11.4 18.4h1.2v2.6h-1.2z" fill="#E0A63B"/><circle cx="19.4" cy="5.6" r="1.2" fill="#E0A63B"/><circle cx="4.8" cy="7" r=".9" fill="#E0A63B"/></svg></span><span class="hub-lb">야시장·로컬펍</span></button><button class="hub-it" type="button" data-hub="stay" data-act="cat:stay" style="--ic:#3E8FA3" aria-label="숙소·펜션"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 18.4V9.6" stroke="#4A554C" stroke-width="2" stroke-linecap="round"/><path d="M3.4 14.4h17.2v4" stroke="#4A554C" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M4.4 9.8h8.2a2.4 2.4 0 0 1 2.4 2.4v2.2h-10.6Z" fill="#3E8FA3"/><rect x="15.6" y="10.6" width="4.6" height="3.8" rx="1.6" fill="#E0A63B"/></svg></span><span class="hub-lb">숙소·펜션</span></button><button class="hub-it" type="button" data-hub="sunrise" data-act="theme:sunrise" style="--ic:#E0A63B" aria-label="해돋이·일몰"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10.4" r="4" fill="#E0A63B"/><path d="M12 2.4v2M4.4 10.4h2M17.6 10.4h2M6.4 4.8 7.8 6.2M17.6 4.8 16.2 6.2" stroke="#E0A63B" stroke-width="1.6" stroke-linecap="round"/><path d="M2.8 15.4c2.4-1.8 4.4-1.8 6.8 0s4.4 1.8 6.8 0 3.4-1.6 4.8-.8" stroke="#3E8FA3" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M2.8 19.6c2.4-1.8 4.4-1.8 6.8 0s4.4 1.8 6.8 0 3.4-1.6 4.8-.8" stroke="#9CC7D0" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span class="hub-lb">해돋이·일몰</span></button></div></div>
+    <p class="hub-foot">거점 정보는 2026.12.16에 지도에서 확인한 이름·주소이고, 주차요금·운영시간·충전기 상태는 현장에서 바뀔 수 있습니다. 관광주민증·강원상품권 같은 혜택은 공식 안내가 우선입니다.</p>
+  </div>
+</section>
 </main>
 
 <section class="route" id="route">
@@ -5138,6 +5330,384 @@ ul,ol { padding: 0; list-style: none; }
     });
     paint();
   })();
+})();
+</script>
+<div class="sheet" id="v4Sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <div class="sheet-in">
+    <div class="sheet-h"><b id="sheetT">안내</b><button class="sheet-x" type="button" id="sheetX" aria-label="닫기">✕</button></div>
+    <p class="sheet-lead" id="sheetLead"></p>
+    <ul class="sheet-list" id="sheetList"></ul>
+    <div class="sheet-acts" id="sheetActs"></div>
+    <div class="sheet-copy" id="sheetCopyWrap" hidden><p class="copy-hint">길게 눌러 복사 → 티맵·카카오맵에 붙여넣기</p><p class="v4copy" id="sheetCopy"></p></div>
+    <p class="sheet-src" id="sheetSrc"></p>
+  </div>
+</div>
+
+<script>
+/* ══ 강원도착 v4 — 편의 카테고리 + 아이콘 허브 ══ */
+(function () {
+  'use strict';
+  var P = [["park","sokcho","속초해수욕장 제3공영주차장","강원특별자치도 속초시 조양동 1469","속초시설관리공단 운영 · 해변 인근 · 요금·만차는 현장 확인"],["park","inje","인제 원통 공영주차장","강원특별자치도 인제군 북면 원통리 731-14","원통 시내 공영 · 운영시간 현장 확인"],["park","goseong","봉포해풍 공영주차장","강원특별자치도 고성군 토성면 봉포리 17-11","봉포해변 인근 공영"],["park","yangyang","오색공영타워주차장","강원특별자치도 양양군 서면 오색리 480","오색약수터·설악 대청봉 코스 입구"],["park","donghae","묵호항 공영 주차장","강원특별자치도 동해시 묵호동 95-22","묵호항·어시장 인근 공영"],["park","jeongseon","정선공영주차장","강원특별자치도 정선군 정선읍 봉양6길 16-8","정선읍 시내 공영 · 5일장날 혼잡"],["park","samcheok","삼척항 공영 주차장","강원특별자치도 삼척시 정라동 41-263","삼척항 인근 공영"],["park","wonju","일산공영주차장","강원특별자치도 원주시 일산동 53-44","원주 시내 공영 · 중앙시장 도보권"],["park","gangneung","강릉 중앙동 공영주차장","강원특별자치도 강릉시 중앙동 146","강릉 중앙시장 인근 공영"],["park","chuncheon","공지천공영주차장","강원특별자치도 춘천시 근화동 785-10","공지천·의암호 산책로 입구"],["park","pyeongchang","평창 진부 공영주차장","강원특별자치도 평창군 진부면 하진부리 147-6","진부 시내 공영 · 오대산 방면"],["park","taebaek","태백공영주차장","강원특별자치도 태백시 황지로","황지연못·시내 중심 공영"],["park","hongcheon","홍천중앙시장 공영주차장","강원특별자치도 홍천군 홍천읍 홍천로 371","홍천중앙시장 바로 옆"],["park","hoengseong","횡성읍 공영주차장","강원특별자치도 횡성군 횡성읍 읍상리 361","횡성 시내 공영"],["park","yeongwol","영월읍 공영주차장","강원특별자치도 영월군 영월읍 영흥리 901-51","영월 시내 공영 · 영월역 인근"],["park","cheorwon","철원 와수리 공영주차장","강원특별자치도 철원군 서면 와수리 1139-9","와수리 공영 · 민통선 관광 출발점"],["park","hwacheon","화천군 공영주차장","강원특별자치도 화천군 화천읍 하리","화천 시내 공영 · 유료 운영"],["park","yanggu","양구중앙시장 주차장","강원특별자치도 양구군 양구읍 상리 206-145","양구중앙시장 주차장"],["ev","chuncheon","국립춘천박물관 전기차충전소","강원특별자치도 춘천시 우석로","박물관 주차장 · 급속/완속·대수는 지도앱 확인"],["ev","chuncheon","공지천 공영주차장 전기차충전소","강원특별자치도 춘천시 근화동 785-10","공영주차장 내 충전소"],["ev","wonju","남원주역 전기차충전소","강원특별자치도 원주시 판부면 서곡리 621-2","남원주역 인근 충전소"],["ev","wonju","원주 반곡동 전기차충전소","강원특별자치도 원주시 반곡동 1911","원주시청 인근 충전소"],["ev","gangneung","강릉 홍제동 전기차충전소","강원특별자치도 강릉시 홍제동 1001-1","강릉 시내 충전소"],["ev","sokcho","속초 대포항 테슬라 슈퍼차저","강원특별자치도 속초시 대포항1길 186","테슬라 전용(슈퍼차저) · 타 브랜드 이용 불가"],["ev","yangyang","양양읍 월리 전기차충전소","강원특별자치도 양양군 양양읍 월리 506-3","양양읍내 충전소"],["ev","yangyang","양양 강현면 전기차충전소","강원특별자치도 양양군 강현면 일출로","낙산·일출로 인근 충전소"],["ev","donghae","동해휴게소 삼척방향 전기차충전소","강원특별자치도 동해시 망상동 산 5-1","동해고속도로 휴게소 내"],["ev","samcheok","삼척 마로니애공원 전기차충전소","강원특별자치도 삼척시 동해대로","공원 주차장 충전소"],["ev","pyeongchang","평창휴게소 강릉방향 전기차충전소","강원특별자치도 평창군 용평면 이목정리 775","영동고속도로 휴게소 내"],["ev","hongcheon","홍천휴게소 서울방향 전기차충전소","강원특별자치도 홍천군 화촌면 서울양양고속도로 83","서울양양고속도로 휴게소 내"],["ev","hongcheon","홍천휴게소 양양방향 전기차충전소","강원특별자치도 홍천군 화촌면 군업리 산240-5","서울양양고속도로 휴게소 내"],["ev","hoengseong","횡성 E-pit 충전소","강원특별자치도 횡성군 안흥면 봉화로","E-pit(현대차) 충전소 · 대수는 지도앱 확인"],["ev","yeongwol","영월읍 전기차충전소","강원특별자치도 영월군 영월읍 삼옥리 104","영월읍내 충전소"],["ev","taebaek","태백 테슬라 슈퍼차저","강원특별자치도 태백시 평화길 15","테슬라 전용(슈퍼차저) · 타 브랜드 이용 불가"],["ev","yanggu","양구 해안면 전기차충전소","강원특별자치도 양구군 해안면 해안서화로","해안면(두타연 방면) 충전소"],["fuel","hongcheon","홍천휴게소(서울방향)","강원특별자치도 홍천군 화촌면 서울양양고속도로 83","서울양양고속도로 · 주유소·충전소·식당"],["fuel","hongcheon","홍천휴게소(양양방향)","강원특별자치도 홍천군 화촌면 서울양양고속도로 84","서울양양고속도로 · 24시간 운영(지도앱 확인값)"],["fuel","hongcheon","홍천강휴게소(춘천방향)","강원특별자치도 홍천군 북방면 소매곡리 294","홍천강변 · 주유소·매점"],["fuel","hoengseong","횡성휴게소(강릉방향)","강원특별자치도 횡성군 안흥면 영동고속도로 154","영동고속도로 · 주유소·식당"],["fuel","hoengseong","횡성휴게소(인천방향)","강원특별자치도 횡성군 안흥면 영동고속도로 153","영동고속도로 · 주유소·식당"],["fuel","wonju","문막휴게소(강릉방향)","강원특별자치도 원주시 문막읍 원문로 1234","영동고속도로 · 주유소·식당"],["fuel","wonju","문막휴게소(인천방향)","강원특별자치도 원주시 문막읍 개나루길 13","영동고속도로 · 주유소·식당"],["fuel","wonju","치악휴게소(부산방향)","강원특별자치도 원주시 신림면 치악로 416","중앙고속도로 · 주유소·식당"],["fuel","wonju","치악휴게소(춘천방향)","강원특별자치도 원주시 신림면 다리실2길","중앙고속도로 · 주유소·식당"],["fuel","gangneung","옥계휴게소(속초방향)","강원특별자치도 강릉시 옥계면 동해고속도로 320","동해고속도로 · 주유소·식당"],["fuel","inje","내린천휴게소(서울방향)","강원특별자치도 인제군 상남면 하남리 339","서울양양고속도로 · 주유소·식당"],["fuel","inje","내린천휴게소(양양방향)","강원특별자치도 인제군 상남면 서울양양고속도로 117","서울양양고속도로 · 주유소·식당"],["fuel","pyeongchang","평창휴게소(강릉방향)","강원특별자치도 평창군 용평면 경강로 2159-58","영동고속도로 · 주유소·충전소·식당"],["fuel","pyeongchang","평창휴게소(인천방향)","강원특별자치도 평창군 용평면 이목정리 472-8","영동고속도로 · 주유소·식당"],["fuel","donghae","동해휴게소","강원특별자치도 동해시 동해대로 6437","동해고속도로 · 주유소·식당"],["care","chuncheon","강원대학교병원","강원특별자치도 춘천시 백령로 156","권역응급의료센터 · 24시간 응급실"],["care","chuncheon","한림대학교춘천성심병원","강원특별자치도 춘천시 삭주로 77","권역응급의료센터 · 24시간 응급실"],["care","wonju","연세대학교 원주세브란스기독병원","강원특별자치도 원주시 일산로 20","권역응급의료센터 · 24시간 응급실"],["care","wonju","강원특별자치도원주의료원","강원특별자치도 원주시 서원대로 387","지역응급의료센터"],["care","gangneung","강릉아산병원","강원특별자치도 강릉시 사천면 방동길 38","권역응급의료센터 · 24시간 응급실"],["care","gangneung","강릉동인병원","강원특별자치도 강릉시 강릉대로419번길 42","지역응급의료센터"],["care","sokcho","강원특별자치도속초의료원","강원특별자치도 속초시 영랑호반길 3","지역응급의료센터 · 영동 북부 응급 거점"],["care","sokcho","속초보광병원","강원특별자치도 속초시 중앙로 11","지역응급의료기관"],["care","hongcheon","홍천아산병원","강원특별자치도 홍천군 홍천읍 산림공원1길 17","지역응급의료기관"],["care","samcheok","강원특별자치도삼척의료원","강원특별자치도 삼척시 오십천로 473","지역응급의료센터"],["care","yeongwol","강원특별자치도영월의료원","강원특별자치도 영월군 영월읍 중앙1로 59","지역응급의료기관"],["care","taebaek","근로복지공단 태백병원","강원특별자치도 태백시 보드미길 8","지역응급의료기관"],["care","donghae","근로복지공단 동해병원","강원특별자치도 동해시 하평로 11","지역응급의료기관"],["care","donghae","동해동인병원","강원특별자치도 동해시 하평로 26","지역응급의료기관"],["care","jeongseon","근로복지공단 정선병원","강원특별자치도 정선군 정선읍 봉양1길 145","지역응급의료기관"],["care","yanggu","양구성심병원","강원특별자치도 양구군 양구읍 중심로 160","지역응급의료기관"],["care","cheorwon","철원병원","강원특별자치도 철원군 갈말읍 명성로 208","지역응급의료기관"],["care","hoengseong","횡성대성병원","강원특별자치도 횡성군 횡성읍 횡성로 275","지역응급의료기관"],["care","pyeongchang","평창군보건의료원","강원특별자치도 평창군 평창읍 노성로 11","지역응급의료기관(보건의료원)"],["care","hwacheon","화천군보건의료원","강원특별자치도 화천군 화천읍 강변로 111","지역응급의료기관(보건의료원)"],["care","goseong","고성군보건소","강원특별자치도 고성군 간성읍 수성로 30","보건소 · 응급의료기관 없음 — 응급 시 속초·강릉으로"],["care","yangyang","양양군보건소","강원특별자치도 양양군 양양읍 양양로 9-5","보건소 · 응급의료기관 없음 — 응급 시 속초·강릉으로"],["care","inje","인제군보건소","강원특별자치도 인제군 인제읍 인제로140번길 34","보건소 · 응급의료기관 없음 — 응급 시 춘천·속초로"],["care","sokcho","행복약국 (공공심야약국)","강원특별자치도 속초시 동해대로 4163","밤 10시~새벽 1시 · 자율휴무 있으니 전화 확인 033-637-2825"],["care","chuncheon","청솔약국 (공공심야약국)","강원특별자치도 춘천시 금강로 67-1","일·공휴일 22:00~25:00 · 033-251-3981"],["care","chuncheon","강남약국 (공공심야약국)","강원특별자치도 춘천시 행촌로 29","밤 10시~새벽 1시 · 033-252-1149"],["care","wonju","아침약국 (공공심야약국)","강원특별자치도 원주시 단구로 394","10:00~25:00(19~22시 휴게) · 033-761-2003"],["care","wonju","원주대문약국 (공공심야약국)","강원특별자치도 원주시 서원대로 174","일·공휴일 08:00~25:00 · 033-763-6342"],["stay","sokcho","롯데리조트 속초","강원특별자치도 속초시 대포항길 186","대포항 인근 리조트 · 객실은 예약처 확인"],["stay","sokcho","한화리조트 설악 쏘라노","강원특별자치도 속초시 미시령로2983번길 111","설악·미시령 입구 리조트"],["stay","gangneung","세인트존스호텔","강원특별자치도 강릉시 창해로 307","경포 바다 바로 앞 호텔"],["stay","pyeongchang","알펜시아 리조트","강원특별자치도 평창군 대관령면 솔봉로 325","대관령 고원 리조트 단지"],["stay","pyeongchang","모나용평(용평리조트)","강원특별자치도 평창군 대관령면 올림픽로 715","스키장·콘도 단지"],["stay","jeongseon","하이원 리조트","강원특별자치도 정선군 고한읍 하이원길 265-1","고한 스키장·카지노 단지"],["stay","hongcheon","비발디파크","강원특별자치도 홍천군 서면 한치골길 262","스키장·콘도·워터파크"],["stay","hoengseong","웰리힐리파크","강원특별자치도 횡성군 둔내면 고원로 451","둔내 고원 스키장·리조트"],["stay","wonju","오크밸리 리조트","강원특별자치도 원주시 지정면 오크밸리1길 66","원주 지정면 골프·콘도 단지"],["pet","sokcho","나나Dog","강원특별자치도 속초시 노학동 관광로 250-20","반려견 카페 · 동반 조건·크기 제한 확인"],["pet","chuncheon","발바닥 애견 카페","강원특별자치도 춘천시 동내면 거두리 546-2","애견 카페 · 동반 조건 확인"],["pet","wonju","왈왈이","강원특별자치도 원주시 단계동 850-2","애견 카페 · 동반 조건 확인"],["pet","wonju","왈왈이 무실점","강원특별자치도 원주시 무실본동길 44","애견 카페 · 동반 조건 확인"],["pet","pyeongchang","도그밀리펜션","강원특별자치도 평창군 방림면 감동지길 100","애견동반 펜션 · 객실·요금은 예약처 확인"],["pet","yangyang","글램독 애견펜션 양양","강원특별자치도 양양군 현남면 화상천로 46","애견펜션 · 객실·요금은 예약처 확인"],["pet","yangyang","하얀멍이애견펜션","강원특별자치도 양양군 서면 장승리 174","애견펜션 · 객실·요금은 예약처 확인"],["pet","yangyang","강이네하우스 (애견동반 스테이)","강원특별자치도 양양군 서면 상평리 437","애견동반 스테이 · 예약처 확인"],["pet","gangneung","강릉댕댕이애견펜션블루","강원특별자치도 강릉시 연곡면 홍질목길 55-29","애견펜션 · 객실·요금은 예약처 확인"],["pet","gangneung","강릉 sea멍's애견펜션","강원특별자치도 강릉시 사천면 해안로 1072","애견펜션 · 객실·요금은 예약처 확인"],["pet","hongcheon","홍천 놀러와애견동반펜션","강원특별자치도 홍천군 서면 개야마을길 174","애견동반 펜션 · 예약처 확인"],["pet","hongcheon","코코애견펜션","강원특별자치도 홍천군 북방면 노일리 650-1","애견펜션 · 예약처 확인"],["pet","hongcheon","펫티움애견펜션","강원특별자치도 홍천군 서면 한서로 2344-12","애견펜션 · 예약처 확인"],["cafe","gangneung","보사노바 커피 로스터스 강릉점","강원특별자치도 강릉시 창해로14번길 28","안목해변 커피거리 바다뷰"],["cafe","gangneung","곳","강원특별자치도 강릉시 사천면 진리해변길 143","사천 진리해변 앞 카페"],["cafe","sokcho","카페 바다뷰","강원특별자치도 속초시 엑스포로 133","청초호·엑스포공원 인근"],["cafe","chuncheon","카페 레이크뷰","강원특별자치도 춘천시 상중도길 15-24","의암호 호수뷰"],["cafe","chuncheon","플로팅플로우","강원특별자치도 춘천시 남면 충효로 1219-110","호수 위 카페 · 운영시간 지도앱 확인"],["cafe","pyeongchang","7HUNDRED coffee roasters","강원특별자치도 평창군 대관령면 강변길 93","대관령 카페 · 운영시간 지도앱 확인"],["cafe","pyeongchang","대관령 카페휴","강원특별자치도 평창군 대관령면 횡계리 14-406","대관령 고원 카페"]], T = {"sokcho-market":{"cat":["eat"],"th":["eat","night","indoor"]},"sokcho-beach":{"cat":[],"th":["nature","sunrise"]},"sokcho-cheongcho":{"cat":["park"],"th":["nature","sunrise","indoor"]},"sokcho-yeongrang":{"cat":["park"],"th":["nature"]},"sokcho-seorak":{"cat":[],"th":["nature"]},"inje-birch":{"cat":["park"],"th":["nature"]},"inje-raft":{"cat":["park"],"th":["nature"]},"inje-market":{"cat":["eat","park"],"th":["eat","night","indoor"]},"goseong-tongil":{"cat":[],"th":["nature","culture"]},"goseong-hwajinpo":{"cat":["park"],"th":["nature","culture","indoor","sunrise"]},"goseong-cheonggan":{"cat":["park"],"th":["nature","sunrise"]},"yangyang-naksan":{"cat":[],"th":["nature","culture"]},"yangyang-hajodae":{"cat":["park"],"th":["nature","sunrise"]},"yangyang-surfyy":{"cat":[],"th":["nature"]},"donghae-chuam":{"cat":["park"],"th":["nature","sunrise"]},"donghae-dojebi":{"cat":["park"],"th":["nature"]},"donghae-mukho":{"cat":["eat","park"],"th":["eat","night","indoor"]},"jeongseon-market":{"cat":["eat","park"],"th":["eat","night","indoor"]},"jeongseon-byeongbang":{"cat":[],"th":["nature"]},"jeongseon-high1":{"cat":["park","stay"],"th":["festival","indoor"]},"samcheok-jangho":{"cat":[],"th":["nature"]},"samcheok-hwanseon":{"cat":["park"],"th":["nature","indoor"]},"samcheok-jukseo":{"cat":["park"],"th":["culture"]},"wonju-sogeum":{"cat":[],"th":["nature"]},"wonju-museum":{"cat":["park"],"th":["culture","indoor"]},"wonju-market":{"cat":["eat"],"th":["eat","night","indoor"]},"gangneung-gyeongpo":{"cat":[],"th":["nature","sunrise"]},"gangneung-anmok":{"cat":["eat"],"th":["eat","cafe","indoor"]},"gangneung-chodang":{"cat":["eat","park"],"th":["eat","indoor"]},"chuncheon-skywalk":{"cat":["park"],"th":["nature","sunrise"]},"chuncheon-dakgalbi":{"cat":["eat"],"th":["eat","indoor"]},"chuncheon-cablecar":{"cat":[],"th":["nature"]},"pyeongchang-sheep":{"cat":["park"],"th":["nature"]},"pyeongchang-woljeongsa":{"cat":[],"th":["nature","culture"]},"pyeongchang-balwang":{"cat":["park","stay"],"th":["nature","festival"]},"taebaek-hwangji":{"cat":["park"],"th":["nature"]},"taebaek-danggol":{"cat":[],"th":["nature","sunrise"]},"taebaek-museum":{"cat":["park"],"th":["culture","indoor"]},"hongcheon-sutaesa":{"cat":[],"th":["nature","culture"]},"hongcheon-vivaldi":{"cat":["park","stay"],"th":["festival","indoor"]},"hongcheon-market":{"cat":["eat","park"],"th":["eat","night","indoor"]},"hoengseong-beef":{"cat":["eat","park"],"th":["eat","indoor"]},"hoengseong-wellihilli":{"cat":["park","stay"],"th":["festival","indoor"]},"hoengseong-taegi":{"cat":["park"],"th":["nature"]},"yeongwol-cheongnyeongpo":{"cat":["park"],"th":["culture"]},"yeongwol-bando":{"cat":["park"],"th":["nature"]},"yeongwol-byulmaro":{"cat":["park"],"th":["night","sunrise","indoor"]},"cheorwon-goseokjeong":{"cat":[],"th":["nature"]},"cheorwon-nodong":{"cat":["park"],"th":["culture"]},"cheorwon-jiktang":{"cat":["park"],"th":["nature"]},"hwacheon-festival":{"cat":[],"th":["festival"]},"hwacheon-paroho":{"cat":["park"],"th":["nature"]},"hwacheon-peace":{"cat":["park"],"th":["culture"]},"yanggu-center":{"cat":["park"],"th":["culture"]},"yanggu-dutayeon":{"cat":["park"],"th":["nature"]},"yanggu-park":{"cat":["park"],"th":["culture","indoor"]}}, SM = {"sokcho-market":{"n":"속초관광수산시장","r":"sokcho","k":"먹거리"},"sokcho-beach":{"n":"속초해변","r":"sokcho","k":"명소"},"sokcho-cheongcho":{"n":"청초호 호수공원","r":"sokcho","k":"명소"},"sokcho-yeongrang":{"n":"영랑호수윗길","r":"sokcho","k":"명소"},"sokcho-seorak":{"n":"설악산 소공원","r":"sokcho","k":"명소"},"inje-birch":{"n":"원대리 자작나무숲","r":"inje","k":"명소"},"inje-raft":{"n":"내린천 래프팅","r":"inje","k":"액티비티"},"inje-market":{"n":"인제시장","r":"inje","k":"먹거리"},"goseong-tongil":{"n":"통일전망대","r":"goseong","k":"명소"},"goseong-hwajinpo":{"n":"화진포 해양박물관·호수","r":"goseong","k":"명소"},"goseong-cheonggan":{"n":"청간정","r":"goseong","k":"명소"},"yangyang-naksan":{"n":"낙산사","r":"yangyang","k":"명소"},"yangyang-hajodae":{"n":"하조대","r":"yangyang","k":"명소"},"yangyang-surfyy":{"n":"서피비치","r":"yangyang","k":"액티비티"},"donghae-chuam":{"n":"추암촛대바위","r":"donghae","k":"명소"},"donghae-dojebi":{"n":"도째비골 스카이밸리","r":"donghae","k":"액티비티"},"donghae-mukho":{"n":"묵호항","r":"donghae","k":"먹거리"},"jeongseon-market":{"n":"정선아리랑시장","r":"jeongseon","k":"먹거리"},"jeongseon-byeongbang":{"n":"병방치 스카이워크","r":"jeongseon","k":"명소"},"jeongseon-high1":{"n":"하이원리조트","r":"jeongseon","k":"숙박"},"samcheok-jangho":{"n":"장호항","r":"samcheok","k":"명소"},"samcheok-hwanseon":{"n":"환선굴","r":"samcheok","k":"명소"},"samcheok-jukseo":{"n":"죽서루","r":"samcheok","k":"명소"},"wonju-sogeum":{"n":"소금산 출렁다리","r":"wonju","k":"명소"},"wonju-museum":{"n":"뮤지엄산","r":"wonju","k":"명소"},"wonju-market":{"n":"원주중앙시장","r":"wonju","k":"먹거리"},"gangneung-gyeongpo":{"n":"경포해변","r":"gangneung","k":"명소"},"gangneung-anmok":{"n":"안목해변 커피거리","r":"gangneung","k":"먹거리"},"gangneung-chodang":{"n":"초당순두부마을","r":"gangneung","k":"먹거리"},"chuncheon-skywalk":{"n":"소양강스카이워크","r":"chuncheon","k":"명소"},"chuncheon-dakgalbi":{"n":"춘천 명동 닭갈비골목","r":"chuncheon","k":"먹거리"},"chuncheon-cablecar":{"n":"삼악산 호수케이블카","r":"chuncheon","k":"액티비티"},"pyeongchang-sheep":{"n":"대관령 양떼목장","r":"pyeongchang","k":"명소"},"pyeongchang-woljeongsa":{"n":"월정사 전나무숲길","r":"pyeongchang","k":"명소"},"pyeongchang-balwang":{"n":"발왕산 관광케이블카","r":"pyeongchang","k":"액티비티"},"taebaek-hwangji":{"n":"황지연못","r":"taebaek","k":"명소"},"taebaek-danggol":{"n":"태백산 당골광장","r":"taebaek","k":"명소"},"taebaek-museum":{"n":"태백고생대자연사박물관","r":"taebaek","k":"명소"},"hongcheon-sutaesa":{"n":"수타사","r":"hongcheon","k":"명소"},"hongcheon-vivaldi":{"n":"비발디파크","r":"hongcheon","k":"숙박"},"hongcheon-market":{"n":"홍천중앙시장","r":"hongcheon","k":"먹거리"},"hoengseong-beef":{"n":"횡성축협한우프라자 본점","r":"hoengseong","k":"먹거리"},"hoengseong-wellihilli":{"n":"웰리힐리파크","r":"hoengseong","k":"숙박"},"hoengseong-taegi":{"n":"태기산","r":"hoengseong","k":"명소"},"yeongwol-cheongnyeongpo":{"n":"청령포","r":"yeongwol","k":"명소"},"yeongwol-bando":{"n":"영월 한반도 지형","r":"yeongwol","k":"명소"},"yeongwol-byulmaro":{"n":"별마로천문대","r":"yeongwol","k":"명소"},"cheorwon-goseokjeong":{"n":"고석정","r":"cheorwon","k":"명소"},"cheorwon-nodong":{"n":"철원 노동당사","r":"cheorwon","k":"명소"},"cheorwon-jiktang":{"n":"직탕폭포","r":"cheorwon","k":"명소"},"hwacheon-festival":{"n":"화천 산천어축제장","r":"hwacheon","k":"액티비티"},"hwacheon-paroho":{"n":"파로호 전망대","r":"hwacheon","k":"명소"},"hwacheon-peace":{"n":"평화의 댐","r":"hwacheon","k":"명소"},"yanggu-center":{"n":"국토정중앙 배꼽점","r":"yanggu","k":"명소"},"yanggu-dutayeon":{"n":"두타연","r":"yanggu","k":"명소"},"yanggu-park":{"n":"박수근미술관","r":"yanggu","k":"명소"}}, CITY = {"sokcho":"속초","inje":"인제","goseong":"고성","yangyang":"양양","donghae":"동해","jeongseon":"정선","samcheok":"삼척","wonju":"원주","gangneung":"강릉","chuncheon":"춘천","pyeongchang":"평창","taebaek":"태백","hongcheon":"홍천","hoengseong":"횡성","yeongwol":"영월","cheorwon":"철원","hwacheon":"화천","yanggu":"양구"};
+  var CATS = [["all","전체","강원 여행"],["park","🅿️ 무료·공영주차","공영주차장"],["ev","⚡ 전기차 충전","전기차충전소"],["fuel","⛽ 주유·휴게소","휴게소"],["pet","🐾 반려견 동반","애견동반"],["eat","🍽️ 로컬 맛집·카페","맛집"],["stay","🏨 숙소","숙소"],["care","🏥 응급·약국","응급실"]], THEMES = [["nature","대표 명소"],["eat","로컬 맛집"],["cafe","뷰 맛집 카페"],["festival","축제·시즌행사"],["culture","전시·박물관"],["night","야시장·로컬펍"],["sunrise","해돋이·일몰"],["indoor","비·눈 실내코스"]], HUBS = {"sokcho":[38.1918,128.5946,"속초고속버스터미널"],"inje":[38.0668,128.1706,"인제시외버스터미널"],"goseong":[38.3795,128.4678,"간성시외버스터미널"],"yangyang":[38.0717,128.6214,"양양시외버스터미널"],"donghae":[37.524,129.114,"동해역·동해시외버스터미널"],"jeongseon":[37.3805,128.6608,"정선시외버스터미널"],"samcheok":[37.45,129.165,"삼척시외버스터미널"],"wonju":[37.342,127.92,"원주역·원주고속버스터미널"],"gangneung":[37.764,128.899,"강릉역·강릉고속버스터미널"],"chuncheon":[37.8848,127.7175,"춘천역·춘천시외버스터미널"],"pyeongchang":[37.64,128.56,"진부(오대산)역"],"taebaek":[37.168,128.985,"태백역·태백시외버스터미널"],"hongcheon":[37.697,127.889,"홍천시외버스터미널"],"hoengseong":[37.49,127.985,"횡성시외버스터미널"],"yeongwol":[37.183,128.462,"영월역·영월시외버스터미널"],"cheorwon":[38.209,127.219,"동송시외버스터미널"],"hwacheon":[38.105,127.708,"화천시외버스터미널"],"yanggu":[38.1,127.99,"양구시외버스터미널"]}, SHEETS = {"tourcard":{"t":"디지털 관광주민증","lead":"인구감소지역 여행 혜택 카드예요. 강원에서는 8개 시·군이 참여합니다(2026년 기준).","items":[["참여 시·군","철원 · 양양 · 정선 · 삼척 · 태백 · 홍천 · 평창 · 영월"],["받는 곳","대한민국 구석구석 앱·누리집에서 무료 발급(본인 주소지 지역은 제외)"],["쓰는 법","가맹점 QR 스캔 또는 3km 이내 모바일 쿠폰"],["주의","가맹점·할인율은 수시로 바뀝니다 — 방문 전 공식 페이지에서 확인"]],"link":["https://korean.visitkorea.or.kr/dgtourcard/","관광주민증 공식 페이지"]},"gift":{"t":"강원상품권(지역화폐)","lead":"강원 전역 가맹점에서 쓰는 지역화폐예요. 종이형과 모바일형 가맹점이 다릅니다.","items":[["모바일형","강원상품권 앱에서 구매·QR 결제 — 개인은 주로 이쪽"],["종이형","법인 구매 · 종이형 가맹점에서만 사용"],["확인","가맹점 찾기는 공식 홈페이지(종이형)·앱(모바일형)에서"],["주의","원주·속초 등 시·군 자체 상품권은 별도 — 결제 전 상호 확인"]],"link":["https://gwgc.gwd.go.kr","강원상품권 공식 홈페이지"]},"locker":{"t":"물품보관함·짐","lead":"강원에서 확인된 역 물품보관함은 많지 않습니다. 확인된 것부터 적었어요.","items":[["춘천역","19칸 · 1,000~3,000원 · 3층 맞이방 2번출구 방향"],["그 밖의 역","강릉·동해·묵호·정동진·평창·남춘천역은 코레일유통 등록 보관함(요금 현장 확인)"],["양양","죽도해변 사물함 33칸(해양종합레포츠센터 옆)"],["짐 배송","역·터미널에서 짐을 부치는 배송 서비스는 운영처·시기에 따라 달라요 — 지도앱에서 확인"]],"link":null,"search":"물품보관함"},"rentcar":{"t":"렌터카·카셰어링","lead":"강원은 역·터미널 인근 업체 위주예요. 성수기·주말엔 미리 예약하는 편이 안전합니다.","items":[["어디서","춘천·원주·강릉·속초 등 역·터미널 주변 업체가 많습니다"],["카셰어링","시내 거점 위주 — 지도앱에서 대수·요금 확인"],["주의","겨울엔 스노체인·월동장비 조건을 예약할 때 확인하세요"]],"link":null,"search":"렌터카"},"nav":{"t":"길찾기","lead":"목적지는 스팟 카드의 주소를 복사해 티맵·카카오맵에 붙여넣는 게 가장 정확합니다.","items":[["기본 목적지","아래 칸의 시·군 대표 터미널·역을 길게 눌러 복사"],["대중교통","KTX·버스는 각 시·군 탭의 ‘서울·수도권에서 오는 길’에서 확인"],["겨울","일몰 17:20 전 도착 기준으로 역산하면 어두운 산길을 피할 수 있습니다"]],"link":null,"hub":true}};
+  var GROUPS = {"yw-n":["chuncheon","hwacheon","cheorwon","yanggu","inje","hongcheon"],"yw-s":["wonju","hoengseong","yeongwol","pyeongchang","jeongseon"],"yd-n":["sokcho","goseong","yangyang"],"yd-s":["gangneung","donghae","taebaek","samcheok"]}, VERIFIED = "2026.12.16";
+  var SS = window.sessionStorage;
+
+  var cat = 'all', theme = '';
+  var CATKW = {}, CATLABEL = {}, THLABEL = {};
+  CATS.forEach(function (c) { CATKW[c[0]] = c[2]; CATLABEL[c[0]] = c[1]; });
+  THEMES.forEach(function (t) { THLABEL[t[0]] = t[1]; });
+
+  /* ── 상태 읽기 ── */
+  function grpState() {
+    var b = document.querySelector('[data-rg][aria-pressed="true"]');
+    return b ? b.getAttribute('data-rg') : 'all';
+  }
+  function citiesOf(state) {
+    if (state === 'all') return Object.keys(CITY);
+    return GROUPS[state] || Object.keys(CITY);
+  }
+  function curCity() {
+    var p = document.querySelector('[data-region-panel]:not([hidden])');
+    var id = p ? p.getAttribute('data-region-panel') : '';
+    if (id && id !== 'rally' && CITY[id]) return id;
+    var cs = citiesOf(grpState());
+    return cs.length ? cs[0] : 'sokcho';
+  }
+  function cityName(c) { return CITY[c] || c; }
+
+  /* ── 항목 모으기 ── */
+  function poiIn(list, cities) {
+    return list.filter(function (p) { return cities.indexOf(p[1]) >= 0; });
+  }
+  function spotIds(cities) {
+    var out = [];
+    Object.keys(SM).forEach(function (sid) {
+      if (cities.indexOf(SM[sid].r) >= 0) out.push(sid);
+    });
+    return out;
+  }
+  function itemsFor(catId, themeId, cities) {
+    var out = [];
+    if (themeId) {
+      if (themeId === 'cafe') poiIn(P.filter(function (p) { return p[0] === 'cafe'; }), cities)
+        .forEach(function (p) { out.push({ t: 'poi', d: p, why: '카페' }); });
+      spotIds(cities).forEach(function (sid) {
+        var g = T[sid] || {};
+        if ((g.th || []).indexOf(themeId) >= 0) out.push({ t: 'spot', d: sid, why: THLABEL[themeId] });
+      });
+      return out;
+    }
+    if (catId === 'all') return out;
+    poiIn(P.filter(function (p) { return p[0] === catId; }), cities)
+      .forEach(function (p) { out.push({ t: 'poi', d: p, why: '' }); });
+    spotIds(cities).forEach(function (sid) {
+      var g = T[sid] || {};
+      if ((g.cat || []).indexOf(catId) >= 0) out.push({ t: 'spot', d: sid, why: spotWhy(sid, catId) });
+    });
+    return out;
+  }
+  function spotWhy(sid, catId) {
+    if (catId === 'park') return '무료 주차';
+    if (catId === 'eat') return '먹거리';
+    if (catId === 'stay') return '숙박';
+    return CATLABEL[catId] || '';
+  }
+  function countByCity(catId, themeId) {
+    var m = {};
+    Object.keys(CITY).forEach(function (c) { m[c] = 0; });
+    itemsFor(catId, themeId, Object.keys(CITY)).forEach(function (it) {
+      var c = it.t === 'poi' ? it.d[1] : SM[it.d].r;
+      if (m[c] !== undefined) m[c] += 1;
+    });
+    return m;
+  }
+
+  /* ── 칩 ── */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-cat]'));
+  function paintChips() {
+    var cities = citiesOf(grpState());
+    chips.forEach(function (b) {
+      var id = b.getAttribute('data-cat');
+      var n = (id === 'all')
+        ? (spotIds(cities).length + poiIn(P, cities).length)
+        : itemsFor(id, '', cities).length;
+      var slot = b.querySelector('[data-catn]');
+      if (slot) slot.textContent = n;
+      b.setAttribute('aria-pressed', (!theme && id === cat) ? 'true' : 'false');
+      b.disabled = (id !== 'all' && n === 0);
+      b.style.opacity = (id !== 'all' && n === 0) ? '.45' : '';
+    });
+    var v = document.getElementById('catbarV');
+    if (v) v.textContent = theme ? ('테마: ' + THLABEL[theme]) : '권역과 함께 걸립니다';
+  }
+
+  /* ── 지도 핀 강조 ── */
+  function paintPins() {
+    var m = countByCity(cat, theme);
+    var cities = citiesOf(grpState());
+    document.querySelectorAll('[data-pin]').forEach(function (b) {
+      var c = b.getAttribute('data-pin');
+      var inRegion = cities.indexOf(c) >= 0;
+      var on = inRegion ? (m[c] || 0) : 0;
+      if (cat !== 'all' || theme) {
+        if (on > 0) { b.setAttribute('data-cat-hit', '1'); b.removeAttribute('data-cat-out'); }
+        else { b.setAttribute('data-cat-out', '1'); b.removeAttribute('data-cat-hit'); }
+      } else {
+        b.removeAttribute('data-cat-hit');
+        b.removeAttribute('data-cat-out');
+      }
+    });
+  }
+
+  /* ── 목록 렌더 ── */
+  var panel = document.getElementById('catPanel');
+  var list = document.getElementById('panelList');
+  function enc(s) { return encodeURIComponent(s); }
+  function naver(q) { return 'https://map.naver.com/p/search/' + enc(q); }
+  function kakao(q) { return 'https://map.kakao.com/?q=' + enc(q); }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function spotAddr(sid) {
+    var el = document.querySelector('[data-spot="' + sid + '"] .addr');
+    return el ? el.textContent.trim() : '';
+  }
+  function spotNaver(sid) {
+    var a = document.querySelector('[data-spot="' + sid + '"] a.naver');
+    return a ? a.getAttribute('href') : '';
+  }
+  function poiCard(p, why) {
+    var q = p[2] + ' ' + cityName(p[1]);
+    return '<li class="poi" data-poi="' + enc(p[2]) + '">'
+      + '<div class="poi-h"><span class="poi-nm">' + esc(p[2]) + '</span>'
+      + '<span class="poi-tag">' + esc(cityName(p[1])) + ' · ' + esc(CATLABEL[p[0]] || why) + '</span></div>'
+      + '<p class="poi-addr">' + esc(p[3]) + '</p>'
+      + '<p class="poi-note">' + esc(p[4]) + '</p>'
+      + '<div class="poi-acts">'
+      + '<a class="na" href="' + naver(q) + '" target="_blank" rel="noopener">네이버지도</a>'
+      + '<a href="' + kakao(q) + '" target="_blank" rel="noopener">카카오맵</a>'
+      + '<button type="button" class="js-addr" aria-expanded="false">주소 복사칸</button>'
+      + '</div>'
+      + '<div class="poi-copy" hidden><p class="copy-hint">주소를 길게 눌러 복사 → 티맵·카카오맵에 붙여넣기</p>'
+      + '<p class="v4copy">' + esc(p[3]) + '</p></div></li>';
+  }
+  function spotCard(sid, why) {
+    var m = SM[sid], addr = spotAddr(sid), nv = spotNaver(sid);
+    var q = m.n + ' ' + cityName(m.r);
+    return '<li class="poi">'
+      + '<div class="poi-h"><span class="poi-nm">' + esc(m.n) + '</span>'
+      + '<span class="poi-tag">' + esc(cityName(m.r)) + ' · ' + esc(m.k || '') + '</span></div>'
+      + (addr ? '<p class="poi-addr">' + esc(addr) + '</p>' : '')
+      + (why ? '<p class="poi-note">' + esc(why) + '</p>' : '')
+      + '<div class="poi-acts">'
+      + '<button type="button" class="js-open" data-open="' + sid + '">카드 열기</button>'
+      + '<a class="na" href="' + (nv || naver(q)) + '" target="_blank" rel="noopener">네이버지도</a>'
+      + '</div></li>';
+  }
+
+  function render() {
+    paintChips();
+    paintPins();
+    var cities = citiesOf(grpState());
+    var city = curCity();
+    var label = theme ? THLABEL[theme] : CATLABEL[cat];
+    var kw = theme ? THLABEL[theme] : (cat === 'all' ? '강원 여행' : (CATKW[cat] || label));
+    var items = itemsFor(cat, theme, cities);
+
+    document.getElementById('panelT').textContent = label + (theme ? '' : ' 거점');
+    document.getElementById('panelS').textContent = (stateLabel() + ' · ' + items.length + '곳')
+      + (city ? ' · 주변 검색은 ' + cityName(city) + ' 기준' : '');
+
+    if (!theme && cat === 'all') {
+      panel.hidden = true;
+    } else {
+      panel.hidden = false;
+      if (!items.length) {
+        list.innerHTML = '<p class="panel-empty">이 권역에는 등록된 ' + esc(label)
+          + ' 거점이 아직 없습니다. 아래 지도앱 검색으로 지금 영업 중인 곳을 확인하세요.</p>';
+      } else {
+        list.innerHTML = items.map(function (it) {
+          return it.t === 'poi' ? poiCard(it.d, it.why) : spotCard(it.d, it.why);
+        }).join('');
+      }
+    }
+    /* 주변 검색 */
+    var q = cityName(city) + ' ' + kw;
+    var t = document.getElementById('psTitle');
+    if (t) t.textContent = '“' + q + '” 주변 보기';
+    var a = document.getElementById('psNaver'), b = document.getElementById('psKakao');
+    if (a) a.href = naver(q);
+    if (b) b.href = kakao(q);
+    var c = document.getElementById('psCopy');
+    if (c) c.textContent = q;
+  }
+  function stateLabel() {
+    var s = grpState();
+    if (s === 'all') return '강원 전체';
+    var el = document.querySelector('[data-rg="' + s + '"] .rgc-nm');
+    return el ? el.textContent : s;
+  }
+
+  /* ── 조작 ── */
+  function setCat(id) {
+    if (cat === id && !theme) { cat = 'all'; theme = ''; } else { cat = id; theme = ''; }
+    render();
+  }
+  function setTheme(id) {
+    if (theme === id) { theme = ''; cat = 'all'; } else { theme = id; cat = 'all'; }
+    render();
+  }
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      setCat(b.getAttribute('data-cat'));
+    });
+  });
+  var panelX = document.getElementById('panelX');
+  if (panelX) panelX.addEventListener('click', function () {
+    cat = 'all'; theme = ''; render();
+  });
+  var psBtn = document.getElementById('psCopyBtn'), psWrap = document.getElementById('psCopyWrap');
+  if (psBtn) psBtn.addEventListener('click', function () {
+    psWrap.hidden = !psWrap.hidden;
+    psBtn.setAttribute('aria-expanded', psWrap.hidden ? 'false' : 'true');
+    if (!psWrap.hidden) selectNode(document.getElementById('psCopy'));
+  });
+  if (list) list.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains('js-addr')) {
+      var box = t.closest('.poi').querySelector('.poi-copy');
+      box.hidden = !box.hidden;
+      t.setAttribute('aria-expanded', box.hidden ? 'false' : 'true');
+      if (!box.hidden) selectNode(box.querySelector('.v4copy'));
+      return;
+    }
+    if (t.classList && t.classList.contains('js-open')) {
+      var sid = t.getAttribute('data-open');
+      var r = SM[sid] && SM[sid].r;
+      if (r && window.__gwSelect) {
+        window.__gwSelect(r, { scroll: true, tab: true });
+        var card = document.querySelector('[data-spot="' + sid + '"]');
+        if (card) setTimeout(function () { flash(card); card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 280);
+      }
+    }
+  });
+  function selectNode(node) {
+    if (!node) return;
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(node);
+      var s = window.getSelection();
+      s.removeAllRanges(); s.addRange(r);
+    } catch (e) {}
+  }
+  function flash(el) {
+    if (!el) return;
+    el.classList.remove('v4flash');
+    void el.offsetWidth;
+    el.classList.add('v4flash');
+    setTimeout(function () { el.classList.remove('v4flash'); }, 1700);
+  }
+
+  /* 권역·시·군이 바뀌면 다시 계산 */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-rg]') || t.closest('[data-pin]') || t.closest('[data-tab]')) {
+      setTimeout(render, 0);
+    }
+  }, true);
+
+  /* ── 아이콘 허브 ── */
+  var sheet = document.getElementById('v4Sheet');
+  function openSheet(id) {
+    var S = SHEETS[id];
+    if (!S || !sheet) return;
+    var city = curCity();
+    document.getElementById('sheetT').textContent = S.t;
+    document.getElementById('sheetLead').textContent = S.lead;
+    var lis = S.items.map(function (kv) {
+      return '<li><b>' + esc(kv[0]) + '</b><span>' + esc(kv[1]) + '</span></li>';
+    });
+    document.getElementById('sheetList').innerHTML = lis.join('');
+    var acts = [], copy = '';
+    if (S.link) acts.push('<a class="na" href="' + S.link[0] + '" target="_blank" rel="noopener">' + esc(S.link[1]) + '</a>');
+    if (S.search) {
+      var q = cityName(city) + ' ' + S.search;
+      acts.push('<a href="' + naver(q) + '" target="_blank" rel="noopener">네이버지도 · ' + esc(q) + '</a>');
+      acts.push('<a href="' + kakao(q) + '" target="_blank" rel="noopener">카카오맵</a>');
+    }
+    if (S.hub) {
+      var h = HUBS[city] || [];
+      var hubName = h[2] || cityName(city);
+      var qq = cityName(city) + ' ' + hubName;
+      acts.push('<a class="na" href="' + naver(qq) + '" target="_blank" rel="noopener">네이버지도에서 길찾기</a>');
+      acts.push('<a href="' + kakao(qq) + '" target="_blank" rel="noopener">카카오맵 길찾기</a>');
+      copy = hubName + ' (' + cityName(city) + ')';
+    }
+    document.getElementById('sheetActs').innerHTML = acts.join('');
+    var cw = document.getElementById('sheetCopyWrap'), cc = document.getElementById('sheetCopy');
+    if (copy) { cw.hidden = false; cc.textContent = copy; }
+    else { cw.hidden = true; cc.textContent = ''; }
+    document.getElementById('sheetSrc').textContent = '확인 ' + VERIFIED + ' · 현장 사정으로 바뀔 수 있습니다.';
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() {
+    if (!sheet) return;
+    sheet.hidden = true;
+    document.body.style.overflow = '';
+  }
+  if (sheet) {
+    document.getElementById('sheetX').addEventListener('click', closeSheet);
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
+  }
+
+  function jump(sel, opt) {
+    var el = document.querySelector(sel);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    flash(el);
+  }
+  function act(a) {
+    if (!a) return;
+    var p = a.split(':');
+    if (p[0] === 'cat') { setCat(p[1]); jump('#catBar'); return; }
+    if (p[0] === 'theme') { setTheme(p[1]); jump('#catBar'); return; }
+    if (p[0] === 'sheet') { openSheet(p[1]); return; }
+    if (a === 'rally') {
+      if (window.__gwSelect) window.__gwSelect('rally', { scroll: true, tab: true });
+      jump('#r-rally');
+      return;
+    }
+    if (p[0] !== 'jump') return;
+    if (p[1] === 'access') {
+      var panelSel = '[data-region-panel]:not([hidden]) .access';
+      var el = document.querySelector(panelSel);
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); flash(el); }
+      return;
+    }
+    if (p[1] === 'route') { jump('#route'); return; }
+    if (p[1] === 'planner') { jump('#planner'); return; }
+    if (p[1] === 'winter') {
+      var box = document.getElementById('winterNotice');
+      if (!box) return;
+      var body = document.getElementById('winterBody');
+      var btn = document.getElementById('winterBtn');
+      if (body && body.hidden && btn) btn.click();
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      flash(box);
+      return;
+    }
+  }
+  document.querySelectorAll('[data-hub]').forEach(function (b) {
+    b.addEventListener('click', function () { act(b.getAttribute('data-act')); });
+  });
+
+  render();
 })();
 </script>
 
