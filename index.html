@@ -3436,6 +3436,17 @@ html.g16-lock, html.g16-lock body { overflow: hidden; }
 }
 .gw17-tg:hover { border-color: #D8402B; }
 .gw17-tg[aria-pressed="true"] { background: #D8402B; border-color: #D8402B; color: #FFF6EE; }
+.gw17-btns { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; min-width: 0; }
+.gw17-rs {
+  display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+  border: 1px solid var(--line-2); background: var(--paper-2); color: var(--ink-2);
+  border-radius: 999px; padding: 5px 11px; font-family: var(--round);
+  font-size: 12px; line-height: 1.2; white-space: nowrap;
+}
+.gw17-rs:hover { border-color: #D8402B; color: #B93622; }
+.gw17-rs[hidden], .gw17-rs:disabled { display: none; }
+html[data-theme="dark"] .gw17-rs { background: #232B22; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .gw17-rs { background: #232B22; } }
 .gw17-hint { color: var(--muted); font-size: 10.5px; line-height: 1.35; word-break: keep-all; }
 
 /* 지도 위 오버레이 */
@@ -3533,6 +3544,58 @@ html.g16-lock, html.g16-lock body { overflow: hidden; }
 .gw17-acts .gw17-na { background: #03C75A; border-color: #03C75A; color: #FFFFFF; font-weight: 600; }
 .gw17-note { margin-top: 7px; color: var(--muted); font-size: 9.8px; line-height: 1.45; word-break: keep-all; }
 
+/* 가는 길 추천 (휴게소·주유·충전 + 맛집·카페·명소) */
+.gw17-top2 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 6px 0 0; }
+.gw17-tts {
+  cursor: pointer; border: 1px solid var(--line-2); background: var(--paper-2); color: var(--ink);
+  border-radius: 999px; padding: 5px 11px; font-size: 11px; line-height: 1.2; font-family: var(--round);
+}
+.gw17-tts[aria-pressed="true"] { background: #12362B; border-color: #12362B; color: #FFF8E8; }
+.gw17-top2n { color: var(--muted); font-size: 10px; }
+.gw17-near { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line-2); }
+.gw17-nh2 { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-family: var(--round); font-size: 11.5px; color: var(--ink); }
+.gw17-nh2 span { font-family: var(--body); font-size: 9.8px; color: var(--muted); }
+.gw17-nchips { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; padding-bottom: 2px; }
+.gw17-nc {
+  flex: 0 0 auto; cursor: pointer; border: 1px solid var(--line); background: var(--paper);
+  color: var(--ink-2); border-radius: 999px; padding: 4px 9px; font-size: 10.5px; line-height: 1.2;
+  font-family: var(--body); white-space: nowrap;
+}
+.gw17-nc[aria-pressed="true"] { background: #D8402B; border-color: #D8402B; color: #FFF6EE; }
+.gw17-nc b { font-family: var(--num); font-size: 11.5px; margin-left: 3px; }
+.gw17-nlist { display: grid; gap: 5px; }
+.gw17-ni { display: flex; align-items: center; gap: 7px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); min-width: 0; }
+.gw17-ni .th { position: relative; flex: 0 0 auto; width: 34px; height: 34px; border-radius: 8px; overflow: hidden; background: var(--paper-2); }
+.gw17-ni .th i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; font-style: normal; }
+.gw17-ni .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.gw17-ni .tx { flex: 1 1 auto; min-width: 0; cursor: pointer; text-align: left; border: 0; background: none; padding: 0; color: inherit; font: inherit; }
+.gw17-ni .nm { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gw17-ni .mt { display: block; margin-top: 1px; font-size: 9.8px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gw17-ni .mt b { color: var(--ink-2); font-weight: 600; }
+.gw17-ni .mt em { font-style: normal; color: var(--muted); }
+.gw17-ni .go {
+  flex: 0 0 auto; cursor: pointer; border: 1px solid color-mix(in srgb, #1D70A2 46%, var(--line));
+  background: color-mix(in srgb, #1D70A2 12%, var(--card)); color: var(--ink);
+  border-radius: 9px; padding: 8px 10px; font-size: 10.5px; font-family: var(--body); font-weight: 700; white-space: nowrap;
+}
+.gw17-ni .go:hover { border-color: #1D70A2; }
+.gw17-nmore { margin-top: 5px; width: 100%; cursor: pointer; border: 1px dashed var(--line-2); background: none; color: var(--ink-2); border-radius: 9px; padding: 6px; font-size: 10.5px; font-family: var(--body); }
+.gw17-nempty { margin: 4px 0 0; color: var(--muted); font-size: 10.2px; line-height: 1.5; }
+
+/* 운전자 모드: 글자·버튼을 키우고 대비를 올린다 */
+html[data-gw-mode="car"] .gw17-nav { font-size: 12.5px; }
+html[data-gw-mode="car"] .gw17-top .gw17-km { font-size: 21px; }
+html[data-gw-mode="car"] .gw17-top .gw17-min { font-size: 13.5px; color: var(--ink); }
+html[data-gw-mode="car"] .gw17-at { font-size: 11.5px; color: var(--ink-2); }
+html[data-gw-mode="car"] .gw17-leg { font-size: 11.5px; color: var(--ink-2); min-width: 104px; }
+html[data-gw-mode="car"] .gw17-st { font-size: 11.5px; }
+html[data-gw-mode="car"] .gw17-ni .nm { font-size: 13px; }
+html[data-gw-mode="car"] .gw17-ni .mt { font-size: 10.8px; }
+html[data-gw-mode="car"] .gw17-ni .go { font-size: 12px; padding: 10px 13px; }
+html[data-gw-mode="car"] .gw17-nc { font-size: 11.5px; padding: 6px 11px; }
+html[data-gw-mode="car"] .gw17-tts { font-size: 12px; padding: 7px 13px; }
+
+
 @media (prefers-color-scheme: dark) {
   .gw17-svg .gw17-halo { stroke: #0B120E; stroke-opacity: .7; }
   .gw17-svg .gw17-line { stroke: #FF7757; }
@@ -3549,6 +3612,165 @@ html[data-theme="dark"] .gw17-top .gw17-cnt,
 html[data-theme="dark"] .gw17-st b { color: #FF9C82; }
 html[data-theme="dark"] .gw17-org,
 html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line-2); }
+html[data-theme="dark"] .gw17-tts,
+html[data-theme="dark"] .gw17-ni,
+html[data-theme="dark"] .gw17-nc { background: #232B22; }
+html[data-theme="dark"] .gw17-tts[aria-pressed="true"] { background: #E0A63B; border-color: #E0A63B; color: #14211B; }
+html[data-theme="dark"] .gw17-ni .go { background: color-mix(in srgb, #1D70A2 26%, var(--card)); border-color: #3E8FA3; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .gw17-tts,
+  html:not([data-theme="light"]) .gw17-ni,
+  html:not([data-theme="light"]) .gw17-nc { background: #232B22; }
+  html:not([data-theme="light"]) .gw17-tts[aria-pressed="true"] { background: #E0A63B; border-color: #E0A63B; color: #14211B; }
+  html:not([data-theme="light"]) .gw17-ni .go { background: color-mix(in srgb, #1D70A2 26%, var(--card)); border-color: #3E8FA3; }
+}
+
+</style>
+<style id="gw-v18-style">
+/* ═══════════ v18: 상용화 기반 — 문의 창구 · 법적 고지 · 로컬 통계 · 업데이트 카드 ═══════════ */
+.gw18-hubrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.gw18-pill {
+  cursor: pointer; font-family: var(--round); font-size: 12px; line-height: 1.2;
+  border: 1px solid color-mix(in srgb, #D8402B 38%, var(--line));
+  background: color-mix(in srgb, #D8402B 8%, var(--card)); color: var(--ink);
+  border-radius: 999px; padding: 6px 13px;
+}
+.gw18-pill:hover { border-color: #D8402B; }
+.gw18-pill.q { border-color: var(--line-2); background: var(--paper-2); color: var(--ink-2); }
+.gw18-pill.q:hover { border-color: var(--pine); color: var(--ink); }
+
+.gw18-news {
+  margin: 18px 0 0; border-radius: var(--r); padding: 14px 15px 13px;
+  border: 1px solid color-mix(in srgb, var(--gold) 42%, var(--line));
+  background:
+    radial-gradient(120% 130% at 92% 0%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--gold) 7%, var(--card)), var(--card));
+  box-shadow: var(--shadow-sm); color: var(--ink);
+}
+.gw18-nh { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.gw18-nh h3 { margin: 0; font-family: var(--round); font-weight: 400; font-size: 16px; letter-spacing: -.01em; }
+.gw18-nh .gw18-badge {
+  font-family: var(--num); font-size: 12px; letter-spacing: .02em; color: #8A5A05;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); border-radius: 999px; padding: 1px 8px;
+}
+.gw18-nh .gw18-day { margin-left: auto; font-family: var(--num); font-size: 12px; color: var(--muted); }
+.gw18-nl { margin: 9px 0 0; display: grid; gap: 5px; padding: 0; list-style: none; }
+.gw18-nl li { display: flex; gap: 7px; align-items: flex-start; font-size: 12px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.gw18-nl li b { color: var(--ink); font-weight: 600; }
+.gw18-nl .gw18-ni { flex: none; }
+.gw18-nacts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.gw18-nacts button, .gw18-nacts a {
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  border-radius: 9px; padding: 6px 10px; font-size: 11.5px; line-height: 1.2;
+  font-family: var(--body); text-decoration: none;
+}
+.gw18-nacts button:hover, .gw18-nacts a:hover { border-color: var(--line-2); }
+.gw18-nacts .pri { background: #D8402B; border-color: #D8402B; color: #FFF6EE; font-weight: 600; }
+.gw18-nacts .pri:hover { filter: brightness(1.04); }
+
+.gw18-legal { margin: 16px 0 0; padding: 14px 2px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.6; }
+.gw18-legal h3 { margin: 0 0 6px; font-family: var(--round); font-weight: 400; font-size: 13px; color: var(--ink-2); }
+.gw18-stage {
+  margin: 0 0 9px; padding: 9px 11px; border-radius: 11px; font-size: 11.5px; line-height: 1.55;
+  border: 1px dashed color-mix(in srgb, var(--pine) 34%, var(--line));
+  background: color-mix(in srgb, var(--pine) 5%, var(--card)); color: var(--ink-2); word-break: keep-all;
+}
+.gw18-stage b { color: var(--ink); }
+.gw18-legal dl { margin: 0; display: grid; gap: 5px; }
+.gw18-legal dt { font-weight: 600; color: var(--ink-2); font-size: 11px; }
+.gw18-legal dd { margin: 0 0 4px; }
+.gw18-legal .todo { color: color-mix(in srgb, #B4600F 78%, var(--muted)); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .gw18-nh .gw18-badge { color: #F0C36B; }
+  html:not([data-theme="light"]) .gw18-legal .todo { color: #F0A64B; }
+}
+html[data-theme="dark"] .gw18-nh .gw18-badge { color: #F0C36B; }
+html[data-theme="dark"] .gw18-legal .todo { color: #F0A64B; }
+
+/* 모달 */
+.gw18-modal { position: fixed; inset: 0; z-index: 120; display: grid; align-items: end; justify-items: center; }
+.gw18-modal[hidden] { display: none; }
+.gw18-modal::before {
+  content: ''; position: absolute; inset: 0; background: rgba(10, 24, 18, .58);
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+}
+html.gw18-lock { overflow: hidden; }
+.gw18-sheet {
+  position: relative; width: 100%; max-width: 560px; max-height: 90vh; overflow: auto;
+  border-radius: 20px 20px 0 0; background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-bottom: 0; box-shadow: 0 -18px 40px -24px rgba(0, 0, 0, .7);
+  padding: 0 0 env(safe-area-inset-bottom, 0);
+}
+@media (min-width: 720px) {
+  .gw18-modal { align-items: center; }
+  .gw18-sheet { border-radius: 20px; border-bottom: 1px solid var(--line); max-height: 84vh; }
+}
+.gw18-sh {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px;
+  padding: 13px 15px 11px; border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.gw18-sh h3 { margin: 0; font-family: var(--round); font-weight: 400; font-size: 15.5px; letter-spacing: -.01em; }
+.gw18-x {
+  margin-left: auto; cursor: pointer; border: 1px solid var(--line); background: var(--paper);
+  color: var(--ink-2); border-radius: 999px; width: 28px; height: 28px; font-size: 12px; line-height: 1;
+}
+.gw18-sb { padding: 13px 15px 18px; }
+.gw18-lead { margin: 0 0 11px; color: var(--ink-2); font-size: 12px; line-height: 1.55; word-break: keep-all; }
+.gw18-seg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+.gw18-seg button {
+  cursor: pointer; font-family: var(--body); font-size: 11.5px; line-height: 1.2;
+  border: 1px solid var(--line-2); background: var(--paper-2); color: var(--ink-2);
+  border-radius: 999px; padding: 6px 11px;
+}
+.gw18-seg button[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #FFF8E8; }
+.gw18-f { display: block; margin: 0 0 9px; }
+.gw18-f span { display: block; margin-bottom: 4px; font-size: 11px; color: var(--muted); }
+.gw18-f input, .gw18-f textarea {
+  width: 100%; font-family: var(--body); font-size: 13px; line-height: 1.5; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 10px;
+  resize: vertical;
+}
+.gw18-f input:focus, .gw18-f textarea:focus { outline: 2px solid color-mix(in srgb, #D8402B 45%, transparent); outline-offset: 1px; border-color: #D8402B; }
+.gw18-gen { margin-top: 4px; }
+.gw18-gh { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+.gw18-gh b { font-family: var(--round); font-weight: 400; font-size: 12.5px; color: var(--ink); }
+.gw18-gh span { font-size: 10.5px; color: var(--muted); }
+.gw18-mail {
+  margin: 0; padding: 10px 11px; border-radius: 11px; border: 1px solid var(--line);
+  background: var(--paper-2); color: var(--ink-2); font-family: var(--body);
+  font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; max-height: 210px; overflow: auto;
+}
+.gw18-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.gw18-acts button, .gw18-acts a {
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  border-radius: 9px; padding: 7px 11px; font-size: 11.5px; line-height: 1.2; font-family: var(--body);
+}
+.gw18-acts .pri { background: #D8402B; border-color: #D8402B; color: #FFF6EE; font-weight: 600; }
+.gw18-acts .pri:hover { filter: brightness(1.04); }
+.gw18-note { margin: 9px 0 0; color: var(--muted); font-size: 10.5px; line-height: 1.55; word-break: keep-all; }
+.gw18-note b { color: var(--ink-2); }
+
+/* 로컬 통계 */
+.gw18-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 8px; }
+.gw18-kpi div {
+  border: 1px solid var(--line); border-radius: 12px; padding: 8px 9px; background: var(--paper);
+  display: flex; flex-direction: column; gap: 1px;
+}
+.gw18-kpi b { font-family: var(--round); font-weight: 400; font-size: 18px; color: var(--ink); line-height: 1.1; }
+.gw18-kpi span { font-size: 10.5px; color: var(--muted); }
+.gw18-sub { margin: 0 0 10px; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gw18-sb h4 { margin: 12px 0 5px; font-family: var(--round); font-weight: 400; font-size: 12.5px; color: var(--ink-2); }
+.gw18-rows { display: grid; gap: 4px; }
+.gw18-r { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-2); }
+.gw18-rn { flex: 0 0 auto; min-width: 84px; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gw18-bar { flex: 1 1 auto; min-width: 40px; height: 7px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+.gw18-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #D8402B, #E0A63B); }
+.gw18-r b { flex: none; font-family: var(--num); font-size: 12px; color: var(--ink); }
+.gw18-empty { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
 
 </style>
 </head>
@@ -3656,7 +3878,7 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
   <span class="v14-mk">도착시각·주차 ↔ 먹거리·화장실</span>
 </div>
 <div class="v14-count" id="v14Count" data-mode="car" aria-live="polite"></div><!--/v14:maptools-->
-        <!--v17:ctl--><div class="gw17-ctl" id="gw17Ctl"><button type="button" class="gw17-tg" id="gw17Toggle" aria-pressed="false" aria-controls="gw17Nav"><span aria-hidden="true">🗺️</span> 지도 동선 그리기</button><span class="gw17-hint" id="gw17Hint">핀을 순서대로 누르면 동선·시간·거리가 그려집니다</span></div><!--/v17:ctl-->
+        <!--v17:ctl--><div class="gw17-ctl" id="gw17Ctl"><span class="gw17-btns"><button type="button" class="gw17-tg" id="gw17Toggle" aria-pressed="false" aria-controls="gw17Nav"><span aria-hidden="true">🗺️</span> 지도 동선 그리기</button><button type="button" class="gw17-rs" id="gw17Reset" aria-controls="gw17Nav" hidden disabled><span aria-hidden="true">↺</span> 동선 초기화</button></span><span class="gw17-hint" id="gw17Hint">핀을 순서대로 누르면 동선·시간·거리가 그려집니다</span></div><!--/v17:ctl-->
         <div class="map-inner" id="mapInner">
           <svg class="map-svg" viewBox="0 -64 928.0 952.0" role="img" aria-label="강원특별자치도 지도, 18개 시·군 핀">
   <defs>
@@ -6917,6 +7139,7 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
     <div class="hub-sec"><h3>이동 &amp; 현장 편의</h3><p>가기 전에, 가서 막힐 때</p><div class="hub-grid"><button class="hub-it" type="button" data-hub="nav" data-act="sheet:nav" style="--ic:#E0A63B" aria-label="길찾기"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 20.2 20.4 12 16.6 3.8 20.4Z" fill="#E0A63B"/><path d="M12 7.6 16 17 12 15.2 8 17Z" fill="#FFFDF7" opacity=".85"/></svg></span><span class="hub-lb">길찾기</span></button><button class="hub-it" type="button" data-hub="transit" data-act="jump:access" style="--ic:#3E8FA3" aria-label="KTX·버스"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="3.4" width="14.8" height="13.2" rx="4.4" fill="#3E8FA3"/><rect x="7" y="6.2" width="10" height="4.6" rx="1.6" fill="#FFFDF7" opacity=".9"/><circle cx="8.6" cy="13.6" r="1.25" fill="#FFFDF7"/><circle cx="15.4" cy="13.6" r="1.25" fill="#FFFDF7"/><path d="M8 18.4 6.2 21.4M16 18.4 17.8 21.4" stroke="#4A554C" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="hub-lb">KTX·버스</span></button><button class="hub-it" type="button" data-hub="park" data-act="cat:park" style="--ic:#2F6B52" aria-label="공영·무료주차"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2" fill="#2F6B52"/><path d="M9.8 17.4V6.9h3.5a3.4 3.4 0 0 1 0 6.8h-3.5" fill="none" stroke="#FFFDF7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hub-bd">무료</span></span><span class="hub-lb">공영·무료주차</span></button><button class="hub-it" type="button" data-hub="ev" data-act="cat:ev" style="--ic:#E0A63B" aria-label="전기차충전"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="4.4" width="12.2" height="16" rx="4" fill="#E0A63B"/><path d="M10.4 7.2 7.6 12.6h2.4l-1 4.2 3.4-5.6h-2.5Z" fill="#FFFDF7"/><path d="M16.4 9.4h2.4v3.2" stroke="#4A554C" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="19.2" cy="14.6" r="1.8" fill="#4A554C" opacity=".8"/></svg><span class="hub-bd">NEW</span></span><span class="hub-lb">전기차충전</span></button><button class="hub-it" type="button" data-hub="fuel" data-act="cat:fuel" style="--ic:#C4703F" aria-label="휴게소·주유"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.2" y="3.6" width="10" height="16.8" rx="2.6" fill="#C4703F"/><rect x="6" y="5.8" width="6.4" height="4.8" rx="1.2" fill="#FFFDF7" opacity=".92"/><path d="M14.2 8.6h2.6a2 2 0 0 1 2 2v5.2a1.7 1.7 0 0 0 3.4 0" stroke="#4A554C" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span><span class="hub-lb">휴게소·주유</span></button><button class="hub-it" type="button" data-hub="rentcar" data-act="sheet:rentcar" style="--ic:#3E8FA3" aria-label="렌터카·카셰어"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 15.4 5 10.2a2.6 2.6 0 0 1 2.5-1.8h8.4a2.6 2.6 0 0 1 2.5 1.8l1.6 5.2Z" fill="#3E8FA3"/><rect x="3.4" y="14.6" width="17.2" height="3.4" rx="1.7" fill="#4A554C" opacity=".85"/><circle cx="7.4" cy="18.6" r="1.6" fill="#4A554C"/><circle cx="16.6" cy="18.6" r="1.6" fill="#4A554C"/><circle cx="18.4" cy="6.6" r="2.6" fill="none" stroke="#E0A63B" stroke-width="1.9"/><path d="M16.4 8.4 14 10.8" stroke="#E0A63B" stroke-width="1.9" stroke-linecap="round"/></svg></span><span class="hub-lb">렌터카·카셰어</span></button><button class="hub-it" type="button" data-hub="locker" data-act="sheet:locker" style="--ic:#7A5C8E" aria-label="물품보관·짐"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="4.6" width="16.8" height="15.6" rx="3" fill="#7A5C8E"/><rect x="6" y="7" width="5.4" height="10.8" rx="1.6" fill="#FFFDF7" opacity=".9"/><rect x="12.6" y="7" width="5.4" height="10.8" rx="1.6" fill="#FFFDF7" opacity=".62"/><circle cx="10.1" cy="12.4" r=".95" fill="#7A5C8E"/><circle cx="15.3" cy="12.4" r=".95" fill="#7A5C8E"/></svg></span><span class="hub-lb">물품보관·짐</span></button><button class="hub-it" type="button" data-hub="care" data-act="cat:care" style="--ic:#C05B4D" aria-label="응급·약국·1330"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5.4" fill="#C05B4D"/><path d="M11 7h2v4h4v2h-4v4h-2v-4H7v-2h4Z" fill="#FFFDF7"/><path d="M5.6 17.6h3l1.4-2.2 1.8 3 1.5-2.4h3.9" stroke="#FFFDF7" stroke-width="1.3" fill="none" opacity=".55" stroke-linecap="round"/></svg></span><span class="hub-lb">응급·약국·1330</span></button></div></div>
     <div class="hub-sec"><h3>강원 여행 실속 팁</h3><p>놓치기 쉬운 혜택과 안전</p><div class="hub-grid"><button class="hub-it" type="button" data-hub="tourcard" data-act="sheet:tourcard" style="--ic:#2F6B52" aria-label="관광주민증"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5.4" width="18.4" height="13.2" rx="3" fill="#2F6B52"/><path d="M4.6 16.4 9 10.6l2.6 3.2 1.8-2.2 3.8 4.8Z" fill="#E0A63B"/><circle cx="17.2" cy="9.4" r="1.5" fill="#FFFDF7"/><rect x="4.6" y="7" width="4.2" height="1.5" rx=".75" fill="#FFFDF7" opacity=".65"/></svg><span class="hub-bd">혜택</span></span><span class="hub-lb">관광주민증</span></button><button class="hub-it" type="button" data-hub="route" data-act="jump:route" style="--ic:#C4703F" aria-label="내 여행 동선"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="4.4" width="11.2" height="15.2" rx="2.6" fill="#EFE4C9"/><path d="M6 8.2h6M6 12h6M6 15.8h4" stroke="#4A554C" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><path d="M17.4 4.6a4.2 4.2 0 0 1 4.2 4.2c0 3-4.2 7.4-4.2 7.4s-4.2-4.4-4.2-7.4a4.2 4.2 0 0 1 4.2-4.2Z" fill="#C4703F"/><circle cx="17.4" cy="8.7" r="1.5" fill="#FFFDF7"/></svg></span><span class="hub-lb">내 여행 동선</span></button><button class="hub-it" type="button" data-hub="sun" data-act="jump:planner" style="--ic:#E0A63B" aria-label="시간·일몰 일정"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.4" r="4.4" fill="#E0A63B"/><path d="M12 3.6v2.2M12 19v2M3.6 12.4h2.2M18.2 12.4h2.2M6 6.4l1.6 1.6M16.4 16.8 18 18.4M18 6.4l-1.6 1.6M7.6 16.8 6 18.4" stroke="#E0A63B" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><path d="M2.8 21.2h18.4" stroke="#3E8FA3" stroke-width="2" stroke-linecap="round"/></svg></span><span class="hub-lb">시간·일몰 일정</span></button><button class="hub-it" type="button" data-hub="winter" data-act="jump:winter" style="--ic:#3E8FA3" aria-label="동절기·결빙"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6v18.8M4 7.2l16 9.6M20 7.2 4 16.8" stroke="#3E8FA3" stroke-width="1.9" stroke-linecap="round"/><path d="M12 5.4 9.6 3.2M12 5.4l2.4-2.2M12 18.6l-2.4 2.2M12 18.6l2.4 2.2" stroke="#9CC7D0" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="hub-lb">동절기·결빙</span></button><button class="hub-it" type="button" data-hub="pet" data-act="cat:pet" style="--ic:#C4703F" aria-label="반려견 동반"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.4" rx="4.6" ry="4" fill="#C4703F"/><ellipse cx="6.6" cy="10.4" rx="1.9" ry="2.3" fill="#C4703F"/><ellipse cx="10.2" cy="7.6" rx="1.9" ry="2.4" fill="#C4703F"/><ellipse cx="14.4" cy="7.6" rx="1.9" ry="2.4" fill="#C4703F"/><ellipse cx="18" cy="10.6" rx="1.9" ry="2.3" fill="#C4703F"/></svg></span><span class="hub-lb">반려견 동반</span></button><button class="hub-it" type="button" data-hub="indoor" data-act="theme:indoor" style="--ic:#3E8FA3" aria-label="비·눈 실내코스"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4a8.6 8.6 0 0 1 8.6 8.6H3.4A8.6 8.6 0 0 1 12 3.4Z" fill="#3E8FA3"/><path d="M12 12v6.2a2.2 2.2 0 0 0 4.4 0" stroke="#4A554C" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M12 3.4V12" stroke="#FFFDF7" stroke-width="1.2" opacity=".7"/></svg></span><span class="hub-lb">비·눈 실내코스</span></button><button class="hub-it" type="button" data-hub="gift" data-act="sheet:gift" style="--ic:#E0A63B" aria-label="강원상품권"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 8.6a2 2 0 0 1 2-2h13.2a2 2 0 0 1 2 2v1.4a2.2 2.2 0 0 0 0 4.4v1.4a2 2 0 0 1-2 2H5.4a2 2 0 0 1-2-2v-1.4a2.2 2.2 0 0 0 0-4.4Z" fill="#E0A63B"/><path d="M12.6 9.4v5.2" stroke="#FFFDF7" stroke-width="1.4" stroke-dasharray="1.6 1.8" stroke-linecap="round"/><path d="M8.6 10.4h2.2M8.6 13.6h2.2" stroke="#FFFDF7" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="hub-lb">강원상품권</span></button><button class="hub-it" type="button" data-hub="rally" data-act="rally" style="--ic:#C4703F" aria-label="동행 랠리"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 21V3.6" stroke="#4A554C" stroke-width="2" stroke-linecap="round"/><path d="M7.6 4.4h10.2l-2.6 4 2.6 4H7.6Z" fill="#C4703F"/><circle cx="6.4" cy="3.2" r="1.5" fill="#E0A63B"/></svg><span class="hub-bd">체험</span></span><span class="hub-lb">동행 랠리</span></button></div></div>
     <div class="hub-sec"><h3>어디 갈까 · 추천</h3><p>목적별로 골라 보기</p><div class="hub-grid"><button class="hub-it" type="button" data-hub="nature" data-act="theme:nature" style="--ic:#2F6B52" aria-label="대표 명소"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.6" cy="7" r="2.6" fill="#E0A63B"/><path d="M2.6 19.6 8.8 9.6l4 6.4 2.6-3.6 6 7.2Z" fill="#2F6B52"/><path d="M2.6 19.6h18.8" stroke="#7FA98B" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="hub-lb">대표 명소</span></button><button class="hub-it" type="button" data-hub="food" data-act="cat:eat" style="--ic:#C4703F" aria-label="로컬 맛집"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 12.4h17.2a8.6 8.6 0 0 1-8.6 8 8.6 8.6 0 0 1-8.6-8Z" fill="#C4703F"/><path d="M2.6 12.4h18.8" stroke="#E0A63B" stroke-width="1.8" stroke-linecap="round"/><path d="M9 8.6c0-1.4 1.4-1.6 1.4-3M12.6 8.6c0-1.4 1.4-1.6 1.4-3" stroke="#4A554C" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".45"/></svg></span><span class="hub-lb">로컬 맛집</span></button><button class="hub-it" type="button" data-hub="cafe" data-act="theme:cafe" style="--ic:#3E8FA3" aria-label="뷰 맛집 카페"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 7.4h11.2v6.2a4.6 4.6 0 0 1-4.6 4.6H9.2a4.6 4.6 0 0 1-4.6-4.6Z" fill="#3E8FA3"/><path d="M15.8 8.8h1.8a2.6 2.6 0 0 1 0 5.2h-1.8" stroke="#4A554C" stroke-width="1.7" fill="none"/><path d="M3.6 20.4h13.2" stroke="#4A554C" stroke-width="1.8" stroke-linecap="round" opacity=".8"/><path d="M8 5.4c0-1.2 1.2-1.4 1.2-2.6M11.4 5.4c0-1.2 1.2-1.4 1.2-2.6" stroke="#9CC7D0" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></span><span class="hub-lb">뷰 맛집 카페</span></button><button class="hub-it" type="button" data-hub="festival" data-act="theme:festival" style="--ic:#C4703F" aria-label="축제·시즌행사"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.4 6 21" stroke="#4A554C" stroke-width="1.8" stroke-linecap="round"/><circle cx="12.4" cy="11.8" r="2.6" fill="#E0A63B"/><path d="M12.4 4v3M12.4 11.8h7.2M9.6 6.4l1.8 2M18.4 6.4l-1.8 2M19.6 15.4l-2.6-1.6" stroke="#C4703F" stroke-width="1.7" stroke-linecap="round"/><circle cx="20.4" cy="4.6" r="1.1" fill="#3E8FA3"/><circle cx="5.6" cy="8.4" r="1.1" fill="#3E8FA3"/></svg></span><span class="hub-lb">축제·시즌행사</span></button><button class="hub-it" type="button" data-hub="culture" data-act="theme:culture" style="--ic:#7A5C8E" aria-label="전시·박물관"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 21 8.4H3Z" fill="#7A5C8E"/><rect x="4.6" y="9.4" width="2.6" height="7.4" fill="#7A5C8E" opacity=".85"/><rect x="9" y="9.4" width="2.6" height="7.4" fill="#7A5C8E" opacity=".85"/><rect x="13.4" y="9.4" width="2.6" height="7.4" fill="#7A5C8E" opacity=".85"/><rect x="17.2" y="9.4" width="2.6" height="7.4" fill="#7A5C8E" opacity=".85"/><rect x="3.2" y="17.4" width="17.6" height="2.6" rx="1" fill="#C4703F"/></svg></span><span class="hub-lb">전시·박물관</span></button><button class="hub-it" type="button" data-hub="night" data-act="theme:night" style="--ic:#C4703F" aria-label="야시장·로컬펍"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6v2.2" stroke="#4A554C" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="12" cy="11.6" rx="6.4" ry="6.8" fill="#C4703F"/><path d="M12 4.8c2 2.4 2 11.2 0 13.6M12 4.8c-2 2.4-2 11.2 0 13.6" stroke="#F3CE86" stroke-width="1.2" fill="none" opacity=".85"/><path d="M11.4 18.4h1.2v2.6h-1.2z" fill="#E0A63B"/><circle cx="19.4" cy="5.6" r="1.2" fill="#E0A63B"/><circle cx="4.8" cy="7" r=".9" fill="#E0A63B"/></svg></span><span class="hub-lb">야시장·로컬펍</span></button><button class="hub-it" type="button" data-hub="stay" data-act="cat:stay" style="--ic:#3E8FA3" aria-label="숙소·펜션"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 18.4V9.6" stroke="#4A554C" stroke-width="2" stroke-linecap="round"/><path d="M3.4 14.4h17.2v4" stroke="#4A554C" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M4.4 9.8h8.2a2.4 2.4 0 0 1 2.4 2.4v2.2h-10.6Z" fill="#3E8FA3"/><rect x="15.6" y="10.6" width="4.6" height="3.8" rx="1.6" fill="#E0A63B"/></svg></span><span class="hub-lb">숙소·펜션</span></button><button class="hub-it" type="button" data-hub="sunrise" data-act="theme:sunrise" style="--ic:#E0A63B" aria-label="해돋이·일몰"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10.4" r="4" fill="#E0A63B"/><path d="M12 2.4v2M4.4 10.4h2M17.6 10.4h2M6.4 4.8 7.8 6.2M17.6 4.8 16.2 6.2" stroke="#E0A63B" stroke-width="1.6" stroke-linecap="round"/><path d="M2.8 15.4c2.4-1.8 4.4-1.8 6.8 0s4.4 1.8 6.8 0 3.4-1.6 4.8-.8" stroke="#3E8FA3" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M2.8 19.6c2.4-1.8 4.4-1.8 6.8 0s4.4 1.8 6.8 0 3.4-1.6 4.8-.8" stroke="#9CC7D0" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span class="hub-lb">해돋이·일몰</span></button></div></div>
+    <!--v18:hub--><div class="gw18-hubrow"><button type="button" class="gw18-pill" data-gw18-open="inq">🤝 제휴·입점·정보 수정 문의</button><button type="button" class="gw18-pill q" data-gw18-open="stats">📊 이용 통계 보기</button></div><!--/v18:hub-->
     <p class="hub-foot">거점 정보는 2026.12.16에 지도에서 확인한 이름·주소이고, 가격대·리뷰 수는 같은 날 조사값입니다. 주차요금·운영시간·충전기 상태·실시간 유가는 현장과 지도·오피넷에서 바뀔 수 있습니다. 관광주민증·강원상품권 같은 혜택은 공식 안내가 우선입니다.</p>
   </div>
 </section>
@@ -6980,6 +7203,10 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
       </ul>
     </div>
     <p class="foot">정보 검증일: <b>2026.12.15 기준</b> · 주소·지도 링크·운영시간·이용료는 2026년 12월 15일에 확인한 값입니다. 요금·운영시간·주차요금은 현장 사정으로 바뀔 수 있으니 출발 전에 시설 안내나 지도 앱에서 한 번 더 확인하세요. 카드 사진 56장 + 명소 더 보기 사진 143장 + 맛집·카페 사진 316장은 Google Maps 장소 사진(2026년 12월 17일 확인)이며, 그 장소의 대표 모습입니다. 메뉴판 사진은 가격이 바뀔 수 있어 참고용입니다. 사진이 없는 2곳은 일러스트로 표시했습니다. 여행 일정 저장·친구 초대·동행 랠리 팀 집계는 아직 서버·DB 없이 이 기기에서만 도는 로컬 시안 데모입니다. 이 앱은 브랜드 시안이자 여행 도구입니다.</p>
+    <!--v18:legal--><div class="gw18-legal" id="gw18Legal"><h3>서비스 안내 · 법적 고지</h3><p class="gw18-stage"><b>지금 단계: 예비창업 시안(베타)</b> — 강원도착은 사업화 전 시제품입니다. 회원가입이 없고, 입력한 동선·통계·문의 초안은 <b>이 기기(브라우저) 안에만</b> 저장되며 서버로 보내지 않습니다. 브라우저 저장소를 지우면 함께 사라집니다.</p><dl><dt>개인정보</dt><dd>서버 수집 없음 · 기기 로컬 저장만(동선 · 이용 통계 · 문의 초안) · 제3자 제공·분석 도구 전송 없음</dd><dt>이용약관</dt><dd class="todo">정식 출시 전 준비 중 — 게시 전까지 이 화면은 정보 제공용 시안입니다</dd><dt>개인정보처리방침</dt><dd class="todo">정식 출시 시 게시 — 현재 수집하는 개인정보가 없습니다</dd><dt>사업자 정보</dt><dd class="todo">정식 출시 시 게시 — 상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호 · 주소 · 고객센터. 아직 등록 전이라 <b>번호를 적지 않습니다</b>(임의 표기 없음)</dd><dt>정보 출처</dt><dd>장소 정보 2026.12.15 확인 · 사진 Google Maps(2026.12.17 확인) · 요금·운영시간은 현장 확인 필요</dd><dt>문의</dt><dd>🤝 제휴·입점·정보 수정 문의 창구에서 문구를 만들어 복사할 수 있습니다</dd></dl></div><!--/v18:legal-->
+    
+    <!--v18:news--><div class="gw18-news" id="gw18News"><div class="gw18-nh"><h3>🆕 업데이트 · 시즌 소식</h3><span class="gw18-badge">v18</span><span class="gw18-day">2026.12.17</span></div><ul class="gw18-nl"><li><span class="gw18-ni" aria-hidden="true">❄️</span><span><b>동절기 안내</b> — 일몰 17:2x, 결빙 15% 여유를 넣은 도착시각으로 계산합니다</span></li><li><span class="gw18-ni" aria-hidden="true">🍽️</span><span><b>맛집·카페 154곳 · 명소 201곳</b> — 실제 사진 316장, 시·군 18곳 전부 수록</span></li><li><span class="gw18-ni" aria-hidden="true">🗺️</span><span><b>지도 동선</b> — 지도 위에서 핀을 순서대로 눌러 ①②③ 경로·거리·시간을 한 번에 (초기화 버튼 추가)</span></li><li><span class="gw18-ni" aria-hidden="true">🤝</span><span><b>제휴·정보 수정 창구</b> — 지역 업체 정보 정정과 제휴 문의를 이 화면에서 바로 문구로 만들어 복사</span></li></ul><div class="gw18-nacts"><button type="button" id="gw18Install">📲 홈 화면에 추가</button><button type="button" id="gw18Share">🔗 공유 링크 복사</button><button type="button" class="pri" data-gw18-open="inq">🤝 제휴·정보 수정 문의</button></div></div><!--/v18:news-->
+    
   </div>
 </section>
 
@@ -13132,7 +13359,7 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
 </script>
 <!--/v16:eatphotos-->
 <!--v17:route-->
-<script id="gw-v17-data">window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인제",38.0668,128.1706],["goseong","고성",38.3795,128.4678],["yangyang","양양",38.0717,128.6214],["donghae","동해",37.524,129.114],["jeongseon","정선",37.3805,128.6608],["samcheok","삼척",37.45,129.165],["wonju","원주",37.342,127.92],["gangneung","강릉",37.764,128.899],["chuncheon","춘천",37.8848,127.7175],["pyeongchang","평창",37.64,128.56],["taebaek","태백",37.168,128.985],["hongcheon","홍천",37.697,127.889],["hoengseong","횡성",37.49,127.985],["yeongwol","영월",37.183,128.462],["cheorwon","철원",38.209,127.219],["hwacheon","화천",38.105,127.708],["yanggu","양구",38.1,127.99]],"rest":[["홍천휴게소(서울방향)","rest",37.75898,128.00651,"홍천"],["홍천휴게소(양양방향)","rest",37.75728,128.00319,"홍천"],["홍천강휴게소(춘천방향)","rest",37.7125,127.8276,"홍천"],["횡성휴게소(강릉방향)","rest",37.46255,128.13456,"횡성"],["횡성휴게소(인천방향)","rest",37.46462,128.13446,"횡성"],["문막휴게소(강릉방향)","rest",37.33512,127.85808,"원주"],["문막휴게소(인천방향)","rest",37.29775,127.81702,"원주"],["치악휴게소(부산방향)","rest",37.25364,128.04866,"원주"],["치악휴게소(춘천방향)","rest",37.25606,128.04986,"원주"],["옥계휴게소(속초방향)","rest",37.61633,129.06007,"강릉"],["내린천휴게소(서울방향)","rest",37.91627,128.28623,"인제"],["내린천휴게소(양양방향)","rest",37.91754,128.28829,"인제"],["평창휴게소(강릉방향)","rest",37.60544,128.45287,"평창"],["평창휴게소(인천방향)","rest",37.61121,128.46385,"평창"],["동해휴게소","rest",37.60182,129.07419,"동해"],["SK속초주유소","fuel",38.17722,128.60327,"속초"],["(주)미파랑 오일뱅크","fuel",38.18938,128.59261,"속초"],["동해유업주유소","fuel",38.18175,128.60103,"속초"],["주성주유소","fuel",38.19679,128.57817,"속초"],["51주유소","fuel",37.35238,127.92332,"원주"],["KK㈜ 원주중앙주유소","fuel",37.3686,127.94022,"원주"],["오일필드㈜ 원주북원지점","fuel",37.38134,127.94711,"원주"],["GS칼텍스 이마트원주점 주유소","fuel",37.32166,127.91946,"원주"],["㈜범일로 북강릉주유소","fuel",37.84726,128.84279,"강릉"],["회산주유소","fuel",37.73933,128.87015,"강릉"],["대동강주유소","fuel",37.74074,128.88778,"강릉"],["GS칼텍스 강릉교동택지주유소","fuel",37.77072,128.87554,"강릉"],["중앙Self주유소","fuel",37.84338,127.75922,"춘천"],["(주)석사주유소","fuel",37.85188,127.75159,"춘천"],["GS칼텍스 봄내주유소","fuel",37.85341,127.73511,"춘천"],["HD현대오일뱅크 고속터미널주유소","fuel",37.86483,127.72003,"춘천"],["(주)명진에너지 동해지점","fuel",37.52903,129.10993,"동해"],["고객사랑주유소","fuel",37.52903,129.10993,"동해"],["홍천주유소","fuel",37.68966,127.88871,"홍천"],["동국주유소","fuel",37.68433,127.87558,"홍천"],["GS에너지 세방지점","fuel",37.6927,127.89267,"홍천"],["국립춘천박물관 전기차충전소","ev",37.8633658,127.7520015,"춘천"],["공지천 공영주차장 전기차충전소","ev",37.8754708,127.7124357,"춘천"],["남원주역 전기차충전소","ev",37.313313,127.9312373,"원주"],["원주 반곡동 전기차충전소","ev",37.3250988,127.9895301,"원주"],["강릉 홍제동 전기차충전소","ev",37.7523718215437,128.877129521235,"강릉"],["속초 대포항 테슬라 슈퍼차저","ev",38.1753824,128.6060182,"속초"],["양양읍 월리 전기차충전소","ev",38.0545270816874,128.621478622587,"양양"],["양양 강현면 전기차충전소","ev",38.0899681690184,128.636476604091,"양양"],["동해휴게소 삼척방향 전기차충전소","ev",37.6017828431565,129.07343756504,"동해"],["삼척 마로니애공원 전기차충전소","ev",37.3138284954332,129.276960339486,"삼척"],["평창휴게소 강릉방향 전기차충전소","ev",37.6056614654217,128.452684567406,"평창"],["홍천휴게소 서울방향 전기차충전소","ev",37.7589790243312,128.006514282282,"홍천"],["홍천휴게소 양양방향 전기차충전소","ev",37.7574430232059,128.0043499086,"홍천"],["횡성 E-pit 충전소","ev",37.4716279386987,128.107877084388,"횡성"],["영월읍 전기차충전소","ev",37.2184188771201,128.51844832099,"영월"],["태백 테슬라 슈퍼차저","ev",37.0988297,129.0225136,"태백"],["양구 해안면 전기차충전소","ev",38.2847128854666,128.154615467493,"양구"]],"nrest":53,"rad":20,"org":[37.5547,126.9707,"서울역"]};</script>
+<script id="gw-v17-data">window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인제",38.0668,128.1706],["goseong","고성",38.3795,128.4678],["yangyang","양양",38.0717,128.6214],["donghae","동해",37.524,129.114],["jeongseon","정선",37.3805,128.6608],["samcheok","삼척",37.45,129.165],["wonju","원주",37.342,127.92],["gangneung","강릉",37.764,128.899],["chuncheon","춘천",37.8848,127.7175],["pyeongchang","평창",37.64,128.56],["taebaek","태백",37.168,128.985],["hongcheon","홍천",37.697,127.889],["hoengseong","횡성",37.49,127.985],["yeongwol","영월",37.183,128.462],["cheorwon","철원",38.209,127.219],["hwacheon","화천",38.105,127.708],["yanggu","양구",38.1,127.99]],"rest":[["홍천휴게소(서울방향)","rest",37.75898,128.00651,"홍천"],["홍천휴게소(양양방향)","rest",37.75728,128.00319,"홍천"],["홍천강휴게소(춘천방향)","rest",37.7125,127.8276,"홍천"],["횡성휴게소(강릉방향)","rest",37.46255,128.13456,"횡성"],["횡성휴게소(인천방향)","rest",37.46462,128.13446,"횡성"],["문막휴게소(강릉방향)","rest",37.33512,127.85808,"원주"],["문막휴게소(인천방향)","rest",37.29775,127.81702,"원주"],["치악휴게소(부산방향)","rest",37.25364,128.04866,"원주"],["치악휴게소(춘천방향)","rest",37.25606,128.04986,"원주"],["옥계휴게소(속초방향)","rest",37.61633,129.06007,"강릉"],["내린천휴게소(서울방향)","rest",37.91627,128.28623,"인제"],["내린천휴게소(양양방향)","rest",37.91754,128.28829,"인제"],["평창휴게소(강릉방향)","rest",37.60544,128.45287,"평창"],["평창휴게소(인천방향)","rest",37.61121,128.46385,"평창"],["동해휴게소","rest",37.60182,129.07419,"동해"],["SK속초주유소","fuel",38.17722,128.60327,"속초"],["(주)미파랑 오일뱅크","fuel",38.18938,128.59261,"속초"],["동해유업주유소","fuel",38.18175,128.60103,"속초"],["주성주유소","fuel",38.19679,128.57817,"속초"],["51주유소","fuel",37.35238,127.92332,"원주"],["KK㈜ 원주중앙주유소","fuel",37.3686,127.94022,"원주"],["오일필드㈜ 원주북원지점","fuel",37.38134,127.94711,"원주"],["GS칼텍스 이마트원주점 주유소","fuel",37.32166,127.91946,"원주"],["㈜범일로 북강릉주유소","fuel",37.84726,128.84279,"강릉"],["회산주유소","fuel",37.73933,128.87015,"강릉"],["대동강주유소","fuel",37.74074,128.88778,"강릉"],["GS칼텍스 강릉교동택지주유소","fuel",37.77072,128.87554,"강릉"],["중앙Self주유소","fuel",37.84338,127.75922,"춘천"],["(주)석사주유소","fuel",37.85188,127.75159,"춘천"],["GS칼텍스 봄내주유소","fuel",37.85341,127.73511,"춘천"],["HD현대오일뱅크 고속터미널주유소","fuel",37.86483,127.72003,"춘천"],["(주)명진에너지 동해지점","fuel",37.52903,129.10993,"동해"],["고객사랑주유소","fuel",37.52903,129.10993,"동해"],["홍천주유소","fuel",37.68966,127.88871,"홍천"],["동국주유소","fuel",37.68433,127.87558,"홍천"],["GS에너지 세방지점","fuel",37.6927,127.89267,"홍천"],["국립춘천박물관 전기차충전소","ev",37.8633658,127.7520015,"춘천"],["공지천 공영주차장 전기차충전소","ev",37.8754708,127.7124357,"춘천"],["남원주역 전기차충전소","ev",37.313313,127.9312373,"원주"],["원주 반곡동 전기차충전소","ev",37.3250988,127.9895301,"원주"],["강릉 홍제동 전기차충전소","ev",37.7523718215437,128.877129521235,"강릉"],["속초 대포항 테슬라 슈퍼차저","ev",38.1753824,128.6060182,"속초"],["양양읍 월리 전기차충전소","ev",38.0545270816874,128.621478622587,"양양"],["양양 강현면 전기차충전소","ev",38.0899681690184,128.636476604091,"양양"],["동해휴게소 삼척방향 전기차충전소","ev",37.6017828431565,129.07343756504,"동해"],["삼척 마로니애공원 전기차충전소","ev",37.3138284954332,129.276960339486,"삼척"],["평창휴게소 강릉방향 전기차충전소","ev",37.6056614654217,128.452684567406,"평창"],["홍천휴게소 서울방향 전기차충전소","ev",37.7589790243312,128.006514282282,"홍천"],["홍천휴게소 양양방향 전기차충전소","ev",37.7574430232059,128.0043499086,"홍천"],["횡성 E-pit 충전소","ev",37.4716279386987,128.107877084388,"횡성"],["영월읍 전기차충전소","ev",37.2184188771201,128.51844832099,"영월"],["태백 테슬라 슈퍼차저","ev",37.0988297,129.0225136,"태백"],["양구 해안면 전기차충전소","ev",38.2847128854666,128.154615467493,"양구"]],"nrest":53,"near":[["보사노바 커피 로스터스 강릉점","cafe",37.77203,128.94783,"gangneung","",""],["곳","cafe",37.84339,128.87258,"gangneung","",""],["카페 바다뷰","cafe",38.19602,128.58151,"sokcho","",""],["카페 레이크뷰","cafe",37.89621,127.71062,"chuncheon","",""],["플로팅플로우","cafe",37.72003,127.5955,"chuncheon","",""],["7HUNDRED coffee roasters","cafe",37.66975,128.70938,"pyeongchang","",""],["대관령 카페휴","cafe",37.68817,128.74366,"pyeongchang","",""],["봉포머구리집","eat",38.21877,128.59319,"sokcho","월~금 10:00~21:00 · 토~일 09:30~21:30",""],["감나무집","eat",38.20434,128.59089,"sokcho","목 휴무 · 월~수·금~일 10:00~14:00",""],["속초생대구","eat",38.21468,128.59614,"sokcho","화 휴무 · 월 10:00~19:00 · 수~금 10:00~19:30 · 토~일",""],["바다정원","eat",38.23141,128.58293,"goseong","월~목 09:30~21:00 · 금~토 09:30~22:00 · 일 09:30~",""],["영광정메밀국수 본점","eat",38.12245,128.57609,"yangyang","화 휴무 · 월·수~일 10:00~19:00",""],["감나무식당","eat",38.0706,128.628,"yangyang","목 휴무 · 월~수·금~일 07:00~15:00",""],["옛날원대막국수","eat",38.00237,128.23186,"inje","화 휴무 · 월·수~금 10:00~16:00 · 토~일 10:00~16:30",""],["용바위 식당","eat",38.22384,128.36758,"inje","매일 08:00~18:00",""],["통나무집닭갈비","eat",37.93311,127.79324,"chuncheon","매일 10:30~21:30",""],["신비면옥 춘천명동점","eat",37.87971,127.72657,"chuncheon","일 휴무 · 월~토 10:30~20:00",""],["양지말 화로구이 (고추장 삼겹살)","eat",37.65951,127.83124,"hongcheon","매일 10:00~21:00",""],["홍천한우사랑말식당","eat",37.70137,127.85274,"hongcheon","매일 10:30~21:00",""],["평창한우마을 면온점(봉평)","eat",37.5602,128.34631,"pyeongchang","매일 10:30~21:30",""],["봉평메밀 미가연","eat",37.612,128.37834,"pyeongchang","수 휴무 · 월~화·목~일 10:00~17:00",""],["동화가든 본점","eat",37.79117,128.91463,"gangneung","수 휴무 · 월~화·목~일 07:00~16:00 · 17:00~19:00",""],["엄지네포장마차 본점","eat",37.76631,128.907,"gangneung","매일 11:00~23:00",""],["소복소복","eat",37.52928,129.11787,"donghae","월 휴무 · 화~일 11:00~15:00",""],["삼척전복해물뚝배기","eat",37.46768,129.16878,"samcheok","매일 08:00~21:00",""],["뜰애홍합밥","eat",37.4655,129.16252,"samcheok","월 휴무 · 화~일 10:00~16:00",""],["태성실비식당","eat",37.15895,128.98664,"taebaek","매일 10:00~22:00",""],["태백닭갈비","eat",37.17136,128.99065,"taebaek","매일 10:00~21:00",""],["회동집","eat",37.38096,128.66462,"jeongseon","수 휴무 · 월~화·목~일 09:00~18:00",""],["까치둥지","eat",37.3369,127.95619,"wonju","월 휴무 · 화~일 11:00~14:30 · 17:00~22:00",""],["횡성축협한우프라자 본점","eat",37.48393,127.98148,"hoengseong","매일 11:00~21:00",""],["성호식당","eat",37.18254,128.48004,"yeongwol","월 휴무 · 화~일 07:00~13:30",""],["철원막국수","eat",38.14608,127.30867,"cheorwon","월~금 11:00~20:00 · 토 08:00~20:00 · 일 11:00~20",""],["강원양어장횟집","eat",38.03446,127.51581,"hwacheon","매일 11:00~22:00",""],["양구재래식손두부 본점","eat",38.06156,127.98269,"yanggu","매일 08:00~20:00",""],["속초관광수산시장","spot",38.2045,128.594,"sokcho","점포별 상이 · 대체로 08:00~21:00",""],["속초해변","spot",38.1905,128.6035,"sokcho","상시 개방 (해수욕장 운영 7~8월)",""],["청초호 호수공원","spot",38.1905,128.5866,"sokcho","상시 개방 · 야간 조명 점등",""],["영랑호수윗길","spot",38.219,128.574,"sokcho","상시 개방","sokcho-yeongrang"],["설악산 소공원","spot",38.173,128.464,"sokcho","소공원 상시 · 케이블카 09:00~17:30(계절·기상에 따라 변동)","sokcho-seorak"],["원대리 자작나무숲","spot",38.096,128.152,"inje","일출~일몰 (겨울 단축)","inje-birch"],["내린천 래프팅","spot",38.048,128.19,"inje","4~10월 · 업체별 09:00~17:00","inje-raft"],["인제시장","spot",38.07,128.169,"inje","상설 08:00~20:00 · 5일장 4·9일","inje-market"],["통일전망대","spot",38.512,128.411,"goseong","동절기(11~2월) 09:00~15:50 · 춘추 09:00~16:50 · 하절",""],["화진포 해양박물관·호수","spot",38.473,128.443,"goseong","09:00~18:00 (동절기 17:00까지 · 입장 마감 30분 전)",""],["청간정","spot",38.373,128.478,"goseong","상시 개방","goseong-cheonggan"],["낙산사","spot",38.125,128.628,"yangyang","06:00~18:00 (동절기 17:30까지)",""],["하조대","spot",38.02,128.715,"yangyang","상시 개방",""],["서피비치","spot",37.975,128.734,"yangyang","해변 상시 · 라운지 10:00~19:00(성수기)",""],["추암촛대바위","spot",37.479,129.159,"donghae","상시 개방","donghae-chuam"],["도째비골 스카이밸리","spot",37.552,129.114,"donghae","하절기(4~10월) 10:00~18:00 · 동절기(11~3월) 10:00~17","donghae-dojebi"],["묵호항","spot",37.551,129.116,"donghae","점포별 상이 · 포장마차 18:00~새벽","donghae-mukho"],["정선아리랑시장","spot",37.38,128.66,"jeongseon","상설 09:00~20:00 · 5일장 2·7일","jeongseon-market"],["병방치 스카이워크","spot",37.395,128.628,"jeongseon","하절기 09:00~18:00 · 동절기 10:00~17:00 (기상에 따라 관람","jeongseon-byeongbang"],["하이원리조트","spot",37.212,128.817,"jeongseon","리조트 상시 · 부대시설별 상이","jeongseon-high1"],["장호항","spot",37.29,129.32,"samcheok","상시 개방 · 체험 09:00~17:00","samcheok-jangho"],["환선굴","spot",37.317,129.025,"samcheok","하절기(3~10월) 09:00~17:00 · 동절기(11~2월) 09:00~16","samcheok-hwanseon"],["죽서루","spot",37.441,129.16,"samcheok","09:00~18:00","samcheok-jukseo"],["소금산 출렁다리","spot",37.402,127.876,"wonju","동절기(11~3월) 09:00~17:00 · 하절기(4~10월) 09:00~18","wonju-sogeum"],["뮤지엄산","spot",37.403,127.807,"wonju","10:00~18:00 (입장 마감 17:00) · 월요일 휴관","wonju-museum"],["원주중앙시장","spot",37.349,127.948,"wonju","점포별 상이 · 대체로 08:00~21:00","wonju-market"],["경포해변","spot",37.805,128.908,"gangneung","상시 개방","gangneung-gyeongpo"],["안목해변 커피거리","spot",37.771,128.947,"gangneung","카페별 09:00~22:00","gangneung-anmok"],["초당순두부마을","spot",37.787,128.906,"gangneung","식당별 07:00~20:00","gangneung-chodang"],["소양강스카이워크","spot",37.899,127.723,"chuncheon","09:00~18:00 (동절기 17:00까지) · 시설 점검일 휴무","chuncheon-skywalk"],["춘천 명동 닭갈비골목","spot",37.881,127.728,"chuncheon","식당별 11:00~22:00","chuncheon-dakgalbi"],["삼악산 호수케이블카","spot",37.838,127.623,"chuncheon","12~2월 09:00~18:00 · 5~10월 09:00~20:00 (매표는 1","chuncheon-cablecar"],["대관령 양떼목장","spot",37.663,128.742,"pyeongchang","11~12월 09:00~17:00 · 5~8월 09:00~18:30 (계절별 상","pyeongchang-sheep"],["월정사 전나무숲길","spot",37.745,128.574,"pyeongchang","08:00~18:00 · 연중무휴","pyeongchang-woljeongsa"],["발왕산 관광케이블카","spot",37.647,128.69,"pyeongchang","08:30~17:00 (하행 18:00) · 강풍·낙뢰 시 운휴","pyeongchang-balwang"],["황지연못","spot",37.165,128.985,"taebaek","상시 개방","taebaek-hwangji"],["태백산 당골광장","spot",37.107,128.915,"taebaek","상시 개방 (탐방로 일출~일몰)","taebaek-danggol"],["태백고생대자연사박물관","spot",37.102,129.033,"taebaek","09:00~18:00 (매표 17:00까지) · 월요일 휴관","taebaek-museum"],["수타사","spot",37.744,128.031,"hongcheon","일출~일몰","hongcheon-sutaesa"],["비발디파크","spot",37.649,127.686,"hongcheon","리조트 상시 · 부대시설별 상이","hongcheon-vivaldi"],["홍천중앙시장","spot",37.697,127.889,"hongcheon","상설 08:00~20:00 · 5일장 2·7일","hongcheon-market"],["횡성축협한우프라자 본점","spot",37.49,127.985,"hoengseong","11:00~21:00 (브레이크 타임 15:00~17:00)","hoengseong-beef"],["웰리힐리파크","spot",37.489,128.255,"hoengseong","리조트 상시 · 부대시설별 상이","hoengseong-wellihilli"],["태기산","spot",37.555,128.27,"hoengseong","상시 (일몰 후 비권장)","hoengseong-taegi"],["청령포","spot",37.169,128.446,"yeongwol","09:00~18:00 (입장 마감 17:00) · 월요일 휴무","yeongwol-cheongnyeongpo"],["영월 한반도 지형","spot",37.221,128.568,"yeongwol","상시 개방","yeongwol-bando"],["별마로천문대","spot",37.185,128.464,"yeongwol","하절기(4~9월) 15:00~23:00 · 동절기(10~3월) 14:00~22:","yeongwol-byulmaro"],["고석정","spot",38.176,127.291,"cheorwon","상시 개방 (꽃밭은 계절 운영)","cheorwon-goseokjeong"],["철원 노동당사","spot",38.208,127.208,"cheorwon","09:00~17:00 (동절기 16:00까지)","cheorwon-nodong"],["직탕폭포","spot",38.146,127.301,"cheorwon","상시 개방","cheorwon-jiktang"],["화천 산천어축제장","spot",38.107,127.706,"hwacheon","2027.1.9~1.31 개최 확정 · 평일 09:00~18:00 · 주말 08","hwacheon-festival"],["파로호 전망대","spot",38.043,127.814,"hwacheon","상시 개방","hwacheon-paroho"],["평화의 댐","spot",38.2,127.733,"hwacheon","09:00~17:00 (동절기 단축)","hwacheon-peace"],["국토정중앙 배꼽점","spot",38.062,128.027,"yanggu","상시 개방","yanggu-center"],["두타연","spot",38.124,127.995,"yanggu","09:00~16:00 (시간대별 출발) · 월요일 휴무","yanggu-dutayeon"],["박수근미술관","spot",38.101,127.986,"yanggu","09:00~18:00 · 월요일 휴관","yanggu-park"],["단천식당","eat",38.20264,128.5937,"sokcho","매일 08:30~19:00",""],["신다신","eat",38.20283,128.59401,"sokcho","화 휴무 · 월·수~일 09:00~18:30",""],["아바이회국수","eat",38.19987,128.5943,"sokcho","화 휴무 · 월·수~일 09:30~15:00 · 16:00~19:00",""],["속초탑골막국수본점","eat",38.19171,128.60154,"sokcho","월~금 09:30~21:00 · 토~일 09:30~22:00",""],["회가","eat",38.20546,128.58162,"sokcho","수 휴무 · 월~화·목~일 11:00~22:30",""],["어나더블루","eat",38.22645,128.58725,"sokcho","수 휴무 · 월~화·목~일 10:30~18:00",""],["셜터 SHLTR","eat",38.19755,128.59736,"sokcho","매일 10:00~22:00",""],["영순네횟집","eat",38.24953,128.56768,"goseong","매일 10:00~21:30",""],["창바위식당","eat",38.20702,128.51116,"goseong","매일 11:00~21:30",""],["선영이네 물회전문점","eat",38.25331,128.5639,"goseong","매일 10:30~21:00",""],["별미여행","eat",38.23423,128.5542,"goseong","매일 09:00~21:30",""],["삼포마당넓은집","eat",38.31227,128.52097,"goseong","수 휴무 · 월~화·목~일 16:00~21:00",""],["커피고 by MOHB","cafe",38.25384,128.56357,"goseong","매일 09:00~21:30",""],["온더버튼","eat",38.29627,128.54779,"goseong","수 휴무 · 월~화·목~금 10:30~18:00 · 토~일 10:00~19:00",""],["송이버섯마을","eat",38.06522,128.62119,"yangyang","화 휴무 · 월·수~일 11:00~15:00 · 17:00~21:00",""],["송월메밀국수","eat",38.0875,128.6535,"yangyang","화 휴무 · 월·수~일 09:30~16:00",""],["범부메밀국수","eat",38.06404,128.58995,"yangyang","수 휴무 · 월~화·목~일 11:00~20:00",""],["송전메밀국수","eat",38.08872,128.65662,"yangyang","매일 09:30~20:00",""],["양양째복","eat",38.12816,128.62242,"yangyang","화 휴무 · 월·수~일 08:00~15:00 · 17:00~20:00",""],["바다뷰 제빵소","eat",38.13357,128.62092,"yangyang","매일 10:00~21:00",""],["P.E.I Coffee","cafe",38.15251,128.60721,"yangyang","월~금 10:00~19:00 · 토 10:00~20:00 · 일 10:00~19",""],["고향집","eat",37.9457,128.32895,"inje","매일 09:00~20:00",""],["방동막국수","eat",37.95249,128.35854,"inje","매일 10:30~15:20 · 16:00~19:30",""],["백담황태구이","eat",38.19612,128.34509,"inje","매일 06:00~19:00",""],["송희식당","eat",38.12733,128.21575,"inje","매일 08:30~14:30",""],["남북면옥","eat",38.0664,128.17175,"inje","화 휴무 · 월·수~일 11:00~20:00",""],["삼팔커피","cafe",38.00153,128.11601,"inje","월~금 09:00~19:30 · 토~일 09:00~20:30",""],["뜨레돌체","eat",38.13888,128.24062,"inje","매일 10:00~18:00",""],["홍대포","eat",37.51454,129.11999,"donghae","매일 11:30~22:00",""],["황해횟집","eat",37.55912,129.11995,"donghae","수 휴무 · 월~화·목~일 08:00~16:00",""],["동해바다곰치국","eat",37.55839,129.12067,"donghae","매일 06:00~19:00",""],["칠형제곰치국","eat",37.55458,129.12022,"donghae","매일 08:00~17:00",""],["담다","eat",37.48483,129.10076,"donghae","수 휴무 · 월~화·목~일 11:00~21:00",""],["카페 현상소","cafe",37.58333,129.10294,"donghae","매일 09:00~21:00",""],["카페 한결","cafe",37.55956,129.1199,"donghae","매일 10:00~21:00",""],["함백산돌솥밥","eat",37.19425,128.86803,"jeongseon","매일 11:00~20:00",""],["옥산장","eat",37.47311,128.72627,"jeongseon","매일 07:20~20:00",""],["산마실 식당","eat",37.37983,128.66584,"jeongseon","매일 09:00~20:00",""],["동박골식당","eat",37.37894,128.65989,"jeongseon","매일 09:00~20:00",""],["산능이본가","eat",37.2277,128.82976,"jeongseon","매일 10:00~22:00",""],["운암정 베이커리카페","cafe",37.21144,128.81879,"jeongseon","매일 10:00~18:00",""],["카페 아라미스","cafe",37.44286,128.64128,"jeongseon","매일 10:00~18:00",""],["일미담","eat",37.46715,129.16944,"samcheok","매일 11:00~21:00",""],["삼고정문","eat",37.46189,129.1561,"samcheok","화 휴무 · 월·수~일 10:30~20:30",""],["삼척보스대게 본점","eat",37.46698,129.16965,"samcheok","화 휴무 · 월·수~일 11:00~15:30 · 16:30~21:30",""],["만남의식당","eat",37.4392,129.19096,"samcheok","매일 06:00~15:00",""],["장호용화관광랜드 식당","eat",37.28704,129.30842,"samcheok","매일 08:00~21:00",""],["쏠비치삼척 마마티라","eat",37.47105,129.16457,"samcheok","매일 09:00~21:00",""],["카페오분동","cafe",37.42372,129.19293,"samcheok","월~금 10:00~20:00 · 토~일 09:30~20:00",""],["보릿고개 본점","eat",37.32526,127.97721,"wonju","화 휴무 · 월·수~일 11:00~15:00 · 17:00~21:00",""],["이치규 원주점","eat",37.33506,127.92991,"wonju","매일 11:00~21:30",""],["고미담","eat",37.32784,127.98744,"wonju","월~금 17:00~23:00 · 토 15:00~23:00 · 일 15:00~22",""],["설악숯불갈비","eat",37.34903,127.93266,"wonju","월 휴무 · 화~토 11:00~22:00 · 일 00:00~22:00",""],["카츠예미","eat",37.32733,127.97864,"wonju","월 휴무 · 화~금 11:30~14:00 · 17:30~20:00 · 토~일 1",""],["사니다카페","cafe",37.40679,127.91436,"wonju","지도에서 영업시간 확인",""],["베이커리궁","cafe",37.34361,127.98984,"wonju","매일 10:30~22:30",""],["차현희순두부청국장 본점","eat",37.79085,128.91626,"gangneung","목 휴무 · 월~화 07:30~20:00 · 수 07:30~16:00 · 금~일",""],["초당 할머니순두부","eat",37.79042,128.91548,"gangneung","수 휴무 · 월 08:00~19:00 · 화 08:00~15:00 · 목~금 0",""],["해미가","eat",37.77107,128.87892,"gangneung","일 휴무 · 월~토 10:00~21:00",""],["정은숙초당순두부","eat",37.79078,128.91196,"gangneung","화 휴무 · 월 08:00~16:00 · 수~일 08:00~18:30",""],["토박이할머니","eat",37.78813,128.91351,"gangneung","화 휴무 · 월·수~일 08:00~20:00",""],["테라로사 커피공장 강릉본점","cafe",37.69616,128.89239,"gangneung","매일 09:00~19:00",""],["카페툇마루","cafe",37.79284,128.91459,"gangneung","화 휴무 · 월·수~일 11:00~19:00",""],["토담 숯불닭갈비","eat",37.92942,127.78302,"chuncheon","매일 10:30~21:30",""],["1.5닭갈비 본점","eat",37.87634,127.75308,"chuncheon","매일 11:00~22:00",""],["유포리 막국수","eat",37.9461,127.77835,"chuncheon","매일 11:00~19:00",""],["원조숯불닭불고기","eat",37.87876,127.72533,"chuncheon","월~화 10:30~21:00 · 수 24시간 · 목~일 10:30~21:00",""],["명가막국수","eat",37.9329,127.79207,"chuncheon","매일 10:30~21:00",""],["산토리니","eat",37.89143,127.77629,"chuncheon","월~목 11:00~21:00 · 금 11:00~22:00 · 토 10:00~22",""],["카페드220V볼트 본점","cafe",37.85703,127.78398,"chuncheon","월~금 11:00~22:00 · 토~일 11:00~23:00",""],["다키닥팜","eat",37.54891,128.39167,"pyeongchang","화 휴무 · 월·수~목 11:00~21:00 · 금 11:00~14:00 · 1",""],["평창한우다래","eat",37.58633,128.32371,"pyeongchang","월~금 10:00~22:00 · 토 10:00~23:00 · 일 10:00~22",""],["흔들바위","eat",37.59442,128.31999,"pyeongchang","수 휴무 · 월~화·목~일 10:30~20:00",""],["메밀꽃향기","eat",37.61045,128.35961,"pyeongchang","목 휴무 · 월~수·금~일 09:30~19:30",""],["유천식당","eat",37.67049,128.60151,"pyeongchang","매일 10:00~20:00",""],["7HUNDRED coffee roasters","cafe",37.66974,128.70939,"pyeongchang","매일 08:00~20:00",""],["바셀로","eat",37.57755,128.42795,"pyeongchang","매일 10:30~22:00",""],["기와집갈비","eat",37.15579,128.98851,"taebaek","매일 09:30~15:00 · 17:00~20:40",""],["한솔식당","eat",37.17356,128.99357,"taebaek","매일 10:30~20:00",""],["서울닭갈비","eat",37.10101,129.01008,"taebaek","매일 11:00~21:30",""],["대명닭갈비","eat",37.16111,128.99083,"taebaek","매일 11:00~21:00",""],["성두가마솥순대국밥","eat",37.14643,128.98705,"taebaek","매일 10:30~21:00",""],["카페 건널목 (Cafe Crossing)","cafe",37.15939,128.98875,"taebaek","매일 07:30~23:00",""],["브릭 Brick","eat",37.15826,128.98791,"taebaek","매일 10:00~23:00",""],["뚜레 홍천본점","eat",37.80633,127.99207,"hongcheon","매일 06:30~21:30",""],["금수강산막국수","eat",37.68064,127.69713,"hongcheon","수 휴무 · 월~화·목~일 10:30~20:00",""],["생곡막국수","eat",37.70049,128.22438,"hongcheon","화 휴무 · 월·수~일 11:00~20:00",""],["원골","eat",37.72613,127.83734,"hongcheon","일 휴무 · 월~토 11:00~21:00",""],["본토 화로구이 닭갈비","eat",37.67313,127.69639,"hongcheon","매일 10:00~21:00",""],["길151 한옥카페 강원도 홍천본점 Gill151 Cafe","cafe",37.60889,127.73858,"hongcheon","목 휴무 · 월~수·금~일 10:00~18:30",""],["쿠실","eat",37.69043,127.70741,"hongcheon","매일 10:00~18:00",""],["횡성한우곰탕","eat",37.49537,127.98679,"hoengseong","수 휴무 · 월~화·목~일 08:00~20:00",""],["하누성 횡성본점","eat",37.50919,128.2269,"hoengseong","화 휴무 · 월·수~일 11:00~21:00",""],["함밭식당","eat",37.49891,127.98925,"hoengseong","화 휴무 · 월·수~일 11:00~14:30 · 16:30~21:00",""],["횡성순한우셀프식당","eat",37.45752,128.06727,"hoengseong","매일 08:50~21:00",""],["횡성더덕순대","eat",37.49441,127.98175,"hoengseong","매일 09:30~21:00",""],["노랑공장","eat",37.51281,128.02681,"hoengseong","매일 10:00~21:00",""],["남매 카페","cafe",37.45954,127.97518,"hoengseong","매일 11:00~20:00",""],["사랑방식당","eat",37.17937,128.45789,"yeongwol","일 휴무 · 월~토 11:00~15:00",""],["문화식당","eat",37.18523,128.46801,"yeongwol","매일 10:00~20:00",""],["감자바우 옹심이","eat",37.17944,128.44995,"yeongwol","월~화 휴무 · 수~일 11:00~14:00",""],["산속의친구","eat",37.24592,128.39411,"yeongwol","매일 11:00~19:00",""],["육정가","eat",37.19141,128.47367,"yeongwol","매일 16:30~21:30",""],["카페느리게","cafe",37.18416,128.45431,"yeongwol","목 휴무 · 월~수·금~일 11:00~22:00",""],["카페 팔괴리","cafe",37.15767,128.49617,"yeongwol","매일 10:00~19:30",""],["솔향기","eat",38.19288,127.22681,"cheorwon","월 09:00~20:00 · 화~일 10:30~20:00",""],["nomstone","eat",38.20823,127.21948,"cheorwon","월~금 11:30~20:30 · 토~일 11:00~20:30",""],["포항식당","eat",38.16467,127.41158,"cheorwon","월 휴무 · 화~일 11:00~20:00",""],["성원식당","eat",38.185,127.31389,"cheorwon","월 휴무 · 화~일 08:00~20:00",""],["꺼꾸로콩나물국밥","eat",38.14564,127.30933,"cheorwon","일 휴무 · 월~토 07:30~14:00",""],["카페은하수","cafe",38.19976,127.27747,"cheorwon","월~금 10:00~22:00 · 토~일 09:00~22:00",""],["더착한커피사랑해","cafe",38.21038,127.21686,"cheorwon","매일 08:10~22:50",""],["화천 식당","eat",38.10388,127.70584,"hwacheon","매일 10:00~20:00",""],["북한강횟집","eat",38.10428,127.70512,"hwacheon","지도에서 영업시간 확인",""],["강원나물밥 채원","eat",38.10605,127.7055,"hwacheon","월~토 10:00~20:00 · 일 10:30~20:00",""],["성원","eat",38.1052,127.70558,"hwacheon","매일 11:00~20:00",""],["산채골","eat",38.10551,127.70524,"hwacheon","지도에서 영업시간 확인",""],["문릿","eat",38.10618,127.70477,"hwacheon","월~토 11:30~22:00 · 일 11:30~18:00",""],["파로호 전통찻집","eat",38.09668,127.7255,"hwacheon","월 휴무 · 화~일 12:00~21:00",""],["도촌막국수","eat",38.07788,128.02196,"yanggu","월 휴무 · 화~일 11:00~20:00",""],["전주식당","eat",38.11008,127.98642,"yanggu","월 휴무 · 화~일 10:00~21:00",""],["시래원","eat",38.07488,128.02356,"yanggu","월 휴무 · 화~목 11:00~16:00 · 금~일 11:00~20:00",""],["시골분식 양구","eat",38.10888,128.03388,"yanggu","매일 11:30~22:00",""],["월운식당","eat",38.21811,128.04368,"yanggu","매일 11:00~20:00",""],["아인53","eat",38.13491,127.98757,"yanggu","일 휴무 · 월~토 10:30~21:00",""],["배꼽 제빵소","eat",38.10524,127.98106,"yanggu","매일 09:30~22:00",""],["영금정 해돋이정자","spot",38.21206,128.60208,"sokcho","24시간 영업",""],["피노디아 엑스포타워","spot",38.19158,128.5831,"sokcho","매일 09:00~22:00",""],["국립산악박물관","spot",38.20268,128.54066,"sokcho","월 휴무 · 화~일 09:00~18:00",""],["설악해맞이공원","spot",38.1633,128.60843,"sokcho","상시 개방(지도 영업시간 미등록)",""],["속초등대","spot",38.21374,128.59997,"sokcho","매일 09:00~18:00",""],["학무정","spot",38.16363,128.55188,"sokcho","상시 개방(지도 영업시간 미등록)",""],["울산바위","spot",38.19639,128.47,"sokcho","지도에서 영업시간 확인",""],["천불동 계곡","spot",38.15751,128.47006,"sokcho","상시 개방(지도 영업시간 미등록)",""],["아바이마을","spot",38.20068,128.59474,"sokcho","지도에서 영업시간 확인",""],["대한불교조계종 백담사","spot",38.16515,128.37409,"inje","매일 03:30~21:00",""],["인제 스피디움","spot",38.00202,128.29181,"inje","지도에서 영업시간 확인",""],["십이선녀탕계곡","spot",38.18017,128.30146,"inje","상시 개방(지도 영업시간 미등록)",""],["을지전망대","spot",38.32808,128.12657,"inje","매일 05:30~17:30",""],["진동계곡","spot",37.96332,128.40735,"inje","상시 개방(지도 영업시간 미등록)",""],["국립방태산자연휴양림","spot",37.9209,128.40092,"inje","화 휴무 · 월·수~일 09:00~18:00",""],["곰배령","spot",38.0275,128.4325,"inje","지도에서 영업시간 확인",""],["백담계곡","spot",38.17515,128.36912,"inje","상시 개방(지도 영업시간 미등록)",""],["만해마을","spot",38.18707,128.31654,"inje","지도에서 영업시간 확인",""],["미시령옛길","spot",38.21875,128.41277,"inje","상시 개방(지도 영업시간 미등록)",""],["대한불교조계종 화암사","spot",38.22679,128.46919,"goseong","지도에서 영업시간 확인",""],["고성 왕곡마을","spot",38.34014,128.49996,"goseong","지도에서 영업시간 확인",""],["능파대","spot",38.29645,128.55066,"goseong","상시 개방(지도 영업시간 미등록)",""],["천학정","spot",38.28884,128.54779,"goseong","상시 개방(지도 영업시간 미등록)",""],["백섬 해상 전망대","spot",38.44995,128.46802,"goseong","24시간 영업",""],["대진항","spot",38.49906,128.42616,"goseong","상시 개방(지도 영업시간 미등록)",""],["송지호","spot",38.33608,128.51532,"goseong","상시 개방(지도 영업시간 미등록)",""],["백도해변","spot",38.30125,128.54632,"goseong","상시 개방(지도 영업시간 미등록)",""],["아야진해수욕장","spot",38.2766,128.55327,"goseong","상시 개방(지도 영업시간 미등록)",""],["봉포해변","spot",38.24631,128.57142,"goseong","상시 개방(지도 영업시간 미등록)",""],["낙산해수욕장","spot",38.118,128.63357,"yangyang","월~목 휴무 · 금~일 24시간",""],["오색약수터","spot",38.07775,128.44564,"yangyang","24시간 영업",""],["송이밸리자연휴양림","spot",38.05186,128.62546,"yangyang","지도에서 영업시간 확인",""],["남애항 스카이워크 전망대","spot",37.94491,128.78891,"yangyang","24시간 영업",""],["국립미천골자연휴양림","spot",37.94894,128.5119,"yangyang","화 휴무 · 월·수~일 09:00~18:00",""],["죽도해변","spot",37.97503,128.75973,"yangyang","24시간 영업",""],["양양 송이조각공원","spot",38.08723,128.63607,"yangyang","상시 개방(지도 영업시간 미등록)",""],["천곡황금박쥐동굴","spot",37.51736,129.11021,"donghae","매일 09:00~18:00",""],["망상해변","spot",37.59369,129.09082,"donghae","24시간 영업",""],["대한불교조계종 삼화사","spot",37.46384,129.01436,"donghae","지도에서 영업시간 확인",""],["논골담길","spot",37.55289,129.11654,"donghae","24시간 영업",""],["무릉별유천지","spot",37.46984,129.03201,"donghae","월 휴무 · 화~일 09:30~17:30",""],["무릉계곡 관광지","spot",37.4631,129.01932,"donghae","상시 개방(지도 영업시간 미등록)",""],["한섬해변","spot",37.51987,129.12237,"donghae","상시 개방(지도 영업시간 미등록)",""],["감추사","spot",37.51511,129.12574,"donghae","지도에서 영업시간 확인",""],["도째비골 해랑 전망대","spot",37.55412,129.1208,"donghae","24시간 영업",""],["묵호등대","spot",37.5544,129.11851,"donghae","매일 09:00~17:00",""],["용추폭포","spot",37.45333,128.99556,"donghae","상시 개방(지도 영업시간 미등록)",""],["정선레일바이크","spot",37.51688,128.72766,"jeongseon","매일 08:30~16:40",""],["아우라지 관광지","spot",37.47568,128.72417,"jeongseon","24시간 영업",""],["아라리촌","spot",37.37542,128.67149,"jeongseon","매일 09:00~18:00",""],["화암동굴","spot",37.34902,128.7943,"jeongseon","수 휴무 · 월~화·목~일 09:30~16:30",""],["화암약수","spot",37.32702,128.78363,"jeongseon","상시 개방(지도 영업시간 미등록)",""],["가리왕산 케이블카","spot",37.47414,128.60977,"jeongseon","월·목 휴무 · 화~수·금~일 10:00~16:00",""],["몰운대","spot",37.31699,128.81044,"jeongseon","상시 개방(지도 영업시간 미등록)",""],["정선 소금강","spot",37.32469,128.79662,"jeongseon","상시 개방(지도 영업시간 미등록)",""],["초곡 용굴촛대바위길","spot",37.3111,129.29483,"samcheok","월 휴무 · 화~일 09:00~18:00",""],["해신당공원","spot",37.26799,129.32735,"samcheok","매일 09:00~18:00",""],["대금굴","spot",37.31919,129.01833,"samcheok","매일 09:30~16:00",""],["무건리 이끼폭포","spot",37.25907,129.10967,"samcheok","상시 개방(지도 영업시간 미등록)",""],["내평계곡","spot",37.32488,129.23631,"samcheok","상시 개방(지도 영업시간 미등록)",""],["용화해변","spot",37.2907,129.30311,"samcheok","상시 개방(지도 영업시간 미등록)",""],["덕풍계곡 트레킹","spot",37.09376,129.18741,"samcheok","상시 개방(지도 영업시간 미등록)",""],["간현관광지(소금산 그랜드밸리)","spot",37.36767,127.82313,"wonju","월 휴무 · 화~금 09:00~17:00 · 토~일 09:00~18:00",""],["대한불교조계종 구룡사(원주)","spot",37.39982,128.04999,"wonju","지도에서 영업시간 확인",""],["반계리 은행나무","spot",37.29422,127.78844,"wonju","24시간 영업",""],["원주 강원감영","spot",37.34793,127.95038,"wonju","매일 09:00~22:00",""],["원주 한지테마파크","spot",37.33437,127.93546,"wonju","월 휴무 · 화~일 09:00~18:00",""],["치악산국립공원","spot",37.41411,128.05124,"wonju","지도에서 영업시간 확인",""],["칠봉유원지","spot",37.44014,127.88813,"wonju","상시 개방(지도 영업시간 미등록)",""],["금대계곡","spot",37.26984,128.02078,"wonju","24시간 영업",""],["대한불교조계종 상원사","spot",37.30659,128.05373,"wonju","지도에서 영업시간 확인",""],["오죽헌","spot",37.77924,128.87752,"gangneung","매일 09:00~17:00",""],["하슬라아트월드","spot",37.70651,129.00991,"gangneung","매일 09:00~18:00",""],["정동진해변","spot",37.69042,129.03488,"gangneung","24시간 영업",""],["선교장","spot",37.78654,128.88512,"gangneung","매일 09:00~17:00",""],["경포대","spot",37.79502,128.89668,"gangneung","상시 개방(지도 영업시간 미등록)",""],["안반데기","spot",37.62281,128.73608,"gangneung","상시 개방(지도 영업시간 미등록)",""],["부채바위","spot",37.67333,129.05732,"gangneung","매일 09:00~16:30",""],["영진해변","spot",37.86905,128.84558,"gangneung","24시간 영업",""],["소금강계곡","spot",37.82187,128.71638,"gangneung","상시 개방(지도 영업시간 미등록)",""],["해중공원전망대","spot",37.81422,128.89832,"gangneung","상시 개방(지도 영업시간 미등록)",""],["주문진항","spot",37.89206,128.82989,"gangneung","상시 개방(지도 영업시간 미등록)",""],["대관령옛길","spot",37.71069,128.79619,"gangneung","상시 개방(지도 영업시간 미등록)",""],["남이섬","spot",37.78994,127.52581,"chuncheon","지도에서 영업시간 확인",""],["애니메이션 박물관","spot",37.89304,127.69193,"chuncheon","월 휴무 · 화~일 10:00~18:00",""],["구곡폭포관광지","spot",37.79674,127.61615,"chuncheon","매일 09:00~18:00",""],["김유정문학촌","spot",37.81826,127.71766,"chuncheon","월 휴무 · 화~일 09:30~17:30",""],["강촌레일파크 경강레일바이크","spot",37.84281,127.55061,"chuncheon","월~금 10:00~18:00 · 토~일 09:00~18:30",""],["공지천 유원지","spot",37.87392,127.70701,"chuncheon","상시 개방(지도 영업시간 미등록)",""],["물레길 카누 나루터","spot",37.85696,127.68631,"chuncheon","월~금 09:00~18:00 · 토~일 09:00~19:00",""],["의암호 스카이워크","spot",37.84681,127.68018,"chuncheon","매일 09:00~18:00",""],["청평사계곡","spot",37.97972,127.81421,"chuncheon","지도에서 영업시간 확인",""],["등선폭포","spot",37.8275,127.65556,"chuncheon","상시 개방(지도 영업시간 미등록)",""],["소양강댐","spot",37.94556,127.81444,"chuncheon","상시 개방(지도 영업시간 미등록)",""],["삼양라운드힐(삼양목장)","spot",37.72363,128.7226,"pyeongchang","매일 09:00~16:30",""],["대한불교조계종 상원사","spot",37.78652,128.56411,"pyeongchang","24시간 영업",""],["이효석문학관","spot",37.61343,128.37019,"pyeongchang","월 휴무 · 화~일 09:00~17:30",""],["봉평전통시장","spot",37.6155,128.37781,"pyeongchang","매일 08:00~16:00",""],["평창 보타닉 가든","spot",37.47749,128.2515,"pyeongchang","매일 09:00~18:30",""],["육백마지기","spot",37.40301,128.5132,"pyeongchang","상시 개방(지도 영업시간 미등록)",""],["국립한국자생식물원","spot",37.70645,128.61399,"pyeongchang","월 휴무 · 화~일 09:00~18:00",""],["이효석 문학의 숲","spot",37.60318,128.35737,"pyeongchang","매일 09:00~18:00",""],["구문소","spot",37.09298,129.04223,"taebaek","24시간 영업",""],["태백석탄박물관","spot",37.11735,128.95048,"taebaek","월 휴무 · 화~일 09:00~18:00",""],["용연굴","spot",37.20901,128.94197,"taebaek","월 휴무 · 화~일 09:00~18:00",""],["매봉산 바람의언덕","spot",37.21479,128.96477,"taebaek","상시 개방(지도 영업시간 미등록)",""],["검룡소(儉龍沼)","spot",37.2277,128.92464,"taebaek","상시 개방(지도 영업시간 미등록)",""],["통리탄탄파크","spot",37.16149,129.04297,"taebaek","월 휴무 · 화~일 09:00~17:00",""],["알파카월드","spot",37.82537,127.88369,"hongcheon","매일 10:00~18:00",""],["팔봉산 관광지","spot",37.70189,127.69551,"hongcheon","매일 09:00~18:00",""],["홍천 은행나무숲","spot",37.8309,128.46933,"hongcheon","매일 10:00~17:00",""],["홍천생명건강과학관","spot",37.67922,127.88056,"hongcheon","월 휴무 · 화~일 09:00~17:00",""],["살둔계곡","spot",37.83108,128.3721,"hongcheon","상시 개방(지도 영업시간 미등록)",""],["용소계곡","spot",37.85252,128.05261,"hongcheon","상시 개방(지도 영업시간 미등록)",""],["공작산","spot",37.71556,128.01006,"hongcheon","지도에서 영업시간 확인",""],["횡성루지체험장","spot",37.4278,128.10867,"hoengseong","매일 09:30~17:30",""],["국립청태산자연휴양림","spot",37.52258,128.2916,"hoengseong","화 휴무 · 월·수~일 09:00~22:00",""],["미술관 자작나무숲","spot",37.49274,128.04998,"hoengseong","화~목 휴무 · 월·금~일 10:00~18:00",""],["고라데이마을","spot",37.64855,128.13969,"hoengseong","지도에서 영업시간 확인",""],["신대계곡","spot",37.59147,128.21932,"hoengseong","상시 개방(지도 영업시간 미등록)",""],["산림휴양농원 노아의 숲","spot",37.56103,128.07883,"hoengseong","지도에서 영업시간 확인",""],["고씨동굴(고씨굴)","spot",37.12954,128.53294,"yeongwol","월 휴무 · 화~일 09:00~16:45",""],["선돌","spot",37.20501,128.43273,"yeongwol","상시 개방(지도 영업시간 미등록)",""],["영월 장릉(莊陵)","spot",37.19745,128.45289,"yeongwol","월 휴무 · 화~일 09:00~18:00",""],["판운리 섶다리","spot",37.29357,128.32577,"yeongwol","24시간 영업",""],["엄둔계곡","spot",37.30801,128.23619,"yeongwol","상시 개방(지도 영업시간 미등록)",""],["연하계곡","spot",37.19,128.56722,"yeongwol","상시 개방(지도 영업시간 미등록)",""],["삼부연폭포","spot",38.14011,127.32766,"cheorwon","24시간 영업",""],["백마고지 전적지","spot",38.26938,127.16535,"cheorwon","24시간 영업",""],["철원 평화전망대","spot",38.30919,127.25132,"cheorwon","화 휴무 · 월·수~일 09:30~16:30",""],["대한불교조계종 도피안사","spot",38.24008,127.21811,"cheorwon","지도에서 영업시간 확인",""],["한탄강 주상절리길","spot",38.16427,127.28844,"cheorwon","화 휴무 · 월·수~일 09:00~16:00",""],["소이산 모노레일","spot",38.25417,127.19927,"cheorwon","지도에서 영업시간 확인",""],["순담계곡","spot",38.17504,127.29798,"cheorwon","상시 개방(지도 영업시간 미등록)",""],["광덕계곡","spot",38.09906,127.44435,"hwacheon","상시 개방(지도 영업시간 미등록)",""],["비목공원","spot",38.21313,127.84529,"hwacheon","상시 개방(지도 영업시간 미등록)",""],["연꽃단지","spot",38.04066,127.65203,"hwacheon","상시 개방(지도 영업시간 미등록)",""],["화천 꺼먹다리","spot",38.10665,127.76354,"hwacheon","상시 개방(지도 영업시간 미등록)",""],["화천민속박물관","spot",38.09779,127.70408,"hwacheon","지도에서 영업시간 확인",""],["붕어섬","spot",38.09556,127.69278,"hwacheon","지도에서 영업시간 확인",""],["양구백자박물관","spot",38.20734,127.95154,"yanggu","월 휴무 · 화~일 09:00~18:00",""],["광치계곡유원지","spot",38.14209,128.07158,"yanggu","상시 개방(지도 영업시간 미등록)",""],["한반도섬","spot",38.13085,127.9858,"yanggu","지도에서 영업시간 확인",""],["양구생태식물원","spot",38.19248,128.07898,"yanggu","월 휴무 · 화~일 09:00~18:00",""],["상무룡출렁다리","spot",38.11727,127.89406,"yanggu","상시 개방(지도 영업시간 미등록)",""]],"nnear":362,"rad":20,"org":[37.5547,126.9707,"서울역"]};</script>
 <script id="gw-v17-js">
 (function () {
   'use strict';
@@ -13141,10 +13368,16 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
   var mapInner = document.getElementById('mapInner');
   var nav = document.getElementById('gw17Nav');
   var btn = document.getElementById('gw17Toggle');
+  var rst = document.getElementById('gw17Reset');
   var hint = document.getElementById('gw17Hint');
   if (!mapInner || !nav || !btn) return;
 
   var CITY = D.cities, CID = {}, REST = D.rest || [], RAD = D.rad, MAX = 12;
+  var NEAR = D.near || [], NF = 'all', NEXP = {}, nCache = { sig: '', list: [] };
+  var NKIND = { all: '전체', rest: '🛣️ 휴게소·주유·충전', eat: '🍽️ 맛집', cafe: '☕ 카페', spot: '🏔️ 명소' };
+  var NORDER = ['all', 'rest', 'eat', 'cafe', 'spot'];
+  var NICON = { rest: '🍜', fuel: '⛽', ev: '⚡', eat: '🍽️', cafe: '☕', spot: '🏔️' };
+  var SPEAK = { on: false };
   for (var ci = 0; ci < CITY.length; ci++) CID[CITY[ci][0]] = CITY[ci];
   var KEY = 'gw.route.v17';
   var st = { on: false, ids: [] };
@@ -13483,6 +13716,209 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
     return pick;
   }
 
+  /* ── 가는 길 추천: 수록 장소(휴게소·주유·충전 + 맛집·카페·명소) 전체를 동선 20km 안에서 ── */
+  function nearList(L) {
+    var sig = sigOf(L);
+    if (nCache.sig === sig) return nCache.list;
+    var best = {}, i, j;
+    function add(o) {
+      var key = o.k + '|' + o.n + '|' + o.city;
+      if (!best[key] || o.d < best[key].d) best[key] = o;
+    }
+    for (i = 0; i < L.length; i++) {
+      var a = { la: L[i].from.la, lo: L[i].from.lo }, b = { la: L[i].to.la, lo: L[i].to.lo };
+      var leg = (L[i].fromId && CID[L[i].fromId] ? CID[L[i].fromId][1] : '출발') + '→' + L[i].to.nm;
+      for (j = 0; j < REST.length; j++) {
+        var r = REST[j], d = segKm({ la: r[2], lo: r[3] }, a, b);
+        if (d > RAD) continue;
+        add({ n: r[0], k: r[1], city: r[4], la: r[2], lo: r[3], ho: '', sid: '', leg: leg, d: d });
+      }
+      for (j = 0; j < NEAR.length; j++) {
+        var p = NEAR[j], dd = segKm({ la: p[2], lo: p[3] }, a, b);
+        if (dd > RAD) continue;
+        add({ n: p[0], k: p[1], city: p[4], la: p[2], lo: p[3], ho: p[5] || '', sid: p[6] || '', leg: leg, d: dd });
+      }
+    }
+    var out = [];
+    for (var k2 in best) if (Object.prototype.hasOwnProperty.call(best, k2)) out.push(best[k2]);
+    out.sort(function (x, y) { return x.d - y.d; });
+    nCache.sig = sig; nCache.list = out;
+    return out;
+  }
+  function nearKindOf(o) {
+    return (o.k === 'rest' || o.k === 'fuel' || o.k === 'ev') ? 'rest' : o.k;
+  }
+  function nearCounts(all) {
+    var c = { all: all.length, rest: 0, eat: 0, cafe: 0, spot: 0 };
+    for (var i = 0; i < all.length; i++) c[nearKindOf(all[i])] += 1;
+    return c;
+  }
+  function nearPick(all) {
+    if (NF === 'all') return all;
+    return all.filter(function (o) { return nearKindOf(o) === NF; });
+  }
+  function nearKey(o) { return o.city + '|' + o.k + '|' + o.n; }
+  function cityName(id) { return CID[id] ? CID[id][1] : (id || ''); }
+  function thumbHtml(o) {
+    var ic = NICON[o.k] || '📍';
+    var ph = '';
+    if (o.k === 'eat' || o.k === 'cafe') {
+      var key = cityName(o.city) + '|' + o.n;
+      ph = '<img alt="" data-gw17-ph="' + esc(key) + '">';
+    } else if (o.k === 'spot' && o.sid) {
+      ph = '<img alt="" loading="lazy" src="img/' + esc(o.sid) + '.webp">';
+    }
+    return '<span class="th"><i aria-hidden="true">' + ic + '</i>' + ph + '</span>';
+  }
+  function nearHtml(L) {
+    var all = nearList(L), cnt = nearCounts(all), h = '', i;
+    h += '<div class="gw17-near"><div class="gw17-nh2">🧭 가는 길 추천 ' +
+      '<span>수록 ' + (NEAR.length + REST.length) + '곳 중 동선 ' + RAD + 'km 안</span></div>';
+    h += '<div class="gw17-nchips" role="group" aria-label="가는 길 추천 고르기">';
+    for (i = 0; i < NORDER.length; i++) {
+      var f = NORDER[i];
+      h += '<button type="button" class="gw17-nc" data-gw17-nf="' + f + '" aria-pressed="' +
+        (NF === f ? 'true' : 'false') + '">' + NKIND[f] + '<b>' + cnt[f] + '</b></button>';
+    }
+    h += '</div>';
+    var list = nearPick(all);
+    if (!list.length) {
+      h += '<p class="gw17-nempty">동선 ' + RAD + 'km 안에 ' + NKIND[NF] + '이(가) 없어요. 다른 칩을 누르거나 지도 앱에서 확인하세요.</p>';
+      return h + '</div>';
+    }
+    var lim = NEXP[NF] ? 30 : 6;
+    var show = list.slice(0, lim);
+    h += '<div class="gw17-nlist">';
+    for (i = 0; i < show.length; i++) {
+      var o = show[i];
+      var meta = cityName(o.city) + ' · ' + esc(o.leg) + ' · <b>' + Math.max(1, Math.round(o.d)) + 'km</b>';
+      if (o.ho) meta += ' <em>· ' + esc(o.ho.length > 26 ? o.ho.slice(0, 26) + '…' : o.ho) + '</em>';
+      h += '<div class="gw17-ni">' + thumbHtml(o) +
+        '<button type="button" class="tx" data-gw17-nopen="' + esc(nearKey(o)) + '" aria-label="' +
+        esc(o.n) + ' 자세히 보기"><span class="nm">' + esc(o.n) + '</span><span class="mt">' + meta + '</span></button>' +
+        '<button type="button" class="go" data-gw17-nnav="' + esc(nearKey(o)) + '" aria-label="' + esc(o.n) + ' 길찾기">길찾기</button></div>';
+    }
+    h += '</div>';
+    if (list.length > 6) {
+      h += '<button type="button" class="gw17-nmore" data-gw17-nmore="1">' +
+        (NEXP[NF] ? '접기' : '더 보기 (' + (list.length - 6) + '곳 더)') + '</button>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function fillThumbs() {
+    var im = nav.querySelectorAll('img[data-gw17-ph]');
+    var D2 = window.GW_EAT_PHOTO_DATA || null;
+    for (var i = 0; i < im.length; i++) {
+      var key = im[i].getAttribute('data-gw17-ph');
+      var p = D2 ? D2[key] : null;
+      if (p && p[0] && p[0][1]) im[i].src = p[0][1];
+      else im[i].parentNode.removeChild(im[i]);
+    }
+  }
+  function findNear(key) {
+    var all = nearList(legs());
+    for (var i = 0; i < all.length; i++) if (nearKey(all[i]) === key) return all[i];
+    return null;
+  }
+  /* 같은 동네 카드·목록으로 바로 이동 */
+  function openNearPlace(o) {
+    try {
+      if (window.__gwSelect && o.city && CID[o.city]) window.__gwSelect(o.city);
+    } catch (e) {}
+    setTimeout(function () {
+      try {
+        var k = nearKindOf(o);
+        var cat = k === 'spot' ? 'spot' : (k === 'rest' ? 'fuel' : 'eat');
+        if (window.__gwAct) window.__gwAct('cat:' + cat);
+        var p = document.getElementById('catPanel');
+        if (p) p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (e) {}
+    }, 80);
+  }
+  /* 운전 중 원터치 길찾기: 앱 창이 막힐 때는 검색어 복사로 폴백 */
+  function navToPlace(o) {
+    var url = 'https://map.kakao.com/link/to/' + encodeURIComponent(o.n) + ',' +
+      o.la.toFixed(6) + ',' + o.lo.toFixed(6);
+    var w = null;
+    try { w = window.open(url, '_blank', 'noopener'); } catch (e) {}
+    if (!w) {
+      var txt = o.n + ' ' + o.la.toFixed(5) + ',' + o.lo.toFixed(5);
+      toast(copy(txt) ? '앱 창이 막혀 "' + o.n + '" 검색어를 복사했어요 — 지도 앱에 붙여넣기'
+                     : '지도 앱에서 "' + o.n + '"을(를) 검색하세요');
+      return;
+    }
+    toast(o.n + ' 길찾기를 열었어요');
+  }
+
+  /* ── 🔊 가는 길 읽어주기 (speechSynthesis ko-KR) ── */
+  function koVoice(synth) {
+    var vs = synth.getVoices ? synth.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) if (/^ko([-_]KR)?$/i.test(vs[i].lang || '')) return vs[i];
+    for (i = 0; i < vs.length; i++) if (/^ko/i.test(vs[i].lang || '')) return vs[i];
+    return null;
+  }
+  function paintTts() {
+    var b = nav.querySelector('[data-gw17-tts]');
+    if (!b) return;
+    b.setAttribute('aria-pressed', SPEAK.on ? 'true' : 'false');
+    b.textContent = SPEAK.on ? '⏹ 읽는 중 — 멈추기' : '🔊 가는 길 읽어주기';
+  }
+  function stopSpeech() {
+    SPEAK.on = false;
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    paintTts();
+  }
+  function speakRoute() {
+    var synth = window.speechSynthesis;
+    if (!synth || typeof window.SpeechSynthesisUtterance !== 'function') {
+      toast('이 화면에서는 음성이 지원되지 않아요');
+      return;
+    }
+    if (SPEAK.on) { stopSpeech(); return; }
+    var L = legs();
+    if (!L.length) { toast('먼저 지도에서 핀을 눌러 동선을 담아 주세요'); return; }
+    var T = totalOf(L), parts = [];
+    parts.push('동선 ' + st.ids.length + '곳, 총 ' + nf(T.km) + '킬로미터, 약 ' + dur(T.min) + ' 걸립니다');
+    parts.push('첫 구간은 ' + L[0].from.nm + '에서 ' + L[0].to.nm + '까지 ' + L[0].km + '킬로미터, 약 ' + L[0].min + '분입니다');
+    if (L.length > 1) {
+      parts.push('다음 구간은 ' + L[1].to.nm + '까지 ' + L[1].km + '킬로미터입니다');
+    }
+    var all = nearList(L), i, rest = null, eat = null;
+    for (i = 0; i < all.length; i++) {
+      var k = nearKindOf(all[i]);
+      if (!rest && k === 'rest') rest = all[i];
+      if (!eat && (k === 'eat' || k === 'cafe')) eat = all[i];
+      if (rest && eat) break;
+    }
+    if (rest) parts.push('가는 길 추천 휴게소는 ' + rest.n + ', ' + rest.leg + ' 구간에서 ' + Math.max(1, Math.round(rest.d)) + '킬로미터 옆입니다');
+    if (eat) parts.push('추천 맛집은 ' + eat.n + ', ' + eat.leg + ' 구간에서 ' + Math.max(1, Math.round(eat.d)) + '킬로미터 옆입니다');
+    var u = new window.SpeechSynthesisUtterance(parts.join('. ') + '.');
+    u.lang = 'ko-KR';
+    u.rate = 0.98;
+    u.pitch = 1;
+    var v = koVoice(synth);
+    if (v) u.voice = v;
+    u.onend = function () { SPEAK.on = false; paintTts(); };
+    u.onerror = function () { SPEAK.on = false; paintTts(); };
+    try {
+      synth.cancel();
+      synth.speak(u);
+      SPEAK.on = true;
+      paintTts();
+      toast('동선을 읽어 드려요 — 다시 누르면 멈춥니다');
+    } catch (e) {
+      toast('이 화면에서는 음성이 지원되지 않아요');
+    }
+  }
+
+  /* ── 운전자 모드 표시(글자·버튼 대비) ── */
+  function syncMode() {
+    var c = document.getElementById('v14Count');
+    var m = (c && c.getAttribute('data-mode')) || 'car';
+    document.documentElement.setAttribute('data-gw-mode', m);
+  }
+
   function navHtml(L) {
     var o = origin(), T = totalOf(L), arr = nowMin(), cum = 0, h = '', i;
     h += '<div class="gw17-top" aria-live="polite"><span class="gw17-ic" aria-hidden="true">🧭</span>' +
@@ -13491,6 +13927,9 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
       '<span class="gw17-min" data-gw17-t="min">🚗 약 ' + dur(T.min) + '</span></div>';
     h += '<p class="gw17-at">지금 출발하면 <b data-gw17-t="at">' + hhmm(arr + T.min) +
       '</b> 도착 예상 <em data-gw17-t="est">(추정 · 실시간 교통 미반영)</em></p>';
+    h += '<div class="gw17-top2"><button type="button" class="gw17-tts" data-gw17-tts aria-pressed="' +
+      (SPEAK.on ? 'true' : 'false') + '">' + (SPEAK.on ? '⏹ 읽는 중 — 멈추기' : '🔊 가는 길 읽어주기') +
+      '</button><span class="gw17-top2n">운전 중에는 귀로</span></div>';
     h += '<div class="gw17-flow"><div class="gw17-row org"><span>📍 ' + esc(o.name) + '</span></div>';
     for (i = 0; i < L.length; i++) {
       cum += L[i].min;
@@ -13502,21 +13941,7 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
         esc(c[1]) + ' 빼기">✕</button></span></div>';
     }
     h += '</div>';
-    var rs = rests(L);
-    h += '<div class="gw17-rest"><div class="gw17-rh">가는 길 휴게소·주유·충전 ' +
-      '<span>수록 ' + D.nrest + '곳 중 동선 ' + RAD + 'km 안</span></div>';
-    if (rs.length) {
-      h += '<ul class="gw17-rl">';
-      for (i = 0; i < rs.length; i++) {
-        h += '<li><span aria-hidden="true">' + rs[i].ic + '</span><b title="' + esc(rs[i].n) + '">' +
-          esc(rs[i].n) + '</b><span class="gw17-rw">' + esc(rs[i].leg) + '</span>' +
-          '<span class="gw17-rd">' + rs[i].d + 'km</span></li>';
-      }
-      h += '</ul>';
-    } else {
-      h += '<p class="gw17-rn">동선 ' + RAD + 'km 안에 수록된 휴게소·주유·충전이 없어요 — 지도 앱에서 확인하세요.</p>';
-    }
-    h += '</div>';
+    h += nearHtml(L);
     h += '<div class="gw17-acts">' +
       '<button type="button" data-gw17-act="clear">전체 초기화</button>' +
       '<button type="button" data-gw17-act="pop">마지막 빼기</button>' +
@@ -13528,7 +13953,17 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
     return h;
   }
 
+  /* 경유지가 1곳 이상일 때만 `↺ 동선 초기화` 버튼을 보여 준다 */
+  function syncReset() {
+    if (!rst) return;
+    var on = !!(st.on && st.ids.length);
+    rst.hidden = !on;
+    rst.disabled = !on;
+  }
+
   function refresh(anim) {
+    syncReset();
+    if (SPEAK.on) stopSpeech();
     if (!st.on || !st.ids.length) { clearDraw(); nav.hidden = true; nav.innerHTML = ''; lastSig = ''; return; }
     measure();
     var L = legs();
@@ -13538,6 +13973,7 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
     draw(L, anim && ids !== lastIds);
     lastIds = ids;
     nav.innerHTML = navHtml(L);
+    fillThumbs();
     lastSig = sigOf(L);
     nav.hidden = false;
   }
@@ -13582,6 +14018,7 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
     }
     if (st.on) { lastIds = st.ids.join(','); refresh(true); }
     else { clearDraw(); syncLabels(false); nav.hidden = true; nav.innerHTML = ''; }
+    syncReset();
     save();
   }
 
@@ -13688,6 +14125,31 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
   nav.addEventListener('click', function (ev) {
     var t = ev.target;
     if (!t || !t.closest) return;
+    if (t.closest('[data-gw17-tts]')) { speakRoute(); return; }
+    var nf = t.closest('[data-gw17-nf]');
+    if (nf) {
+      NF = nf.getAttribute('data-gw17-nf');
+      NEXP = {};
+      refresh(false);
+      return;
+    }
+    if (t.closest('[data-gw17-nmore]')) {
+      NEXP[NF] = NEXP[NF] ? 0 : 1;
+      refresh(false);
+      return;
+    }
+    var nop = t.closest('[data-gw17-nopen]');
+    if (nop) {
+      var po = findNear(nop.getAttribute('data-gw17-nopen'));
+      if (po) openNearPlace(po);
+      return;
+    }
+    var nnv = t.closest('[data-gw17-nnav]');
+    if (nnv) {
+      var pn = findNear(nnv.getAttribute('data-gw17-nnav'));
+      if (pn) navToPlace(pn);
+      return;
+    }
     var del = t.closest('[data-gw17-del]');
     if (del) {
       var id = del.getAttribute('data-gw17-del');
@@ -13710,6 +14172,14 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
     else openNavi(a);
   });
 
+  if (rst) rst.addEventListener('click', function () {
+    if (!st.ids.length) { toast('초기화할 동선이 없어요'); return; }
+    st.ids = [];
+    save();
+    refresh(true);
+    toast('동선을 모두 지웠어요');
+  });
+
   var rt = null;
   function relayout() {
     if (rt) clearTimeout(rt);
@@ -13720,7 +14190,7 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
       var L = legs();
       draw(L, false);
       /* 출발지·동선이 바뀌었으면 내비게이션 바도 다시 그린다 */
-      if (sigOf(L) !== lastSig) { nav.innerHTML = navHtml(L); lastSig = sigOf(L); }
+      if (sigOf(L) !== lastSig) { nav.innerHTML = navHtml(L); lastSig = sigOf(L); fillThumbs(); }
     }, 120);
   }
   window.addEventListener('resize', relayout);
@@ -13755,6 +14225,11 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
     mapInner.appendChild(lab);
     load();
     setOn(st.on);
+    syncMode();
+    var v14c = document.getElementById('v14Count');
+    if (v14c && window.MutationObserver) {
+      try { new MutationObserver(syncMode).observe(v14c, { attributes: true, attributeFilter: ['data-mode'] }); } catch (e) {}
+    }
     setTimeout(relayout, 260);
     setTimeout(relayout, 900);
     if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
@@ -13772,14 +14247,435 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
     },
     total: function () { return totalOf(legs()); },
     toggle: function (v) { setOn(v); },
+    reset: function () { st.ids = []; save(); refresh(true); },
+    resetShown: function () { return !!(rst && !rst.hidden); },
     add: function (id) { tap(id); },
     urls: function () { return { kakao: kakaoUrl(), naver: naverUrl() }; },
     rests: function () { return rests(legs()).map(function (r) { return { n: r.n, k: r.k, d: r.d, leg: r.leg }; }); },
+    near: function (f) {
+      return nearList(legs()).filter(function (o) { return !f || f === 'all' || nearKindOf(o) === f; })
+        .map(function (o) { return { n: o.n, k: nearKindOf(o), city: o.city, leg: o.leg, d: Math.round(o.d), ho: o.ho }; });
+    },
+    nearCounts: function () { return nearCounts(nearList(legs())); },
+    filter: function (f) { NF = f || 'all'; NEXP = {}; refresh(false); return NF; },
+    speak: function () { speakRoute(); },
+    speaking: function () { return SPEAK.on; },
     geo: function () { return { w: W, h: H, anchors: AN }; }
   };
 })();
 </script>
 <!--/v17:route-->
+<!--v18:modal--><div class="gw18-modal" id="gw18Inq" role="dialog" aria-modal="true" aria-labelledby="gw18InqT" hidden><div class="gw18-sheet" role="document"><div class="gw18-sh"><h3 id="gw18InqT">🤝 제휴 · 입점 · 정보 수정 문의</h3><button type="button" class="gw18-x" data-gw18-close aria-label="문의 창구 닫기">✕</button></div><div class="gw18-sb"><p class="gw18-lead">지역 업체 정보 정정, 제휴·광고 노출, 지자체·캠페인 협업 문의를 받습니다. 적은 내용은 <b>서버로 보내지 않고</b> 이 기기에서 보낼 문구만 만들어 드립니다.</p><div class="gw18-seg" role="group" aria-label="문의 구분"><button type="button" data-gw18-kind="fix" aria-pressed="true">① 업체 정보 수정</button><button type="button" data-gw18-kind="ads" aria-pressed="false">② 제휴·광고 노출</button><button type="button" data-gw18-kind="gov" aria-pressed="false">③ 지자체·캠페인</button></div><label class="gw18-f"><span>가게 · 기관명</span><input id="gw18Name" type="text" maxlength="60" autocomplete="off" placeholder="예: 속초 중앙시장 ○○닭강정"></label><label class="gw18-f"><span>연락처 (선택)</span><input id="gw18Contact" type="text" maxlength="60" autocomplete="off" placeholder="전화 · 메일 — 보낼 문구에만 들어갑니다"></label><label class="gw18-f"><span>문의 내용</span><textarea id="gw18Body" rows="3" maxlength="600" placeholder="예: 주차 정보가 바뀌었습니다. 영업시간 09:00~20:00 → 10:00~21:00"></textarea></label><div class="gw18-gen"><div class="gw18-gh"><b>보낼 문구</b><span>복사해서 메일·문자로 보내 주세요</span></div><pre class="gw18-mail" id="gw18Mail" tabindex="0" aria-label="보낼 문의 문구"></pre><div class="gw18-acts"><button type="button" class="pri" id="gw18Copy">📋 문구 복사</button><a id="gw18Send" href="prompt:강원도착 제휴·정보 수정 문의 — 접수함(gw.inquiry.v1)에 남긴 내용 확인해서 처리해 줘">🗂 Pickle에 문의 남기기</a></div><p class="gw18-note">받는 메일 주소는 정식 오픈 때 이 창구에 게시합니다. 지금은 위 문구를 복사해 두면 그대로 보낼 수 있어요. <b>적은 내용은 이 기기에만</b> 저장되고 서버로 전송되지 않습니다.</p></div></div></div></div><div class="gw18-modal" id="gw18Stats" role="dialog" aria-modal="true" aria-labelledby="gw18StatsT" hidden><div class="gw18-sheet" role="document"><div class="gw18-sh"><h3 id="gw18StatsT">📊 이 기기 이용 통계</h3><button type="button" class="gw18-x" data-gw18-close aria-label="이용 통계 닫기">✕</button></div><div class="gw18-sb"><p class="gw18-lead">이 기기에서 어떤 시·군·카테고리·기능을 많이 눌렀는지 <b>로컬에만</b> 기록합니다. 서버 전송도, 외부 분석 도구 전송도 없습니다.</p><div id="gw18StatsBody"></div><div class="gw18-acts"><button type="button" id="gw18StatsReset">통계 지우기</button><button type="button" class="pri" data-gw18-close>닫기</button></div><p class="gw18-note" id="gw18StatsNote"></p></div></div></div><!--/v18:modal-->
+
+<script id="gw-v18-js">
+(function () {
+  'use strict';
+  var LS = window.localStorage;
+  var SKEY = 'gw.stats.v1', IKEY = 'gw.inquiry.v1', GKEY = 'gw.ga4.id';
+  var S = { v: 1, since: '', total: 0, city: {}, cat: {}, feat: {}, day: {}, labels: {} };
+
+  function el(id) { return document.getElementById(id); }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  function stamp() { var d = new Date(); return today() + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function toast(msg) {
+    var t = el('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    if (t._gw18t) clearTimeout(t._gw18t);
+    t._gw18t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+  function copyText(txt) {
+    function legacy() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).then(function () { return true; })
+        .catch(function () { return legacy(); });
+    }
+    return Promise.resolve(legacy());
+  }
+
+  /* ── ③ 분석 훅: 측정 ID만 넣으면 gtag/dataLayer로 이벤트가 나간다 ── */
+  var A = {
+    version: '1.0', id: '', queue: [], max: 200,
+    setId: function (id) {
+      A.id = String(id || '');
+      try { if (A.id) LS.setItem(GKEY, A.id); else LS.removeItem(GKEY); } catch (e) {}
+      return A.id;
+    },
+    send: function (name, params) {
+      var p = params || {};
+      p.ts = Date.now();
+      if (A.queue.length >= A.max) A.queue.shift();
+      A.queue.push([name, p]);
+      if (!A.id) return;
+      try {
+        if (typeof window.gtag === 'function') window.gtag('event', name, p);
+        else if (window.dataLayer && window.dataLayer.push) {
+          var o = { event: name };
+          for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) o[k] = p[k];
+          window.dataLayer.push(o);
+        }
+      } catch (e) {}
+    },
+    flush: function () {
+      if (!A.id) return 0;
+      var q = A.queue.slice();
+      A.queue.length = 0;
+      for (var i = 0; i < q.length; i++) A.send(q[i][0], q[i][1]);
+      return q.length;
+    }
+  };
+  window.__GW_ANALYTICS = A;
+  try { var gid = LS.getItem(GKEY); if (gid) A.id = gid; } catch (e) {}
+
+  /* ── ③ 로컬 통계 ── */
+  function loadStats() {
+    try {
+      var o = JSON.parse(LS.getItem(SKEY) || 'null');
+      if (o && o.v === 1) { S = o; }
+    } catch (e) {}
+    ['city', 'cat', 'feat', 'day', 'labels'].forEach(function (k) { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
+    if (!S.since) S.since = today();
+    if (typeof S.total !== 'number') S.total = 0;
+  }
+  var saveT = null;
+  function saveStats() {
+    if (saveT) return;
+    saveT = setTimeout(function () {
+      saveT = null;
+      try { LS.setItem(SKEY, JSON.stringify(S)); } catch (e) {}
+    }, 400);
+  }
+  function bump(kind, key, label) {
+    if (!kind || !key) return;
+    if (!S[kind]) S[kind] = {};
+    S[kind][key] = (S[kind][key] || 0) + 1;
+    S.total += 1;
+    var t = today();
+    S.day[t] = (S.day[t] || 0) + 1;
+    var ks = Object.keys(S.day);
+    if (ks.length > 40) { ks.sort(); delete S.day[ks[0]]; }
+    if (label) S.labels[kind + ':' + key] = label;
+    saveStats();
+    A.send(kind + '_click', { item: String(key), label: label || '' });
+  }
+  function labelOf(kind, key) {
+    var l = S.labels[kind + ':' + key];
+    if (l) return l;
+    if (kind === 'city') {
+      var pin = document.querySelector('.pin[data-pin="' + key + '"] b');
+      if (pin) {
+        var t = (pin.textContent || '').replace(/\s*[~]?\d{1,2}:\d{2}.*$/, '').trim();
+        if (t) return t;
+      }
+    }
+    return key;
+  }
+  function topRows(kind, n) {
+    var arr = [];
+    for (var k in S[kind]) if (Object.prototype.hasOwnProperty.call(S[kind], k)) arr.push([k, S[kind][k]]);
+    arr.sort(function (a, b) { return b[1] - a[1]; });
+    arr = arr.slice(0, n);
+    if (!arr.length) return '';
+    var max = arr[0][1] || 1, h = [];
+    for (var i = 0; i < arr.length; i++) {
+      var w = Math.max(7, Math.round(arr[i][1] / max * 100));
+      h.push('<div class="gw18-r"><span class="gw18-rn">' + esc(labelOf(kind, arr[i][0])) + '</span>' +
+             '<span class="gw18-bar"><i style="width:' + w + '%"></i></span><b>' + arr[i][1] + '</b></div>');
+    }
+    return '<div class="gw18-rows">' + h.join('') + '</div>';
+  }
+  function statsHtml() {
+    var d = Object.keys(S.day).sort();
+    var last = d.length ? d[d.length - 1] : today();
+    var nc = Object.keys(S.city).length, nf = Object.keys(S.feat).length;
+    var out = '<div class="gw18-kpi">' +
+      '<div><b>' + S.total + '</b><span>총 클릭</span></div>' +
+      '<div><b>' + nc + '</b><span>시·군</span></div>' +
+      '<div><b>' + nf + '</b><span>기능</span></div></div>' +
+      '<p class="gw18-sub">기간 ' + esc(S.since) + ' ~ ' + esc(last) + ' · 오늘 ' + (S.day[today()] || 0) + '클릭</p>';
+    var c = topRows('city', 5), g = topRows('cat', 5), f = topRows('feat', 6);
+    if (!c && !g && !f) return out + '<p class="gw18-empty">아직 기록이 없어요. 지도 핀·카테고리·기능을 눌러 보면 여기에 쌓입니다.</p>';
+    if (c) out += '<h4>많이 본 시·군</h4>' + c;
+    if (g) out += '<h4>많이 고른 카테고리</h4>' + g;
+    if (f) out += '<h4>많이 쓴 기능</h4>' + f;
+    return out;
+  }
+
+  /* ── 모달 열고 닫기 ── */
+  var lastFocus = null;
+  function openModal(id) {
+    var m = el(id);
+    if (!m) return;
+    lastFocus = document.activeElement;
+    m.hidden = false;
+    document.documentElement.classList.add('gw18-lock');
+    var f = m.querySelector('input, textarea, button');
+    setTimeout(function () { if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } } }, 40);
+  }
+  function closeModal(m) {
+    if (!m) return;
+    m.hidden = true;
+    var any = document.querySelector('.gw18-modal:not([hidden])');
+    if (!any) document.documentElement.classList.remove('gw18-lock');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  /* ── ① 문의 문구 ── */
+  var KIND = { fix: '지역 업체 정보 수정', ads: '제휴·광고 노출', gov: '지자체·캠페인 협업' };
+  var kind = 'fix';
+  function mailText() {
+    var nm = (el('gw18Name') || {}).value || '';
+    var ct = (el('gw18Contact') || {}).value || '';
+    var bd = (el('gw18Body') || {}).value || '';
+    nm = nm.trim(); ct = ct.trim(); bd = bd.trim();
+    return '[강원도착] ' + KIND[kind] + ' 문의\n\n' +
+      '· 구분: ' + KIND[kind] + '\n' +
+      '· 가게·기관명: ' + (nm || '(미입력)') + '\n' +
+      '· 연락처: ' + (ct || '(미입력)') + '\n' +
+      '· 보낸 곳: 강원도착 (강원 18개 시·군 여행 시안)\n' +
+      '· 작성 시각: ' + stamp() + '\n\n' +
+      '문의 내용:\n' + (bd || '(내용을 적어 주세요)') + '\n\n' +
+      '---\n이 문구는 강원도착 화면이 기기 안에서 자동으로 만들었습니다. 서버로 전송되지 않았습니다.';
+  }
+  function paintMail() {
+    var m = el('gw18Mail');
+    if (m) m.textContent = mailText();
+  }
+  var draftT = null;
+  function saveDraft() {
+    if (draftT) clearTimeout(draftT);
+    draftT = setTimeout(function () {
+      draftT = null;
+      try {
+        LS.setItem(IKEY, JSON.stringify({
+          v: 1, at: stamp(), kind: kind,
+          name: (el('gw18Name') || {}).value || '',
+          contact: (el('gw18Contact') || {}).value || '',
+          body: (el('gw18Body') || {}).value || '',
+          mail: mailText()
+        }));
+      } catch (e) {}
+    }, 500);
+  }
+  function loadDraft() {
+    try {
+      var o = JSON.parse(LS.getItem(IKEY) || 'null');
+      if (!o || o.v !== 1) return;
+      if (o.kind && KIND[o.kind]) {
+        kind = o.kind;
+        var bs = document.querySelectorAll('[data-gw18-kind]');
+        for (var i = 0; i < bs.length; i++) {
+          bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-gw18-kind') === kind ? 'true' : 'false');
+        }
+      }
+      if (el('gw18Name')) el('gw18Name').value = o.name || '';
+      if (el('gw18Contact')) el('gw18Contact').value = o.contact || '';
+      if (el('gw18Body')) el('gw18Body').value = o.body || '';
+    } catch (e) {}
+  }
+
+  /* ── ④ 홈 화면 추가 / 공유 ── */
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+  });
+  function doInstall() {
+    bump('feat', 'install', '📲 홈 화면에 추가');
+    if (deferred && deferred.prompt) {
+      try { deferred.prompt(); deferred = null; toast('홈 화면 추가 창을 열었어요'); return; } catch (e) {}
+    }
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+      toast('이미 홈 화면 앱으로 열려 있어요');
+      return;
+    }
+    toast('브라우저 메뉴 ⋮ → "홈 화면에 추가"를 눌러 주세요');
+  }
+  function doShare() {
+    bump('feat', 'share', '🔗 공유 링크 복사');
+    var u = location.href;
+    if (!/^https?:/i.test(u)) {
+      toast('앱에서는 ⋯ → 공유 → "보기 전용 링크"를 켜서 보내 주세요');
+      return;
+    }
+    copyText(u).then(function (ok) {
+      toast(ok ? '공유 링크를 복사했어요' : '주소창의 주소를 길게 눌러 복사해 주세요');
+    });
+  }
+
+  /* ── ③ 클릭 기록 (기존 동작은 그대로 두고 캡처 단계에서 엿보기만) ── */
+  var FEAT = {
+    'gw17Toggle': ['route_draw', '🗺️ 지도 동선 그리기'],
+    'gw17Reset': ['route_reset', '↺ 동선 초기화'],
+    'etaBtn': ['eta', '📍 내 위치 도착시간'],
+    'plGo': ['planner', '⚡ 자동 일정 만들기'],
+    'gw18Copy': ['copy_mail', '📋 문의 문구 복사'],
+    'gw18Send': ['inquiry_send', '🗂 문의 접수'],
+    'gw18Install': ['install', '📲 홈 화면에 추가'],
+    'gw18Share': ['share', '🔗 공유 링크 복사'],
+    'gw18StatsReset': ['stats_reset', '📊 통계 지우기']
+  };
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var pin = t.closest('[data-pin]');
+    if (pin) { bump('city', pin.getAttribute('data-pin'), ''); return; }
+    var tab = t.closest('[role="tab"][id^="tab-"]');
+    if (tab) {
+      var cid = tab.id.slice(4);
+      var cnm = (tab.querySelector('span') || {}).textContent;
+      if (cid && cid !== 'planner' && cid !== 'treasure' && cid !== 'rally' && cid !== 'photo' && cid !== 'reward') bump('city', cid, cnm);
+    }
+    var cat = t.closest('[data-cat]');
+    if (cat) { bump('cat', cat.getAttribute('data-cat'), (cat.querySelector('.cat-x') || {}).textContent); return; }
+    var open = t.closest('[data-gw18-open]');
+    if (open) {
+      var which = open.getAttribute('data-gw18-open');
+      if (which === 'inq') { bump('feat', 'inquiry_open', '🤝 제휴·정보 수정 문의'); paintMail(); openModal('gw18Inq'); }
+      else { bump('feat', 'stats_open', '📊 이용 통계 보기'); paintStats(); openModal('gw18Stats'); }
+      return;
+    }
+    var hub = t.closest('[data-hub]');
+    if (hub) { bump('feat', 'hub_' + hub.getAttribute('data-hub'), (hub.querySelector('.hub-lb') || {}).textContent); return; }
+    var mode = t.closest('[data-v14mode]');
+    if (mode) {
+      var mv = mode.getAttribute('data-v14mode');
+      bump('feat', 'mode_' + mv, mv === 'car' ? '🚗 운전자 모드' : '🧑‍🤝‍🧑 동승자 모드');
+      return;
+    }
+    var gwt = t.closest('[data-gwt]');
+    if (gwt) { bump('feat', 'theme_' + gwt.getAttribute('data-gwt'), '🎯 ' + ((gwt.textContent || '').trim() || '테마')); return; }
+    if (t.closest('#gw18Copy') === null && t.closest('#gw18Send') === null) {
+      for (var id in FEAT) {
+        if (Object.prototype.hasOwnProperty.call(FEAT, id) && t.closest('#' + id)) {
+          bump('feat', FEAT[id][0], FEAT[id][1]);
+          return;
+        }
+      }
+    }
+  }, true);
+
+  function paintStats() {
+    var b = el('gw18StatsBody');
+    if (b) b.innerHTML = statsHtml();
+    var n = el('gw18StatsNote');
+    if (n) {
+      n.innerHTML = '측정 ID를 넣으면 GA4로도 같은 이벤트가 나갑니다 — <b>window.__GW_ANALYTICS.setId(\'G-XXXXXXX\')</b>. ' +
+        '지금은 기기 기록만 쌓이며, 이 화면의 <b>통계 지우기</b>로 언제든 비울 수 있습니다.';
+    }
+  }
+
+  function boot() {
+    loadStats();
+    loadDraft();
+    paintMail();
+
+    var segs = document.querySelectorAll('[data-gw18-kind]');
+    for (var i = 0; i < segs.length; i++) {
+      segs[i].addEventListener('click', function () {
+        kind = this.getAttribute('data-gw18-kind');
+        for (var j = 0; j < segs.length; j++) {
+          segs[j].setAttribute('aria-pressed', segs[j].getAttribute('data-gw18-kind') === kind ? 'true' : 'false');
+        }
+        paintMail(); saveDraft();
+      });
+    }
+    ['gw18Name', 'gw18Contact', 'gw18Body'].forEach(function (id) {
+      var f = el(id);
+      if (f) f.addEventListener('input', function () { paintMail(); saveDraft(); });
+    });
+
+    var cp = el('gw18Copy');
+    if (cp) cp.addEventListener('click', function () {
+      bump('feat', 'copy_mail', '📋 문의 문구 복사');
+      copyText(mailText()).then(function (ok) {
+        toast(ok ? '문의 문구를 복사했어요 — 메일·문자에 붙여넣기' : '문구를 길게 눌러 복사해 주세요');
+      });
+    });
+    var sd = el('gw18Send');
+    if (sd) sd.addEventListener('click', function () {
+      bump('feat', 'inquiry_send', '🗂 문의 접수');
+      try {
+        LS.setItem(IKEY, JSON.stringify({
+          v: 1, at: stamp(), kind: kind,
+          name: (el('gw18Name') || {}).value || '',
+          contact: (el('gw18Contact') || {}).value || '',
+          body: (el('gw18Body') || {}).value || '',
+          mail: mailText()
+        }));
+      } catch (e) {}
+    });
+
+    var st = el('gw18StatsReset');
+    if (st) st.addEventListener('click', function () {
+      if (st.getAttribute('data-armed') === '1') {
+        S = { v: 1, since: today(), total: 0, city: {}, cat: {}, feat: {}, day: {}, labels: {} };
+        try { LS.setItem(SKEY, JSON.stringify(S)); } catch (e) {}
+        st.removeAttribute('data-armed');
+        st.textContent = '통계 지우기';
+        paintStats();
+        toast('이 기기의 이용 통계를 지웠어요');
+        return;
+      }
+      st.setAttribute('data-armed', '1');
+      st.textContent = '한 번 더 누르면 지워집니다';
+    });
+
+    var ins = el('gw18Install');
+    if (ins) ins.addEventListener('click', doInstall);
+    var shr = el('gw18Share');
+    if (shr) shr.addEventListener('click', doShare);
+
+    document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('[data-gw18-close]')) {
+        closeModal(ev.target.closest('.gw18-modal'));
+      }
+    });
+    var mods = document.querySelectorAll('.gw18-modal');
+    for (var k = 0; k < mods.length; k++) {
+      mods[k].addEventListener('click', function (ev) {
+        if (ev.target === this) closeModal(this);
+      });
+    }
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' || ev.key === 'Esc') {
+        var open = document.querySelector('.gw18-modal:not([hidden])');
+        if (open) { closeModal(open); }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  window.__GW18 = {
+    stats: function () { return JSON.parse(JSON.stringify(S)); },
+    resetStats: function () { S = { v: 1, since: today(), total: 0, city: {}, cat: {}, feat: {}, day: {}, labels: {} }; try { LS.setItem(SKEY, JSON.stringify(S)); } catch (e) {} },
+    bump: bump,
+    mail: mailText,
+    open: openModal,
+    close: function () { closeModal(document.querySelector('.gw18-modal:not([hidden])')); },
+    analytics: A
+  };
+})();
+</script>
 
 <script>
   if ('serviceWorker' in navigator) {
