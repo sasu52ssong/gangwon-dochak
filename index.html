@@ -3424,6 +3424,133 @@ html.g16-lock, html.g16-lock body { overflow: hidden; }
 .g16-lb-foot b { color: #E9E3D2; font-weight: 600; }
 
 </style>
+<style id="gw-v17-style">
+/* ═══════════ v17: 지도 멀티 동선(①②③) + 내비게이션 바 ═══════════ */
+.gw17-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 0 2px 6px; }
+.gw17-tg {
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, #D8402B 42%, var(--line));
+  background: color-mix(in srgb, #D8402B 9%, var(--card)); color: var(--ink);
+  border-radius: 999px; padding: 5px 12px; font-family: var(--round);
+  font-size: 12px; line-height: 1.2;
+}
+.gw17-tg:hover { border-color: #D8402B; }
+.gw17-tg[aria-pressed="true"] { background: #D8402B; border-color: #D8402B; color: #FFF6EE; }
+.gw17-hint { color: var(--muted); font-size: 10.5px; line-height: 1.35; word-break: keep-all; }
+
+/* 지도 위 오버레이 */
+.gw17-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.gw17-svg .gw17-halo {
+  fill: none; stroke: #FFFDF7; stroke-opacity: .9; stroke-width: 9;
+  stroke-linejoin: round; stroke-linecap: round;
+}
+.gw17-svg .gw17-line {
+  fill: none; stroke: #D8402B; stroke-width: 4;
+  stroke-linejoin: round; stroke-linecap: round;
+}
+.gw17-svg .gw17-ah { fill: #D8402B; stroke: #FFFDF7; stroke-width: 1.5; stroke-linejoin: round; }
+.gw17-lab { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.gw17-seg {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  padding: 0 5px; border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border: 1px solid color-mix(in srgb, #D8402B 26%, var(--line));
+  color: var(--ink); font-size: 8.2px; line-height: 1.45; font-family: var(--body);
+  font-variant-numeric: tabular-nums; box-shadow: 0 2px 7px -5px rgba(18, 54, 43, .85);
+}
+.gw17-seg b { font-family: var(--round); font-weight: 400; }
+.gw17-seq {
+  position: absolute; transform: translate(-50%, -50%); z-index: 6;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #D8402B; color: #FFF6EE; font-family: var(--num);
+  font-size: 11px; font-weight: 700; line-height: 1;
+  box-shadow: 0 0 0 2px #FFFDF7, 0 3px 8px -3px rgba(0, 0, 0, .65);
+}
+#mapInner.gw17-on .pin { cursor: cell; }
+#mapInner.gw17-on .pin.gw17-sel b {
+  box-shadow: 0 0 0 2px color-mix(in srgb, #D8402B 62%, transparent), 0 4px 10px -4px rgba(0, 0, 0, .6);
+}
+#mapInner.gw17-on .pin.gw17-sel .pin-av { box-shadow: 0 0 0 2px #D8402B, 0 2px 6px rgba(0, 0, 0, .5); }
+
+/* 내비게이션 바 */
+.gw17-nav {
+  margin: 8px 2px 2px; border-radius: 14px; padding: 10px 11px 9px;
+  border: 1px solid color-mix(in srgb, #D8402B 24%, var(--line));
+  background: linear-gradient(180deg, color-mix(in srgb, #D8402B 5%, var(--card)), var(--card));
+  box-shadow: var(--shadow-sm); color: var(--ink); font-size: 11.5px; line-height: 1.45;
+}
+.gw17-nav[hidden] { display: none; }
+.gw17-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.gw17-top .gw17-ic { font-size: 13px; }
+.gw17-top .gw17-cnt { font-family: var(--round); font-weight: 400; font-size: 16px; color: #B93622; }
+.gw17-top .gw17-km { font-family: var(--num); font-size: 18px; letter-spacing: .01em; color: var(--ink); }
+.gw17-top .gw17-min { margin-left: auto; font-family: var(--round); font-size: 12.5px; color: var(--ink-2); }
+.gw17-at { margin-top: 2px; color: var(--muted); font-size: 10.5px; }
+.gw17-at b { font-family: var(--num); font-size: 13px; color: var(--ink); }
+.gw17-at em { font-style: normal; opacity: .8; }
+.gw17-flow { display: grid; gap: 4px; margin-top: 8px; }
+.gw17-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.gw17-row.org { color: var(--ink-2); font-size: 10.5px; }
+.gw17-row.org span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gw17-leg {
+  flex: 0 0 auto; min-width: 96px; display: inline-flex; align-items: center;
+  justify-content: flex-end; gap: 3px; color: var(--muted); font-size: 10px; font-family: var(--num);
+}
+.gw17-leg::before { content: '→'; font-family: var(--body); color: #D8402B; opacity: .85; }
+.gw17-org, .gw17-st {
+  display: inline-flex; align-items: center; gap: 3px; max-width: 100%;
+  border: 1px solid var(--line); background: var(--paper-2); color: var(--ink-2);
+  border-radius: 999px; padding: 2px 8px; font-size: 10.5px; line-height: 1.55;
+}
+.gw17-st {
+  background: color-mix(in srgb, #D8402B 11%, var(--card));
+  border-color: color-mix(in srgb, #D8402B 32%, var(--line)); color: var(--ink);
+}
+.gw17-st b { font-family: var(--round); font-weight: 400; font-size: 11.5px; color: #B93622; }
+.gw17-st i { font-style: normal; font-family: var(--num); font-size: 10.5px; color: var(--muted); }
+.gw17-st button {
+  border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0 0 0 2px;
+  font-size: 9px; line-height: 1; opacity: .75;
+}
+.gw17-st button:hover { color: #D8402B; opacity: 1; }
+.gw17-rest { margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--line-2); }
+.gw17-rh { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-family: var(--round); font-size: 11.5px; color: var(--ink); }
+.gw17-rh span { font-family: var(--body); font-size: 9.8px; color: var(--muted); }
+.gw17-rl { display: grid; gap: 3px; margin-top: 4px; }
+.gw17-rl li { display: flex; align-items: baseline; gap: 5px; min-width: 0; font-size: 10.5px; line-height: 1.4; }
+.gw17-rl b { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gw17-rl .gw17-rw { flex: none; color: var(--muted); font-size: 9.5px; }
+.gw17-rl .gw17-rd { flex: none; margin-left: auto; font-family: var(--num); color: var(--ink-2); }
+.gw17-rn { margin-top: 3px; color: var(--muted); font-size: 10.2px; }
+.gw17-acts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.gw17-acts button {
+  cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  border-radius: 8px; padding: 5px 9px; font-size: 11px; line-height: 1.2; font-family: var(--body);
+}
+.gw17-acts button:hover { border-color: var(--line-2); }
+.gw17-acts .gw17-ka { background: #FEE500; border-color: #FEE500; color: #2B1D00; font-weight: 600; }
+.gw17-acts .gw17-na { background: #03C75A; border-color: #03C75A; color: #FFFFFF; font-weight: 600; }
+.gw17-note { margin-top: 7px; color: var(--muted); font-size: 9.8px; line-height: 1.45; word-break: keep-all; }
+
+@media (prefers-color-scheme: dark) {
+  .gw17-svg .gw17-halo { stroke: #0B120E; stroke-opacity: .7; }
+  .gw17-svg .gw17-line { stroke: #FF7757; }
+  .gw17-svg .gw17-ah { fill: #FF7757; stroke: #0B120E; }
+  .gw17-seq { background: #FF7757; color: #1A0B05; box-shadow: 0 0 0 2px #0B120E, 0 3px 8px -3px rgba(0, 0, 0, .8); }
+  .gw17-top .gw17-cnt, .gw17-st b { color: #FF9C82; }
+  .gw17-org, .gw17-st { background: #232B22; border-color: var(--line-2); }
+}
+html[data-theme="dark"] .gw17-svg .gw17-halo { stroke: #0B120E; stroke-opacity: .7; }
+html[data-theme="dark"] .gw17-svg .gw17-line { stroke: #FF7757; }
+html[data-theme="dark"] .gw17-svg .gw17-ah { fill: #FF7757; stroke: #0B120E; }
+html[data-theme="dark"] .gw17-seq { background: #FF7757; color: #1A0B05; box-shadow: 0 0 0 2px #0B120E, 0 3px 8px -3px rgba(0, 0, 0, .8); }
+html[data-theme="dark"] .gw17-top .gw17-cnt,
+html[data-theme="dark"] .gw17-st b { color: #FF9C82; }
+html[data-theme="dark"] .gw17-org,
+html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line-2); }
+
+</style>
 </head>
 <body>
 <svg class="th-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><symbol id="th-sea" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 98h320" stroke="var(--l)" stroke-width="1.6" opacity=".5"/><path d="M0 98h320v82H0z" fill="var(--l)" opacity=".42"/><path d="M0 118h320v62H0z" fill="var(--d)" opacity=".52"/><g stroke="#F5F0E3" stroke-width="2" opacity=".5" fill="none" stroke-linecap="round"><path d="M22 122q12-6 24 0t24 0"/><path d="M208 136q12-6 24 0t24 0"/><path d="M92 152q12-6 24 0t24 0"/></g><g transform="translate(152 110)"><path d="M-28 0h56l-9 13h-38z" fill="var(--d)"/><path d="M-2 0v-36" stroke="var(--d)" stroke-width="2.6"/><path d="M2 -34l22 32H2z" fill="#F5F0E3" opacity=".9"/><path d="M-4 -30l-18 28h18z" fill="#F5F0E3" opacity=".55"/></g><path d="M0 180v-20l18-8 20 10 12-8 12 8v18z" fill="var(--d)" opacity=".65"/><g stroke="var(--d)" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"><path d="M52 52q8-8 16 0M66 52q8-8 16 0"/><path d="M92 72q6-6 12 0"/></g></symbol><symbol id="th-lake" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 84q44-34 88-10t84 2q42-28 84 4l64 4v96H0z" fill="var(--l)" opacity=".35"/><path d="M0 112h320v68H0z" fill="var(--d)" opacity=".42"/><g stroke="#F5F0E3" stroke-width="2" opacity=".38" fill="none" stroke-linecap="round"><path d="M34 132h64"/><path d="M148 146h84"/><path d="M60 160h54"/></g><path d="M96 112h128" stroke="var(--d)" stroke-width="3" opacity=".85"/><g stroke="var(--d)" stroke-width="2" opacity=".6"><path d="M112 112v14"/><path d="M152 112v14"/><path d="M196 112v14"/></g><g transform="translate(236 96)"><path d="M-22 8h44l-7-14h-30z" fill="var(--d)"/><path d="M0 -6v-16" stroke="var(--d)" stroke-width="2"/><path d="M1 -22l16 12H1z" fill="#F5F0E3" opacity=".85"/></g></symbol><symbol id="th-mountain" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 126l62-62 42 36 46-52 56 60 40-32 74 58v46H0z" fill="var(--l)" opacity=".40"/><path d="M150 48l56 60-30-1-14 12-16-14-22 3z" fill="#F5F0E3" opacity=".5"/><path d="M104 100l42 36-22-3-14 12-18-16-24 5z" fill="#F5F0E3" opacity=".38"/><path d="M0 148l56-32 62 22 54-28 68 26 44-18 36 16v46H0z" fill="var(--d)" opacity=".72"/><g fill="var(--d)" opacity=".9"><path d="M58 148l12-22 12 22z"/><path d="M170 146l10-18 10 18z"/><path d="M256 150l11-20 11 20z"/></g></symbol><symbol id="th-forest" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 150h320v30H0z" fill="var(--d)" opacity=".38"/><g opacity=".9"><g fill="var(--d)"><path d="M34 150V96" stroke="var(--d)" stroke-width="5"/><path d="M34 66l26 32H8z"/><path d="M34 92l30 34H4z" opacity=".85"/></g><g fill="var(--d)" opacity=".92"><path d="M120 152V104" stroke="var(--d)" stroke-width="5"/><path d="M120 74l24 30h-48z"/><path d="M120 100l28 32h-56z" opacity=".85"/></g><g fill="var(--d)"><path d="M214 150V92" stroke="var(--d)" stroke-width="5"/><path d="M214 58l28 34h-56z"/><path d="M214 88l32 36h-64z" opacity=".85"/></g><g fill="var(--d)" opacity=".75"><path d="M292 150V110" stroke="var(--d)" stroke-width="4"/><path d="M292 88l20 24h-40z"/></g></g><g fill="var(--l)" opacity=".55"><path d="M76 150V116" stroke="var(--l)" stroke-width="4"/><path d="M76 98l18 22H58z"/><path d="M76 118l20 24H56z" opacity=".8"/></g><g fill="var(--l)" opacity=".45"><path d="M168 150V120" stroke="var(--l)" stroke-width="4"/><path d="M168 104l16 20h-32z"/></g><g stroke="#F5F0E3" stroke-width="2" opacity=".35" fill="none"><path d="M20 160h60"/><path d="M150 166h80"/></g></symbol><symbol id="th-market" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><rect y="126" width="320" height="54" fill="var(--d)" opacity=".14"/><g><path d="M18 96h120l-10-22H28z" fill="var(--d)"/><g fill="#F5F0E3" opacity=".9"><path d="M30 74h16l-3 22H27z"/><path d="M50 74h16l-3 22H47z"/><path d="M70 74h16l-3 22H67z"/><path d="M90 74h16l-3 22H87z"/><path d="M110 74h16l-3 22H107z"/></g><rect x="30" y="96" width="100" height="52" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="2" opacity=".95"/><g fill="var(--d)" opacity=".55"><rect x="40" y="106" width="30" height="12" rx="3"/><rect x="78" y="106" width="42" height="10" rx="3" opacity=".8"/><rect x="40" y="126" width="20" height="12" rx="3" opacity=".7"/><rect x="68" y="126" width="52" height="12" rx="3" opacity=".5"/></g></g><g><path d="M178 104h124l-9-20h-106z" fill="var(--l)" opacity=".9"/><path d="M178 104h124" stroke="var(--d)" stroke-width="2"/><rect x="190" y="104" width="100" height="44" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="2"/><g fill="var(--d)" opacity=".45"><rect x="200" y="114" width="34" height="10" rx="3"/><rect x="244" y="114" width="34" height="10" rx="3"/><rect x="200" y="132" width="78" height="8" rx="3"/></g></g></symbol><symbol id="th-temple" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 148h320v32H0z" fill="var(--d)" opacity=".22"/><g transform="translate(160 78)"><path d="M-96 4h192l-26-24H-70z" fill="var(--d)"/><path d="M-84 12h168" stroke="var(--d)" stroke-width="4"/><path d="M-64 24h128v44H-64z" fill="var(--card)" stroke="var(--d)" stroke-width="2"/><g stroke="var(--d)" stroke-width="3" opacity=".75"><path d="M-44 68V28"/><path d="M-16 68V28"/><path d="M12 68V28"/><path d="M40 68V28"/></g><path d="M-12 68V40h24v28" fill="var(--l)" opacity=".7"/><path d="M-96 4l-14-10M96 4l14-10" stroke="var(--d)" stroke-width="3" opacity=".6"/><g fill="var(--l)"><circle cx="-46" cy="12" r="4"/><circle cx="0" cy="8" r="5"/><circle cx="46" cy="12" r="4"/></g></g><g fill="var(--d)" opacity=".6"><path d="M20 148l10-20 10 20z"/><path d="M282 148l10-20 10 20z"/></g></symbol><symbol id="th-cave" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--d)" opacity=".85"/><path d="M0 180V88q44-40 96-24t70 44 74 26 80 10v36z" fill="var(--l)" opacity=".38"/><g fill="var(--d)"><path d="M56 0v46l12 26 12-26V0z"/><path d="M144 0v32l10 22 10-22V0z"/><path d="M238 0v44l13 24 13-24V0z"/></g><path d="M96 30l26 62-8 20-26-24z" fill="#F5F0E3" opacity=".12"/><path d="M188 26l20 54-10 18-18-22z" fill="#F5F0E3" opacity=".1"/><g fill="var(--l)" opacity=".6"><path d="M62 180v-44l12-20 12 20v44z"/><path d="M148 180v-34l10-16 10 16v34z"/><path d="M240 180v-40l12-18 12 18v40z"/></g><g fill="#F5F0E3" opacity=".35"><circle cx="196" cy="58" r="2.4"/><circle cx="112" cy="66" r="2"/><circle cx="266" cy="54" r="2"/></g></symbol><symbol id="th-bridge" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 132h320v48H0z" fill="var(--d)" opacity=".45"/><path d="M14 104h292" stroke="var(--l)" stroke-width="5" opacity=".85"/><g stroke="var(--d)" stroke-width="2.6" fill="none"><path d="M44 104v34"/><path d="M276 104v34"/><path d="M44 100q116 40 232 0"/><path d="M44 104q116 14 232 0"/></g><g stroke="var(--l)" stroke-width="2" opacity=".9"><path d="M86 106v18"/><path d="M124 112v16"/><path d="M160 115v14"/><path d="M198 112v16"/><path d="M236 106v18"/></g><g stroke="var(--d)" stroke-width="2" opacity=".6" fill="none"><path d="M0 132q30-8 60 0"/><path d="M240 144q30-8 60 0"/></g><g transform="translate(158 142)"><path d="M-16 6h32l-5-11h-22z" fill="var(--d)"/><circle cx="-5" cy="10" r="3" fill="#F5F0E3" opacity=".75"/><circle cx="6" cy="10" r="3" fill="#F5F0E3" opacity=".75"/></g></symbol><symbol id="th-harbor" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 108h320v72H0z" fill="var(--l)" opacity=".35"/><path d="M0 130h320v50H0z" fill="var(--d)" opacity=".48"/><g transform="translate(76 116)"><path d="M-38 0h76l-9 15h-58z" fill="var(--d)"/><path d="M-2 0v-44" stroke="var(--d)" stroke-width="3"/><path d="M2 -42l32 30H2z" fill="#F5F0E3" opacity=".85"/><path d="M-5 -38l-26 26h26z" fill="#F5F0E3" opacity=".55"/></g><g transform="translate(238 122)"><path d="M-30 0h60l-7 13h-46z" fill="var(--d)" opacity=".95"/><path d="M0 0v-32" stroke="var(--d)" stroke-width="2.6"/><path d="M2 -30l22 20H2z" fill="#F5F0E3" opacity=".7"/></g><g fill="var(--d)" opacity=".8"><rect x="16" y="84" width="9" height="24"/><rect x="150" y="92" width="7" height="18"/><rect x="288" y="88" width="9" height="22"/></g><g stroke="#F5F0E3" stroke-width="2" opacity=".4" fill="none"><path d="M20 146h56"/><path d="M196 154h60"/></g></symbol><symbol id="th-ski" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 74l84-30 58 24 62-20 116 32v100H0z" fill="var(--l)" opacity=".38"/><path d="M0 126l88-42 72 28 74-24 86 28v64H0z" fill="#F5F0E3" opacity=".5"/><path d="M0 152h320v28H0z" fill="var(--d)" opacity=".30"/><g stroke="var(--d)" stroke-width="1.8" opacity=".7" fill="none"><path d="M16 40h288"/></g><g transform="translate(154 40)"><rect x="-18" y="0" width="36" height="22" rx="5" fill="var(--d)"/><rect x="-12" y="5" width="24" height="9" rx="2" fill="#F5F0E3" opacity=".7"/><path d="M0 0v-8" stroke="var(--d)" stroke-width="2"/></g><g fill="var(--d)" opacity=".85"><path d="M56 150l12-24 12 24z"/><path d="M228 144l11-22 11 22z"/></g><g stroke="var(--d)" stroke-width="2" opacity=".45" fill="none"><path d="M86 150q26-10 48 2"/><path d="M196 158q22-8 40 2"/></g></symbol><symbol id="th-meadow" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 96q52-34 104-8t108-4 108 16v80H0z" fill="var(--l)" opacity=".42"/><path d="M0 128q58-24 116-2t104-6 100 10v50H0z" fill="var(--d)" opacity=".45"/><g stroke="var(--d)" stroke-width="2" opacity=".55"><path d="M0 150h320"/><path d="M40 150v-16"/><path d="M74 150v-16"/><path d="M108 150v-16"/><path d="M142 150v-16"/><path d="M176 150v-16"/><path d="M40 142h136"/></g><g fill="var(--card)"><ellipse cx="196" cy="126" rx="13" ry="9"/><circle cx="208" cy="120" r="5"/><ellipse cx="236" cy="138" rx="11" ry="8"/><circle cx="246" cy="133" r="4.5"/><ellipse cx="86" cy="120" rx="10" ry="7"/><circle cx="95" cy="116" r="4"/></g><g fill="var(--d)" opacity=".55"><circle cx="205" cy="118" r="1.2"/><circle cx="243" cy="131" r="1.1"/><circle cx="93" cy="114" r="1"/></g><g fill="var(--d)" opacity=".7"><path d="M268 150l8-22 8 22z"/><path d="M288 150l7-18 7 18z"/></g></symbol><symbol id="th-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><rect x="28" y="30" width="164" height="112" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="3"/><path d="M38 132l46-52 34 32 24-22 40 42z" fill="var(--l)" opacity=".55"/><circle cx="150" cy="60" r="12" fill="var(--d)" opacity=".5"/><g stroke="var(--line-2)" stroke-width="1" opacity=".5"><path d="M38 132h144"/></g><g transform="translate(238 104)"><path d="M-34 44h68l-9-58h-50z" fill="var(--d)" opacity=".85"/><circle cx="0" cy="-26" r="17" fill="var(--l)"/><path d="M-17 44h34" stroke="#F5F0E3" stroke-width="2" opacity=".4"/></g><g fill="var(--d)" opacity=".4"><circle cx="272" cy="30" r="6"/><circle cx="196" cy="24" r="4"/></g></symbol><symbol id="th-night" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--d)" opacity=".92"/><g fill="#F5F0E3"><circle cx="48" cy="34" r="2.6"/><circle cx="96" cy="62" r="2"/><circle cx="148" cy="26" r="2.8"/><circle cx="204" cy="54" r="2"/><circle cx="258" cy="30" r="2.6"/><circle cx="288" cy="74" r="1.8"/><circle cx="122" cy="92" r="1.6"/><circle cx="30" cy="78" r="1.8"/><circle cx="176" cy="86" r="1.4"/></g><path d="M0 146q54-24 112-6t116-2 92 6v36H0z" fill="var(--l)" opacity=".30"/><g transform="translate(214 128)"><path d="M-46 22h92l-7-22h-78z" fill="var(--l)" opacity=".85"/><path d="M-28 0a28 28 0 0 1 56 0z" fill="#F5F0E3" opacity=".92"/><rect x="-5" y="-2" width="10" height="24" fill="var(--d)"/><path d="M-20 22h40" stroke="var(--d)" stroke-width="2" opacity=".6"/></g><g transform="translate(74 132)"><path d="M-4 0l24-30" stroke="#F5F0E3" stroke-width="3" opacity=".8"/><circle cx="0" cy="4" r="6" fill="#F5F0E3" opacity=".85"/></g></symbol><symbol id="th-history" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 150h320v30H0z" fill="var(--d)" opacity=".26"/><g transform="translate(124 104)"><path d="M-74 2h148l-18-18H-56z" fill="var(--d)"/><path d="M-56 2h112" stroke="var(--d)" stroke-width="4"/><g stroke="var(--d)" stroke-width="6" opacity=".8"><path d="M-46 6v40"/><path d="M0 6v40"/><path d="M46 6v40"/></g><path d="M-64 50h128v7h-128z" fill="var(--d)"/><path d="M-8 6v40" stroke="var(--l)" stroke-width="6" opacity=".7"/></g><g transform="translate(258 118)"><path d="M-18 32h36l-5-34h-26z" fill="var(--l)" opacity=".55"/><path d="M-18 20h36" stroke="var(--d)" stroke-width="1.6" opacity=".35"/></g><path d="M0 98h320" stroke="var(--d)" stroke-width="1" opacity=".18"/><g fill="var(--d)" opacity=".35"><circle cx="42" cy="46" r="5"/><circle cx="286" cy="60" r="4"/></g></symbol><symbol id="th-festival" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--l)" opacity=".55"/><rect width="320" height="180" fill="var(--sea)" opacity=".55"/><g stroke="#F5F0E3" stroke-width="2" opacity=".65" fill="none"><circle cx="74" cy="84" r="30"/><circle cx="180" cy="112" r="24"/><circle cx="262" cy="66" r="20"/><path d="M0 44h320" opacity=".5"/><path d="M0 150h320" opacity=".5"/></g><g fill="var(--d)" opacity=".8"><path d="M58 92c10-9 20-9 30 0-10 9-20 9-30 0z"/><path d="M167 118c9-8 18-8 26 0-9 8-18 8-26 0z"/><path d="M252 74c7-7 15-7 22 0-7 7-15 7-22 0z"/></g><g stroke="var(--d)" stroke-width="3" opacity=".45" stroke-linecap="round"><path d="M132 26v18"/><path d="M40 156v16"/><path d="M212 30v14"/></g><g fill="var(--d)" opacity=".25"><rect x="0" y="160" width="320" height="20"/></g></symbol><symbol id="th-river" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 74l54-26 50 18 46-16 62 22 48-12 60 20v40H0z" fill="var(--l)" opacity=".32"/><path d="M0 108h320v72H0z" fill="var(--d)" opacity=".35"/><path d="M-10 180q40-30 78-26t70-26 74-30 58-6 60-10v48q-46 8-72 22t-76 28-72 22-58 18z" fill="var(--l)" opacity=".7"/><g stroke="#F5F0E3" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round"><path d="M118 120q18-10 36-2"/><path d="M182 104q18-10 36-2"/><path d="M64 148q18-10 36-2"/></g><g fill="var(--d)" opacity=".55"><path d="M222 60l14-18 14 18z"/><path d="M262 58l10-14 10 14z"/></g></symbol></defs></svg>
@@ -3523,6 +3650,7 @@ html.g16-lock, html.g16-lock body { overflow: hidden; }
   </div>
 </div>
 
+        <!--v17:ctl--><div class="gw17-ctl" id="gw17Ctl"><button type="button" class="gw17-tg" id="gw17Toggle" aria-pressed="false" aria-controls="gw17Nav"><span aria-hidden="true">🗺️</span> 지도 동선 그리기</button><span class="gw17-hint" id="gw17Hint">핀을 순서대로 누르면 동선·시간·거리가 그려집니다</span></div><!--/v17:ctl-->
         <!--v14:maptools--><div class="v14-map-tools" id="v14Modes" role="group" aria-label="운전자·동승자 모드">
   <button type="button" data-v14mode="car" aria-pressed="true">🚗 운전자 모드</button>
   <button type="button" data-v14mode="pass" aria-pressed="false">🧑‍🤝‍🧑 동승자 모드</button>
@@ -3579,6 +3707,8 @@ html.g16-lock, html.g16-lock body { overflow: hidden; }
   <button class="pin" type="button" data-pin="yanggu" data-rgrp="yw-n" data-side="r" aria-pressed="false" style="left:40.496%;top:37.080%;--c:#2A4038;--dx:-1px;--dy:-9px" aria-label="양구 — 양구만족 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/yanggu.webp" alt="" width="224" height="224" decoding="async"></span><b>양구만족</b></button>
         </div>
         <p class="map-hint">이름을 누르면 그 동네가 열립니다</p>
+<!--v17:nav--><div class="gw17-nav" id="gw17Nav" hidden aria-label="내 동선 내비게이션"></div><!--/v17:nav-->
+
 <div class="eta-pop" id="etaPop" hidden></div>
       </div>
       <div class="panel" id="catPanel" hidden>
@@ -13001,6 +13131,655 @@ html.g16-lock, html.g16-lock body { overflow: hidden; }
 })();
 </script>
 <!--/v16:eatphotos-->
+<!--v17:route-->
+<script id="gw-v17-data">window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인제",38.0668,128.1706],["goseong","고성",38.3795,128.4678],["yangyang","양양",38.0717,128.6214],["donghae","동해",37.524,129.114],["jeongseon","정선",37.3805,128.6608],["samcheok","삼척",37.45,129.165],["wonju","원주",37.342,127.92],["gangneung","강릉",37.764,128.899],["chuncheon","춘천",37.8848,127.7175],["pyeongchang","평창",37.64,128.56],["taebaek","태백",37.168,128.985],["hongcheon","홍천",37.697,127.889],["hoengseong","횡성",37.49,127.985],["yeongwol","영월",37.183,128.462],["cheorwon","철원",38.209,127.219],["hwacheon","화천",38.105,127.708],["yanggu","양구",38.1,127.99]],"rest":[["홍천휴게소(서울방향)","rest",37.75898,128.00651,"홍천"],["홍천휴게소(양양방향)","rest",37.75728,128.00319,"홍천"],["홍천강휴게소(춘천방향)","rest",37.7125,127.8276,"홍천"],["횡성휴게소(강릉방향)","rest",37.46255,128.13456,"횡성"],["횡성휴게소(인천방향)","rest",37.46462,128.13446,"횡성"],["문막휴게소(강릉방향)","rest",37.33512,127.85808,"원주"],["문막휴게소(인천방향)","rest",37.29775,127.81702,"원주"],["치악휴게소(부산방향)","rest",37.25364,128.04866,"원주"],["치악휴게소(춘천방향)","rest",37.25606,128.04986,"원주"],["옥계휴게소(속초방향)","rest",37.61633,129.06007,"강릉"],["내린천휴게소(서울방향)","rest",37.91627,128.28623,"인제"],["내린천휴게소(양양방향)","rest",37.91754,128.28829,"인제"],["평창휴게소(강릉방향)","rest",37.60544,128.45287,"평창"],["평창휴게소(인천방향)","rest",37.61121,128.46385,"평창"],["동해휴게소","rest",37.60182,129.07419,"동해"],["SK속초주유소","fuel",38.17722,128.60327,"속초"],["(주)미파랑 오일뱅크","fuel",38.18938,128.59261,"속초"],["동해유업주유소","fuel",38.18175,128.60103,"속초"],["주성주유소","fuel",38.19679,128.57817,"속초"],["51주유소","fuel",37.35238,127.92332,"원주"],["KK㈜ 원주중앙주유소","fuel",37.3686,127.94022,"원주"],["오일필드㈜ 원주북원지점","fuel",37.38134,127.94711,"원주"],["GS칼텍스 이마트원주점 주유소","fuel",37.32166,127.91946,"원주"],["㈜범일로 북강릉주유소","fuel",37.84726,128.84279,"강릉"],["회산주유소","fuel",37.73933,128.87015,"강릉"],["대동강주유소","fuel",37.74074,128.88778,"강릉"],["GS칼텍스 강릉교동택지주유소","fuel",37.77072,128.87554,"강릉"],["중앙Self주유소","fuel",37.84338,127.75922,"춘천"],["(주)석사주유소","fuel",37.85188,127.75159,"춘천"],["GS칼텍스 봄내주유소","fuel",37.85341,127.73511,"춘천"],["HD현대오일뱅크 고속터미널주유소","fuel",37.86483,127.72003,"춘천"],["(주)명진에너지 동해지점","fuel",37.52903,129.10993,"동해"],["고객사랑주유소","fuel",37.52903,129.10993,"동해"],["홍천주유소","fuel",37.68966,127.88871,"홍천"],["동국주유소","fuel",37.68433,127.87558,"홍천"],["GS에너지 세방지점","fuel",37.6927,127.89267,"홍천"],["국립춘천박물관 전기차충전소","ev",37.8633658,127.7520015,"춘천"],["공지천 공영주차장 전기차충전소","ev",37.8754708,127.7124357,"춘천"],["남원주역 전기차충전소","ev",37.313313,127.9312373,"원주"],["원주 반곡동 전기차충전소","ev",37.3250988,127.9895301,"원주"],["강릉 홍제동 전기차충전소","ev",37.7523718215437,128.877129521235,"강릉"],["속초 대포항 테슬라 슈퍼차저","ev",38.1753824,128.6060182,"속초"],["양양읍 월리 전기차충전소","ev",38.0545270816874,128.621478622587,"양양"],["양양 강현면 전기차충전소","ev",38.0899681690184,128.636476604091,"양양"],["동해휴게소 삼척방향 전기차충전소","ev",37.6017828431565,129.07343756504,"동해"],["삼척 마로니애공원 전기차충전소","ev",37.3138284954332,129.276960339486,"삼척"],["평창휴게소 강릉방향 전기차충전소","ev",37.6056614654217,128.452684567406,"평창"],["홍천휴게소 서울방향 전기차충전소","ev",37.7589790243312,128.006514282282,"홍천"],["홍천휴게소 양양방향 전기차충전소","ev",37.7574430232059,128.0043499086,"홍천"],["횡성 E-pit 충전소","ev",37.4716279386987,128.107877084388,"횡성"],["영월읍 전기차충전소","ev",37.2184188771201,128.51844832099,"영월"],["태백 테슬라 슈퍼차저","ev",37.0988297,129.0225136,"태백"],["양구 해안면 전기차충전소","ev",38.2847128854666,128.154615467493,"양구"]],"nrest":53,"rad":20,"org":[37.5547,126.9707,"서울역"]};</script>
+<script id="gw-v17-js">
+(function () {
+  'use strict';
+  var D = window.GW17_DATA || null;
+  if (!D) return;
+  var mapInner = document.getElementById('mapInner');
+  var nav = document.getElementById('gw17Nav');
+  var btn = document.getElementById('gw17Toggle');
+  var hint = document.getElementById('gw17Hint');
+  if (!mapInner || !nav || !btn) return;
+
+  var CITY = D.cities, CID = {}, REST = D.rest || [], RAD = D.rad, MAX = 12;
+  for (var ci = 0; ci < CITY.length; ci++) CID[CITY[ci][0]] = CITY[ci];
+  var KEY = 'gw.route.v17';
+  var st = { on: false, ids: [] };
+  var W = 0, H = 0, AN = {}, svg = null, lab = null, timer = null, lastIds = '', lastSig = '';
+
+  function q(s, r) { return (r || document).querySelector(s); }
+  function f1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+  function nf(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function cn(i) { return i < 20 ? String.fromCharCode(0x2460 + i) : String(i + 1); }
+  function havKm(la1, lo1, la2, lo2) {
+    var R = 6371, r = Math.PI / 180, dLa = (la2 - la1) * r, dLo = (lo2 - lo1) * r;
+    var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) +
+      Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  /* 기존 ETA·자동 일정과 같은 계산: 직선거리 × 도로 계수 1.3 */
+  function roadKm(a, b) { return havKm(a.la, a.lo, b.la, b.lo) * 1.3; }
+  /* 평균속도 28 → 40 → 54, 60km 이상 74km/h, 동절기 감속 15% (build_eta·v4 와 동일) */
+  function carMin(k) {
+    if (window.__gwGeo && window.__gwGeo.carMin) return window.__gwGeo.carMin(k);
+    if (k <= 1.2) return 3;
+    var sp = (k < 6 ? 28 : (k < 18 ? 40 : (k >= 60 ? 74 : 54 + (k - 18) * 20 / 42))) * 0.85;
+    return Math.max(4, Math.round(k / sp * 60) + (k > 4 ? 3 : 1));
+  }
+  function dur(m) {
+    m = Math.round(m);
+    var h = Math.floor(m / 60), mm = m % 60;
+    return (h ? h + '시간 ' : '') + (mm ? mm + '분' : (h ? '' : '0분'));
+  }
+  function hhmm(m) {
+    m = Math.round(m) % 1440;
+    if (m < 0) m += 1440;
+    var h = Math.floor(m / 60), mm = m % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm;
+  }
+  function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    if (t._gw17t) clearTimeout(t._gw17t);
+    t._gw17t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+  function copy(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ── 출발지: ETA 모듈의 지금 출발지(내 위치·선택 출발지) 그대로 ── */
+  function origin() {
+    var e = window.__gwEta;
+    if (e && e.origin) {
+      try {
+        var o = e.origin();
+        if (o && o.la != null && o.ln != null) {
+          return { la: o.la, lo: o.ln, name: o.name || '내 위치' };
+        }
+      } catch (err) {}
+    }
+    return { la: D.org[0], lo: D.org[1], name: D.org[2] };
+  }
+
+  function legs() {
+    var o = origin(), out = [], prev = { la: o.la, lo: o.lo, nm: o.name }, prevId = null;
+    for (var i = 0; i < st.ids.length; i++) {
+      var c = CID[st.ids[i]];
+      if (!c) continue;
+      var to = { la: c[2], lo: c[3], nm: c[1] };
+      var raw = roadKm(prev, to);
+      out.push({ from: prev, fromId: prevId, to: to, id: c[0], km: Math.round(raw), min: carMin(raw) });
+      prev = to; prevId = c[0];
+    }
+    return out;
+  }
+  function totalOf(L) {
+    var k = 0, m = 0;
+    for (var i = 0; i < L.length; i++) { k += L[i].km; m += L[i].min; }
+    return { km: k, min: m };
+  }
+
+  /* ── 지도 좌표: 핀 캐릭터 중심(transform·미세조정 반영)을 그대로 잰다 ── */
+  function measure() {
+    var b = mapInner.getBoundingClientRect();
+    W = Math.round(b.width); H = Math.round(b.height);
+    AN = {};
+    for (var i = 0; i < CITY.length; i++) {
+      var id = CITY[i][0];
+      var pin = mapInner.querySelector('[data-pin="' + id + '"]');
+      if (!pin) continue;
+      var av = pin.querySelector('.pin-av') || pin;
+      var r = av.getBoundingClientRect();
+      var side = pin.getAttribute('data-side') || 'r';
+      if (r.width && r.height) {
+        AN[id] = { x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top, side: side };
+      } else {
+        var px = parseFloat(pin.style.left) || 0, py = parseFloat(pin.style.top) || 0;
+        AN[id] = { x: px / 100 * W, y: py / 100 * H, side: side };
+      }
+    }
+  }
+
+  function arrow(a, b) {
+    var dx = b.x - a.x, dy = b.y - a.y, L = Math.sqrt(dx * dx + dy * dy);
+    if (!L) return '';
+    var ux = dx / L, uy = dy / L;
+    var cx = a.x + dx * 0.52, cy = a.y + dy * 0.52;
+    var s = 10.5, w = 5.8;
+    var p1 = [cx + ux * s, cy + uy * s];
+    var p2 = [cx - ux * s * 0.45 - uy * w, cy - uy * s * 0.45 + ux * w];
+    var p3 = [cx - ux * s * 0.45 + uy * w, cy - uy * s * 0.45 - ux * w];
+    return '<polygon class="gw17-ah" points="' + f1(p1[0]) + ',' + f1(p1[1]) + ' ' +
+      f1(p2[0]) + ',' + f1(p2[1]) + ' ' + f1(p3[0]) + ',' + f1(p3[1]) + '"></polygon>';
+  }
+
+  function overlap(a, b, pad) {
+    return !(a.x + a.w + pad <= b.x || b.x + b.w + pad <= a.x ||
+             a.y + a.h + pad <= b.y || b.y + b.h + pad <= a.y);
+  }
+  function iArea(a, b) {
+    var w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+    var h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+    return (w > 0 && h > 0) ? w * h : 0;
+  }
+
+  /* 구간 라벨 — 편·동선 전 핀을 피해 배치, 겹치면 옆으로 밀고, 자리가 없으면 숨긴다(내비게이션 바에 그대로 남는다) */
+  function labels(parts) {
+    lab.innerHTML = '';
+    var avoid = [], i;
+    var pins = mapInner.querySelectorAll('[data-pin]');
+    var bb = mapInner.getBoundingClientRect();
+    for (i = 0; i < pins.length; i++) {
+      var rr = pins[i].getBoundingClientRect();
+      if (!rr.width) continue;
+      avoid.push({ x: rr.left - bb.left, y: rr.top - bb.top, w: rr.width, h: rr.height,
+                   hard: st.ids.indexOf(pins[i].getAttribute('data-pin')) >= 0 });
+    }
+    for (i = 0; i < st.ids.length; i++) {
+      var bp = AN[st.ids[i]] ? badgePos(AN[st.ids[i]]) : null;
+      if (bp) avoid.push({ x: bp.x - 10, y: bp.y - 10, w: 20, h: 20, hard: true });
+    }
+    var items = [];
+    for (i = 0; i < parts.length; i++) {
+      var el = document.createElement('span');
+      el.className = 'gw17-seg';
+      el.setAttribute('data-gw17-seg', parts[i][2].from.nm + '>' + parts[i][2].to.nm);
+      el.innerHTML = '<b>' + dur(parts[i][2].min) + '</b>·' + parts[i][2].km + 'km';
+      el.style.visibility = 'hidden';
+      lab.appendChild(el);
+      items.push({ el: el, a: parts[i][0], b: parts[i][1], leg: parts[i][2],
+                   w: el.offsetWidth, h: el.offsetHeight });
+    }
+    var placed = [];
+    for (i = 0; i < items.length; i++) {
+      var it = items[i];
+      var dx = it.b.x - it.a.x, dy = it.b.y - it.a.y;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var nx = -dy / len, ny = dx / len, ux = dx / len, uy = dy / len;
+      var mx = (it.a.x + it.b.x) / 2, my = (it.a.y + it.b.y) / 2;
+      var cands = [], sg, k, off;
+      for (sg = 0; sg < 2; sg++) {
+        var sign = sg ? -1 : 1;
+        for (k = 0; k < 4; k++) {
+          off = k * 9;                     /* 선분에서 0·9·18·27px — 선 근처에만 붙인다 */
+          cands.push([nx * sign * off, ny * sign * off]);
+          cands.push([nx * sign * off + ux * 21, ny * sign * off + uy * 21]);
+          cands.push([nx * sign * off - ux * 21, ny * sign * off - uy * 21]);
+          cands.push([nx * sign * off + ux * 40, ny * sign * off + uy * 40]);
+          cands.push([nx * sign * off - ux * 40, ny * sign * off - uy * 40]);
+        }
+      }
+      var best = null, bx = mx, by = my, j, m, bestSc = 9;
+      var area = it.w * it.h;
+      for (var t = 0; t < 3; t++) {
+        var tb = [0.5, 0.36, 0.64][t];
+        var tx = it.a.x + dx * tb, ty = it.a.y + dy * tb;
+        for (j = 0; j < cands.length; j++) {
+          var cx = tx + cands[j][0], cy = ty + cands[j][1];
+          var rect = { x: cx - it.w / 2, y: cy - it.h / 2, w: it.w, h: it.h };
+          if (rect.x < 2 || rect.y < 2 || rect.x + rect.w > W - 2 || rect.y + rect.h > H - 2) continue;
+          var hard = false, sc = 0;
+          for (m = 0; m < placed.length; m++) { if (overlap(rect, placed[m], 3)) { hard = true; break; } }
+          if (hard) continue;
+          for (m = 0; m < avoid.length; m++) {
+            if (!overlap(rect, avoid[m], 0)) continue;
+            if (avoid[m].hard) { hard = true; break; }
+            sc = Math.max(sc, iArea(rect, avoid[m]) / area);
+          }
+          if (hard) continue;
+          if (sc < bestSc) { bestSc = sc; best = rect; bx = cx; by = cy; }
+          if (!sc) break;
+        }
+        if (best && !bestSc) break;
+      }
+      if (!best || bestSc > 0.12) {
+        if (it.el.parentNode) it.el.parentNode.removeChild(it.el);
+        continue;
+      }
+      placed.push(best);
+      it.el.style.left = f1(bx) + 'px';
+      it.el.style.top = f1(by) + 'px';
+      it.el.style.visibility = '';
+    }
+  }
+
+  function badgePos(a) {
+    /* 배지는 핀 이름 반대쪽 모서리에 — 이름을 가리지 않는다 */
+    var s = a.side;
+    if (s === 'l') return { x: a.x + 9, y: a.y - 9 };
+    if (s === 'u') return { x: a.x - 9, y: a.y + 9 };
+    return { x: a.x - 9, y: a.y - 9 };
+  }
+
+  function badges() {
+    for (var i = 0; i < st.ids.length; i++) {
+      var a = AN[st.ids[i]];
+      if (!a) continue;
+      var bp = badgePos(a);
+      var el = document.createElement('span');
+      el.className = 'gw17-seq';
+      el.setAttribute('data-gw17-seq', String(i + 1));
+      el.setAttribute('aria-hidden', 'true');
+      el.textContent = String(i + 1);
+      el.style.left = f1(bp.x) + 'px';
+      el.style.top = f1(bp.y) + 'px';
+      lab.appendChild(el);
+    }
+  }
+
+  function draw(L, anim) {
+    if (!svg) return;
+    var parts = [], d = '', i, a, b;
+    for (i = 1; i < L.length; i++) {
+      a = AN[L[i].fromId]; b = AN[L[i].id];
+      if (!a || !b) continue;
+      parts.push([a, b, L[i]]);
+      if (!d) d = 'M ' + f1(a.x) + ' ' + f1(a.y);
+      d += ' L ' + f1(b.x) + ' ' + f1(b.y);
+    }
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    if (!d) { svg.innerHTML = ''; lab.innerHTML = ''; badges(); return; }
+    var s = '<path class="gw17-halo" d="' + d + '"></path>' +
+            '<path class="gw17-line" id="gw17Line" d="' + d + '"></path>';
+    for (i = 0; i < parts.length; i++) s += arrow(parts[i][0], parts[i][1]);
+    svg.innerHTML = s;
+    var ln = svg.querySelector('#gw17Line');
+    if (ln && ln.getTotalLength) {
+      var len = ln.getTotalLength();
+      if (anim && ln.style) {
+        ln.style.strokeDasharray = len + ' ' + len;
+        ln.style.strokeDashoffset = len;
+        void ln.getBoundingClientRect();
+        ln.style.transition = 'stroke-dashoffset .62s cubic-bezier(.3,.7,.3,1)';
+        ln.style.strokeDashoffset = 0;
+      }
+    }
+    labels(parts);
+    badges();
+  }
+
+  function clearDraw() {
+    if (svg) svg.innerHTML = '';
+    if (lab) lab.innerHTML = '';
+    var ps = mapInner.querySelectorAll('.pin.gw17-sel');
+    for (var i = 0; i < ps.length; i++) ps[i].classList.remove('gw17-sel');
+  }
+  function syncLabels(on) {
+    var ps = mapInner.querySelectorAll('[data-pin]');
+    for (var i = 0; i < ps.length; i++) {
+      var el = ps[i], id = el.getAttribute('data-pin');
+      if (on) {
+        if (!el.getAttribute('data-gw17-lb')) el.setAttribute('data-gw17-lb', el.getAttribute('aria-label') || '');
+        var nm = CID[id] ? CID[id][1] : id;
+        el.setAttribute('aria-label', nm + ' — 동선 ' + (st.ids.indexOf(id) >= 0 ? '에서 빼기' : '에 담기'));
+      } else if (el.getAttribute('data-gw17-lb')) {
+        el.setAttribute('aria-label', el.getAttribute('data-gw17-lb'));
+        el.removeAttribute('data-gw17-lb');
+      }
+    }
+  }
+
+  function syncPins() {
+    var ps = mapInner.querySelectorAll('[data-pin]');
+    for (var i = 0; i < ps.length; i++) {
+      var id = ps[i].getAttribute('data-pin');
+      ps[i].classList.toggle('gw17-sel', st.ids.indexOf(id) >= 0);
+    }
+  }
+
+  /* ── 동선 주변 휴게소·주유·충전 ── */
+  function segKm(p, a, b) {
+    var kx = 111.32 * Math.cos((a.la + b.la) / 2 * Math.PI / 180), ky = 110.57;
+    var ax = a.lo * kx, ay = a.la * ky, bx = b.lo * kx, by = b.la * ky;
+    var px = p.lo * kx, py = p.la * ky;
+    var dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+    var t = L2 ? ((px - ax) * dx + (py - ay) * dy) / L2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    var qx = ax + t * dx, qy = ay + t * dy;
+    return Math.sqrt((px - qx) * (px - qx) + (py - qy) * (py - qy));
+  }
+  function rests(L) {
+    var out = [], i, j;
+    for (i = 0; i < L.length; i++) {
+      var a = { la: L[i].from.la, lo: L[i].from.lo }, b = { la: L[i].to.la, lo: L[i].to.lo };
+      for (j = 0; j < REST.length; j++) {
+        var r = REST[j];
+        var d = segKm({ la: r[2], lo: r[3] }, a, b);
+        if (d > RAD) continue;
+        out.push({
+          n: r[0], k: r[1], city: r[4],
+          ic: r[1] === 'rest' ? '🍜' : (r[1] === 'fuel' ? '⛽' : '⚡'),
+          leg: (L[i].fromId && CID[L[i].fromId] ? CID[L[i].fromId][1] : '출발') + '→' + L[i].to.nm,
+          d: Math.max(1, Math.round(d)),
+          s: (r[1] === 'rest' ? 0 : (r[1] === 'fuel' ? 1 : 2)) * 1000 + d
+        });
+      }
+    }
+    out.sort(function (x, y) { return x.s - y.s; });
+    var seen = {}, pick = [];
+    for (i = 0; i < out.length && pick.length < 3; i++) {
+      if (seen[out[i].n]) continue;
+      seen[out[i].n] = 1; pick.push(out[i]);
+    }
+    return pick;
+  }
+
+  function navHtml(L) {
+    var o = origin(), T = totalOf(L), arr = nowMin(), cum = 0, h = '', i;
+    h += '<div class="gw17-top" aria-live="polite"><span class="gw17-ic" aria-hidden="true">🧭</span>' +
+      '<span class="gw17-cnt" data-gw17-t="cnt">' + st.ids.length + '곳</span>' +
+      '<span class="gw17-km" data-gw17-t="km">' + nf(T.km) + 'km</span>' +
+      '<span class="gw17-min" data-gw17-t="min">🚗 약 ' + dur(T.min) + '</span></div>';
+    h += '<p class="gw17-at">지금 출발하면 <b data-gw17-t="at">' + hhmm(arr + T.min) +
+      '</b> 도착 예상 <em data-gw17-t="est">(추정 · 실시간 교통 미반영)</em></p>';
+    h += '<div class="gw17-flow"><div class="gw17-row org"><span>📍 ' + esc(o.name) + '</span></div>';
+    for (i = 0; i < L.length; i++) {
+      cum += L[i].min;
+      var c = CID[L[i].id] || [L[i].id, L[i].id];
+      h += '<div class="gw17-row"><span class="gw17-leg">' + L[i].km + 'km · ' + dur(L[i].min) +
+        '</span><span class="gw17-st"><b>' + cn(i) + '</b>' + esc(c[1]) +
+        '<i>' + hhmm(arr + cum) + '</i>' +
+        '<button type="button" data-gw17-del="' + L[i].id + '" aria-label="' +
+        esc(c[1]) + ' 빼기">✕</button></span></div>';
+    }
+    h += '</div>';
+    var rs = rests(L);
+    h += '<div class="gw17-rest"><div class="gw17-rh">가는 길 휴게소·주유·충전 ' +
+      '<span>수록 ' + D.nrest + '곳 중 동선 ' + RAD + 'km 안</span></div>';
+    if (rs.length) {
+      h += '<ul class="gw17-rl">';
+      for (i = 0; i < rs.length; i++) {
+        h += '<li><span aria-hidden="true">' + rs[i].ic + '</span><b title="' + esc(rs[i].n) + '">' +
+          esc(rs[i].n) + '</b><span class="gw17-rw">' + esc(rs[i].leg) + '</span>' +
+          '<span class="gw17-rd">' + rs[i].d + 'km</span></li>';
+      }
+      h += '</ul>';
+    } else {
+      h += '<p class="gw17-rn">동선 ' + RAD + 'km 안에 수록된 휴게소·주유·충전이 없어요 — 지도 앱에서 확인하세요.</p>';
+    }
+    h += '</div>';
+    h += '<div class="gw17-acts">' +
+      '<button type="button" data-gw17-act="clear">전체 초기화</button>' +
+      '<button type="button" data-gw17-act="pop">마지막 빼기</button>' +
+      '<button type="button" data-gw17-act="sort">최적 순서</button>' +
+      '<button type="button" class="gw17-ka" data-gw17-act="kakao">카카오 길찾기</button>' +
+      '<button type="button" class="gw17-na" data-gw17-act="naver">네이버 길찾기</button></div>';
+    h += '<p class="gw17-note">거리·시간은 직선거리×1.3 · 동절기 15% 감속 · 60km 이상 74km/h 기준 ' +
+      '<b>추정</b>이라 실제 도로·정체와 다를 수 있어요. 지도 선은 시·군 중심을 잇는 개략선입니다.</p>';
+    return h;
+  }
+
+  function refresh(anim) {
+    if (!st.on || !st.ids.length) { clearDraw(); nav.hidden = true; nav.innerHTML = ''; lastSig = ''; return; }
+    measure();
+    var L = legs();
+    syncPins();
+    syncLabels(true);
+    var ids = st.ids.join(',');
+    draw(L, anim && ids !== lastIds);
+    lastIds = ids;
+    nav.innerHTML = navHtml(L);
+    lastSig = sigOf(L);
+    nav.hidden = false;
+  }
+  function sigOf(L) {
+    var o = origin(), s = o.name + '|' + Math.round(o.la * 1000) + ',' + Math.round(o.lo * 1000) + '|';
+    for (var i = 0; i < L.length; i++) s += L[i].id + ':' + L[i].km + ':' + L[i].min + ',';
+    return s;
+  }
+
+  /* ── 상태 저장 ── */
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ v: 17, on: st.on, ids: st.ids }));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!o || !o.ids) return;
+      var keep = [];
+      for (var i = 0; i < o.ids.length; i++) if (CID[o.ids[i]] && keep.indexOf(o.ids[i]) < 0) keep.push(o.ids[i]);
+      st.ids = keep.slice(0, MAX);
+      st.on = !!o.on;
+    } catch (e) {}
+  }
+
+  /* ── 동작 ── */
+  function setOn(on) {
+    st.on = !!on;
+    btn.setAttribute('aria-pressed', st.on ? 'true' : 'false');
+    btn.classList.toggle('gw17-on', st.on);
+    mapInner.classList.toggle('gw17-on', st.on);
+    if (hint) {
+      hint.textContent = st.on
+        ? '핀을 순서대로 누르면 ①→② 로 이어집니다 · 마지막 핀을 다시 누르면 빠져요'
+        : '핀을 순서대로 누르면 동선·시간·거리가 그려집니다';
+    }
+    var mh = document.querySelector('.map-hint');
+    if (mh) {
+      var etaOn = !!(window.__gwEta && window.__gwEta.on && window.__gwEta.on());
+      mh.style.display = (st.on || etaOn) ? 'none' : '';
+    }
+    if (st.on) { lastIds = st.ids.join(','); refresh(true); }
+    else { clearDraw(); syncLabels(false); nav.hidden = true; nav.innerHTML = ''; }
+    save();
+  }
+
+  function tap(id) {
+    if (!CID[id]) return;
+    var i = st.ids.indexOf(id);
+    if (i >= 0) {
+      if (i === st.ids.length - 1) {
+        st.ids.pop(); save(); refresh(true);
+        toast('마지막 경유지 ' + CID[id][1] + ' 뺐어요');
+      } else {
+        toast('이미 동선에 있어요 — ' + cn(i) + ' ' + CID[id][1] + ' (마지막 핀을 다시 누르면 빠져요)');
+      }
+      return;
+    }
+    if (st.ids.length >= MAX) { toast('경유지는 ' + MAX + '곳까지 담을 수 있어요'); return; }
+    st.ids.push(id); save(); refresh(true);
+    var T = totalOf(legs());
+    toast('경유지 ' + cn(st.ids.length - 1) + ' ' + CID[id][1] + ' 담았어요 · 총 ' + nf(T.km) + 'km · 약 ' + dur(T.min));
+  }
+
+  function sortRoute() {
+    if (st.ids.length < 3) { toast('경유지가 3곳 이상일 때 정렬이 의미 있어요'); return; }
+    var o = origin(), pool = st.ids.slice(), out = [], cur = { la: o.la, lo: o.lo };
+    while (pool.length) {
+      var bi = 0, bd = 1e9;
+      for (var i = 0; i < pool.length; i++) {
+        var c = CID[pool[i]];
+        var d = roadKm(cur, { la: c[2], lo: c[3] });
+        if (d < bd) { bd = d; bi = i; }
+      }
+      var pick = pool.splice(bi, 1)[0], cc = CID[pick];
+      out.push(pick); cur = { la: cc[2], lo: cc[3] };
+    }
+    var before = totalOf(legs()).km;
+    st.ids = out;
+    var after = totalOf(legs()).km;
+    if (after >= before) {
+      st.ids = out; save(); refresh(true);
+      toast('최근접 순서로 정리했어요 — 거리는 ' + nf(after) + 'km 그대로예요');
+      return;
+    }
+    save(); refresh(true);
+    toast('최근접 순서로 정렬 — ' + nf(before) + 'km → ' + nf(after) + 'km');
+  }
+
+  function kakaoUrl() {
+    var o = origin(), pts = [], cut = false, i;
+    function pt(nm, la, lo) { return encodeURIComponent(nm) + ',' + la.toFixed(6) + ',' + lo.toFixed(6); }
+    pts.push(pt(o.name, o.la, o.lo));
+    for (i = 0; i < st.ids.length; i++) {
+      var c = CID[st.ids[i]];
+      pts.push(pt(c[1], c[2], c[3]));
+    }
+    if (pts.length > 7) { pts = pts.slice(0, 7); cut = true; }   /* 출발+경유 5+도착 */
+    return { url: 'https://map.kakao.com/link/by/car/' + pts.join('/'), cut: cut };
+  }
+  function naverUrl() {
+    var o = origin();
+    function pt(nm, la, lo) { return lo.toFixed(6) + ',' + la.toFixed(6) + ',' + encodeURIComponent(nm) + ',,'; }
+    var last = CID[st.ids[st.ids.length - 1]];
+    var vias = [];
+    for (var i = 1; i < st.ids.length - 1; i++) { var c = CID[st.ids[i]]; vias.push(pt(c[1], c[2], c[3])); }
+    return 'https://map.naver.com/p/directions/' + pt(o.name, o.la, o.lo) + '/' +
+      pt(last[1], last[2], last[3]) + '/' + (vias.length ? vias.join(':') : '-') + '/car';
+  }
+  function routeText() {
+    var o = origin(), nm = [o.name];
+    for (var i = 0; i < st.ids.length; i++) nm.push(CID[st.ids[i]][1]);
+    return nm.join(' → ');
+  }
+
+  function openNavi(kind) {
+    var r = kind === 'kakao' ? kakaoUrl() : { url: naverUrl(), cut: false };
+    var w = null;
+    try { w = window.open(r.url, '_blank'); } catch (e) { w = null; }
+    if (w) { try { w.opener = null; } catch (e2) {} }
+    if (!w) {
+      var ok = copy(routeText());
+      toast(ok ? '앱 안에서는 새 창이 막혀서 경유지 순서를 복사했어요 — 카카오맵·티맵에 붙여넣으세요'
+               : '카카오맵·티맵에서 경유지 순서대로 검색하세요 — ' + routeText().slice(0, 24));
+      return;
+    }
+    toast(r.cut ? '경유지가 많아 앞 6곳까지 길찾기를 열었어요'
+      : (kind === 'kakao' ? '카카오맵에 경유지 ' + (st.ids.length - 1) + '곳으로 길찾기를 열었어요'
+                          : '네이버지도에 경유지 ' + (st.ids.length - 1) + '곳으로 길찾기를 열었어요'));
+  }
+
+  /* ── 이벤트 ── */
+  btn.addEventListener('click', function () { setOn(!st.on); });
+
+  /* 동선 모드에서 핀을 누르면 상세를 열지 않고 경유지로 담는다(캡처 단계에서 기존 클릭을 막는다) */
+  mapInner.addEventListener('click', function (ev) {
+    if (!st.on) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var p = t.closest('[data-pin]');
+    if (!p) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    tap(p.getAttribute('data-pin'));
+  }, true);
+
+  nav.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var del = t.closest('[data-gw17-del]');
+    if (del) {
+      var id = del.getAttribute('data-gw17-del');
+      st.ids = st.ids.filter(function (x) { return x !== id; });
+      save(); refresh(true);
+      toast(CID[id][1] + ' 뺐어요');
+      return;
+    }
+    var act = t.closest('[data-gw17-act]');
+    if (!act) return;
+    var a = act.getAttribute('data-gw17-act');
+    if (a === 'clear') { st.ids = []; save(); refresh(true); toast('동선을 모두 지웠어요'); }
+    else if (a === 'pop') {
+      if (!st.ids.length) return;
+      var last = st.ids.pop();
+      save(); refresh(true);
+      toast(CID[last][1] + ' 뺐어요');
+    }
+    else if (a === 'sort') sortRoute();
+    else openNavi(a);
+  });
+
+  var rt = null;
+  function relayout() {
+    if (rt) clearTimeout(rt);
+    rt = setTimeout(function () {
+      rt = null;
+      if (!st.on) return;
+      measure();
+      var L = legs();
+      draw(L, false);
+      /* 출발지·동선이 바뀌었으면 내비게이션 바도 다시 그린다 */
+      if (sigOf(L) !== lastSig) { nav.innerHTML = navHtml(L); lastSig = sigOf(L); }
+    }, 120);
+  }
+  window.addEventListener('resize', relayout);
+  window.addEventListener('orientationchange', relayout);
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(relayout).observe(mapInner); } catch (e) {}
+  }
+  /* 출발지·내 위치가 바뀌면 거리·시간을 다시 계산 */
+  ['gw:lastloc', 'gw:eta'].forEach(function (n) {
+    document.addEventListener(n, function () { if (st.on) relayout(); });
+  });
+  var sel = document.getElementById('etaSel');
+  if (sel) sel.addEventListener('change', function () { if (st.on) relayout(); });
+  var etaBtn = document.getElementById('etaBtn');
+  if (etaBtn) etaBtn.addEventListener('click', function () { if (st.on) relayout(); });
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!st.on || !t || !t.closest) return;
+    if (t.closest('[data-v14mode], [data-rg], [data-tab]')) relayout();
+  });
+
+  /* ── 시작 ── */
+  function boot() {
+    svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'gw17-svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    mapInner.appendChild(svg);
+    lab = document.createElement('div');
+    lab.className = 'gw17-lab';
+    lab.setAttribute('aria-hidden', 'true');
+    mapInner.appendChild(lab);
+    load();
+    setOn(st.on);
+    setTimeout(relayout, 260);
+    setTimeout(relayout, 900);
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { relayout(); });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  window.__GW17 = {
+    on: function () { return st.on; },
+    ids: function () { return st.ids.slice(); },
+    legs: function () {
+      return legs().map(function (l) { return { from: l.from.nm, to: l.to.nm, km: l.km, min: l.min }; });
+    },
+    total: function () { return totalOf(legs()); },
+    toggle: function (v) { setOn(v); },
+    add: function (id) { tap(id); },
+    urls: function () { return { kakao: kakaoUrl(), naver: naverUrl() }; },
+    rests: function () { return rests(legs()).map(function (r) { return { n: r.n, k: r.k, d: r.d, leg: r.leg }; }); },
+    geo: function () { return { w: W, h: H, anchors: AN }; }
+  };
+})();
+</script>
+<!--/v17:route-->
 
 <script>
   if ('serviceWorker' in navigator) {
