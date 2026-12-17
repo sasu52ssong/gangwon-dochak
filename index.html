@@ -3356,6 +3356,27 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
 @media (prefers-color-scheme: dark) { .g16-bd { background: rgba(6, 10, 8, .72); } }
 html[data-theme="dark"] .g16-bd { background: rgba(6, 10, 8, .72); }
 
+/* ═══════════ v16: 장소·시·군 '이름' 서체를 강원도착(Jua)으로 — 본문은 그대로 ═══════════ */
+/*  Jua는 400 단일 굵기라 font-weight:400 + font-synthesis:none 으로 가짜 볼드를 막는다. */
+.r-name,
+.tab,
+.pin b,
+.spot h3,
+.xspot h3,
+.poi-nm,
+.gwpt-row b,
+#r-treasure .th-m-title h3 {
+  font-family: 'Jua', 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+.r-name { letter-spacing: -.02em; }
+.tab { letter-spacing: 0; }
+.pin b { letter-spacing: 0; }
+.spot h3, .xspot h3 { letter-spacing: -.01em; }
+.poi-nm { letter-spacing: -.005em; line-height: 1.42; }
+.gwpt-row b { letter-spacing: -.005em; }
+
 html.g16-lock, html.g16-lock body { overflow: hidden; }
 .g16-lb {
   position: fixed; inset: 0; z-index: 200; display: flex; align-items: center;
