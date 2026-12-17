@@ -3426,7 +3426,7 @@ html.g16-lock, html.g16-lock body { overflow: hidden; }
 </style>
 <style id="gw-v17-style">
 /* ═══════════ v17: 지도 멀티 동선(①②③) + 내비게이션 바 ═══════════ */
-.gw17-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 0 2px 6px; }
+.gw17-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 1px 2px 5px; }
 .gw17-tg {
   display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
   border: 1px solid color-mix(in srgb, #D8402B 42%, var(--line));
@@ -3650,13 +3650,13 @@ html[data-theme="dark"] .gw17-st { background: #232B22; border-color: var(--line
   </div>
 </div>
 
-        <!--v17:ctl--><div class="gw17-ctl" id="gw17Ctl"><button type="button" class="gw17-tg" id="gw17Toggle" aria-pressed="false" aria-controls="gw17Nav"><span aria-hidden="true">🗺️</span> 지도 동선 그리기</button><span class="gw17-hint" id="gw17Hint">핀을 순서대로 누르면 동선·시간·거리가 그려집니다</span></div><!--/v17:ctl-->
         <!--v14:maptools--><div class="v14-map-tools" id="v14Modes" role="group" aria-label="운전자·동승자 모드">
   <button type="button" data-v14mode="car" aria-pressed="true">🚗 운전자 모드</button>
   <button type="button" data-v14mode="pass" aria-pressed="false">🧑‍🤝‍🧑 동승자 모드</button>
   <span class="v14-mk">도착시각·주차 ↔ 먹거리·화장실</span>
 </div>
 <div class="v14-count" id="v14Count" data-mode="car" aria-live="polite"></div><!--/v14:maptools-->
+        <!--v17:ctl--><div class="gw17-ctl" id="gw17Ctl"><button type="button" class="gw17-tg" id="gw17Toggle" aria-pressed="false" aria-controls="gw17Nav"><span aria-hidden="true">🗺️</span> 지도 동선 그리기</button><span class="gw17-hint" id="gw17Hint">핀을 순서대로 누르면 동선·시간·거리가 그려집니다</span></div><!--/v17:ctl-->
         <div class="map-inner" id="mapInner">
           <svg class="map-svg" viewBox="0 -64 928.0 952.0" role="img" aria-label="강원특별자치도 지도, 18개 시·군 핀">
   <defs>
