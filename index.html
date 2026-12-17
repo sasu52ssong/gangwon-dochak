@@ -6500,9 +6500,15 @@ ul,ol { padding: 0; list-style: none; }
       }
       if (e && st.on) {
         tag.textContent = '~' + hhmm(e.at);
+        if (!p.getAttribute('data-label')) p.setAttribute('data-label', p.getAttribute('aria-label') || '');
+        p.setAttribute('aria-label', p.getAttribute('data-label') + ' · 도착 ~' + hhmm(e.at) + ' (추정)');
         p.setAttribute('data-eta', '도착 ~' + hhmm(e.at) + ' · 약 ' + dur(e.m) + ' (추정)');
       } else {
         tag.textContent = '';
+        if (p.getAttribute('data-label')) {
+          p.setAttribute('aria-label', p.getAttribute('data-label'));
+          p.removeAttribute('data-label');
+        }
         p.removeAttribute('data-eta');
       }
     });
