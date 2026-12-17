@@ -2682,6 +2682,22 @@ ul,ol { padding: 0; list-style: none; }
   background: var(--p-card-2); border: 1px solid var(--p-line); border-radius: 999px; padding: 1px 7px; white-space: nowrap;
 }
 
+/* 복사 버튼 옆에 항상 보이는 평문(길게 눌러 복사) */
+.gwp .gwp-cp, .gwp-om .gwp-cp {
+  display: inline-flex; align-items: center; max-width: 100%;
+  user-select: text; -webkit-user-select: text; cursor: text;
+  font-family: var(--p-body); font-size: 11px; line-height: 1.45; color: var(--p-ink-2);
+  background: var(--p-card-2); border: 1px dashed var(--p-line-2); border-radius: 7px;
+  padding: 2px 7px; overflow-wrap: anywhere;
+}
+.gwg .gwp-cp {
+  display: inline-flex; align-items: center; max-width: 100%; width: 100%;
+  user-select: text; -webkit-user-select: text; cursor: text; margin-top: 4px;
+  font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #FFF8E8;
+  background: rgba(255,248,232,.12); border: 1px dashed rgba(255,248,232,.4); border-radius: 7px;
+  padding: 3px 7px; overflow-wrap: anywhere;
+}
+
 /* v13 보조 */
 .gwp .gwp-h4 {
   font-family: var(--p-round); font-weight: 400; font-size: 13px;
@@ -3084,7 +3100,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="sokcho">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="sokcho">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EC%86%8D%EC%B4%88%20%EC%94%A8%ED%81%AC%EB%A3%A8%EC%A6%88%ED%98%B8%ED%85%94" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:속초 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -3228,7 +3244,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="inje">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="inje">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EC%9D%B8%EC%A0%9C%20%EB%B3%84%EB%93%A4%EC%9D%98%20%EA%B8%B0%EC%B9%A8%20%ED%8E%9C%EC%85%98" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:인제 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -3379,7 +3395,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="goseong">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="goseong">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EA%B3%A0%EC%84%B1%20%EA%B9%8C%EC%82%AC%EB%8D%B8%EC%95%84%EC%95%BC" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:고성 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -3523,7 +3539,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="yangyang">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="yangyang">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EC%96%91%EC%96%91%20%EB%82%99%EC%82%B0%20%EB%B3%84%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:양양 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -3663,7 +3679,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="donghae">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="donghae">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EB%8F%99%ED%95%B4%20%EB%8F%99%ED%95%B4%EB%B3%B4%EC%96%91%EC%98%A8%EC%B2%9C%EC%BB%A8%EB%B2%A4%EC%85%98%ED%98%B8%ED%85%94" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:동해 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -3813,7 +3829,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="jeongseon">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="jeongseon">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EC%A0%95%EC%84%A0%20%EC%A0%95%EC%84%A0%ED%99%A9%ED%86%A0%ED%8E%9C%EC%85%98" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:정선 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -3960,7 +3976,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="samcheok">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="samcheok">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EC%82%BC%EC%B2%99%20%EC%8F%A0%EB%B9%84%EC%B9%98%20%EC%82%BC%EC%B2%99" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:삼척 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -4109,7 +4125,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="wonju">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="wonju">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EC%9B%90%EC%A3%BC%20%EC%9B%90%EC%A3%BC%20%EC%8B%9C%ED%8B%B0%20%ED%98%B8%ED%85%94" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:원주 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -4260,7 +4276,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="gangneung">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="gangneung">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%20%EA%B0%95%EB%A6%89%20%EC%86%94%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:강릉 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -4424,7 +4440,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="chuncheon">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="chuncheon">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EC%B6%98%EC%B2%9C%20%EB%8D%94%EC%9E%AD%EC%8A%A8%EB%82%98%EC%9D%B8%EC%8A%A4%ED%98%B8%ED%85%94" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:춘천 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -4567,7 +4583,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="pyeongchang">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="pyeongchang">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%ED%8F%89%EC%B0%BD%20%ED%95%98%EB%8A%98%EB%8B%BF%EC%9D%80%ED%8E%9C%EC%85%98" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:평창 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -4705,7 +4721,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="taebaek">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="taebaek">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%ED%83%9C%EB%B0%B1%20%ED%83%9C%EB%B0%B1%ED%98%B8%ED%85%94" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:태백 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -4853,7 +4869,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="hongcheon">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="hongcheon">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%ED%99%8D%EC%B2%9C%20%ED%91%B8%EB%A6%84%ED%8E%9C%EC%85%98" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:홍천 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -4998,7 +5014,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="hoengseong">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="hoengseong">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%ED%9A%A1%EC%84%B1%20%ED%97%AC%EB%A1%9C%EC%9A%B0%ED%8E%9C%EC%85%98" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:횡성 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -5154,7 +5170,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="yeongwol">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="yeongwol">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EC%98%81%EC%9B%94%20%ED%92%80%EB%B9%8C%EB%9D%BC%ED%8E%9C%EC%85%98%20%ED%94%84%EB%A0%88%EC%9E%84%ED%95%98%EC%9A%B0%EC%8A%A4" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:영월 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -5297,7 +5313,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="cheorwon">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="cheorwon">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EC%B2%A0%EC%9B%90%20%ED%95%9C%ED%83%84%EB%A6%AC%EB%B2%84%EC%8A%A4%ED%8C%8C%ED%98%B8%ED%85%94" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:철원 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -5436,7 +5452,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="hwacheon">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="hwacheon">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%ED%99%94%EC%B2%9C%20%ED%99%94%EC%B2%9C%ED%8E%9C%EC%85%98%20%EB%AA%85%EC%A7%80%EB%A0%B9%EA%B3%84%EA%B3%A1%ED%8E%9C%EC%85%98" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:화천 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -5579,7 +5595,7 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>
       <div class="gwp-om-acts">
         <button type="button" class="pri" data-gwp-add="yanggu">🌙 1박 동선에 담기</button>
-        <button type="button" data-gwp-open="yanggu">숙소·저녁 지도</button>
+        <a href="https://map.naver.com/p/search/%EC%96%91%EA%B5%AC%20%EC%96%91%EA%B5%AC%EC%A1%B0%EC%9D%80%ED%8E%9C%EC%85%98" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>
         <a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:양구 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘">AI에게 예약까지 맡기기 →</a>
       </div>
       <p class="gwp-note">담기는 <b>다음 날 오전 명소</b>를 내 동선에 넣습니다. 숙소·저녁은 지도 링크로 확인하는 단계이고, 숙소는 아직 예약 대상이 아닙니다.</p>
@@ -8966,8 +8982,18 @@ ul,ol { padding: 0; list-style: none; }
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { el.classList.remove('on'); }, 2600);
   }
-  function copyText(txt) {
-    var done = function () { toast('복사했어요 — 카카오톡·티맵에 붙여넣기'); };
+  function copyText(txt, near) {
+    /* 앱 화면에서는 navigator.clipboard·execCommand가 막혀 있을 수 있어,
+       길게 눌러 복사할 수 있는 평문을 버튼 옆에 항상 함께 보여 준다. */
+    if (near && near.parentNode) {
+      var old = near.parentNode.querySelector('.gwp-cp');
+      if (old) old.parentNode.removeChild(old);
+      var box = document.createElement('span');
+      box.className = 'gwp-cp';
+      box.textContent = txt;
+      near.parentNode.appendChild(box);
+    }
+    var done = function () { toast('길게 눌러 복사하세요 — 카카오톡·티맵에 붙여넣기'); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(done, function () { fallback(); });
     } else { fallback(); }
@@ -9329,7 +9355,7 @@ ul,ol { padding: 0; list-style: none; }
     /* 결과 안의 주소 복사 버튼 */
     out.addEventListener('click', function (e) {
       var t = e.target;
-      if (t && t.getAttribute && t.getAttribute('data-gwp-copy')) G.copyText(t.getAttribute('data-gwp-copy'));
+      if (t && t.getAttribute && t.getAttribute('data-gwp-copy')) G.copyText(t.getAttribute('data-gwp-copy'), t);
     });
   }
 
@@ -9610,7 +9636,7 @@ ul,ol { padding: 0; list-style: none; }
       '<p class="gwp-om-ben">🎁 숙박 제휴 혜택 <b>시안 데모</b> — 제휴 숙소 5% 할인 쿠폰 + 다음 날 오전 명소 우선 안내. 실제 예약·정산은 제휴·서버 연동 후입니다.</p>' +
       '<div class="gwp-om-acts">' +
       '<button type="button" class="pri" data-gwp-add="' + esc(city) + '">🌙 1박 동선에 담기</button>' +
-      '<button type="button" data-gwp-open="' + esc(city) + '">숙소·저녁 지도</button>' +
+      '<a href="' + G.NAV.na(G.cityName(city) + ' ' + om.stay.n) + '" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px">숙소·저녁 지도</a>' +
       '<a class="gwp-dl" style="text-decoration:none;background:transparent;border:1px solid var(--line-2);color:inherit;padding:6px 10px;border-radius:9px;font-size:11.5px" href="prompt:' +
       esc(name + ' 1박 2일로 숙소·저녁·다음 날 오전까지 예약 가능하게 짜줘') + '" data-gwp-ask="1">AI에게 예약까지 맡기기 →</a>' +
       '</div>' +
@@ -9632,15 +9658,6 @@ ul,ol { padding: 0; list-style: none; }
         b.disabled = true;
         b.textContent = '담았어요 ✓';
         G.toast(r.added.length ? '다음 날 오전 명소를 동선에 담았어요 — 숙소·저녁은 지도에서 확인' : '이미 담겨 있어요 — 숙소·저녁은 지도에서 확인');
-      });
-    });
-    scope.querySelectorAll('[data-gwp-open]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var city = b.getAttribute('data-gwp-open');
-        var om = D.oneMore[city];
-        if (!om) return;
-        var q = G.cityName(city) + ' ' + om.stay.n;
-        window.open('https://map.naver.com/p/search/' + enc(q), '_blank', 'noopener');
       });
     });
   }
@@ -10506,7 +10523,7 @@ ul,ol { padding: 0; list-style: none; }
     var size = t.getAttribute('data-gwg-size');
     if (size) { draftSize = parseInt(size, 10); renderAll(); return; }
     if (t.getAttribute('data-gwg-refresh')) { renderBox(); G.toast('팀 진행을 다시 계산했어요'); return; }
-    if (t.getAttribute('data-gwg-copy')) { G.copyText(st.code || st.joined); return; }
+    if (t.getAttribute('data-gwg-copy')) { G.copyText(st.code || st.joined, t); return; }
     if (t.getAttribute('data-gwg-share')) {
       var data = {
         title: '강원도착 같이 가자',
@@ -10515,10 +10532,10 @@ ul,ol { padding: 0; list-style: none; }
       };
       if (navigator.share) {
         navigator.share(data).then(function () {}, function () {
-          G.copyText(shareLink());
+          G.copyText(shareLink(), t);
         });
       } else {
-        G.copyText(shareLink());
+        G.copyText(shareLink(), t);
       }
       return;
     }
