@@ -8885,6 +8885,8 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
       localStorage.setItem(LASTKEY, JSON.stringify({
         v: 1, la: loc.la, ln: loc.ln, addr: addr || '', k: kind || '', at: new Date().toISOString()
       }));
+      /* 날짜·날씨 줄(v14)이 저장된 주소로 다시 그릴 수 있게 알린다 */
+      try { document.dispatchEvent(new CustomEvent('gw:lastloc')); } catch (e2) {}
     } catch (e) {}
   }
   function havKm2(la1, lo1, la2, lo2) {
@@ -8986,7 +8988,12 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
       var want = sget(KH.org) || 'my';
       if (want === 'my' || (want === 'seoul' && !orgPicked)) st.org = 'my';
       if (st.on) { buildSel(); compute(); paint(); }
-      resolveAddr(st.loc, function (txt, kind) { if (kind === 'gps') saveLastLoc(st.loc, txt, 'gps'); });
+      resolveAddr(st.loc, function (txt, kind) {
+        if (kind !== 'gps') return;
+        saveLastLoc(st.loc, txt, 'gps');
+        /* 첫 조회가 시간 초과로 '근사'에 머문 경우에도 정확한 주소를 배지에 올린다 */
+        if (st.on && st.org === 'my') setAddr(txt, 'gps');
+      });
     }, function () {}, { enableHighAccuracy: false, timeout: 9000, maximumAge: 600000 });
   }
 
@@ -11769,14 +11776,21 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
      그것도 없으면 '내 위치'로만 적는다(지어내지 않는다). */
   function locLabel() {
     var box = document.getElementById('etaAddr'), el = document.getElementById('etaAddrTx');
+    var badge = null;
     if (box && el && !box.hidden) {
       var kind = box.getAttribute('data-kind') || '';
       var t = (el.textContent || '').trim();
-      if (t && (kind === 'gps' || kind === 'guess' || kind === 'org')) {
-        return { t: t, kind: kind };
-      }
+      if (t && (kind === 'gps' || kind === 'guess' || kind === 'org')) badge = { t: t, kind: kind };
     }
     var ll = lastLoc();
+    /* 배지가 '근사'에 머물러도 같은 좌표의 정확한 주소가 저장돼 있으면 그 주소를 쓴다 */
+    if (ll && ll.addr && ll.k === 'gps' && (!badge || badge.kind === 'guess')) {
+      var p = myLoc();
+      if (!p || (Math.abs(p.la - ll.la) < 0.01 && Math.abs(p.lo - ll.lo) < 0.01)) {
+        return { t: ll.addr, kind: 'gps' };
+      }
+    }
+    if (badge) return badge;
     if (ll && ll.addr) return { t: ll.addr, kind: ll.k || 'gps' };
     return myLoc() ? { t: '\ub0b4 \uc704\uce58', kind: '' } : null;
   }
@@ -11796,7 +11810,8 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
       : (a.kind === 'guess' ? '저장된 좌표로 가장 가까운 지역 \u2014 네트워크가 되면 동\u00b7면까지 표시'
         : '\uc5ed\uc9c0\uc624\ucf54\ub529 \uc8fc\uc18c'));
   }
-  /* 주소는 역지오코딩이 늦게 도착할 수 있어 배지가 바뀔 때마다 다시 그린다 */
+  /* 주소는 역지오코딩이 늦게 도착할 수 있어 배지·저장값이 바뀔 때마다 다시 그린다 */
+  document.addEventListener('gw:lastloc', paintLoc);
   (function watchAddr() {
     var box = document.getElementById('etaAddr');
     if (!box || !window.MutationObserver) return;
