@@ -4149,6 +4149,30 @@ html[data-theme="dark"] .mast .gw19-geo[aria-pressed="true"] {
   background: color-mix(in srgb, var(--gold) 11%, var(--card));
 }
 .gw20-sh-b button:active { transform: translateY(1px); }
+.gw20-sh-out { margin-top: 8px; border-top: 1px dashed var(--line-2); padding-top: 8px; display: grid; gap: 6px; }
+.gw20-sh-out[hidden] { display: none; }
+.gw20-sh-out-h { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.gw20-sh-out-h b { font-family: var(--round); font-weight: 400; font-size: 11.5px; color: var(--ink); }
+.gw20-sh-out-h span { font-size: 10px; color: var(--muted); }
+.gw20-sh-pre {
+  margin: 0; padding: 9px 10px; border: 1px dashed var(--line-2); border-radius: 10px;
+  background: var(--paper-2); color: var(--ink);
+  font-family: var(--body); font-size: 11.5px; line-height: 1.65;
+  white-space: pre-wrap; word-break: break-all; max-height: 190px; overflow: auto;
+  -webkit-user-select: text; user-select: text;
+}
+.gw20-sh-copy {
+  justify-self: start; cursor: pointer; border: 1px solid var(--line-2); background: var(--card);
+  color: var(--ink); border-radius: 999px; padding: 6px 11px;
+  font-family: var(--round); font-size: 11.5px;
+}
+.gw20-gf-pick {
+  margin: 0; padding: 8px 10px; border: 1px dashed var(--line-2); border-radius: 10px;
+  background: var(--paper-2); color: var(--ink);
+  font-family: var(--body); font-size: 12.5px; line-height: 1.5; white-space: pre-wrap;
+  word-break: break-all; -webkit-user-select: text; user-select: text;
+}
+.gw20-gf-pick[hidden] { display: none; }
 .gw20-sh-note { margin: 7px 1px 0; font-size: 10.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 
 /* ── ⑥ 스크롤 커서: 목록 내부 스크롤바 ─────────────────────── */
@@ -4577,7 +4601,7 @@ html[data-theme="dark"] .gw20-fbadge b { color: #FF8F6C; }
         </div>
         <p class="map-hint">이름을 누르면 그 동네가 열립니다</p>
 <!--v17:nav--><div class="gw17-nav" id="gw17Nav" hidden aria-label="내 동선 내비게이션"></div><!--/v17:nav-->
-<!--v20:share--><div class="gw20-share" id="gw20Share" hidden aria-label="내 동선 공유"><div class="gw20-sh-h"><b>🔗 이 동선 공유</b><span>카톡·문자로 보내면 순서 그대로 열립니다</span></div><div class="gw20-sh-b"><button type="button" data-gw20sh="link">🔗 공유 링크 복사</button><button type="button" data-gw20sh="check">☑️ 체크리스트 복사</button><button type="button" data-gw20sh="png">🖼️ 동선 이미지 저장</button></div><p class="gw20-sh-note" id="gw20ShNote">링크를 받은 사람은 같은 경유지 순서로 지도·내비를 바로 봅니다. 체크리스트는 이동시간·거리·휴게소를 카톡에 붙여넣기 좋게 만듭니다.</p></div><!--/v20:share-->
+<!--v20:share--><div class="gw20-share" id="gw20Share" hidden aria-label="내 동선 공유"><div class="gw20-sh-h"><b>🔗 이 동선 공유</b><span>카톡·문자로 보내면 순서 그대로 열립니다</span></div><div class="gw20-sh-b"><button type="button" data-gw20sh="link">🔗 공유 링크 복사</button><button type="button" data-gw20sh="check">☑️ 체크리스트 복사</button><button type="button" data-gw20sh="png">🖼️ 동선 이미지 저장</button></div><p class="gw20-sh-note" id="gw20ShNote">링크를 받은 사람은 같은 경유지 순서로 지도·내비를 바로 봅니다. 체크리스트는 이동시간·거리·휴게소를 카톡에 붙여넣기 좋게 만듭니다.</p><div class="gw20-sh-out" id="gw20ShOut" hidden><div class="gw20-sh-out-h"><b id="gw20ShOutLb">복사할 내용</b><span>길게 눌러 ‘복사’ — 앱 화면에서는 이 방법이 확실합니다</span></div><pre class="gw20-sh-pre" id="gw20ShPre" tabindex="0"></pre><button type="button" class="gw20-sh-copy" id="gw20ShCopy">다시 복사</button></div></div><!--/v20:share-->
 
 <div class="eta-pop" id="etaPop" hidden></div>
       </div>
@@ -15994,21 +16018,32 @@ html[data-theme="dark"] .gw20-fbadge b { color: #FF8F6C; }
   function copyText(txt) {
     var ok = false;
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt)['catch'](function () {});
-        ok = true;
-      }
-    } catch (e) {}
-    if (ok) return true;
-    try {
       var ta = document.createElement('textarea');
       ta.value = txt; ta.setAttribute('readonly', '');
       ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
       document.body.appendChild(ta); ta.select();
-      var r = document.execCommand('copy');
+      try { ta.setSelectionRange(0, txt.length); } catch (e0) {}
+      ok = document.execCommand('copy');
       document.body.removeChild(ta);
-      return r;
-    } catch (e2) { return false; }
+    } catch (e) { ok = false; }
+    if (!ok) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt)['catch'](function () {});
+          ok = true;
+        }
+      } catch (e2) {}
+    }
+    return ok;
+  }
+  /* 앱 안에서는 복사가 막힌다 → 같은 글자를 골라서 길게 눌러 복사할 수 있게 보여 준다 */
+  function showOut(text, label) {
+    var box = el('gw20ShOut'), pre = el('gw20ShPre'), lb = el('gw20ShOutLb');
+    if (!box || !pre) return;
+    pre.textContent = text;
+    if (lb) lb.textContent = label || '복사할 내용';
+    box.hidden = false;
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
   }
   /* 새 창이 막히면(앱 안) false — 호출한 쪽이 복사 폴백을 안내한다 */
   function openExternal(url) {
@@ -16038,9 +16073,14 @@ html[data-theme="dark"] .gw20-fbadge b { color: #FF8F6C; }
     if (openExternal(url)) {
       toast(kind === 'map' ? '구글 지도에서 “' + v + '”를 엽니다' : '구글에서 “' + v + '”를 검색합니다');
     } else {
-      var ok = copyText(v);
-      toast(ok ? '앱에서는 새 창이 막혀서 검색어 “' + v + '”를 복사했어요 — 구글 앱에 붙여넣으세요'
-               : '앱에서는 새 창이 막혀요 — 구글 앱에서 “' + v + '”를 검색해 보세요');
+      copyText(v);
+      var pick = el('gw20GfPick');
+      if (pick) {
+        pick.hidden = false;
+        pick.textContent = v;
+        try { pick.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }
+      toast('앱에서는 새 창이 막혀요 — 아래 검색어를 길게 눌러 구글 앱에 붙여넣으세요');
     }
     return url;
   }
@@ -16051,7 +16091,8 @@ html[data-theme="dark"] .gw20-fbadge b { color: #FF8F6C; }
       '<span>Google 지도에서 “' + esc(v) + '” 찾기</span><span class="t">새 창</span></button>' +
       '<button type="button" data-gw20g="web"><span aria-hidden="true">🔍</span>' +
       '<span>Google에서 검색</span><span class="t">새 창</span></button>' +
-      '<p class="gw20-gfn">여기 없는 곳은 구글에서 바로 찾아보세요. 새 창이 막히면 검색어를 복사해 드려요.</p>' +
+      '<pre class="gw20-gf-pick" id="gw20GfPick" tabindex="0" hidden></pre>' +
+      '<p class="gw20-gfn">여기 없는 곳은 구글에서 바로 찾아보세요. 앱에서 새 창이 막히면 검색어를 여기에 보여 드려요 — 길게 눌러 복사하세요.</p>' +
       '</div>';
   }
   function paintFoot() {
@@ -16198,16 +16239,18 @@ html[data-theme="dark"] .gw20-fbadge b { color: #FF8F6C; }
 
   function copyLink() {
     var u = shareUrl();
-    var ok = copyText(u);
-    toast(ok ? '공유 링크를 복사했어요 — 카톡에 붙여넣으세요' : '링크를 복사하지 못했어요: ' + u.slice(0, 60));
+    copyText(u);
+    showOut(u, '공유 링크');
+    toast('공유 링크를 준비했어요 — 앱에서는 아래 링크를 길게 눌러 복사하세요');
     setNote('공유 링크: ' + u);
     return u;
   }
   function copyChecklist() {
     var txt = checklist();
     if (!txt) { toast('먼저 지도에서 경유지를 담아 주세요'); return ''; }
-    var ok = copyText(txt);
-    toast(ok ? '체크리스트를 복사했어요 — 카톡에 붙여넣으세요' : '복사하지 못했어요 — 아래 미리보기를 길게 눌러 주세요');
+    copyText(txt);
+    showOut(txt, '체크리스트 · 경유지 ' + routeIds().length + '곳');
+    toast('체크리스트를 준비했어요 — 앱에서는 아래 내용을 길게 눌러 복사하세요');
     setNote('체크리스트: 경유지 ' + routeIds().length + '곳 · 이동시간·거리·휴게소 포함');
     return txt;
   }
@@ -16361,6 +16404,19 @@ html[data-theme="dark"] .gw20-fbadge b { color: #FF8F6C; }
     if (ev.key === 'Escape' && pngBox && !pngBox.hidden) closePng();
   });
 
+  var shCopy = el('gw20ShCopy');
+  if (shCopy) {
+    shCopy.addEventListener('click', function () {
+      var pre = el('gw20ShPre');
+      if (!pre) return;
+      var ok = copyText(pre.textContent || '');
+      toast(ok ? '다시 복사했어요' : '이 화면에서는 자동 복사가 막혀요 — 위 글자를 길게 눌러 복사하세요');
+      try {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      } catch (e) {}
+    });
+  }
   if (share) {
     share.addEventListener('click', function (ev) {
       var b = ev.target.closest && ev.target.closest('[data-gw20sh]');
