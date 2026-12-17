@@ -3973,16 +3973,16 @@ html.gw19-lock { overflow: hidden; }
 .gw19b-tap {
   display: inline-flex; align-items: center; gap: 3px;
   cursor: pointer; white-space: nowrap; flex: 0 0 auto;
-  border: 1px dashed color-mix(in srgb, #D8402B 62%, var(--line));
-  background: color-mix(in srgb, #D8402B 11%, var(--card));
-  color: #8A2E16;
-  border-radius: 999px; padding: 5px 11px 5px 9px;
-  font-family: var(--round); font-size: 11.5px; line-height: 1.2;
+  border: 1.5px solid #D8402B;
+  background: #FFF0E2;
+  color: #7C2A13;
+  border-radius: 999px; padding: 4px 11px 4px 9px;
+  font-family: var(--round); font-size: 11.5px; line-height: 1.25;
+  box-shadow: 0 4px 10px -6px rgba(216, 64, 43, .85);
   animation: gw19bNudge 1.7s ease-in-out infinite;
 }
 .gw19b-tap:hover, .gw19b-tap:focus-visible {
-  border-style: solid; border-color: #D8402B;
-  background: color-mix(in srgb, #D8402B 18%, var(--card));
+  border-color: #B93622; background: #FFE6D2;
 }
 .gw19b-tap[hidden] { display: none; }
 .gw19b-tap .f { font-size: 13px; line-height: 1; }
@@ -4010,14 +4010,14 @@ html[data-theme="dark"] #gw17Toggle[aria-pressed="false"]:focus-visible {
   background: linear-gradient(180deg, #472B20 0%, #331E16 100%);
 }
 html[data-theme="dark"] .gw19b-tap {
-  border-color: color-mix(in srgb, #FF8F6C 66%, var(--line));
-  background: color-mix(in srgb, #FF7757 17%, var(--card));
-  color: #FFD9C7;
+  border-color: #FF8F6C;
+  background: #3A2319;
+  color: #FFDCCB;
 }
 html[data-theme="dark"] .gw19b-tap:hover,
 html[data-theme="dark"] .gw19b-tap:focus-visible {
   border-color: #FFB49B;
-  background: color-mix(in srgb, #FF7757 26%, var(--card));
+  background: #46291D;
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) #gw17Toggle[aria-pressed="false"] {
@@ -4032,14 +4032,14 @@ html[data-theme="dark"] .gw19b-tap:focus-visible {
     background: linear-gradient(180deg, #472B20 0%, #331E16 100%);
   }
   html:not([data-theme="light"]) .gw19b-tap {
-    border-color: color-mix(in srgb, #FF8F6C 66%, var(--line));
-    background: color-mix(in srgb, #FF7757 17%, var(--card));
-    color: #FFD9C7;
+    border-color: #FF8F6C;
+    background: #3A2319;
+    color: #FFDCCB;
   }
   html:not([data-theme="light"]) .gw19b-tap:hover,
   html:not([data-theme="light"]) .gw19b-tap:focus-visible {
     border-color: #FFB49B;
-    background: color-mix(in srgb, #FF7757 26%, var(--card));
+    background: #46291D;
   }
 }
 
