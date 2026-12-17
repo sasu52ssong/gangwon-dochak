@@ -5871,6 +5871,8 @@ ul,ol { padding: 0; list-style: none; }
       <p class="gwp-src">이달·다음 달 축제, 설경 좋은 명소, 주말 혼잡 경향, 공영주차 55곳을 한 화면에. <b>실시간 혼잡도·빈 주차면</b>은 공공 API(관광공사·지자체 주차) 연동 후 제공됩니다.</p>
       <div class="gwp-seas" id="gwpSeason" role="group" aria-label="계절 고르기"><button type="button" data-gwp-sea="spring" aria-pressed="false">🌸 봄 3~5월</button><button type="button" data-gwp-sea="summer" aria-pressed="false">🌊 여름 6~8월</button><button type="button" data-gwp-sea="autumn" aria-pressed="false">🍁 가을 9~11월</button><button type="button" data-gwp-sea="winter" aria-pressed="true">❄️ 겨울 12~2월</button></div>
       <ul class="gwp-slist" id="gwpSeasonBody"></ul>
+      <h4 class="gwp-h4">❄️ 겨울에 특히 좋은 곳 — 누르면 내 동선에 담깁니다</h4>
+      <div class="gwp-chips" id="gwpWinter" role="group" aria-label="겨울 추천 명소"></div>
       <h4 class="gwp-h4">🎉 이달·다음 달 축제</h4>
       <ul class="gwp-fest" id="gwpFest"></ul>
       <h4 class="gwp-h4">🚗 주말·계절 혼잡 경향</h4>
@@ -9492,6 +9494,14 @@ ul,ol { padding: 0; list-style: none; }
       });
       renderSeason();
     }
+    var win = document.getElementById('gwpWinter');
+    if (win) {
+      win.innerHTML = D.winter.map(function (id) {
+        var s = G.SPOT[id];
+        if (!s) return '';
+        return '<button class="gwp-chip" type="button" data-gwp-add-one="' + s.i + '">❄️ ' + esc(s.n) + '</button>';
+      }).join('');
+    }
     var fest = document.getElementById('gwpFest');
     if (fest) {
       fest.innerHTML = D.fests.map(function (f) {
@@ -9516,9 +9526,9 @@ ul,ol { padding: 0; list-style: none; }
       if (bar) { bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       G.toast('공영주차장 55곳을 지도 목록으로 걸렀어요');
     });
-    /* 계절 카드에서 바로 담기 */
-    var sbody = document.getElementById('gwpSeasonBody');
-    if (sbody) sbody.addEventListener('click', function (e) {
+    /* 계절 카드·겨울 추천에서 바로 담기 */
+    var nowCard = document.getElementById('gwpNowCard');
+    if (nowCard) nowCard.addEventListener('click', function (e) {
       var t = e.target;
       if (t && t.getAttribute && t.getAttribute('data-gwp-add-one')) {
         var r = G.addToRoute([t.getAttribute('data-gwp-add-one')]);
