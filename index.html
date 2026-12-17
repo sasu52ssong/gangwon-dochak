@@ -13884,15 +13884,19 @@ html.gw18-lock { overflow: hidden; }
     if (L.length > 1) {
       parts.push('다음 구간은 ' + L[1].to.nm + '까지 ' + L[1].km + '킬로미터입니다');
     }
-    var all = nearList(L), i, rest = null, eat = null;
+    var all = nearList(L), i, rest = null, fuel = null, eat = null;
     for (i = 0; i < all.length; i++) {
       var k = nearKindOf(all[i]);
-      if (!rest && k === 'rest') rest = all[i];
+      if (!rest && all[i].k === 'rest') rest = all[i];
+      if (!fuel && (all[i].k === 'fuel' || all[i].k === 'ev')) fuel = all[i];
       if (!eat && (k === 'eat' || k === 'cafe')) eat = all[i];
-      if (rest && eat) break;
     }
-    if (rest) parts.push('가는 길 추천 휴게소는 ' + rest.n + ', ' + rest.leg + ' 구간에서 ' + Math.max(1, Math.round(rest.d)) + '킬로미터 옆입니다');
-    if (eat) parts.push('추천 맛집은 ' + eat.n + ', ' + eat.leg + ' 구간에서 ' + Math.max(1, Math.round(eat.d)) + '킬로미터 옆입니다');
+    var stop = rest || fuel;
+    if (stop) {
+      var sn = stop.k === 'rest' ? '휴게소' : (stop.k === 'ev' ? '전기차 충전소' : '주유소');
+      parts.push('가는 길 추천 ' + sn + '는 ' + stop.n + ', ' + stop.leg + ' 구간에서 ' + Math.max(1, Math.round(stop.d)) + '킬로미터 옆입니다');
+    }
+    if (eat) parts.push('추천 ' + (eat.k === 'cafe' ? '카페' : '맛집') + '은 ' + eat.n + ', ' + eat.leg + ' 구간에서 ' + Math.max(1, Math.round(eat.d)) + '킬로미터 옆입니다');
     var u = new window.SpeechSynthesisUtterance(parts.join('. ') + '.');
     u.lang = 'ko-KR';
     u.rate = 0.98;
@@ -14265,7 +14269,7 @@ html.gw18-lock { overflow: hidden; }
 })();
 </script>
 <!--/v17:route-->
-<!--v18:modal--><div class="gw18-modal" id="gw18Inq" role="dialog" aria-modal="true" aria-labelledby="gw18InqT" hidden><div class="gw18-sheet" role="document"><div class="gw18-sh"><h3 id="gw18InqT">🤝 제휴 · 입점 · 정보 수정 문의</h3><button type="button" class="gw18-x" data-gw18-close aria-label="문의 창구 닫기">✕</button></div><div class="gw18-sb"><p class="gw18-lead">지역 업체 정보 정정, 제휴·광고 노출, 지자체·캠페인 협업 문의를 받습니다. 적은 내용은 <b>서버로 보내지 않고</b> 이 기기에서 보낼 문구만 만들어 드립니다.</p><div class="gw18-seg" role="group" aria-label="문의 구분"><button type="button" data-gw18-kind="fix" aria-pressed="true">① 업체 정보 수정</button><button type="button" data-gw18-kind="ads" aria-pressed="false">② 제휴·광고 노출</button><button type="button" data-gw18-kind="gov" aria-pressed="false">③ 지자체·캠페인</button></div><label class="gw18-f"><span>가게 · 기관명</span><input id="gw18Name" type="text" maxlength="60" autocomplete="off" placeholder="예: 속초 중앙시장 ○○닭강정"></label><label class="gw18-f"><span>연락처 (선택)</span><input id="gw18Contact" type="text" maxlength="60" autocomplete="off" placeholder="전화 · 메일 — 보낼 문구에만 들어갑니다"></label><label class="gw18-f"><span>문의 내용</span><textarea id="gw18Body" rows="3" maxlength="600" placeholder="예: 주차 정보가 바뀌었습니다. 영업시간 09:00~20:00 → 10:00~21:00"></textarea></label><div class="gw18-gen"><div class="gw18-gh"><b>보낼 문구</b><span>복사해서 메일·문자로 보내 주세요</span></div><pre class="gw18-mail" id="gw18Mail" tabindex="0" aria-label="보낼 문의 문구"></pre><div class="gw18-acts"><button type="button" class="pri" id="gw18Copy">📋 문구 복사</button><a id="gw18Send" href="prompt:강원도착 제휴·정보 수정 문의 — 접수함(gw.inquiry.v1)에 남긴 내용 확인해서 처리해 줘">🗂 Pickle에 문의 남기기</a></div><p class="gw18-note">받는 메일 주소는 정식 오픈 때 이 창구에 게시합니다. 지금은 위 문구를 복사해 두면 그대로 보낼 수 있어요. <b>적은 내용은 이 기기에만</b> 저장되고 서버로 전송되지 않습니다.</p></div></div></div></div><div class="gw18-modal" id="gw18Stats" role="dialog" aria-modal="true" aria-labelledby="gw18StatsT" hidden><div class="gw18-sheet" role="document"><div class="gw18-sh"><h3 id="gw18StatsT">📊 이 기기 이용 통계</h3><button type="button" class="gw18-x" data-gw18-close aria-label="이용 통계 닫기">✕</button></div><div class="gw18-sb"><p class="gw18-lead">이 기기에서 어떤 시·군·카테고리·기능을 많이 눌렀는지 <b>로컬에만</b> 기록합니다. 서버 전송도, 외부 분석 도구 전송도 없습니다.</p><div id="gw18StatsBody"></div><div class="gw18-acts"><button type="button" id="gw18StatsReset">통계 지우기</button><button type="button" class="pri" data-gw18-close>닫기</button></div><p class="gw18-note" id="gw18StatsNote"></p></div></div></div><!--/v18:modal-->
+<!--v18:modal--><div class="gw18-modal" id="gw18Inq" role="dialog" aria-modal="true" aria-labelledby="gw18InqT" hidden><div class="gw18-sheet" role="document"><div class="gw18-sh"><h3 id="gw18InqT">🤝 제휴 · 입점 · 정보 수정 문의</h3><button type="button" class="gw18-x" data-gw18-close aria-label="문의 창구 닫기">✕</button></div><div class="gw18-sb"><p class="gw18-lead">지역 업체 정보 정정, 제휴·광고 노출, 지자체·캠페인 협업 문의를 받습니다. 적은 내용은 <b>서버로 보내지 않고</b> 이 기기에서 보낼 문구만 만들어 드립니다.</p><div class="gw18-seg" role="group" aria-label="문의 구분"><button type="button" data-gw18-kind="fix" aria-pressed="true">① 업체 정보 수정</button><button type="button" data-gw18-kind="ads" aria-pressed="false">② 제휴·광고 노출</button><button type="button" data-gw18-kind="gov" aria-pressed="false">③ 지자체·캠페인</button></div><label class="gw18-f"><span>가게 · 기관명</span><input id="gw18Name" type="text" maxlength="60" autocomplete="off" placeholder="예: 속초 중앙시장 ○○닭강정"></label><label class="gw18-f"><span>연락처 (선택)</span><input id="gw18Contact" type="text" maxlength="60" autocomplete="off" placeholder="전화 · 메일 — 보낼 문구에만 들어갑니다"></label><label class="gw18-f"><span>문의 내용</span><textarea id="gw18Body" rows="3" maxlength="600" placeholder="예: 주차 정보가 바뀌었습니다. 영업시간 09:00~20:00 → 10:00~21:00"></textarea></label><div class="gw18-gen"><div class="gw18-gh"><b>보낼 문구</b><span>복사해서 메일·문자로 보내 주세요</span></div><pre class="gw18-mail" id="gw18Mail" tabindex="0" aria-label="보낼 문의 문구"></pre><div class="gw18-acts"><button type="button" class="pri" id="gw18Copy">📋 문구 복사</button><a id="gw18Send" href="prompt:강원도착 제휴·정보 수정 문의 — 접수함(gw.inquiry.v1)에 남긴 내용 확인해서 처리해 줘">🗂 Pickle에 문의 남기기</a></div><p class="gw18-note">받는 메일 주소는 정식 오픈 때 이 창구에 게시합니다. 지금은 위 문구를 복사해 두면 그대로 보낼 수 있어요. 복사가 안 되는 화면에서는 <b>보낼 문구를 길게 눌러</b> 직접 복사해 주세요. <b>적은 내용은 이 기기에만</b> 저장되고 서버로 전송되지 않습니다.</p></div></div></div></div><div class="gw18-modal" id="gw18Stats" role="dialog" aria-modal="true" aria-labelledby="gw18StatsT" hidden><div class="gw18-sheet" role="document"><div class="gw18-sh"><h3 id="gw18StatsT">📊 이 기기 이용 통계</h3><button type="button" class="gw18-x" data-gw18-close aria-label="이용 통계 닫기">✕</button></div><div class="gw18-sb"><p class="gw18-lead">이 기기에서 어떤 시·군·카테고리·기능을 많이 눌렀는지 <b>로컬에만</b> 기록합니다. 서버 전송도, 외부 분석 도구 전송도 없습니다.</p><div id="gw18StatsBody"></div><div class="gw18-acts"><button type="button" id="gw18StatsReset">통계 지우기</button><button type="button" class="pri" data-gw18-close>닫기</button></div><p class="gw18-note" id="gw18StatsNote"></p></div></div></div><!--/v18:modal-->
 
 <script id="gw-v18-js">
 (function () {
