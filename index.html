@@ -5278,9 +5278,11 @@ ul,ol { padding: 0; list-style: none; }
     var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
     return 2 * R * Math.asin(Math.sqrt(h)) * 1.3;
   }
+  /* 평균속도: 근거리 28 → 40 → 54, 장거리(60km 이상)는 고속도로 평균 74km/h 상한.
+     18~60km는 54→74 선형 보간 — 상한을 딱 끊으면 55km가 65km보다 느려지는 역전이 생긴다. */
   function carMin(k) {
     if (k <= 1.2) return 3;
-    var sp = k < 6 ? 28 : (k < 18 ? 40 : 54);
+    var sp = k < 6 ? 28 : (k < 18 ? 40 : (k >= 60 ? 74 : 54 + (k - 18) * 20 / 42));
     sp = sp * 0.85; /* 동절기 감속 반영 — 겨울 노면 기준 15% 여유 */
     return Math.max(4, Math.round(k / sp * 60) + (k > 4 ? 3 : 1));
   }
@@ -5752,13 +5754,24 @@ ul,ol { padding: 0; list-style: none; }
 
   /* ── 칩 ── */
   var chips = Array.prototype.slice.call(document.querySelectorAll('[data-cat]'));
-  function paintChips() {
-    var cities = citiesOf(grpState());
+  function chipNums(cities) {
+    /* 각 칩에 표시할 건수를 한 번만 세고, '전체'는 그 합(중복 포함 표시 합계)으로 맞춘다. */
+    var nums = {}, sum = 0;
     chips.forEach(function (b) {
       var id = b.getAttribute('data-cat');
-      var n = (id === 'all')
-        ? (spotIds(cities).length + poiIn(P, cities).length)
-        : itemsFor(id, '', cities).length;
+      if (id === 'all') return;
+      nums[id] = itemsFor(id, '', cities).length;
+      sum += nums[id];
+    });
+    nums.all = sum;
+    return nums;
+  }
+  function paintChips() {
+    var cities = citiesOf(grpState());
+    var nums = chipNums(cities);
+    chips.forEach(function (b) {
+      var id = b.getAttribute('data-cat');
+      var n = nums[id] || 0;
       var slot = b.querySelector('[data-catn]');
       if (slot) slot.textContent = n;
       b.setAttribute('aria-pressed', (!theme && id === cat) ? 'true' : 'false');
@@ -6010,9 +6023,15 @@ ul,ol { padding: 0; list-style: none; }
     document.getElementById('panelT').textContent = label + (theme ? '' : ' 거점');
 
     if (!theme && cat === 'all') {
+      /* '전체' = 필터 해제: 패널을 닫고, 남아 있던 제목·부제·목록·정렬바를 모두 비운다. */
       panel.hidden = true;
+      document.getElementById('panelT').textContent = '편의 거점';
+      document.getElementById('panelS').textContent = '';
+      list.innerHTML = '';
       document.getElementById('subBar').hidden = true;
       document.getElementById('geoWarn').hidden = true;
+      var pfAll = document.getElementById('panelFoot');
+      if (pfAll) pfAll.innerHTML = '';
     } else {
       panel.hidden = false;
       if (is42) {
@@ -6371,7 +6390,7 @@ ul,ol { padding: 0; list-style: none; }
   function carMin(k) {
     if (G) return G.carMin(k);
     if (k <= 1.2) return 3;
-    var sp = (k < 6 ? 28 : (k < 18 ? 40 : 54)) * 0.85;
+    var sp = (k < 6 ? 28 : (k < 18 ? 40 : (k >= 60 ? 74 : 54 + (k - 18) * 20 / 42))) * 0.85;
     return Math.max(4, Math.round(k / sp * 60) + (k > 4 ? 3 : 1));
   }
   function hhmm(m) {
