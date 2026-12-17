@@ -3227,19 +3227,19 @@ html[data-theme="dark"] .v14scope, html[data-theme="dark"] .v14zero { background
 
 /* v14: 헤더 아래 날짜·날씨 상태 줄 */
 .v14-status {
-  display: flex; align-items: center; justify-content: center; gap: 6px;
+  display: flex; align-items: center; justify-content: center; gap: 2px 6px; flex-wrap: wrap;
   padding: 5px clamp(16px, 4.4vw, 40px); min-height: 26px;
   background: color-mix(in srgb, var(--paper-2) 88%, transparent);
   border-bottom: 1px solid var(--line);
   font-size: 11.5px; line-height: 1.2; color: var(--ink-2);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; overflow: hidden;
 }
-.v14-status .v14s-date { font-family: var(--round); color: var(--ink); }
-.v14-status .v14s-sep { color: var(--line-2); }
-.v14-status .v14s-wx { font-weight: 600; }
+.v14-status .v14s-date { font-family: var(--round); color: var(--ink); flex: 0 0 auto; }
+.v14-status .v14s-sep { color: var(--line-2); flex: 0 0 auto; }
+.v14-status .v14s-wx { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .v14-status .v14s-wx[data-kind="live"] { color: #0E6B4F; }
 .v14-status .v14s-wx[data-kind="fallback"] { color: var(--muted); font-weight: 500; }
-.v14-status .v14s-loc { color: var(--muted); font-size: 10.5px; }
+.v14-status .v14s-loc { color: var(--muted); font-size: 10.5px; flex: 0 0 auto; max-width: 66%; overflow: hidden; text-overflow: ellipsis; }
 @media (prefers-color-scheme: dark) {
 html:not([data-theme="light"]) .v14-status { background: #171C16; }
 html:not([data-theme="light"]) .v14-status .v14s-wx[data-kind="live"] { color: #6FD3A8; }
@@ -3248,21 +3248,29 @@ html[data-theme="dark"] .v14-status { background: #171C16; }
 html[data-theme="dark"] .v14-status .v14s-wx[data-kind="live"] { color: #6FD3A8; }
 
 
-/* v14: 상단 테마 전환·새로고침 */
+/* v14: 상단 테마 전환·새로고침 — 아이콘 옆 한글 라벨을 360px까지 그대로 보여 준다 */
 .v14-ico {
   display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-  height: 30px; min-width: 30px; padding: 0 8px; flex: 0 0 auto; cursor: pointer;
+  height: 30px; min-width: 0; padding: 0 8px; flex: 0 0 auto; cursor: pointer;
   border: 1px solid var(--line-2); background: var(--card); color: var(--ink);
   border-radius: 999px; font-family: var(--round); font-size: 11.5px; line-height: 1;
+  white-space: nowrap;
 }
 .v14-ico:hover { border-color: var(--gold); }
 .v14-ico[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #FFF8E8; }
-.v14-ico .v14-ico-i { font-size: 13px; }
-.v14-ico .v14-ico-t { font-size: 11px; }
-#v14Reload { font-family: var(--body); font-size: 14px; }
+.v14-ico .v14-ico-i { font-size: 13px; flex: 0 0 auto; }
+.v14-ico .v14-ico-t { font-size: 11px; white-space: nowrap; }
+#v14Reload { font-family: var(--body); }
+#v14Reload .v14-ico-i { font-size: 13px; line-height: 1; }
 @media (max-width: 430px) {
-  .v14-ico { padding: 0; width: 30px; min-width: 30px; }
-  .v14-ico .v14-ico-t { display: none; }
+  .top-in { gap: 7px; }
+  .brand { gap: 7px; }
+  .brand-name { font-size: 20px; }
+  .v14-ico { height: 28px; padding: 0 7px; gap: 2px; }
+  .v14-ico .v14-ico-i { font-size: 12px; }
+  .v14-ico .v14-ico-t { font-size: 10.5px; }
+  .top-btn { padding: 6px 9px; font-size: 11.5px; gap: 4px; }
+  .top-btn b { font-size: 14px; }
 }
 @media (prefers-color-scheme: dark) {
 html:not([data-theme="light"]) .v14b-item, html:not([data-theme="light"]) .v14v-row, html:not([data-theme="light"]) .v14b-form input, html:not([data-theme="light"]) .v14b-form select { background: #1F251E; }
@@ -3287,7 +3295,7 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
       <span class="brand-name">강원도<span class="a">착</span></span>
     </a>
     <!--v14:headbtns--><button class="v14-ico" type="button" id="v14Theme" data-v14theme="1" aria-label="화면 테마 바꾸기(일반/다크)" aria-pressed="false"><span class="v14-ico-i" id="v14ThemeIc" aria-hidden="true">☀️</span><span class="v14-ico-t" id="v14ThemeTx">일반</span></button>
-    <button class="v14-ico" type="button" id="v14Reload" aria-label="새로고침(페이지 다시 읽기)">↻</button><!--/v14:headbtns-->
+    <button class="v14-ico v14-ico-re" type="button" id="v14Reload" aria-label="새로고침(페이지 다시 읽기)"><span class="v14-ico-i" aria-hidden="true">↻</span><span class="v14-ico-t">새로고침</span></button><!--/v14:headbtns-->
     <button class="top-btn" type="button" id="topRoute"><span aria-hidden="true">🧭</span>내 동선 <b id="topCount">0</b></button>
   </div>
 </header>
@@ -3313,7 +3321,7 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
     <p class="mast-line">일단 강원도착만 하면 여행 끝.</p>
     <p class="mast-lede">이름은 말장난으로, 정보는 진짜로. 지도에서 핀을 누르고, 마음에 드는 곳을 담으면 내 동선이 됩니다.</p>
     <div class="mast-meta">
-      <span>18개 시·군</span><span>56곳</span><span>정보 검증 2026.12.15</span>
+      <span>18개 시·군</span><span>201곳</span><span>정보 검증 2026.12.15~17</span>
     </div>
     <div class="mast-rally">
       <button class="mast-rally-btn" type="button" id="mastRally">
@@ -3342,7 +3350,7 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
 <main class="wrap shell">
   <div class="cols">
     <aside class="map-col">
-      <div class="rgf" id="rgFilter"><div class="rgf-head"><span class="rgf-k">권역으로 거르기</span><p class="rgf-sum" id="rgSum" aria-live="polite"><b>18</b>개 시·군 · <b>56</b>곳</p></div><div class="rgf-row" role="group" aria-label="권역 고르기"><button class="rgc" type="button" data-rg="all" aria-pressed="true"><span class="rgc-nm">전체</span><span class="rgc-n"><b>18</b>개 시·군 · <b>56</b>곳</span></button><button class="rgc" type="button" data-rg="yw-n" aria-pressed="false"><span class="rgc-nm">영서 북부</span><span class="rgc-n"><b>6</b>개 시·군 · <b>18</b>곳</span></button><button class="rgc" type="button" data-rg="yw-s" aria-pressed="false"><span class="rgc-nm">영서 남부</span><span class="rgc-n"><b>5</b>개 시·군 · <b>15</b>곳</span></button><button class="rgc" type="button" data-rg="yd-n" aria-pressed="false"><span class="rgc-nm">영동 북부</span><span class="rgc-n"><b>3</b>개 시·군 · <b>11</b>곳</span></button><button class="rgc" type="button" data-rg="yd-s" aria-pressed="false"><span class="rgc-nm">영동 남부</span><span class="rgc-n"><b>4</b>개 시·군 · <b>12</b>곳</span></button></div></div>
+      <div class="rgf" id="rgFilter"><div class="rgf-head"><span class="rgf-k">권역으로 거르기</span><p class="rgf-sum" id="rgSum" aria-live="polite"><b>18</b>개 시·군 · <b>201</b>곳</p></div><div class="rgf-row" role="group" aria-label="권역 고르기"><button class="rgc" type="button" data-rg="all" aria-pressed="true"><span class="rgc-nm">전체</span><span class="rgc-n"><b>18</b>개 시·군 · <b>201</b>곳</span></button><button class="rgc" type="button" data-rg="yw-n" aria-pressed="false"><span class="rgc-nm">영서 북부</span><span class="rgc-n"><b>6</b>개 시·군 · <b>64</b>곳</span></button><button class="rgc" type="button" data-rg="yw-s" aria-pressed="false"><span class="rgc-nm">영서 남부</span><span class="rgc-n"><b>5</b>개 시·군 · <b>52</b>곳</span></button><button class="rgc" type="button" data-rg="yd-n" aria-pressed="false"><span class="rgc-nm">영동 북부</span><span class="rgc-n"><b>3</b>개 시·군 · <b>37</b>곳</span></button><button class="rgc" type="button" data-rg="yd-s" aria-pressed="false"><span class="rgc-nm">영동 남부</span><span class="rgc-n"><b>4</b>개 시·군 · <b>48</b>곳</span></button></div></div>
       <!--gwp:bars--><div class="gwpbars">
       <button class="gwpb" type="button" id="gwpNowBtn" aria-expanded="false" aria-controls="gwpNowCard">❄️ 지금 강원도 <em>축제 9</em></button>
       <button class="gwpb" type="button" id="gwpThemeBtn" aria-expanded="false" aria-controls="gwpThemePanel">🎯 테마 여행 <em>5</em></button>
@@ -7829,7 +7837,7 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
 /* ══ 강원도착 v3 — 권역별 필터 ══ */
 (function () {
   'use strict';
-  var RG = [{"id":"yw-n","name":"영서 북부","c":["chuncheon","hwacheon","cheorwon","yanggu","inje","hongcheon"],"n":18},{"id":"yw-s","name":"영서 남부","c":["wonju","hoengseong","yeongwol","pyeongchang","jeongseon"],"n":15},{"id":"yd-n","name":"영동 북부","c":["sokcho","goseong","yangyang"],"n":11},{"id":"yd-s","name":"영동 남부","c":["gangneung","donghae","taebaek","samcheok"],"n":12}];
+  var RG = [{"id":"yw-n","name":"영서 북부","c":["chuncheon","hwacheon","cheorwon","yanggu","inje","hongcheon"],"n":64},{"id":"yw-s","name":"영서 남부","c":["wonju","hoengseong","yeongwol","pyeongchang","jeongseon"],"n":52},{"id":"yd-n","name":"영동 북부","c":["sokcho","goseong","yangyang"],"n":37},{"id":"yd-s","name":"영동 남부","c":["gangneung","donghae","taebaek","samcheok"],"n":48}];
   var SS = window.sessionStorage;
   var KEY = 'gw.rgroup';
   var OF = {};
@@ -8266,7 +8274,8 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
     var f = document.getElementById('panelFoot');
     if (!f) return;
     f.innerHTML = '<b>가격·리뷰 수치는 ' + VERIFIED + ' 조사값</b>입니다. 실시간 평점·객실가·유가는 '
-      + '카드의 지도·예약 링크에서 확인하세요. 별점은 표시하지 않고 리뷰 건수만 정렬에 씁니다. '
+      + '카드의 지도·예약 링크에서 확인하세요. 평점(★)은 지도 공개값을 그대로 보여주고, '
+      + '정렬에는 가격·리뷰 건수를 씁니다. '
       + (BANDNOTE[cid] ? esc(BANDNOTE[cid]) + ' ' : '')
       + '가성비순은 가격대와 리뷰 건수를 조합한 정렬입니다.';
   }
@@ -8867,14 +8876,14 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
   function lastLoc() {
     try {
       var o = JSON.parse(localStorage.getItem(LASTKEY) || 'null');
-      if (o && o.la && (o.ln || o.lo)) return { la: o.la, ln: o.ln || o.lo, addr: o.addr || '' };
+      if (o && o.la && (o.ln || o.lo)) return { la: o.la, ln: o.ln || o.lo, addr: o.addr || '', k: o.k || '' };
     } catch (e) {}
     return null;
   }
-  function saveLastLoc(loc, addr) {
+  function saveLastLoc(loc, addr, kind) {
     try {
       localStorage.setItem(LASTKEY, JSON.stringify({
-        v: 1, la: loc.la, ln: loc.ln, addr: addr || '', at: new Date().toISOString()
+        v: 1, la: loc.la, ln: loc.ln, addr: addr || '', k: kind || '', at: new Date().toISOString()
       }));
     } catch (e) {}
   }
@@ -8954,14 +8963,15 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
     if (!st.loc) { setAddr('위치 미확인 — 📍 버튼으로 잡기', 'none'); return; }
     var cached = lastLoc();
     if (cached && cached.addr && Math.abs(cached.la - st.loc.la) < 0.002 && Math.abs(cached.ln - st.loc.ln) < 0.002) {
-      setAddr(cached.addr, 'gps');
+      /* 저장된 주소가 '가장 가까운 지역명'(근사)이면 근사 배지를 같이 단다 */
+      setAddr(cached.addr, cached.k || 'gps');
       return;
     }
     var near = nearestArea(st.loc.la, st.loc.ln);
     setAddr(near ? (near.d <= 8 ? near.n : near.n + ' 부근') : '내 위치', 'guess');
     resolveAddr(st.loc, function (txt, kind) {
       setAddr(txt, kind);
-      if (kind === 'gps') saveLastLoc(st.loc, txt);
+      if (kind === 'gps') saveLastLoc(st.loc, txt, 'gps');
     });
   }
   function silentLocate() {
@@ -8971,12 +8981,12 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
       st.denied = false;
       sset(KH.loc, JSON.stringify(st.loc));
       var near1 = nearestArea(st.loc.la, st.loc.ln);
-      saveLastLoc(st.loc, near1 ? near1.n : '');
+      saveLastLoc(st.loc, near1 ? near1.n : '', 'guess');
       /* 사용자가 출발지를 직접 고른 게 아니면(기본 '내 위치' 또는 서울역 자동 폴백) 내 위치로 되돌린다 */
       var want = sget(KH.org) || 'my';
       if (want === 'my' || (want === 'seoul' && !orgPicked)) st.org = 'my';
       if (st.on) { buildSel(); compute(); paint(); }
-      resolveAddr(st.loc, function (txt, kind) { if (kind === 'gps') saveLastLoc(st.loc, txt); });
+      resolveAddr(st.loc, function (txt, kind) { if (kind === 'gps') saveLastLoc(st.loc, txt, 'gps'); });
     }, function () {}, { enableHighAccuracy: false, timeout: 9000, maximumAge: 600000 });
   }
 
@@ -9260,7 +9270,7 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
       st.denied = false;
       sset(KH.loc, JSON.stringify(st.loc));
       var near0 = nearestArea(st.loc.la, st.loc.ln);
-      saveLastLoc(st.loc, near0 ? near0.n : '');
+      saveLastLoc(st.loc, near0 ? near0.n : '', 'guess');
       btn.disabled = false; btn.textContent = label;
       activate();
     }, function () {
@@ -11743,7 +11753,7 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
   function lastLoc() {
     try {
       var o = JSON.parse(localStorage.getItem('gw.lastLoc.v1') || 'null');
-      if (o && o.la && (o.ln || o.lo)) return { la: o.la, lo: o.ln || o.lo, addr: o.addr || '' };
+      if (o && o.la && (o.ln || o.lo)) return { la: o.la, lo: o.ln || o.lo, addr: o.addr || '', k: o.k || '' };
     } catch (e) {}
     return null;
   }
@@ -11752,6 +11762,49 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
     if (p) return { la: p.la, lo: p.ln };
     return lastLoc();
   }
+
+  /* ── 날짜·날씨 줄의 위치 이름 ─────────────────────────────────────
+     '내 위치 기준' 같은 고정 문구 대신, 도착시간 배지(#etaAddr)가 역지오코딩으로
+     받아 둔 실제 주소를 그대로 쓴다. 주소가 아직 없으면 저장된 마지막 주소,
+     그것도 없으면 '내 위치'로만 적는다(지어내지 않는다). */
+  function locLabel() {
+    var box = document.getElementById('etaAddr'), el = document.getElementById('etaAddrTx');
+    if (box && el && !box.hidden) {
+      var kind = box.getAttribute('data-kind') || '';
+      var t = (el.textContent || '').trim();
+      if (t && (kind === 'gps' || kind === 'guess' || kind === 'org')) {
+        return { t: t, kind: kind };
+      }
+    }
+    var ll = lastLoc();
+    if (ll && ll.addr) return { t: ll.addr, kind: ll.k || 'gps' };
+    return myLoc() ? { t: '\ub0b4 \uc704\uce58', kind: '' } : null;
+  }
+  function paintLoc() {
+    var el = document.getElementById('v14WxLoc');
+    if (!el) return;
+    var a = locLabel();
+    if (!a) {
+      el.textContent = '';
+      el.removeAttribute('title');
+      el.removeAttribute('data-kind');
+      return;
+    }
+    el.textContent = '\u00b7 ' + a.t + (a.kind === 'guess' ? ' \u00b7 \uadfc\uc0ac' : '');
+    el.setAttribute('data-kind', a.kind || '');
+    el.setAttribute('title', a.kind === 'org' ? '대표 출발지 기준'
+      : (a.kind === 'guess' ? '저장된 좌표로 가장 가까운 지역 \u2014 네트워크가 되면 동\u00b7면까지 표시'
+        : '\uc5ed\uc9c0\uc624\ucf54\ub529 \uc8fc\uc18c'));
+  }
+  /* 주소는 역지오코딩이 늦게 도착할 수 있어 배지가 바뀔 때마다 다시 그린다 */
+  (function watchAddr() {
+    var box = document.getElementById('etaAddr');
+    if (!box || !window.MutationObserver) return;
+    new MutationObserver(function () { paintLoc(); }).observe(box, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ['hidden', 'data-kind']
+    });
+  })();
 
   /* ── ③ 명소 배지: 뚜벅이 난이도 · 가까운 공영주차 ──────────────────── */
   function walkBadge(e) {
@@ -12185,7 +12238,7 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
       wx.textContent = '\u2744\ufe0f \ub3d9\uc808\uae30 (\uc2e4\uc2dc\uac04 \ub0a0\uc528\ub294 \uc6f9\uc5d0\uc11c \ud45c\uc2dc)';
       wx.setAttribute('data-kind', 'fallback');
       wx.removeAttribute('title');
-      if (locEl) locEl.textContent = '';
+      paintLoc();
     }
     var online = /^https?:/.test(location.protocol) && window.fetch;
     if (!online) { offline(); return; }
@@ -12197,7 +12250,7 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
         wx.textContent = w0.ic + ' ' + w0.tx + ' ' + Math.round(cached.t) + '\u00b0C';
         wx.setAttribute('data-kind', 'live');
         wx.setAttribute('title', 'Open-Meteo \ud604\uc7ac \uae30\uc628 \u00b7 ' + new Date(cached.at).toLocaleTimeString('ko-KR') + ' \uc870\ud68c');
-        if (locEl) locEl.textContent = '\u00b7 ' + pt.n + ' \uae30\uc900';
+        paintLoc();
         return;
       }
     } catch (e) {}
@@ -12215,7 +12268,7 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
       wx.setAttribute('data-kind', 'live');
       wx.setAttribute('title', 'Open-Meteo \ud604\uc7ac \uae30\uc628 \u00b7 ' + (j.timezone_abbreviation || 'Asia/Seoul') +
         ' \u00b7 \uae30\uc628\u00b7\ub0a0\uc528\ub294 \uc9c0\uc5ed \uad00\ucd95\uac12');
-      if (locEl) locEl.textContent = '\u00b7 ' + pt.n + ' \uae30\uc900';
+      paintLoc();
       try { sessionStorage.setItem(ck, JSON.stringify({ at: Date.now(), t: c.temperature_2m, code: c.weather_code })); } catch (e) {}
     }).catch(function () { if (!done) { done = true; clearTimeout(timer); offline(); } });
   }
@@ -12302,7 +12355,8 @@ html[data-theme="dark"] .v14b-meta em { color: #F0C36B; }
     walkBadge: walkBadge, parkBadge: parkBadge, stayRow: stayRow, paintSun: paintSun,
     hoursRow: hoursRow, hoursLine: hoursLine, hoursClass: hoursClass,
     setTheme: setTheme, curTheme: curTheme, paintThemeBtn: paintThemeBtn,
-    paintDate: paintDate, paintWeather: paintWeather, paintScope: paintScope, setScope: setScope,
+    paintDate: paintDate, paintWeather: paintWeather, paintLoc: paintLoc, locLabel: locLabel,
+    paintScope: paintScope, setScope: setScope,
     paintCount: paintCount, copyText: copyText, myLoc: myLoc
   };
 })();
