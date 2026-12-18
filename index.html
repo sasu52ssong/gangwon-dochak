@@ -17015,6 +17015,19 @@ html[data-theme="dark"] .gw20c-rs {
     /* 동선 그리기: 선·순번·거리 라벨·내비게이션 바를 처음부터 다시 그린다 */
     try { window.dispatchEvent(new Event('resize')); } catch (e) {}
   }
+  /* 지금 계산 기준이 '내 위치'인지, 사용자가 고른 대표 출발지인지 — 토스트에 사실대로 적는다 */
+  function originNote() {
+    try {
+      var o = window.__gwEta && window.__gwEta.origin ? window.__gwEta.origin() : null;
+      if (!o) return { my: true, name: '' };
+      return { my: !!o.my, name: o.name || '' };
+    } catch (e) { return { my: true, name: '' }; }
+  }
+  function okMsg() {
+    var o = originNote();
+    if (o.my || !o.name) return '↻ 지금 위치로 도착시간·날씨·일출일몰·지도를 새로 계산했어요';
+    return '↻ 날씨·일출일몰·내 위치를 새로 잡았어요 — 도착시간·동선은 ' + o.name + ' 출발 기준입니다';
+  }
   function finish(msg, ok, loc) {
     if (done) return false;
     done = true;
@@ -17045,7 +17058,7 @@ html[data-theme="dark"] .gw20c-rs {
         var la = pos.coords.latitude, ln = pos.coords.longitude;
         saveLoc(la, ln);
         repaint();
-        finish('↻ 지금 위치로 도착시간·날씨·일출일몰·지도를 새로 계산했어요', true, { la: la, ln: ln });
+        finish(okMsg(), true, { la: la, ln: ln });
       }, function () {
         if (done) return;
         clearTimeout(guard);
