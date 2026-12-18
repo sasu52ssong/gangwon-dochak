@@ -5233,6 +5233,17 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
 .v23-reward-extra { display: grid; gap: 14px; }
 
 </style>
+<style id="gw-v23b-style">/* ═══════════ v23b: 01 출발 위치 — 내 위치 실제 주소 안내 줄 ═══════════ */
+.gwp .gwp-org-hint {
+  margin: 6px 0 0; padding: 0;
+  font-family: var(--p-body);
+  font-size: 11.5px; line-height: 1.45; font-weight: 400;
+  color: var(--p-muted);
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.gwp .gwp-org-hint[hidden] { display: none !important; }
+
+</style>
 </head>
 <body>
 <svg class="th-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><symbol id="th-sea" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 98h320" stroke="var(--l)" stroke-width="1.6" opacity=".5"/><path d="M0 98h320v82H0z" fill="var(--l)" opacity=".42"/><path d="M0 118h320v62H0z" fill="var(--d)" opacity=".52"/><g stroke="#F5F0E3" stroke-width="2" opacity=".5" fill="none" stroke-linecap="round"><path d="M22 122q12-6 24 0t24 0"/><path d="M208 136q12-6 24 0t24 0"/><path d="M92 152q12-6 24 0t24 0"/></g><g transform="translate(152 110)"><path d="M-28 0h56l-9 13h-38z" fill="var(--d)"/><path d="M-2 0v-36" stroke="var(--d)" stroke-width="2.6"/><path d="M2 -34l22 32H2z" fill="#F5F0E3" opacity=".9"/><path d="M-4 -30l-18 28h18z" fill="#F5F0E3" opacity=".55"/></g><path d="M0 180v-20l18-8 20 10 12-8 12 8v18z" fill="var(--d)" opacity=".65"/><g stroke="var(--d)" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"><path d="M52 52q8-8 16 0M66 52q8-8 16 0"/><path d="M92 72q6-6 12 0"/></g></symbol><symbol id="th-lake" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 84q44-34 88-10t84 2q42-28 84 4l64 4v96H0z" fill="var(--l)" opacity=".35"/><path d="M0 112h320v68H0z" fill="var(--d)" opacity=".42"/><g stroke="#F5F0E3" stroke-width="2" opacity=".38" fill="none" stroke-linecap="round"><path d="M34 132h64"/><path d="M148 146h84"/><path d="M60 160h54"/></g><path d="M96 112h128" stroke="var(--d)" stroke-width="3" opacity=".85"/><g stroke="var(--d)" stroke-width="2" opacity=".6"><path d="M112 112v14"/><path d="M152 112v14"/><path d="M196 112v14"/></g><g transform="translate(236 96)"><path d="M-22 8h44l-7-14h-30z" fill="var(--d)"/><path d="M0 -6v-16" stroke="var(--d)" stroke-width="2"/><path d="M1 -22l16 12H1z" fill="#F5F0E3" opacity=".85"/></g></symbol><symbol id="th-mountain" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 126l62-62 42 36 46-52 56 60 40-32 74 58v46H0z" fill="var(--l)" opacity=".40"/><path d="M150 48l56 60-30-1-14 12-16-14-22 3z" fill="#F5F0E3" opacity=".5"/><path d="M104 100l42 36-22-3-14 12-18-16-24 5z" fill="#F5F0E3" opacity=".38"/><path d="M0 148l56-32 62 22 54-28 68 26 44-18 36 16v46H0z" fill="var(--d)" opacity=".72"/><g fill="var(--d)" opacity=".9"><path d="M58 148l12-22 12 22z"/><path d="M170 146l10-18 10 18z"/><path d="M256 150l11-20 11 20z"/></g></symbol><symbol id="th-forest" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 150h320v30H0z" fill="var(--d)" opacity=".38"/><g opacity=".9"><g fill="var(--d)"><path d="M34 150V96" stroke="var(--d)" stroke-width="5"/><path d="M34 66l26 32H8z"/><path d="M34 92l30 34H4z" opacity=".85"/></g><g fill="var(--d)" opacity=".92"><path d="M120 152V104" stroke="var(--d)" stroke-width="5"/><path d="M120 74l24 30h-48z"/><path d="M120 100l28 32h-56z" opacity=".85"/></g><g fill="var(--d)"><path d="M214 150V92" stroke="var(--d)" stroke-width="5"/><path d="M214 58l28 34h-56z"/><path d="M214 88l32 36h-64z" opacity=".85"/></g><g fill="var(--d)" opacity=".75"><path d="M292 150V110" stroke="var(--d)" stroke-width="4"/><path d="M292 88l20 24h-40z"/></g></g><g fill="var(--l)" opacity=".55"><path d="M76 150V116" stroke="var(--l)" stroke-width="4"/><path d="M76 98l18 22H58z"/><path d="M76 118l20 24H56z" opacity=".8"/></g><g fill="var(--l)" opacity=".45"><path d="M168 150V120" stroke="var(--l)" stroke-width="4"/><path d="M168 104l16 20h-32z"/></g><g stroke="#F5F0E3" stroke-width="2" opacity=".35" fill="none"><path d="M20 160h60"/><path d="M150 166h80"/></g></symbol><symbol id="th-market" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><rect y="126" width="320" height="54" fill="var(--d)" opacity=".14"/><g><path d="M18 96h120l-10-22H28z" fill="var(--d)"/><g fill="#F5F0E3" opacity=".9"><path d="M30 74h16l-3 22H27z"/><path d="M50 74h16l-3 22H47z"/><path d="M70 74h16l-3 22H67z"/><path d="M90 74h16l-3 22H87z"/><path d="M110 74h16l-3 22H107z"/></g><rect x="30" y="96" width="100" height="52" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="2" opacity=".95"/><g fill="var(--d)" opacity=".55"><rect x="40" y="106" width="30" height="12" rx="3"/><rect x="78" y="106" width="42" height="10" rx="3" opacity=".8"/><rect x="40" y="126" width="20" height="12" rx="3" opacity=".7"/><rect x="68" y="126" width="52" height="12" rx="3" opacity=".5"/></g></g><g><path d="M178 104h124l-9-20h-106z" fill="var(--l)" opacity=".9"/><path d="M178 104h124" stroke="var(--d)" stroke-width="2"/><rect x="190" y="104" width="100" height="44" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="2"/><g fill="var(--d)" opacity=".45"><rect x="200" y="114" width="34" height="10" rx="3"/><rect x="244" y="114" width="34" height="10" rx="3"/><rect x="200" y="132" width="78" height="8" rx="3"/></g></g></symbol><symbol id="th-temple" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 148h320v32H0z" fill="var(--d)" opacity=".22"/><g transform="translate(160 78)"><path d="M-96 4h192l-26-24H-70z" fill="var(--d)"/><path d="M-84 12h168" stroke="var(--d)" stroke-width="4"/><path d="M-64 24h128v44H-64z" fill="var(--card)" stroke="var(--d)" stroke-width="2"/><g stroke="var(--d)" stroke-width="3" opacity=".75"><path d="M-44 68V28"/><path d="M-16 68V28"/><path d="M12 68V28"/><path d="M40 68V28"/></g><path d="M-12 68V40h24v28" fill="var(--l)" opacity=".7"/><path d="M-96 4l-14-10M96 4l14-10" stroke="var(--d)" stroke-width="3" opacity=".6"/><g fill="var(--l)"><circle cx="-46" cy="12" r="4"/><circle cx="0" cy="8" r="5"/><circle cx="46" cy="12" r="4"/></g></g><g fill="var(--d)" opacity=".6"><path d="M20 148l10-20 10 20z"/><path d="M282 148l10-20 10 20z"/></g></symbol><symbol id="th-cave" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--d)" opacity=".85"/><path d="M0 180V88q44-40 96-24t70 44 74 26 80 10v36z" fill="var(--l)" opacity=".38"/><g fill="var(--d)"><path d="M56 0v46l12 26 12-26V0z"/><path d="M144 0v32l10 22 10-22V0z"/><path d="M238 0v44l13 24 13-24V0z"/></g><path d="M96 30l26 62-8 20-26-24z" fill="#F5F0E3" opacity=".12"/><path d="M188 26l20 54-10 18-18-22z" fill="#F5F0E3" opacity=".1"/><g fill="var(--l)" opacity=".6"><path d="M62 180v-44l12-20 12 20v44z"/><path d="M148 180v-34l10-16 10 16v34z"/><path d="M240 180v-40l12-18 12 18v40z"/></g><g fill="#F5F0E3" opacity=".35"><circle cx="196" cy="58" r="2.4"/><circle cx="112" cy="66" r="2"/><circle cx="266" cy="54" r="2"/></g></symbol><symbol id="th-bridge" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 132h320v48H0z" fill="var(--d)" opacity=".45"/><path d="M14 104h292" stroke="var(--l)" stroke-width="5" opacity=".85"/><g stroke="var(--d)" stroke-width="2.6" fill="none"><path d="M44 104v34"/><path d="M276 104v34"/><path d="M44 100q116 40 232 0"/><path d="M44 104q116 14 232 0"/></g><g stroke="var(--l)" stroke-width="2" opacity=".9"><path d="M86 106v18"/><path d="M124 112v16"/><path d="M160 115v14"/><path d="M198 112v16"/><path d="M236 106v18"/></g><g stroke="var(--d)" stroke-width="2" opacity=".6" fill="none"><path d="M0 132q30-8 60 0"/><path d="M240 144q30-8 60 0"/></g><g transform="translate(158 142)"><path d="M-16 6h32l-5-11h-22z" fill="var(--d)"/><circle cx="-5" cy="10" r="3" fill="#F5F0E3" opacity=".75"/><circle cx="6" cy="10" r="3" fill="#F5F0E3" opacity=".75"/></g></symbol><symbol id="th-harbor" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 108h320v72H0z" fill="var(--l)" opacity=".35"/><path d="M0 130h320v50H0z" fill="var(--d)" opacity=".48"/><g transform="translate(76 116)"><path d="M-38 0h76l-9 15h-58z" fill="var(--d)"/><path d="M-2 0v-44" stroke="var(--d)" stroke-width="3"/><path d="M2 -42l32 30H2z" fill="#F5F0E3" opacity=".85"/><path d="M-5 -38l-26 26h26z" fill="#F5F0E3" opacity=".55"/></g><g transform="translate(238 122)"><path d="M-30 0h60l-7 13h-46z" fill="var(--d)" opacity=".95"/><path d="M0 0v-32" stroke="var(--d)" stroke-width="2.6"/><path d="M2 -30l22 20H2z" fill="#F5F0E3" opacity=".7"/></g><g fill="var(--d)" opacity=".8"><rect x="16" y="84" width="9" height="24"/><rect x="150" y="92" width="7" height="18"/><rect x="288" y="88" width="9" height="22"/></g><g stroke="#F5F0E3" stroke-width="2" opacity=".4" fill="none"><path d="M20 146h56"/><path d="M196 154h60"/></g></symbol><symbol id="th-ski" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 74l84-30 58 24 62-20 116 32v100H0z" fill="var(--l)" opacity=".38"/><path d="M0 126l88-42 72 28 74-24 86 28v64H0z" fill="#F5F0E3" opacity=".5"/><path d="M0 152h320v28H0z" fill="var(--d)" opacity=".30"/><g stroke="var(--d)" stroke-width="1.8" opacity=".7" fill="none"><path d="M16 40h288"/></g><g transform="translate(154 40)"><rect x="-18" y="0" width="36" height="22" rx="5" fill="var(--d)"/><rect x="-12" y="5" width="24" height="9" rx="2" fill="#F5F0E3" opacity=".7"/><path d="M0 0v-8" stroke="var(--d)" stroke-width="2"/></g><g fill="var(--d)" opacity=".85"><path d="M56 150l12-24 12 24z"/><path d="M228 144l11-22 11 22z"/></g><g stroke="var(--d)" stroke-width="2" opacity=".45" fill="none"><path d="M86 150q26-10 48 2"/><path d="M196 158q22-8 40 2"/></g></symbol><symbol id="th-meadow" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 96q52-34 104-8t108-4 108 16v80H0z" fill="var(--l)" opacity=".42"/><path d="M0 128q58-24 116-2t104-6 100 10v50H0z" fill="var(--d)" opacity=".45"/><g stroke="var(--d)" stroke-width="2" opacity=".55"><path d="M0 150h320"/><path d="M40 150v-16"/><path d="M74 150v-16"/><path d="M108 150v-16"/><path d="M142 150v-16"/><path d="M176 150v-16"/><path d="M40 142h136"/></g><g fill="var(--card)"><ellipse cx="196" cy="126" rx="13" ry="9"/><circle cx="208" cy="120" r="5"/><ellipse cx="236" cy="138" rx="11" ry="8"/><circle cx="246" cy="133" r="4.5"/><ellipse cx="86" cy="120" rx="10" ry="7"/><circle cx="95" cy="116" r="4"/></g><g fill="var(--d)" opacity=".55"><circle cx="205" cy="118" r="1.2"/><circle cx="243" cy="131" r="1.1"/><circle cx="93" cy="114" r="1"/></g><g fill="var(--d)" opacity=".7"><path d="M268 150l8-22 8 22z"/><path d="M288 150l7-18 7 18z"/></g></symbol><symbol id="th-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><rect x="28" y="30" width="164" height="112" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="3"/><path d="M38 132l46-52 34 32 24-22 40 42z" fill="var(--l)" opacity=".55"/><circle cx="150" cy="60" r="12" fill="var(--d)" opacity=".5"/><g stroke="var(--line-2)" stroke-width="1" opacity=".5"><path d="M38 132h144"/></g><g transform="translate(238 104)"><path d="M-34 44h68l-9-58h-50z" fill="var(--d)" opacity=".85"/><circle cx="0" cy="-26" r="17" fill="var(--l)"/><path d="M-17 44h34" stroke="#F5F0E3" stroke-width="2" opacity=".4"/></g><g fill="var(--d)" opacity=".4"><circle cx="272" cy="30" r="6"/><circle cx="196" cy="24" r="4"/></g></symbol><symbol id="th-night" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--d)" opacity=".92"/><g fill="#F5F0E3"><circle cx="48" cy="34" r="2.6"/><circle cx="96" cy="62" r="2"/><circle cx="148" cy="26" r="2.8"/><circle cx="204" cy="54" r="2"/><circle cx="258" cy="30" r="2.6"/><circle cx="288" cy="74" r="1.8"/><circle cx="122" cy="92" r="1.6"/><circle cx="30" cy="78" r="1.8"/><circle cx="176" cy="86" r="1.4"/></g><path d="M0 146q54-24 112-6t116-2 92 6v36H0z" fill="var(--l)" opacity=".30"/><g transform="translate(214 128)"><path d="M-46 22h92l-7-22h-78z" fill="var(--l)" opacity=".85"/><path d="M-28 0a28 28 0 0 1 56 0z" fill="#F5F0E3" opacity=".92"/><rect x="-5" y="-2" width="10" height="24" fill="var(--d)"/><path d="M-20 22h40" stroke="var(--d)" stroke-width="2" opacity=".6"/></g><g transform="translate(74 132)"><path d="M-4 0l24-30" stroke="#F5F0E3" stroke-width="3" opacity=".8"/><circle cx="0" cy="4" r="6" fill="#F5F0E3" opacity=".85"/></g></symbol><symbol id="th-history" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 150h320v30H0z" fill="var(--d)" opacity=".26"/><g transform="translate(124 104)"><path d="M-74 2h148l-18-18H-56z" fill="var(--d)"/><path d="M-56 2h112" stroke="var(--d)" stroke-width="4"/><g stroke="var(--d)" stroke-width="6" opacity=".8"><path d="M-46 6v40"/><path d="M0 6v40"/><path d="M46 6v40"/></g><path d="M-64 50h128v7h-128z" fill="var(--d)"/><path d="M-8 6v40" stroke="var(--l)" stroke-width="6" opacity=".7"/></g><g transform="translate(258 118)"><path d="M-18 32h36l-5-34h-26z" fill="var(--l)" opacity=".55"/><path d="M-18 20h36" stroke="var(--d)" stroke-width="1.6" opacity=".35"/></g><path d="M0 98h320" stroke="var(--d)" stroke-width="1" opacity=".18"/><g fill="var(--d)" opacity=".35"><circle cx="42" cy="46" r="5"/><circle cx="286" cy="60" r="4"/></g></symbol><symbol id="th-festival" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--l)" opacity=".55"/><rect width="320" height="180" fill="var(--sea)" opacity=".55"/><g stroke="#F5F0E3" stroke-width="2" opacity=".65" fill="none"><circle cx="74" cy="84" r="30"/><circle cx="180" cy="112" r="24"/><circle cx="262" cy="66" r="20"/><path d="M0 44h320" opacity=".5"/><path d="M0 150h320" opacity=".5"/></g><g fill="var(--d)" opacity=".8"><path d="M58 92c10-9 20-9 30 0-10 9-20 9-30 0z"/><path d="M167 118c9-8 18-8 26 0-9 8-18 8-26 0z"/><path d="M252 74c7-7 15-7 22 0-7 7-15 7-22 0z"/></g><g stroke="var(--d)" stroke-width="3" opacity=".45" stroke-linecap="round"><path d="M132 26v18"/><path d="M40 156v16"/><path d="M212 30v14"/></g><g fill="var(--d)" opacity=".25"><rect x="0" y="160" width="320" height="20"/></g></symbol><symbol id="th-river" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 74l54-26 50 18 46-16 62 22 48-12 60 20v40H0z" fill="var(--l)" opacity=".32"/><path d="M0 108h320v72H0z" fill="var(--d)" opacity=".35"/><path d="M-10 180q40-30 78-26t70-26 74-30 58-6 60-10v48q-46 8-72 22t-76 28-72 22-58 18z" fill="var(--l)" opacity=".7"/><g stroke="#F5F0E3" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round"><path d="M118 120q18-10 36-2"/><path d="M182 104q18-10 36-2"/><path d="M64 148q18-10 36-2"/></g><g fill="var(--d)" opacity=".55"><path d="M222 60l14-18 14 18z"/><path d="M262 58l10-14 10 14z"/></g></symbol></defs></svg>
@@ -5477,6 +5488,7 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
             <select class="gwp-sel" id="gwpOrg" aria-label="출발지 고르기"><option value="my">내 위치 (📍 버튼으로 찾기)</option><optgroup label="시·군 터미널·역"><option value="h:sokcho">속초고속버스터미널 · 속초</option><option value="h:inje">인제시외버스터미널 · 인제</option><option value="h:goseong">간성시외버스터미널 · 고성</option><option value="h:yangyang">양양시외버스터미널 · 양양</option><option value="h:donghae">동해역·동해시외버스터미널 · 동해</option><option value="h:jeongseon">정선시외버스터미널 · 정선</option><option value="h:samcheok">삼척시외버스터미널 · 삼척</option><option value="h:wonju">원주역·원주고속버스터미널 · 원주</option><option value="h:gangneung">강릉역·강릉고속버스터미널 · 강릉</option><option value="h:chuncheon">춘천역·춘천시외버스터미널 · 춘천</option><option value="h:pyeongchang">진부(오대산)역 · 평창</option><option value="h:taebaek">태백역·태백시외버스터미널 · 태백</option><option value="h:hongcheon">홍천시외버스터미널 · 홍천</option><option value="h:hoengseong">횡성시외버스터미널 · 횡성</option><option value="h:yeongwol">영월역·영월시외버스터미널 · 영월</option><option value="h:cheorwon">동송시외버스터미널 · 철원</option><option value="h:hwacheon">화천시외버스터미널 · 화천</option><option value="h:yanggu">양구시외버스터미널 · 양구</option></optgroup><optgroup label="주요 출발지"><option value="o:seoul">서울역</option><option value="o:incheon">인천</option><option value="o:suwon">수원역</option><option value="o:chuncheon">춘천역</option><option value="o:gangneung">강릉역</option><option value="o:wonju">원주역</option></optgroup></select>
             <button class="gwp-mini" type="button" id="gwpMy" aria-pressed="false">📍 내 위치</button>
           </div>
+          <p class="gwp-org-hint" id="gwpOrgHint" hidden aria-live="polite"></p>
           <div class="gwp-optrow" id="gwpOptRow" hidden>
             <button type="button" class="gwp-opt" id="gwpOpt" aria-pressed="true"><span aria-hidden="true">⚡</span> 최단 동선 자동 최적화 <b id="gwpOptState">ON</b></button>
             <span class="gwp-opt-note">끄면 그린 동선 순서 그대로</span>
@@ -9904,7 +9916,7 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
 <p class="foot">정보 검증일: <b>2026.12.15 기준</b> · 주소·지도 링크·운영시간·이용료는 2026년 12월 15일에 확인한 값입니다. 요금·운영시간·주차요금은 현장 사정으로 바뀔 수 있으니 출발 전에 시설 안내나 지도 앱에서 한 번 더 확인하세요. 카드 사진 56장 + 명소 더 보기 사진 143장 + 맛집·카페 사진 316장은 Google Maps 장소 사진(2026년 12월 17일 확인)이며, 그 장소의 대표 모습입니다. 메뉴판 사진은 가격이 바뀔 수 있어 참고용입니다. 사진이 없는 2곳은 일러스트로 표시했습니다. 여행 일정 저장·친구 초대·동행 랠리 팀 집계는 아직 서버·DB 없이 이 기기에서만 도는 로컬 시안 데모입니다. 이 앱은 브랜드 시안이자 여행 도구입니다.</p>
 <div class="gw18-legal" id="gw18Legal"><h3>서비스 안내 · 법적 고지</h3><p class="gw18-stage"><b>지금 단계: 예비창업 시안(베타)</b> — 강원도착은 사업화 전 시제품입니다. 회원가입이 없고, 입력한 동선·통계·문의 초안은 <b>이 기기(브라우저) 안에만</b> 저장되며 서버로 보내지 않습니다. 브라우저 저장소를 지우면 함께 사라집니다.</p><dl><dt>개인정보</dt><dd>서버 수집 없음 · 기기 로컬 저장만(동선 · 이용 통계 · 문의 초안) · 제3자 제공·분석 도구 전송 없음</dd><dt>이용약관</dt><dd class="todo">정식 출시 전 준비 중 — 게시 전까지 이 화면은 정보 제공용 시안입니다</dd><dt>개인정보처리방침</dt><dd class="todo">정식 출시 시 게시 — 현재 수집하는 개인정보가 없습니다</dd><dt>사업자 정보</dt><dd class="todo">정식 출시 시 게시 — 상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호 · 주소 · 고객센터. 아직 등록 전이라 <b>번호를 적지 않습니다</b>(임의 표기 없음)</dd><dt>정보 출처</dt><dd>장소 정보 2026.12.15 확인 · 사진 Google Maps(2026.12.17 확인) · 요금·운영시간은 현장 확인 필요</dd></dl></div>
 </div>
-<div class="gw18-news" id="gw18News"><div class="gw18-nh"><h3>🆕 업데이트 · 시즌 소식</h3><span class="gw18-badge">v23</span><span class="gw18-day">2026.12.18</span></div><ul class="gw18-nl v21-collapsed" data-v21-news="1"><!--v23:news--><li><span class="gw18-ni" aria-hidden="true">🌐</span><span><b>다국어 한/EN/日/中</b> — 상단 헤더 🌐 버튼으로 헤더·히어로·검색·AI 조건·경비 계산기·주요 섹션 문구를 바로 바꾸고 기기에 저장</span></li><li><span class="gw18-ni" aria-hidden="true">🧭</span><span><b>지도·동선을 첫 화면 바로 아래 최상단으로</b> — 히어로 → 🗺️ 지도·내 여행 동선 → 🧭 AI 조건 고르기 → 🔥 오늘의 추천 → 18개 시·군 순서</span></li><li><span class="gw18-ni" aria-hidden="true">🧮</span><span><b>여행 경비 계산기 & 엔빵</b> — AI 코스 결과와 내 여행 동선에 교통비(유류/통행료/대중교통)·식비·숙박비·입장료 자동 추산, 엔빵 인원 1~20명, 1인당 금액, 📋 정산 내역 복사</span></li><li><span class="gw18-ni" aria-hidden="true">👥</span><span><b>AI 조건 ⑦가지</b> — 여행 인원(1명·2명·3~4명·5명+)·예산 수준(알뜰·보통·여유) 추가, 조건 버튼 청록 #00C4B4 통일, ↺ 초기화에 인원·예산까지</span></li><li><span class="gw18-ni" aria-hidden="true">🏠</span><span><b>하단 5탭 통일</b> — 🏠 홈 · 🗺️ 지도 · 🧭 AI 여행 · 🧳 내 여행 · ☰ 메뉴, 권역으로 거르기 바 제거</span></li><li><span class="gw18-ni" aria-hidden="true">🎫</span><span><b>명소 카드 정보 순서 통일 · 축제 주변 추천 · 여행 패스/후기</b> — 사진→장소명→검증→가격→주차→영업시간, ❄️ 축제 9곳에 주변 추천 1~2곳, 🪙 리워드에 여행 패스(시안)·방문 인증 후기</span></li><!--/v23:news--><!--v22:news--><li><span class="gw18-ni" aria-hidden="true">🏠</span><span><b>첫 화면 단순화</b> — 「일단 강원도착!」· 검색 · <b>🧭 AI 여행 일정 만들기</b> · 4대 빠른 메뉴(지역별 여행 / 맛집·카페 / 숙박·예약 / 테마 여행)로 가볍게</span></li><li><span class="gw18-ni" aria-hidden="true">🔥</span><span><b>오늘의 강원도 추천</b> — 「🔥 지금 떠나기 좋은 강원도 여행」 실사진 3장(속초 설악산 · 강릉 경포해변 · 평창 월정사). 누르면 그 명소 카드가 열립니다</span></li><li><span class="gw18-ni" aria-hidden="true">🔢</span><span><b>카테고리 1~9 순서</b> — 검색·AI → 오늘의 추천 → 18개 시·군 → 지도·동선·조건 → 맛집·카페·숙소 → 테마별 여행 → 축제·지역 이벤트 → 여행 게임 → 업체 입점</span></li><li><span class="gw18-ni" aria-hidden="true">🎁</span><span><b>🎁 쿠폰 게임 👈 · 동행 랠리 · ❄️ 동절기 안내 이동</b> — 쿠폰 게임 배지는 「🎮 즐길 거리」 보물찾기 탭 옆, 동절기 안내는 「🎯 테마별 여행」 아래로</span></li><!--/v22:news--><!--v21:news--><!--v21c:news--><li><span class="gw18-ni" aria-hidden="true">🗺️</span><span><b>지도 동선 → 조건 고르기 순서</b> — 「🗺️ 지도 동선 그리기」가 「🧭 조건 고르기」보다 먼저. 동선을 그리면 바로 아래 <b>🧭 이 동선으로 조건 골라 코스 짜기 ↓</b>로 이어집니다</span></li><li><span class="gw18-ni" aria-hidden="true">⚡</span><span><b>그린 동선 × 조건 → 최단 이동 코스</b> — 01 출발 위치에 <b>🗺️ 그린 지도 동선 반영</b>이 자동 선택되고, 그 시·군 장소를 날씨·시간·취향에 맞춰 고른 뒤 <b>NN+2-opt 최단 순서</b>로 짭니다. 구간별 km·이동시간·총 거리·총 소요시간 표시</span></li><li><span class="gw18-ni" aria-hidden="true">🔁</span><span><b>⚡ 최단 동선 자동 최적화 토글</b> — 기본 ON. 끄면 그린 동선 순서 그대로 짜고, 결과 카드에서 <b>그린 순서 vs 최단 순서</b>를 km·시간으로 비교합니다</span></li><li><span class="gw18-ni" aria-hidden="true">↺</span><span><b>↺ 초기화</b> — 그린 동선 연동과 최적화 토글까지 기본값으로 되돌립니다(지도에 그린 선은 그대로). 하단 5탭·☰ 메뉴 순서도 <b>지도 → 동선 → 비서 → 장소 → 보물</b>로 정리</span></li><!--/v21c:news--><li><span class="gw18-ni" aria-hidden="true">🧭</span><span><b>AI 여행 비서 · 내 여행 동선을 첫 화면 아래로</b> — ① 검색 → ② AI 자동 여행 일정 → ③ 지도 기반 최적 경로 순서로 재배치</span></li><li><span class="gw18-ni" aria-hidden="true">⚡</span><span><b>AI 일정 → 내 동선 연결</b> — 결과에서 <b>+ 내 동선에 담기</b> 뒤 <b>동선으로 바로 보기</b>로 바로 내려갑니다</span></li><li><span class="gw18-ni" aria-hidden="true">🗺️</span><span><b>강원도 어디로 떠나볼까요?</b> — 18개 시·군 사진 카드 가로 캐러셀(속초·강릉·춘천 먼저) + <b>18개 시·군 전체 보기</b>. 고른 시·군 1곳만 바로 아래에 열립니다</span></li><li><span class="gw18-ni" aria-hidden="true">📂</span><span><b>시·군 상세 접기</b> — 명소 카드·추가 명소 사진·1박 더는 <b>더 보기</b>로 먼저 접어 메인 길이를 줄였습니다</span></li><li><span class="gw18-ni" aria-hidden="true">🏷️</span><span><b>편의 카테고리 6개 먼저</b> — 전체·맛집·카페·숙소·주차·주유·휴게소·관광명소 + <b>+ 더 보기 (나머지 6개)</b> 토글</span></li><li><span class="gw18-ni" aria-hidden="true">🎮</span><span><b>🎮 즐길 거리 통합</b> — 보물찾기·동행 랠리·인생사진을 서브 탭 하나로. 히어로 배지·하단 보물·☰ 메뉴에서 바로 열립니다</span></li><li><span class="gw18-ni" aria-hidden="true">🪙</span><span><b>🪙 리워드 독립</b> — 지역화폐 18개 시·군·강원상품권과 보물찾기 적립·완주 쿠폰 안내를 한 영역으로</span></li><li><span class="gw18-ni" aria-hidden="true">🏢</span><span><b>🏢 업체 입점·제휴 안내</b> — 메인에서 빼 별도 페이지로. 수익 모델 6가지·광고·제휴 배지 원칙·문의 창구를 담았습니다</span></li><!--/v21:news--><!--v20d:news--><li><span class="gw18-ni" aria-hidden="true">🎁</span><span><b>🎁 쿠폰 게임</b> — 첫 화면 동행 랠리 옆 움직이는 <b>👈</b> 손가락. 누르면 강원도 보물찾기·제휴 쿠폰으로 바로 이동합니다</span></li><!--/v20d:news--><!--v20c:news--><li><span class="gw18-ni" aria-hidden="true">↻</span><span><b>↻ 새로고침</b> — 지도 동선 줄 오른쪽. 누르면 지금 위치로 도착시간·날씨·일출일몰·동선을 다시 계산합니다</span></li><li><span class="gw18-ni" aria-hidden="true">🧭</span><span><b>편의 아이콘 24개를 지도 아래로</b> — 동선을 본 다음 바로 아래에서 주차·충전·맛집·축제 아이콘을 누릅니다</span></li><!--/v20c:news--><!--v20:news--><li><span class="gw18-ni" aria-hidden="true">🔗</span><span><b>이 동선 공유</b> — 공유 링크(순서 그대로 열림)·카톡용 체크리스트·1080px 동선 이미지 카드</span></li><li><span class="gw18-ni" aria-hidden="true">🔍</span><span><b>검색 버튼·구글 연결</b> — 검색창 오른쪽 <b>🔍 검색</b>, 결과 아래 <b>구글 지도·구글 검색</b> 바로가기</span></li><li><span class="gw18-ni" aria-hidden="true">👆</span><span><b>스크롤 커서</b> — 목록 스크롤바·화면 오른쪽 진행 커서·<b>⬆️ 맨 위로</b>, 칩 줄에는 ‹ › 힌트</span></li><li><span class="gw18-ni" aria-hidden="true">🏷️</span><span><b>시·군 이름 강조</b> — 겉바<b>속초</b>처럼 탭 칩에서 실제 시·군 이름만 크게, 한 단어로 딱 붙게(18개 시·군)</span></li><!--/v20:news--><li><span class="gw18-ni" aria-hidden="true">👈</span><span><b>동선 그리기 버튼 강조</b> — 꺼져 있을 때도 한눈에 보이게, 옆에 움직이는 손가락 안내(켜면 사라집니다)</span></li><li><span class="gw18-ni" aria-hidden="true">🔍</span><span><b>통합 검색</b> — 첫 화면에서 시·군·명소·맛집·카페·주차 590곳을 바로 찾고, 내 위치에서 걸리는 시간까지 (누르면 그 카드로)</span></li><li><span class="gw18-ni" aria-hidden="true">📱</span><span><b>하단 고정 메뉴</b> — 지도·장소·동선·보물·비서 다섯 탭을 화면 아래에 고정 (휴대폰)</span></li><li><span class="gw18-ni" aria-hidden="true">🖼️</span><span><b>사진 크게 보기</b> — 명소 사진을 16:9 풀폭으로 키우고, 옆으로 밀어 다음 사진 (스와이프)</span></li><li><span class="gw18-ni" aria-hidden="true">❄️</span><span><b>그대로 유지</b> — 동절기 일몰·결빙 반영 도착시각, 지도 동선 ①②③, 제휴·정보 수정 창구</span></li></ul>
+<div class="gw18-news" id="gw18News"><div class="gw18-nh"><h3>🆕 업데이트 · 시즌 소식</h3><span class="gw18-badge">v23b</span><span class="gw18-day">2026.12.18</span></div><ul class="gw18-nl v21-collapsed" data-v21-news="1"><!--v23b:news--><li><span class="gw18-ni" aria-hidden="true">📍</span><span><b>01 출발 위치 · 내 위치 실제 주소</b> — 📍 내 위치를 누르거나 저장된 위치가 있으면 `📍 내 위치 · 경기 양주시 장흥면`처럼 실제 주소를 표시하고, 오늘의 코스 제목도 `내 위치(주소) 출발`로</span></li><li><span class="gw18-ni" aria-hidden="true">🗺️</span><span><b>도착 안내 카드 `선택한 거점`</b> — 가장 가까운 곳이 아니라 지도·목록에서 고른 시·군(예: 겉바속초·강릉해)까지의 거리·이동시간·도착시각·주차·일몰을 보여 줍니다</span></li><li><span class="gw18-ni" aria-hidden="true">🧭</span><span><b>내 강원 여행 동선 요약 배지 수정</b> — `undefined 4` 대신 권역 이름(영서 북부·영동 남부 등)으로</span></li><!--/v23b:news--><!--v23:news--><li><span class="gw18-ni" aria-hidden="true">🌐</span><span><b>다국어 한/EN/日/中</b> — 상단 헤더 🌐 버튼으로 헤더·히어로·검색·AI 조건·경비 계산기·주요 섹션 문구를 바로 바꾸고 기기에 저장</span></li><li><span class="gw18-ni" aria-hidden="true">🧭</span><span><b>지도·동선을 첫 화면 바로 아래 최상단으로</b> — 히어로 → 🗺️ 지도·내 여행 동선 → 🧭 AI 조건 고르기 → 🔥 오늘의 추천 → 18개 시·군 순서</span></li><li><span class="gw18-ni" aria-hidden="true">🧮</span><span><b>여행 경비 계산기 & 엔빵</b> — AI 코스 결과와 내 여행 동선에 교통비(유류/통행료/대중교통)·식비·숙박비·입장료 자동 추산, 엔빵 인원 1~20명, 1인당 금액, 📋 정산 내역 복사</span></li><li><span class="gw18-ni" aria-hidden="true">👥</span><span><b>AI 조건 ⑦가지</b> — 여행 인원(1명·2명·3~4명·5명+)·예산 수준(알뜰·보통·여유) 추가, 조건 버튼 청록 #00C4B4 통일, ↺ 초기화에 인원·예산까지</span></li><li><span class="gw18-ni" aria-hidden="true">🏠</span><span><b>하단 5탭 통일</b> — 🏠 홈 · 🗺️ 지도 · 🧭 AI 여행 · 🧳 내 여행 · ☰ 메뉴, 권역으로 거르기 바 제거</span></li><li><span class="gw18-ni" aria-hidden="true">🎫</span><span><b>명소 카드 정보 순서 통일 · 축제 주변 추천 · 여행 패스/후기</b> — 사진→장소명→검증→가격→주차→영업시간, ❄️ 축제 9곳에 주변 추천 1~2곳, 🪙 리워드에 여행 패스(시안)·방문 인증 후기</span></li><!--/v23:news--><!--v22:news--><li><span class="gw18-ni" aria-hidden="true">🏠</span><span><b>첫 화면 단순화</b> — 「일단 강원도착!」· 검색 · <b>🧭 AI 여행 일정 만들기</b> · 4대 빠른 메뉴(지역별 여행 / 맛집·카페 / 숙박·예약 / 테마 여행)로 가볍게</span></li><li><span class="gw18-ni" aria-hidden="true">🔥</span><span><b>오늘의 강원도 추천</b> — 「🔥 지금 떠나기 좋은 강원도 여행」 실사진 3장(속초 설악산 · 강릉 경포해변 · 평창 월정사). 누르면 그 명소 카드가 열립니다</span></li><li><span class="gw18-ni" aria-hidden="true">🔢</span><span><b>카테고리 1~9 순서</b> — 검색·AI → 오늘의 추천 → 18개 시·군 → 지도·동선·조건 → 맛집·카페·숙소 → 테마별 여행 → 축제·지역 이벤트 → 여행 게임 → 업체 입점</span></li><li><span class="gw18-ni" aria-hidden="true">🎁</span><span><b>🎁 쿠폰 게임 👈 · 동행 랠리 · ❄️ 동절기 안내 이동</b> — 쿠폰 게임 배지는 「🎮 즐길 거리」 보물찾기 탭 옆, 동절기 안내는 「🎯 테마별 여행」 아래로</span></li><!--/v22:news--><!--v21:news--><!--v21c:news--><li><span class="gw18-ni" aria-hidden="true">🗺️</span><span><b>지도 동선 → 조건 고르기 순서</b> — 「🗺️ 지도 동선 그리기」가 「🧭 조건 고르기」보다 먼저. 동선을 그리면 바로 아래 <b>🧭 이 동선으로 조건 골라 코스 짜기 ↓</b>로 이어집니다</span></li><li><span class="gw18-ni" aria-hidden="true">⚡</span><span><b>그린 동선 × 조건 → 최단 이동 코스</b> — 01 출발 위치에 <b>🗺️ 그린 지도 동선 반영</b>이 자동 선택되고, 그 시·군 장소를 날씨·시간·취향에 맞춰 고른 뒤 <b>NN+2-opt 최단 순서</b>로 짭니다. 구간별 km·이동시간·총 거리·총 소요시간 표시</span></li><li><span class="gw18-ni" aria-hidden="true">🔁</span><span><b>⚡ 최단 동선 자동 최적화 토글</b> — 기본 ON. 끄면 그린 동선 순서 그대로 짜고, 결과 카드에서 <b>그린 순서 vs 최단 순서</b>를 km·시간으로 비교합니다</span></li><li><span class="gw18-ni" aria-hidden="true">↺</span><span><b>↺ 초기화</b> — 그린 동선 연동과 최적화 토글까지 기본값으로 되돌립니다(지도에 그린 선은 그대로). 하단 5탭·☰ 메뉴 순서도 <b>지도 → 동선 → 비서 → 장소 → 보물</b>로 정리</span></li><!--/v21c:news--><li><span class="gw18-ni" aria-hidden="true">🧭</span><span><b>AI 여행 비서 · 내 여행 동선을 첫 화면 아래로</b> — ① 검색 → ② AI 자동 여행 일정 → ③ 지도 기반 최적 경로 순서로 재배치</span></li><li><span class="gw18-ni" aria-hidden="true">⚡</span><span><b>AI 일정 → 내 동선 연결</b> — 결과에서 <b>+ 내 동선에 담기</b> 뒤 <b>동선으로 바로 보기</b>로 바로 내려갑니다</span></li><li><span class="gw18-ni" aria-hidden="true">🗺️</span><span><b>강원도 어디로 떠나볼까요?</b> — 18개 시·군 사진 카드 가로 캐러셀(속초·강릉·춘천 먼저) + <b>18개 시·군 전체 보기</b>. 고른 시·군 1곳만 바로 아래에 열립니다</span></li><li><span class="gw18-ni" aria-hidden="true">📂</span><span><b>시·군 상세 접기</b> — 명소 카드·추가 명소 사진·1박 더는 <b>더 보기</b>로 먼저 접어 메인 길이를 줄였습니다</span></li><li><span class="gw18-ni" aria-hidden="true">🏷️</span><span><b>편의 카테고리 6개 먼저</b> — 전체·맛집·카페·숙소·주차·주유·휴게소·관광명소 + <b>+ 더 보기 (나머지 6개)</b> 토글</span></li><li><span class="gw18-ni" aria-hidden="true">🎮</span><span><b>🎮 즐길 거리 통합</b> — 보물찾기·동행 랠리·인생사진을 서브 탭 하나로. 히어로 배지·하단 보물·☰ 메뉴에서 바로 열립니다</span></li><li><span class="gw18-ni" aria-hidden="true">🪙</span><span><b>🪙 리워드 독립</b> — 지역화폐 18개 시·군·강원상품권과 보물찾기 적립·완주 쿠폰 안내를 한 영역으로</span></li><li><span class="gw18-ni" aria-hidden="true">🏢</span><span><b>🏢 업체 입점·제휴 안내</b> — 메인에서 빼 별도 페이지로. 수익 모델 6가지·광고·제휴 배지 원칙·문의 창구를 담았습니다</span></li><!--/v21:news--><!--v20d:news--><li><span class="gw18-ni" aria-hidden="true">🎁</span><span><b>🎁 쿠폰 게임</b> — 첫 화면 동행 랠리 옆 움직이는 <b>👈</b> 손가락. 누르면 강원도 보물찾기·제휴 쿠폰으로 바로 이동합니다</span></li><!--/v20d:news--><!--v20c:news--><li><span class="gw18-ni" aria-hidden="true">↻</span><span><b>↻ 새로고침</b> — 지도 동선 줄 오른쪽. 누르면 지금 위치로 도착시간·날씨·일출일몰·동선을 다시 계산합니다</span></li><li><span class="gw18-ni" aria-hidden="true">🧭</span><span><b>편의 아이콘 24개를 지도 아래로</b> — 동선을 본 다음 바로 아래에서 주차·충전·맛집·축제 아이콘을 누릅니다</span></li><!--/v20c:news--><!--v20:news--><li><span class="gw18-ni" aria-hidden="true">🔗</span><span><b>이 동선 공유</b> — 공유 링크(순서 그대로 열림)·카톡용 체크리스트·1080px 동선 이미지 카드</span></li><li><span class="gw18-ni" aria-hidden="true">🔍</span><span><b>검색 버튼·구글 연결</b> — 검색창 오른쪽 <b>🔍 검색</b>, 결과 아래 <b>구글 지도·구글 검색</b> 바로가기</span></li><li><span class="gw18-ni" aria-hidden="true">👆</span><span><b>스크롤 커서</b> — 목록 스크롤바·화면 오른쪽 진행 커서·<b>⬆️ 맨 위로</b>, 칩 줄에는 ‹ › 힌트</span></li><li><span class="gw18-ni" aria-hidden="true">🏷️</span><span><b>시·군 이름 강조</b> — 겉바<b>속초</b>처럼 탭 칩에서 실제 시·군 이름만 크게, 한 단어로 딱 붙게(18개 시·군)</span></li><!--/v20:news--><li><span class="gw18-ni" aria-hidden="true">👈</span><span><b>동선 그리기 버튼 강조</b> — 꺼져 있을 때도 한눈에 보이게, 옆에 움직이는 손가락 안내(켜면 사라집니다)</span></li><li><span class="gw18-ni" aria-hidden="true">🔍</span><span><b>통합 검색</b> — 첫 화면에서 시·군·명소·맛집·카페·주차 590곳을 바로 찾고, 내 위치에서 걸리는 시간까지 (누르면 그 카드로)</span></li><li><span class="gw18-ni" aria-hidden="true">📱</span><span><b>하단 고정 메뉴</b> — 지도·장소·동선·보물·비서 다섯 탭을 화면 아래에 고정 (휴대폰)</span></li><li><span class="gw18-ni" aria-hidden="true">🖼️</span><span><b>사진 크게 보기</b> — 명소 사진을 16:9 풀폭으로 키우고, 옆으로 밀어 다음 사진 (스와이프)</span></li><li><span class="gw18-ni" aria-hidden="true">❄️</span><span><b>그대로 유지</b> — 동절기 일몰·결빙 반영 도착시각, 지도 동선 ①②③, 제휴·정보 수정 창구</span></li></ul>
 <button type="button" class="v21-more v21-news-more" id="v21NewsMore" data-v21-more="news" aria-expanded="false">이전 업데이트 보기 ▾</button><div class="gw18-nacts"><button type="button" id="gw18Install">📲 홈 화면에 추가</button><button type="button" id="gw18Share">🔗 공유 링크 복사</button><button type="button" class="pri" data-v21-partner-open="1">🏢 업체 입점·제휴 안내</button></div></div>
   <div class="gw18-hubrow v21-footrow"><button type="button" class="gw18-pill" data-v21-partner-open="1">🏢 업체 입점·제휴 안내</button><button type="button" class="gw18-pill q" data-gw18-open="stats">📊 이용 통계 보기</button></div>
 </footer>
@@ -10060,13 +10072,14 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
     ORDER.forEach(function (id) { if (saved(id) && !used[id]) { used[id] = 1; out.push(id); } });
     return out;
   }
-  var GRPNAME = {}, CITYGRP = {}, CITYNAME = {};
+  var GRPNAME = { 'yw-n': '영서 북부', 'yw-s': '영서 남부', 'yd-n': '영동 북부', 'yd-s': '영동 남부' }, CITYGRP = {}, CITYNAME = {};
   REGIONS.forEach(function (r) { CITYNAME[r.id] = r.city; });
+  /* v23b: 권역으로 거르기 바(#rgFilter) 제거로 .rgc-nm 이 사라져 GRPNAME 이 비던 문제 — 고정 이름을 채운다 */
   document.querySelectorAll('[data-rg]').forEach(function (b) {
     var gid = b.getAttribute('data-rg');
-    if (gid === 'all') return;
+    if (!gid || gid === 'all' || GRPNAME[gid]) return;
     var nm = b.querySelector('.rgc-nm');
-    GRPNAME[gid] = nm ? nm.textContent : gid;
+    if (nm && nm.textContent.trim()) GRPNAME[gid] = nm.textContent.trim();
   });
   document.querySelectorAll('[data-tab][data-rgrp]').forEach(function (b) {
     CITYGRP[b.getAttribute('data-tab')] = b.getAttribute('data-rgrp');
@@ -10149,7 +10162,7 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
       if (!ids.length) { sumEl.innerHTML = ''; }
       else {
         var parts = ['<span><b>' + sm.n + '</b>곳</span>'];
-        sm.gorder.forEach(function (g) { parts.push('<span class="rs-g">' + GRPNAME[g] + ' <b>' + sm.gcount[g] + '</b></span>'); });
+        sm.gorder.forEach(function (g) { parts.push('<span class="rs-g">' + (GRPNAME[g] || CITYNAME[g] || g) + ' <b>' + sm.gcount[g] + '</b></span>'); });
         parts.push(sm.ready
           ? '<span>이동 약 <b>' + fmtDur(sm.travel) + '</b></span><span>체류 약 <b>' + fmtDur(sm.stay) + '</b></span><span>합계 약 <b>' + fmtDur(sm.travel + sm.stay) + '</b> · 자가용 추정</span>'
           : '<span>이동·체류 계산 중…</span>');
@@ -12122,7 +12135,12 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
     loc: function () { var p = st.on ? orgPoint() : null; return p ? { la: p[0], ln: p[1] } : null; },
     on: function () { return st.on; },
     origin: function () { return originInfo(); },
-    open: function () { if (!st.on) { var c = readLoc() || lastLoc(); if (c) { st.loc = c; st.org = 'my'; } activate(); } }
+    open: function () { if (!st.on) { var c = readLoc() || lastLoc(); if (c) { st.loc = c; st.org = 'my'; } activate(); } },
+    /* v23b: AI 비서 📍 내 위치가 같은 역지오코딩·근사 폴백·저장을 쓰도록 열어 둔다 */
+    resolveAddr: resolveAddr,
+    nearest: nearestArea,
+    lastLoc: lastLoc,
+    saveLastLoc: saveLastLoc
   };
 
   /* ═══ v15: 모든 장소 카드 이동시간의 기준점 ─────────────────────
@@ -13552,9 +13570,19 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
   }
 
   /* ── 출발지 ───────────────────────────────────────────── */
+  /* v23b: 앱이 이미 알고 있는 현재 위치(gw.lastLoc.v1)를 '내 위치' 출발지로 이어 쓴다 */
+  function myFromSaved() {
+    try {
+      var o = JSON.parse(localStorage.getItem('gw.lastLoc.v1') || 'null');
+      if (o && o.la != null && (o.ln != null || o.lo != null)) {
+        return { la: o.la, lo: (o.ln != null ? o.ln : o.lo), name: '내 위치' };
+      }
+    } catch (e) {}
+    return null;
+  }
   function originPoint() {
     if (S.org === 'route') return routePoint();
-    if (S.org === 'my') return S.my;
+    if (S.org === 'my') return S.my || myFromSaved();
     if (S.org.indexOf('h:') === 0) {
       var c = S.org.slice(2), h = D.hubs[c];
       return h ? { la: h[0], lo: h[1], name: h[2] } : null;
@@ -13568,7 +13596,14 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
   }
   function originName() {
     if (S.org === 'route') { var rid = drawnIds(); if (rid.length) return '그린 동선(' + routeLabel(rid) + ')'; }
-    var o = originPoint(); return o ? o.name : '출발지 미정';
+    var o = originPoint();
+    if (o && S.org === 'my') {
+      /* v23b: 내 위치면 실제 주소를 함께 — '내 위치(경기 양주시 장흥면)' */
+      var ad = '';
+      try { if (window.__GW23b && window.__GW23b.myAddr) ad = window.__GW23b.myAddr(o.la, o.lo) || ''; } catch (e) {}
+      if (ad) return '내 위치(' + ad + ')';
+    }
+    return o ? o.name : '출발지 미정';
   }
 
   /* ── 코스 계산 ────────────────────────────────────────── */
@@ -13961,7 +13996,9 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
     var wTxt = { clear: '맑음', rain: '눈·비(실내 우선)', cold: '한파' }[S.weather];
     var mTxt = { car: '🚗 자가용', bus: '🚌 대중교통', walk: '🚶 도보' }[S.move];
 
-    var html = '<div class="gwp-outhead"><b>' + esc(originName()) + ' 출발 · ' + BUDS[S.budget].label + '</b>' +
+    var __org = originName(), __bud = BUDS[S.budget].label;
+    var __head = (window.__GW23b && window.__GW23b.outheadHtml) ? window.__GW23b.outheadHtml(__org, __bud) : (esc(__org) + ' 출발 · ' + esc(__bud));
+    var html = '<div class="gwp-outhead"><b data-gwp23b-org="' + esc(__org) + '" data-gwp23b-bud="' + esc(__bud) + '">' + __head + '</b>' +
       '<span>' + esc(wTxt) + ' · ' + esc(themeTxt) + ' · ' + mTxt + '</span></div>' +
       (meta && meta.cmp ? optBoxHtml(meta) : '') +
       (S.alt ? '<div class="gwp-planb"><b>🔄 플랜 B</b> 눈·비·일몰·결항 대비 — 액티비티(케이블카·래프팅·서핑)를 빼고 ' +
@@ -14173,6 +14210,7 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
       navigator.geolocation.getCurrentPosition(function (pos) {
         if (seq !== locSeq) return;
         S.my = { la: pos.coords.latitude, lo: pos.coords.longitude, name: '내 위치' };
+        try { if (window.__GW23b && window.__GW23b.setMy) window.__GW23b.setMy(pos.coords.latitude, pos.coords.longitude); } catch (e) {}
         S.org = 'my';
         routeAuto = false;
         if (sel) sel.value = 'my';
@@ -14261,6 +14299,7 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
       var bTx = document.getElementById('v21cBridgeTx');
       if (bTx) bTx.textContent = ids.length >= 2 ? ' ' + routeLabel(ids) + ' · ' + ids.length + '곳' : '';
     }
+    try { if (window.__GW23b && window.__GW23b.sync) window.__GW23b.sync(); } catch (e) {}
   }
 
   function syncRouteLink(force) {
@@ -15829,6 +15868,19 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
     });
     return best;
   }
+  /* v23b: 도착 안내 카드는 '가장 가까운 시·군'이 아니라 지도/목록에서 고른 시·군(현재 선택된 거점) 기준 */
+  function selectedCity() {
+    var cid = '';
+    try { cid = visibleCity(); } catch (e) { cid = ''; }
+    if (!cid) return null;
+    var c = null;
+    D.cities.forEach(function (x) { if (x.i === cid) c = x; });
+    var h = D.hubs[cid];
+    if (!c || !h) return null;
+    var loc = myLoc();
+    var k = loc ? roadKm(loc, { la: h[0], lo: h[1] }) : null;
+    return { i: cid, n: c.n, b: c.b, k: k, h: h };
+  }
   function nextEat(cityId, loc) {
     var best = null;
     D.eats.forEach(function (e) {
@@ -15853,7 +15905,7 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
   function paintCount() {
     var box = document.getElementById('v14Count');
     if (!box) return;
-    var near = nearestCity();
+    var near = selectedCity() || nearestCity();
     var loc = myLoc();
     if (!loc) {
       box.innerHTML = '<div class="v14c-empty">📍 내 위치를 한 번 잡으면 <b>지금 어느 시·군에 들어가는지</b>와 ' +
@@ -15875,7 +15927,7 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
       var arr = new Date(now.getTime() + min * 60000);
       var pk = nearestParkIn(near.i);
       box.innerHTML =
-        '<div class="v14c-top"><span class="v14c-k">' + (enter ? '곧 진입' : '다음 구역') + '</span>' +
+        '<div class="v14c-top"><span class="v14c-k">선택한 거점</span>' +
         '<b class="v14c-b">' + esc(near.b || near.n) + '</b>' +
         '<span class="v14c-time">도착 <b>~' + hhmm(arr) + '</b></span></div>' +
         '<p class="v14c-l">' + (enter ? '이제 곧 ' : '') + '<b>\'' + esc(near.b || near.n) + '\' 구역</b>' +
@@ -15888,7 +15940,7 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
       var pk2 = nearestParkIn(near.i);
       var q = near.n + ' 화장실';
       box.innerHTML =
-        '<div class="v14c-top"><span class="v14c-k">' + (enter ? '곧 진입' : '다음 구역') + '</span>' +
+        '<div class="v14c-top"><span class="v14c-k">선택한 거점</span>' +
         '<b class="v14c-b">' + esc(near.b || near.n) + '</b>' +
         '<span class="v14c-time">약 ' + dur(min) + '</span></div>' +
         '<ul class="v14c-list">' +
@@ -16270,6 +16322,14 @@ html[data-theme="dark"] .v23-pass-period, html:not([data-theme="light"]) .v23-pa
       if (++n > 20) clearInterval(iv);
     }, 1500);
     document.addEventListener('gw:eta', paintCount);
+    document.addEventListener('gw:lastloc', paintCount);
+    /* v23b: 지도 핀·시·군 카드·칩으로 고른 시·군이 바뀌면 도착 안내 카드도 즉시 다시 그린다 */
+    try {
+      var regBox = document.getElementById('regions');
+      if (regBox && window.MutationObserver) {
+        new MutationObserver(function () { paintCount(); }).observe(regBox, { attributes: true, attributeFilter: ['hidden'], subtree: true });
+      }
+    } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
@@ -21426,6 +21486,244 @@ var GW23_PASSES = [
 
 </script>
 <!--v23:built-->
+<script id="gw-v23b-js">
+/* ══ v23b: 01 출발 위치 — 내 위치 실제 주소 표시 + 오늘의 코스 제목 주소 + 다국어 유지 ══ */
+(function () {
+  'use strict';
+  var LKEY = 'gw.lang.v23';
+  var LAST = 'gw.lastLoc.v1';
+  function el(id) { return document.getElementById(id); }
+
+  function lang() {
+    try { if (window.__GW23 && window.__GW23.lang) { var l = window.__GW23.lang(); if (l) return l; } } catch (e) {}
+    try { var s = localStorage.getItem(LKEY); if (s === 'en' || s === 'ja' || s === 'zh' || s === 'ko') return s; } catch (e2) {}
+    return 'ko';
+  }
+
+  /* 언어별 문구 — 옵션 라벨·안내 줄·결과 제목 */
+  var T = {
+    ko: { def: '내 위치 (📍 버튼으로 찾기)', pre: '📍 내 위치 · ', hint: '📍 현재 잡힌 출발지: ' },
+    en: { def: 'My location (tap 📍)', pre: 'My Location · ', hint: '📍 Current starting point: ' },
+    ja: { def: '現在地（📍ボタンで取得）', pre: '現在地 · ', hint: '📍 現在取得した出発地: ' },
+    zh: { def: '我的位置（点📍获取）', pre: '我的位置 · ', hint: '📍 当前获取的出发地: ' }
+  };
+  var BUD = {
+    en: { '2~3시간': '2–3 hours', '반나절 5시간': 'Half day 5h', '당일 8시간': 'Full day 8h', '1박 2일': '1 night 2 days' },
+    ja: { '2~3시간': '2~3時間', '반나절 5시간': '半日 5時間', '당일 8시간': '日帰り 8時間', '1박 2일': '1泊2日' },
+    zh: { '2~3시간': '2~3小时', '반나절 5시간': '半天5小时', '당일 8시간': '当日8小时', '1박 2일': '2天1夜' }
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  /* 결과 제목: 내 위치면 주소를 넣고, 언어별 문구로 바꾼다 */
+  function outheadText(name, bud, lg) {
+    name = String(name || ''); bud = String(bud || '');
+    var m = /^내 위치(?:\((.*)\))?$/.exec(name);
+    if (!m || !lg || lg === 'ko') return name + ' 출발 · ' + bud;
+    var addr = m[1] || '';
+    var b = (BUD[lg] && BUD[lg][bud]) || bud;
+    if (lg === 'en') return addr ? ('Starting from My Location (' + addr + ') · ' + b) : ('Starting from My Location · ' + b);
+    if (lg === 'ja') return addr ? ('現在地（' + addr + '）出発 · ' + b) : ('現在地 出発 · ' + b);
+    if (lg === 'zh') return addr ? ('我的位置（' + addr + '）出发 · ' + b) : ('我的位置 出发 · ' + b);
+    return name + ' 출발 · ' + bud;
+  }
+  function outheadHtml(name, bud) { return esc(outheadText(name, bud, lang())); }
+
+  /* ── 현재 위치 주소 ─────────────────────────────────────── */
+  var myState = { la: null, lo: null, addr: '', kind: '' };
+
+  function cleanAddr(s) {
+    s = String(s || '').replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    if (s.charAt(0) === '·') s = s.slice(1).trim();
+    s = s.replace(/\s*·\s*근사\s*$/, '').trim();
+    if (!s || s === '내 위치' || s === '위치 확인 중' || /미확인/.test(s) || /출발$/.test(s) || /기준$/.test(s)) return '';
+    return s;
+  }
+  function readLastLoc() {
+    try {
+      var o = JSON.parse(localStorage.getItem(LAST) || 'null');
+      if (o && o.la != null && (o.ln != null || o.lo != null)) {
+        return { la: o.la, lo: (o.ln != null ? o.ln : o.lo), addr: o.addr || '', k: o.k || '' };
+      }
+    } catch (e) {}
+    return null;
+  }
+  function fallbackAddr(la, lo) {
+    try {
+      if (la == null || lo == null) return '';
+      if (window.__gwEta && window.__gwEta.nearest) {
+        var n = window.__gwEta.nearest(la, lo);
+        if (n && n.n) return n.d <= 8 ? n.n : n.n + ' 부근';
+      }
+    } catch (e) {}
+    return '';
+  }
+  function badgeAddr() {
+    var box = el('etaAddr'), tx = el('etaAddrTx');
+    if (!box || !tx || box.hidden) return '';
+    var k = box.getAttribute('data-kind') || '';
+    if (k === 'org' || k === 'none') return '';
+    return cleanAddr(tx.textContent);
+  }
+  function wxAddr() {
+    var w = el('v14WxLoc');
+    if (!w) return '';
+    var k = w.getAttribute('data-kind') || '';
+    if (k === 'org') return '';
+    return cleanAddr(w.textContent);
+  }
+  function calcAddr() {
+    var ll = readLastLoc();
+    if (ll) {
+      var same = myState.addr && myState.la != null &&
+        Math.abs(myState.la - ll.la) < 0.02 && Math.abs(myState.lo - ll.lo) < 0.02;
+      if (same && myState.kind === 'gps') return { addr: myState.addr, la: ll.la, lo: ll.lo };
+      var a = cleanAddr(ll.addr);
+      if (a) return { addr: a, la: ll.la, lo: ll.lo };
+      if (same) return { addr: myState.addr, la: ll.la, lo: ll.lo };
+      var g = fallbackAddr(ll.la, ll.lo);
+      if (g) return { addr: g, la: ll.la, lo: ll.lo };
+    }
+    if (myState.addr) return { addr: myState.addr, la: myState.la, lo: myState.lo };
+    var b = badgeAddr() || wxAddr();
+    if (b) return { addr: b, la: null, lo: null };
+    return { addr: '', la: null, lo: null };
+  }
+  function myAddr(la, lo) {
+    var cur = calcAddr();
+    if (la == null) return cur.addr || '';
+    if (cur.addr && (cur.la == null || (Math.abs(cur.la - la) < 0.02 && Math.abs(cur.lo - lo) < 0.02))) return cur.addr;
+    if (myState.addr && myState.la != null && Math.abs(myState.la - la) < 0.02 && Math.abs(myState.lo - lo) < 0.02) return myState.addr;
+    var ll = readLastLoc();
+    if (ll && ll.addr && Math.abs(ll.la - la) < 0.02 && Math.abs(ll.lo - lo) < 0.02) return cleanAddr(ll.addr);
+    return '';
+  }
+
+  /* ── 옵션 라벨·안내 줄 ──────────────────────────────────── */
+  function optMy() {
+    var s = el('gwpOrg');
+    if (!s) return null;
+    for (var i = 0; i < s.options.length; i++) if (s.options[i].value === 'my') return s.options[i];
+    return null;
+  }
+  function refreshOuthead() {
+    var bs = document.querySelectorAll('#gwpOut .gwp-outhead b[data-gwp23b-org]');
+    for (var i = 0; i < bs.length; i++) {
+      var b = bs[i];
+      var org = b.getAttribute('data-gwp23b-org') || '';
+      var bud = b.getAttribute('data-gwp23b-bud') || '';
+      if (org.indexOf('내 위치') === 0) {
+        var a = calcAddr().addr;
+        var nn = a ? ('내 위치(' + a + ')') : '내 위치';
+        if (nn !== org) { org = nn; b.setAttribute('data-gwp23b-org', nn); }
+      }
+      var tx = outheadText(org, bud, lang());
+      if (b.textContent !== tx) b.textContent = tx;
+    }
+  }
+  function syncUi() {
+    var lg = lang();
+    var tt = T[lg] || T.ko;
+    var addr = calcAddr().addr;
+    var o = optMy();
+    if (o) {
+      var tx = addr ? (tt.pre + addr) : tt.def;
+      if (o.textContent !== tx) o.textContent = tx;
+      if (addr) o.setAttribute('data-gwp23b-addr', addr); else o.removeAttribute('data-gwp23b-addr');
+    }
+    var hint = el('gwpOrgHint');
+    if (hint) {
+      var s = el('gwpOrg');
+      var isMy = !!(s && s.value === 'my');
+      if (addr && isMy) {
+        var ht = tt.hint + addr;
+        if (hint.textContent !== ht) hint.textContent = ht;
+        hint.hidden = false;
+      } else {
+        hint.hidden = true;
+        if (hint.textContent) hint.textContent = '';
+      }
+    }
+    refreshOuthead();
+  }
+
+  /* 📍 내 위치 버튼으로 새 위치를 잡았을 때 — 앱의 역지오코딩(실패 시 내장 근사)을 그대로 쓴다 */
+  function setMy(la, lo) {
+    myState = { la: la, lo: lo, addr: '', kind: '' };
+    var guess = fallbackAddr(la, lo);
+    var ll = readLastLoc();
+    if (ll && ll.addr && Math.abs(ll.la - la) < 0.01 && Math.abs(ll.lo - lo) < 0.01) {
+      var old = cleanAddr(ll.addr);
+      if (old) { myState.addr = old; myState.kind = (ll.k === 'gps' ? 'gps' : 'guess'); }
+    }
+    if (!myState.addr && guess) { myState.addr = guess; myState.kind = 'guess'; }
+    try {
+      if (window.__gwEta && window.__gwEta.saveLastLoc) window.__gwEta.saveLastLoc({ la: la, ln: lo }, myState.addr || guess, myState.kind || 'guess');
+      if (window.__gwEtaSetLoc) window.__gwEtaSetLoc({ la: la, ln: lo });
+    } catch (e) {}
+    syncUi();
+    try {
+      if (window.__gwEta && window.__gwEta.resolveAddr) {
+        window.__gwEta.resolveAddr({ la: la, ln: lo }, function (txt, kind) {
+          if (myState.la == null || Math.abs(myState.la - la) > 1e-6 || Math.abs(myState.lo - lo) > 1e-6) return;
+          var a = cleanAddr(txt) || guess;
+          if (a) { myState.addr = a; myState.kind = (kind === 'gps' ? 'gps' : 'guess'); }
+          if (kind === 'gps' && window.__gwEta && window.__gwEta.saveLastLoc) {
+            try { window.__gwEta.saveLastLoc({ la: la, ln: lo }, a, 'gps'); } catch (e2) {}
+          }
+          syncUi();
+        });
+      }
+    } catch (e3) {}
+  }
+
+  window.__GW23b = {
+    setMy: setMy,
+    sync: function () { try { syncUi(); } catch (e) {} },
+    myAddr: myAddr,
+    addr: function () { return calcAddr().addr || ''; },
+    outheadHtml: outheadHtml,
+    outheadText: function (name, bud) { return outheadText(name, bud, lang()); }
+  };
+
+  /* ── 동기화 트리거 ─────────────────────────────────────── */
+  function boot() {
+    syncUi();
+    setTimeout(syncUi, 400);
+    setTimeout(syncUi, 1200);
+    setTimeout(syncUi, 2800);
+    document.addEventListener('gw:lastloc', function () { setTimeout(syncUi, 0); });
+    var sel = el('gwpOrg');
+    if (sel) sel.addEventListener('change', function () { syncUi(); });
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest('[data-gw23lang]')) setTimeout(syncUi, 60);
+    });
+    try {
+      new MutationObserver(function () { syncUi(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    } catch (e) {}
+    ['etaAddr', 'v14WxLoc'].forEach(function (id) {
+      var n = el(id);
+      if (n && window.MutationObserver) {
+        try {
+          new MutationObserver(function () { syncUi(); }).observe(n, {
+            childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'data-kind']
+          });
+        } catch (e2) {}
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+<!--v23b:built-->
 
 <script>
   if ('serviceWorker' in navigator) {
