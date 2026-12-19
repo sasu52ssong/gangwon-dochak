@@ -6414,6 +6414,975 @@ html[data-theme="dark"] .gw26-src[data-src="fallback"], html[data-theme="dark"] 
 }
 
 </style>
+<style id="gw-v26b-style">/* ═══════════ 강원도착 v26b CSS ═══════════
+   ① 전역 가독성 상향(auto) · ② 접기/펼치기 공통 · ③ 🏂 액티비티 2열 카드 · ④ 🎉 축제·계절 명소 2열 카드
+   ⑤ 제목·본문·배지·버튼·안내문 전역 상향 */
+/* ═══════════ v26b ① 전역 가독성 상향 — 기존 font-size 12.5px 이하 규칙을 한 단계 이상 올린 override ═══════════
+   · 지도 핀 라벨·SVG 좌표명·의사요소 등 공간 제약 요소는 제외
+   · ≤10.5px → 12.5px / ≤11.5px → 13px / ≤12.5px → 13.5px (카드 제목·본문은 아래에서 더 키움) */
+/* auto → 12.5px */
+#r-treasure .th-badge-lock,
+#r-treasure .th-tk-stub small,
+.gw17-st button,
+.gwp .gwp-aitem .gwp-apick { font-size: 12.5px !important; }
+.gwp .gwp-aitem span,
+#r-rally .rl-hero-stamp small,
+#r-treasure .th-stamp small,
+.gw17-rl .gw17-rw { font-size: 12.5px !important; }
+.gwp .gwp-aitem b,
+.gwp .v23-near button small,
+.ho-season,
+.v23c-rec span { font-size: 12.5px !important; }
+.v23c-receipt-lb em,
+.v25-act-tx span,
+.xspot .v23-facts .sf-k,
+.xspot .xs-th.xs-no span { font-size: 12.5px !important; }
+.bd,
+.gw17-nh2 span,
+.gw17-ni .mt,
+.gw17-note { font-size: 12.5px !important; }
+.gw17-rh span,
+.poi-tag,
+.v14b-note,
+.v14stay-n { font-size: 12.5px !important; }
+#r-rally .rl-ref-plain-lbl,
+#r-treasure .th-mission span,
+#r-treasure .th-state,
+#r-treasure .th-tk-k { font-size: 12.5px !important; }
+#r-treasure .th-tk-stub span,
+.eta-addr .ea-ic,
+.eta-pop .ep-h,
+.g16-lb-role { font-size: 12.5px !important; }
+.gw17-leg,
+.gw17-top2n,
+.gw19-zoom,
+.gw20-dr-note { font-size: 12.5px !important; }
+.gw20-sh-out-h span,
+.gw23c-bdg,
+.gwp .gwp-h-cond .gwp-h-note,
+.gwp .gwp-h-cond .gwp-h-note.gw23g-dest { font-size: 12.5px !important; }
+.gwp .gwp-t small,
+.ri-act button,
+.stamp small,
+.sub-h span { font-size: 12.5px !important; }
+.tl-slot,
+.v14b-tag,
+.v14stay-k,
+.v14v-h span { font-size: 12.5px !important; }
+.v14v-meta,
+.v21-card-tag,
+.v23-pass-badge,
+.v23-rev-list small { font-size: 12.5px !important; }
+.xs-cp,
+.xs-eta,
+.xs-hours,
+.xspot .addr { font-size: 12.5px !important; }
+.xspot .v23-facts .sf-v,
+.xspot .xs-badges .sns-b,
+.xspot .xs-meta,
+#r-rally .rl-ref-plain span#rlRefLink { font-size: 12.5px !important; }
+.gw17-nempty,
+.gw17-rn,
+.panel-foot,
+#gw20Cities .gw20-tool b { font-size: 12.5px !important; }
+#r-rally .rl-hits,
+#r-rally .rl-seat .rl-st,
+#r-treasure .th-card-city,
+#r-treasure .th-filter-lbl { font-size: 12.5px !important; }
+#r-treasure .th-m-city,
+#r-treasure .th-m-lbl,
+#r-treasure .th-pill,
+#r-treasure .th-stamp-it small { font-size: 12.5px !important; }
+#r-treasure .th-tk-meta,
+.access-go .ag-meta,
+.access-h span,
+.catbar-note { font-size: 12.5px !important; }
+.eta-note,
+.eta-pop .ep-meta,
+.g16-lb-foot,
+.geo-note { font-size: 12.5px !important; }
+.gw17-at,
+.gw17-hint,
+.gw17-nc,
+.gw17-ni .go { font-size: 12.5px !important; }
+.gw17-nmore,
+.gw17-org,
+.gw17-rl li,
+.gw17-row.org { font-size: 12.5px !important; }
+.gw17-st,
+.gw17-st i,
+.gw18-gh span,
+.gw18-kpi span { font-size: 12.5px !important; }
+.gw18-note,
+.gw18-sub,
+.gw19-bnav .lb,
+.gw19-lb-swipe { font-size: 12.5px !important; }
+.gw20-gf .t,
+.gw20-gfn,
+.gw20-png-note,
+.gw20-sec-n { font-size: 12.5px !important; }
+.gw20-sh-h span,
+.gw20-sh-note,
+.gw23c-ac-addr,
+.gw23c-ac-meta { font-size: 12.5px !important; }
+.gw23c-actfoot,
+.gw23c-ad-body span,
+.gw23c-krleg,
+.gw23c-krnote { font-size: 12.5px !important; }
+.gw23c-recnote,
+.gw23d-mapright .gw20c-rs,
+.gw23d-mapright .gw23c-kr,
+.gw23g-adminbtn { font-size: 12.5px !important; }
+.gw23g-adminlbl,
+.gw23g-adminmsg,
+.gw23g-note,
+.gw23g-pick { font-size: 12.5px !important; }
+.gw24-smsg,
+.gw24-sr-m,
+.gw26-nl-ph small,
+.gwg .gwg-mi span { font-size: 12.5px !important; }
+.gwg .gwg-note,
+.gwg .gwg-team span,
+.gwp .gwp-cur .gwp-cc span,
+.gwp .gwp-demo { font-size: 12.5px !important; }
+.gwp .gwp-h-cond .gwp-reset,
+.gwp .gwp-kind,
+.gwp .gwp-lbl .gwp-multi,
+.gwp .gwp-past { font-size: 12.5px !important; }
+.gwp .gwp-pcard button,
+.gwp .gwp-soon,
+.gwp .gwp-src,
+.gwp .gwp-tier .gwp-st { font-size: 12.5px !important; }
+.gwp .gwp-wc span,
+.gwp .v23-near button,
+.gwp .v23-near-k,
+.gwp .v23e-phase { font-size: 12.5px !important; }
+.gwp .v25-warn,
+.gwp code,
+.gwp-om-k,
+.gwp-planb button { font-size: 12.5px !important; }
+.gwpt-row a,
+.gwpt-row button,
+.gwpt-row span,
+.pl-demo { font-size: 12.5px !important; }
+.pl-kicker,
+.pl-meta,
+.pl-src,
+.ps-h span { font-size: 12.5px !important; }
+.rgc-n,
+.rgf-k,
+.ri .g,
+.sheet-src { font-size: 12.5px !important; }
+.spot-thumb .thumb-kind,
+.spot-thumb .vf,
+.spot-verified,
+.tl-leg .lg-km { font-size: 12.5px !important; }
+.v14-count .v14c-cp,
+.v14-count .v14c-k,
+.v14-count .v14c-list em,
+.v14-count .v14c-list span { font-size: 12.5px !important; }
+.v14-ico .v14-ico-t,
+.v14-routeb span,
+.v14-status .v14s-loc,
+.v14b-acts button { font-size: 12.5px !important; }
+.v14b-head span,
+.v14b-meta,
+.v14scope .v14s-lb,
+.v14stay-b { font-size: 12.5px !important; }
+.v14sun-note,
+.v14v-head span,
+.v21-card-ct,
+.v21-card-num { font-size: 12.5px !important; }
+.v22-rec-city,
+.v23c-l small,
+.v23c-note,
+.v23c-period .v23c-pchip { font-size: 12.5px !important; }
+.v23c-receipt-lb,
+.v23c-recs-h,
+.v23c-reset,
+.v25-datehint { font-size: 12.5px !important; }
+.v25-mlist .v25-mco,
+.v25-mnote,
+.winter-src,
+.xs-h span { font-size: 12.5px !important; }
+.xs-note { font-size: 12.5px !important; }
+/* auto → 13.0px */
+.v25-dsrc,
+#r-rally .rl-ref-note,
+#r-rally .rl-team-note,
+#r-treasure .th-demo-note { font-size: 13.0px !important; }
+#r-treasure .th-m-note,
+#r-treasure .th-source,
+.gwp .v25-hoursline,
+.gwp .v25-plan-date .v25-pd-sub { font-size: 13.0px !important; }
+.hub-foot,
+.pl-hours,
+.ps-note,
+.sheet-list b { font-size: 13.0px !important; }
+.v14scope button,
+.v14zero button,
+.v25-foreign .v25-fn,
+html[data-gw-mode="car"] .gw17-ni .mt { font-size: 13.0px !important; }
+#r-rally .rl-reset,
+#r-rally .rl-seat .rl-badge,
+#r-rally .rl-tk-foot .rl-fine,
+#r-rally .rl-tk-lbl { font-size: 13.0px !important; }
+#r-treasure .th-badge-sub,
+#r-treasure .th-reset-note,
+#r-treasure .th-sec-head span,
+#r-treasure .th-tk-code { font-size: 13.0px !important; }
+.acts .go-a,
+.badge,
+.catbar-v,
+.eta-bar { font-size: 13.0px !important; }
+.eta-sel,
+.gw17-acts button,
+.gw17-seq,
+.gw17-tts { font-size: 13.0px !important; }
+.gw18-empty,
+.gw18-f span,
+.gw18-legal,
+.gw18-legal dt { font-size: 13.0px !important; }
+.gw19-hint-k,
+.gw19-hintrow .gw19-geo,
+.gw19-lb-foot,
+.gw19-lb-role { font-size: 13.0px !important; }
+.gw19-mt,
+.gw19-sh span,
+.gw20-fbadge button,
+.gw20-tool b { font-size: 13.0px !important; }
+.gw23-lang-btn #gw23LangTx,
+.gw23c-ac-acts a,
+.gw23c-act-chip small,
+.gw23c-krpath { font-size: 13.0px !important; }
+.gw23c-legs-h,
+.gw23g-adminlock,
+.gw23g-adminok,
+.gw26-beta { font-size: 13.0px !important; }
+.gw26-nl-note,
+.gwg .gwg-code span,
+.gwg .gwg-memrow span,
+.gwg .gwp-cp { font-size: 13.0px !important; }
+.gwp .gwp-aitem .gwp-ax,
+.gwp .gwp-cp,
+.gwp .gwp-cur .gwp-cb,
+.gwp .gwp-cur p { font-size: 13.0px !important; }
+.gwp .gwp-fest span,
+.gwp .gwp-h-cond .gwp-h-note,
+.gwp .gwp-h-cond .gwp-h-note.gw23g-dest,
+.gwp .gwp-h-cond .gwp-reset { font-size: 13.0px !important; }
+.gwp .gwp-lbl b,
+.gwp .gwp-lnk a,
+.gwp .gwp-lnk button,
+.gwp .gwp-note { font-size: 13.0px !important; }
+.gwp .gwp-opt-note,
+.gwp .gwp-pcard p,
+.gwp .gwp-routeorg .gwp-routeorg-chk,
+.gwp .gwp-tier span { font-size: 13.0px !important; }
+.gwp .gwp-wc b small,
+.gwp-om .gwp-cp,
+.gwp-om .gwp-om-ad,
+.gwp-om-ben { font-size: 13.0px !important; }
+.gwp-om-c span,
+.gwp-om-h span,
+.gwpbars .gwpb em,
+.hub-lb { font-size: 13.0px !important; }
+.hub-sec > p,
+.map-hint,
+.mast .v22-stepline em,
+.mast-stamp small { font-size: 13.0px !important; }
+.panel-t span,
+.pl-why,
+.poi-acts a,
+.poi-acts button { font-size: 13.0px !important; }
+.r-sun,
+.ri .rn,
+.sf-k,
+.sns-cp { font-size: 13.0px !important; }
+.spot-leg .lg-sub,
+.tab .cnt,
+.v14-ico .v14-ico-t,
+.v14b-intro { font-size: 13.0px !important; }
+.v14b-memo,
+.v14b-place,
+.v14v-btns button,
+.v14v-intro { font-size: 13.0px !important; }
+.v14zero,
+.v21-card-br,
+.v21-pt-note,
+.v21-pt-tr-head { font-size: 13.0px !important; }
+.v21-pt-tr-head span,
+.v22-q-sub,
+.v23-facts .sf-k,
+.v23-pass-ben { font-size: 13.0px !important; }
+.v23c-src,
+.v25-mlist li,
+.v25-modal-b .v25-beta,
+.v25-modal-b .v25-meta { font-size: 13.0px !important; }
+.v25-more-mode,
+.v25-mwarn,
+.winter-btn .wmore,
+.winter-btn .wseason { font-size: 13.0px !important; }
+.v25-detail,
+.v25-detail .poi-addr,
+.v25-detail .poi-note,
+.xs-eta b { font-size: 13.0px !important; }
+#r-treasure .th-card-msg,
+.poi-addr,
+.poi-note,
+#r-rally .rl-date { font-size: 13.0px !important; }
+#r-rally .rl-hint,
+#r-rally .rl-pill,
+#r-rally .rl-ref-msg,
+#r-rally .rl-scorebox { font-size: 13.0px !important; }
+#r-rally .rl-stage,
+#r-rally .rl-why summary,
+#r-treasure .th-badge-nm,
+#r-treasure .th-btn { font-size: 13.0px !important; }
+#r-treasure .th-notice,
+#r-treasure .th-prog-next,
+#r-treasure .th-prog-sub,
+#r-treasure .th-stamp-it b { font-size: 13.0px !important; }
+#r-treasure .th-vbadge,
+.access-go,
+.access-list b,
+.access-note { font-size: 13.0px !important; }
+.cat-n,
+.copy-hint,
+.eta-addr,
+.eta-pop { font-size: 13.0px !important; }
+.foot,
+.geo-btn,
+.geo-warn,
+.go-a { font-size: 13.0px !important; }
+.gw17-nav,
+.gw17-nc b,
+.gw17-nh2,
+.gw17-ni .nm { font-size: 13.0px !important; }
+.gw17-rh,
+.gw17-st b,
+.gw18-acts a,
+.gw18-acts button { font-size: 13.0px !important; }
+.gw18-mail,
+.gw18-nacts a,
+.gw18-nacts button,
+.gw18-r { font-size: 13.0px !important; }
+.gw18-seg button,
+.gw18-stage,
+.gw19-adnote,
+.gw19-chip { font-size: 13.0px !important; }
+.gw19-clr,
+.gw19b-tap,
+.gw20-cat,
+.gw20-fbadge { font-size: 13.0px !important; }
+.gw20-sh-copy,
+.gw20-sh-out-h b,
+.gw20-sh-pre,
+.gw20-tool { font-size: 13.0px !important; }
+.gw20-top,
+.gw20-wsum,
+.gw20c-rs,
+.gw23-lang-btn { font-size: 13.0px !important; }
+.gw23c-ac-note,
+.gw23c-kr,
+.gw23c-leg,
+.gw23c-leg-from { font-size: 13.0px !important; }
+.gw23c-reclbl,
+.gw23g-chip,
+.gw23g-cur,
+.gw23g-lead { font-size: 13.0px !important; }
+.gw23g-mybtn,
+.gw23g-pick,
+.gw24-cancel,
+.gw24-rleg { font-size: 13.0px !important; }
+.gw24-sbtn,
+.gw26-nl-chips > span,
+.gw26-nl-warn,
+.gwg .gwg-acts button { font-size: 13.0px !important; }
+.gwg .gwg-badge,
+.gwg .gwg-card p,
+.gwp .gw23h-freshbdg,
+.gwp .gwp-cong li { font-size: 13.0px !important; }
+.gwp .gwp-cong li b,
+.gwp .gwp-h span,
+.gwp .gwp-legline,
+.gwp .gwp-line { font-size: 13.0px !important; }
+.gwp .gwp-msg,
+.gwp .gwp-org-hint,
+.gwp .gwp-outhead span,
+.gwp .gwp-srow .gwp-mini { font-size: 13.0px !important; }
+.gwp .gwp-srow p,
+.gwp .gwt-empty,
+.gwp .v21c-opt-cmp,
+.gwp .v21c-opt-seq { font-size: 13.0px !important; }
+.gwp .v23e-dawnsum,
+.gwp-om-acts button,
+.gwp-planb,
+.gwpbars .gwpb { font-size: 13.0px !important; }
+.gwpt-foot button,
+.hub-top p,
+.pl-lbl,
+.pl-stats span { font-size: 13.0px !important; }
+.pl-tag,
+.ps-acts a,
+.ps-acts button,
+.r-charl { font-size: 13.0px !important; }
+.rg-head span,
+.rgf-sum,
+.ri .ad,
+.route-demo { font-size: 13.0px !important; }
+.route-sum span,
+.route-sum span.rs-g,
+.route-winter,
+.schip { font-size: 13.0px !important; }
+.sns-b,
+.soon-list li,
+.spot-access b,
+.spot-leg { font-size: 13.0px !important; }
+.sub-h b,
+.tl-cut .tl-txt,
+.tl-leg .lg-meta,
+.tl-meal .tl-txt { font-size: 13.0px !important; }
+.tl-meta,
+.tl-start .tl-txt,
+.tl-stay .tl-txt,
+.tmap-box p { font-size: 13.0px !important; }
+.top-btn,
+.v14-ico,
+.v14-map-tools button,
+.v14-routeb button { font-size: 13.0px !important; }
+.v14-status,
+.v21-step,
+.v23-empty,
+.v23-pass-period { font-size: 13.0px !important; }
+.v23-pass-reg,
+.v23-rev-chk,
+.v23-rev-fb,
+.v23-rev-list span { font-size: 13.0px !important; }
+.v23c-fallback,
+.v23c-pchip,
+.v23c-period,
+.v23c-receipt-lb { font-size: 13.0px !important; }
+.v23c-reset,
+.v23c-split,
+.v25-mlinks a,
+.v25-modebar { font-size: 13.0px !important; }
+.v25-morebtn,
+.v26-coords,
+.winter-flag,
+.winter-list b { font-size: 13.0px !important; }
+html[data-gw-mode="car"] .gw17-at,
+html[data-gw-mode="car"] .gw17-leg,
+html[data-gw-mode="car"] .gw17-nc,
+html[data-gw-mode="car"] .gw17-st { font-size: 13.0px !important; }
+/* auto → 13.5px */
+#r-rally .rl-ref-lede,
+#r-rally .rl-stamp,
+#r-rally .rl-team p,
+#r-rally .rl-tk-foot { font-size: 13.5px !important; }
+#r-rally .rl-why-body,
+#r-treasure .th-btn,
+#r-treasure .th-chip,
+#r-treasure .th-coupon-empty { font-size: 13.5px !important; }
+#r-treasure .th-filter-head span,
+#r-treasure .th-hero-meta span,
+#r-treasure .th-kicker,
+#r-treasure .th-pill b { font-size: 13.5px !important; }
+#r-treasure .th-reset,
+.access-go .ag-t,
+.access-list li,
+.acts a { font-size: 13.5px !important; }
+.acts button,
+.eb-re,
+.eta-btn,
+.gw17-rs { font-size: 13.5px !important; }
+.gw17-st .v25-mv,
+.gw17-st [data-gw17-del],
+.gw17-tg,
+.gw18-lead { font-size: 13.5px !important; }
+.gw18-nh .gw18-badge,
+.gw18-nh .gw18-day,
+.gw18-nl li,
+.gw18-pill { font-size: 13.5px !important; }
+.gw18-r b,
+.gw18-x,
+.gw19-empty,
+.gw19-sh b { font-size: 13.5px !important; }
+.gw20-gf button,
+.gw20-mrow,
+.gw20-mrow .ar,
+.gw20-sh-b button { font-size: 13.5px !important; }
+.gw20d-cp,
+.gw23c-act-chip,
+.gw23c-kr,
+.gw23c-kr-acts a { font-size: 13.5px !important; }
+.gw23c-krsum,
+.gw23c-leg-from,
+.gw23c-lightcap,
+.gw23c-reccat { font-size: 13.5px !important; }
+.gw24-apply,
+.gw24-cancel,
+.gw24-rline,
+.gw24-rtotal { font-size: 13.5px !important; }
+.gw24-sbtn,
+.gw24-sr,
+.gw26-nl-l,
+.gwg .gwg-mi .gwg-mp { font-size: 13.5px !important; }
+.gwg .gwg-mi b,
+.gwg .gwg-row button,
+.gwp .gwp-fest li,
+.gwp .gwp-kicker { font-size: 13.5px !important; }
+.gwp .gwp-legline em,
+.gwp .gwp-meta span,
+.gwp .gwp-opt,
+.gwp .gwp-stats span { font-size: 13.5px !important; }
+.gwp .gwp-tier .gwp-tk,
+.gwp .v23f-viasum,
+.gwpt-chip,
+.hub-lb { font-size: 13.5px !important; }
+.mode-note,
+.panel-empty,
+.r-charl,
+.r-kicker { font-size: 13.5px !important; }
+.route-copy pre.copybox,
+.sf-v,
+.sheet-acts a,
+.sheet-acts button { font-size: 13.5px !important; }
+.spot-access,
+.spot-leg b,
+.tab .n,
+.tl-leg .lg-txt { font-size: 13.5px !important; }
+.v14-count,
+.v14-ico .v14-ico-i,
+.v14b-form input,
+.v14b-form select { font-size: 13.5px !important; }
+.v14sun-row,
+.v14v-btns button b,
+.v21-catmore,
+.v21-ch-kicker { font-size: 13.5px !important; }
+.v21-detail-hint,
+.v21-rc-list li span,
+.v21-secbar-sub,
+.v21-step b { font-size: 13.5px !important; }
+.v21c-bridge-tx,
+.v22-ai-tx span,
+.v22-badges span,
+.v22-kicker { font-size: 13.5px !important; }
+.v23-facts .sf-v,
+.v23-rev-del,
+.v23-rev-in,
+.v23-rev-list b { font-size: 13.5px !important; }
+.v23-rev-sel,
+.v23c-eq,
+.v25-act-go,
+.v25-dateinfo { font-size: 13.5px !important; }
+.v25-fclose,
+.v25-flinks a,
+.v25-lb,
+.v25-modehead { font-size: 13.5px !important; }
+.winter-list li,
+html[data-gw-mode="car"] .gw17-ni .go,
+html[data-gw-mode="car"] .gw17-tts,
+.sheet-list span { font-size: 13.5px !important; }
+.v4copy,
+#r-rally .rl-bonus,
+#r-rally .rl-kicker,
+#r-rally .rl-sub { font-size: 13.5px !important; }
+#r-rally .rl-tk-foot b,
+#r-treasure .th-badge-nm,
+#r-treasure .th-empty,
+#r-treasure .th-feedback { font-size: 13.5px !important; }
+#r-treasure .th-mission,
+#r-treasure .th-sub,
+#r-treasure .th-unlock,
+.addr { font-size: 13.5px !important; }
+.cat,
+.catbar-k,
+.gw17-top .gw17-min,
+.gw18-gh b { font-size: 13.5px !important; }
+.gw18-sb h4,
+.gw20-gf-pick,
+.gw20-go,
+.gw20-png-acts button { font-size: 13.5px !important; }
+.gw20-sh-h b,
+.gw20c-rs .ic,
+.gw23-lang-pop button,
+.gw23c-ad-body b { font-size: 13.5px !important; }
+.gw24-q,
+.gw24-sr-n,
+.gw26-nl-clr,
+.gw26-nl-ph { font-size: 13.5px !important; }
+.gwg input[type="text"],
+.gwp .gwp-acts a,
+.gwp .gwp-acts button,
+.gwp .gwp-chip { font-size: 13.5px !important; }
+.gwp .gwp-cur .gwp-cc b,
+.gwp .gwp-dl,
+.gwp .gwp-empty,
+.gwp .gwp-fest b { font-size: 13.5px !important; }
+.gwp .gwp-file,
+.gwp .gwp-lbl,
+.gwp .gwp-mini,
+.gwp .gwp-pcard b { font-size: 13.5px !important; }
+.gwp .gwp-routeorg,
+.gwp .gwp-seas button,
+.gwp .gwp-sub,
+.gwp .gwp-tier b { font-size: 13.5px !important; }
+.gwp .v21c-opt-tg,
+.gwp .v25-plan-date,
+.gwpt-panel .gwt-k,
+.gwpt-row b { font-size: 13.5px !important; }
+.pl-day,
+.pl-sub,
+.ps-h b,
+.r-flagship a { font-size: 13.5px !important; }
+.r-sub,
+.rgc-nm,
+.route-copy .ch b,
+.sheet-lead { font-size: 13.5px !important; }
+.soon-list b,
+.tl-t,
+.tmap-row button,
+.tmap-row input { font-size: 13.5px !important; }
+.toast,
+.v14b-go,
+.v21-ch-sub,
+.v21-pt-principles li { font-size: 13.5px !important; }
+.v21-pt-row span,
+.v21-rc-list li b,
+.v21c-bridge-go,
+.v22-gwpbars .gwpb { font-size: 13.5px !important; }
+.v22-sub,
+.v23-pass-lead,
+.v23-rev-share,
+.v23-rev-submit { font-size: 13.5px !important; }
+.v23c-amt,
+.v23c-amt-in,
+.v23c-l b,
+.v23c-total span { font-size: 13.5px !important; }
+.v25-act-tx b,
+.v25-modes button,
+.xspot h3,
+button.v23c-amt { font-size: 13.5px !important; }
+html[data-gw-mode="car"] .gw17-nav { font-size: 13.5px !important; }
+/* ═══════════ v26b ② 접기/펼치기 — 같은 스타일 통일 ═══════════
+   ① 🏂 액티비티·스포츠: 기본 6곳만 + ▾ 액티비티 53곳 펼치기 / ▴ 접기
+   ② 맛집·카페·숙소·명소 패널 목록(#panelList) · 테마별 여행 목록(#gwpThemeList) · 겨울 추천(#gwpWinter) 도 6개 + 같은 토글 */
+.gw26b-foldbtn { margin: 10px 0 4px !important; min-height: 46px; font-size: 14.5px !important; }
+.gw26b-foldbtn[hidden] { display: none !important; }
+#v23cAct.gw26b-actfold:not(.gw26b-open) #gw23cActList > .gw23c-ac:nth-child(n+7) { display: none !important; }
+#panelList.gw26b-listfold:not(.gw26b-open) > li:nth-child(n+7) { display: none !important; }
+#gwpThemeList.gw26b-listfold:not(.gw26b-open) .gwpt-row:nth-of-type(n+7) { display: none !important; }
+#gwpWinter.gw26b-listfold:not(.gw26b-open) > .gw26b-fc:nth-child(n+7) { display: none !important; }
+
+/* ═══════════ v26b ③ 🏂 액티비티 카드 — 2열 그리드 · 큰 글씨 ═══════════ */
+.gw23c-actgrid { grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 380px) { .gw23c-actgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 720px) { .gw23c-actgrid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); } }
+.gw23c-ac { padding: 13px 12px 12px; gap: 6px; border-radius: 16px; border-color: var(--p-line-2); }
+.gw23c-ac-h b, .gw23c-ac-n { font-size: 16px !important; line-height: 1.35 !important; overflow-wrap: anywhere; }
+.gw23c-ac-meta { font-size: 12.5px !important; line-height: 1.45 !important; gap: 4px 7px; }
+.gw23c-bdg { font-size: 12.5px !important; padding: 3px 9px; line-height: 1.4 !important; }
+.gw23c-ac-note { font-size: 13.5px !important; line-height: 1.55 !important; overflow-wrap: anywhere; }
+.gw23c-ac-addr { font-size: 13px !important; line-height: 1.5 !important; overflow-wrap: anywhere; }
+.gw23c-ac-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: auto; padding-top: 6px; }
+.gw23c-ac-acts a { font-size: 12.5px !important; min-height: 40px; display: flex; align-items: center; justify-content: center; padding: 7px 3px !important; letter-spacing: -.03em; font-weight: 700; line-height: 1.25 !important; }
+@media (min-width: 480px) { .gw23c-ac-acts a { font-size: 13px !important; } }
+.gw23c-act .gw23c-actf { gap: 7px; margin: 2px 0 11px; }
+.gw23c-act-chip { font-size: 13px !important; padding: 8px 13px; min-height: 38px; gap: 5px; }
+.gw23c-act-chip small { font-size: 12.5px !important; }
+.gw23c-actfoot { font-size: 12.5px !important; line-height: 1.55 !important; }
+
+/* ═══════════ v26b ④ 🎉 축제·계절 명소 카드 — 액티비티와 같은 톤의 2열 카드 ═══════════ */
+.gw26b-cardgrid { display: grid !important; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; padding: 0; list-style: none; }
+@media (min-width: 380px) { .gw26b-cardgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 720px) { .gw26b-cardgrid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); } }
+.gwp .gwp-chips.gw26b-cardgrid { display: grid !important; flex-wrap: nowrap; gap: 10px; }
+
+.gwp .gwp-slist > li.gw26b-fc,
+.gwp .gwp-fest > li.gw26b-fc,
+#gwpWinter .gw26b-fc {
+  display: flex; flex-direction: column; gap: 7px; min-width: 0; margin: 0;
+  padding: 13px 12px 12px; border: 1px solid var(--p-line-2); border-radius: 16px;
+  background: var(--p-card); color: var(--p-ink);
+  box-shadow: 0 8px 16px -14px rgba(0, 0, 0, .45);
+}
+.gwp .gwp-fest > li.gw26b-fc { grid-template-columns: none; border-bottom: 1px solid var(--p-line-2); padding-bottom: 12px; }
+.gw26b-fc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
+.gw26b-bdg {
+  display: inline-flex; align-items: center; gap: 3px; padding: 3px 10px; border-radius: 999px;
+  font-family: var(--round); font-size: 12.5px !important; font-weight: 700; line-height: 1.4 !important;
+  color: #fff; background: #245B8C; border: 1px solid transparent; white-space: nowrap; letter-spacing: -.01em;
+}
+.gw26b-bdg[data-tone="spring"] { background: #B62F58; }
+.gw26b-bdg[data-tone="summer"] { background: #17658F; }
+.gw26b-bdg[data-tone="autumn"] { background: #A64B12; }
+.gw26b-bdg[data-tone="winter"] { background: #245B8C; }
+.gw26b-bdg[data-tone="ski"] { background: #1B5E7A; }
+.gw26b-bdg[data-tone="fest"] { background: #B3341F; }
+.gw26b-fc-city { font-family: var(--round); font-size: 12.5px !important; line-height: 1.45 !important; color: var(--p-muted); word-break: keep-all; }
+.gwp .gwp-fest > li.gw26b-fc .gwp-soon,
+.gwp .gwp-fest > li.gw26b-fc .gwp-past {
+  margin-left: auto; font-family: var(--round); font-size: 12.5px !important; line-height: 1.4 !important;
+  padding: 2px 8px; border-radius: 999px; letter-spacing: 0;
+}
+.gw26b-fc-n { font-family: var(--round); font-weight: 400; font-size: 16px !important; line-height: 1.35 !important; color: var(--p-ink); word-break: keep-all; overflow-wrap: anywhere; }
+.gw26b-fc-note { font-size: 13.5px !important; line-height: 1.55 !important; color: var(--p-ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.gw26b-fc-sub { font-size: 13px !important; line-height: 1.5 !important; color: var(--p-muted); word-break: keep-all; overflow-wrap: anywhere; }
+.gw26b-fc-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: auto; padding-top: 6px; }
+.gw26b-fc-acts a, .gw26b-fc-acts button {
+  min-height: 40px; display: flex; align-items: center; justify-content: center; text-align: center;
+  border-radius: 10px; border: 1px solid var(--p-line-2); padding: 7px 3px;
+  font-family: var(--round); font-size: 12.5px !important; font-weight: 700; line-height: 1.25 !important; letter-spacing: -.03em;
+  text-decoration: none; color: var(--p-ink); background: var(--p-card-2); cursor: pointer; white-space: nowrap;
+}
+@media (min-width: 480px) { .gw26b-fc-acts a, .gw26b-fc-acts button { font-size: 13px !important; } }
+@media (min-width: 720px) { .gw26b-fc-acts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gw26b-fc-acts .gw26b-add { grid-column: auto; } }
+.gw26b-fc-acts a.gw26b-na { background: #03C75A; border-color: #03A64B; color: #fff; }
+.gw26b-fc-acts a.gw26b-ka { background: #FEE500; border-color: #E3CC00; color: #191919; }
+.gw26b-fc-acts .gw26b-add { grid-column: 1 / -1; background: color-mix(in srgb, #00C4B4 14%, var(--p-card-2)); border-color: color-mix(in srgb, #00C4B4 55%, var(--p-line-2)); color: var(--p-ink); }
+.gw26b-fc-acts .gw26b-add:active, .gw26b-fc-acts a:active { transform: scale(.98); }
+/* 축제 카드에 덧붙는 v23 주변 추천(.v23-near) */
+.gwp .gwp-fest > li.gw26b-fc .v23-near { margin-top: 5px; padding-top: 7px; border-top: 1px dashed var(--p-line-2); gap: 5px; }
+.gwp .gwp-fest > li.gw26b-fc .v23-near-k { font-size: 12.5px !important; }
+.gwp .gwp-fest > li.gw26b-fc .v23-near button { font-size: 12.5px !important; padding: 5px 8px; line-height: 1.35 !important; max-width: 100%; flex-wrap: wrap; white-space: normal; overflow-wrap: anywhere; }
+.gwp .gwp-fest > li.gw26b-fc .v23-near button small { font-size: 12px !important; flex: 0 0 auto; white-space: nowrap; }
+
+/* ═══════════ v26b ⑤ 전역 가독성 — 제목·본문·배지·버튼·안내문 ═══════════ */
+/* 섹션 머리 */
+.v22-kicker { font-size: 13px !important; }
+.v22-sec-h h2 { font-size: clamp(24px, 5.6vw, 32px) !important; }
+.v22-sub { font-size: 14px !important; line-height: 1.6 !important; }
+.v21-secbar-sub { font-size: 13.5px !important; line-height: 1.5 !important; }
+.v21-more { font-size: 14px !important; min-height: 44px; }
+.gwp .gwp-kicker { font-size: 13px !important; }
+.gwp .gwp-tag { font-size: 16px !important; }
+.gwp .gwp-meta span { font-size: 13px !important; }
+.gwp .gwp-h h3 { font-size: 17px !important; line-height: 1.35 !important; }
+.gwp .gwp-h span { font-size: 12.5px !important; }
+.gwp .gwp-h4 { font-size: 15px !important; line-height: 1.4 !important; margin: 14px 0 4px; }
+.gwp .gwp-src { font-size: 12.5px !important; line-height: 1.55 !important; }
+.gwp .gwp-note { font-size: 13px !important; line-height: 1.6 !important; }
+.gwp .gwp-empty { font-size: 13.5px !important; line-height: 1.6 !important; }
+.gwp .gwp-lbl { font-size: 13.5px !important; }
+.gwp .gwp-lbl b { font-size: 12.5px !important; }
+.gwp .gwp-chip { font-size: 13.5px !important; padding: 8px 13px; min-height: 38px; }
+.gwp .gwp-seas button { font-size: 13.5px !important; padding: 8px 13px; min-height: 38px; }
+.gwp .gwp-acts button, .gwp .gwp-acts a { font-size: 13.5px !important; padding: 10px 14px; }
+.gwp .gwp-sel { font-size: 14px !important; }
+.gwp .gwp-mini { font-size: 13px !important; padding: 6px 11px; }
+.gwp .gwp-om-h b { font-size: 16px !important; }
+.gwp .gwp-om-h span, .gwp .gwp-om-k, .gwp .gwp-om-ben { font-size: 12.5px !important; line-height: 1.5 !important; }
+.gwp .gwp-om-c b { font-size: 15px !important; line-height: 1.4 !important; }
+.gwp .gwp-om-c span { font-size: 13px !important; line-height: 1.5 !important; }
+.gwp .gwp-om-acts button { font-size: 13px !important; padding: 8px 12px; }
+.gwp .gwp-om .gwp-om-ad { font-size: 12.5px !important; line-height: 1.5 !important; }
+.gwp .gwp-pcard b { font-size: 15px !important; }
+.gwp .gwp-pcard p { font-size: 13px !important; line-height: 1.5 !important; }
+.gwp .gwp-pcard button { font-size: 13px !important; }
+
+/* 첫 화면 히어로·빠른 메뉴·추천 */
+.mast-lede, .mast-lede.v22-lede { font-size: clamp(14px, 3.7vw, 16px) !important; line-height: 1.65 !important; }
+.mast-meta span { font-size: 13px !important; }
+.mast-stamp small { font-size: 12px !important; }
+.mast .v22-stepline em { font-size: 12.5px !important; }
+.v22-ai-tx span { font-size: 13.5px !important; line-height: 1.45 !important; }
+.v22-q b { font-size: 16.5px !important; }
+.v22-q-sub { font-size: 13px !important; line-height: 1.45 !important; }
+.v22-rec-city { font-size: 12.5px !important; padding: 3px 9px; }
+.v22-rec-tx b { font-size: clamp(14.5px, 3.8vw, 16.5px) !important; line-height: 1.35 !important; }
+.v22-rec-tx span { font-size: 13px !important; line-height: 1.45 !important; }
+
+/* 시·군 탭·카드 */
+.tab { font-size: 14.5px !important; line-height: 1.25 !important; padding: 9px 11px; }
+.tab .n { font-size: 12.5px !important; }
+.tab .cnt { font-size: 12px !important; }
+.v21-card-num { font-size: 12px !important; }
+.v21-card-nm { font-size: 16px !important; line-height: 1.3 !important; }
+.v21-card-br { font-size: 12.5px !important; }
+.v21-card-tag { font-size: 12.5px !important; line-height: 1.42 !important; }
+.v21-card-ct { font-size: 12.5px !important; }
+.v21-ch-sub { font-size: 13.5px !important; line-height: 1.5 !important; }
+
+/* 편의 허브 */
+.hub-top p { font-size: 13.5px !important; line-height: 1.55 !important; }
+.hub-sec h3 { font-size: 16.5px !important; }
+.hub-sec > p { font-size: 12.5px !important; }
+.hub-lb { font-size: 12.5px !important; line-height: 1.3 !important; }
+.hub-bd { font-size: 11px !important; padding: 2px 5px; }
+.hub-foot { font-size: 12.5px !important; line-height: 1.6 !important; }
+
+/* 편의 카테고리 칩·패널·목록 카드(맛집·숙소·명소·주차) */
+.catbar-k { font-size: 13.5px !important; }
+.catbar-v { font-size: 12.5px !important; }
+.cat { font-size: 13.5px !important; padding: 8px 12px; min-height: 38px; }
+.cat-n { font-size: 12.5px !important; }
+.catbar-note, .geo-note { font-size: 13px !important; line-height: 1.55 !important; }
+.gw19-chip { font-size: 13px !important; padding: 7px 11px; min-height: 34px; }
+.gw19-hint-k { font-size: 12.5px !important; }
+.gw19-hintrow .gw19-geo { font-size: 13px !important; }
+.geo-btn { font-size: 13px !important; min-height: 34px; padding: 6px 11px; }
+.panel-t b { font-size: 17px !important; }
+.panel-t span { font-size: 12.5px !important; }
+.sub-h b { font-size: 13.5px !important; }
+.sub-h span { font-size: 12.5px !important; }
+.schip { font-size: 13px !important; padding: 6px 11px; min-height: 34px; }
+.panel-empty { font-size: 13.5px !important; line-height: 1.6 !important; }
+.panel-foot { font-size: 12.5px !important; line-height: 1.55 !important; }
+.geo-warn { font-size: 13px !important; line-height: 1.55 !important; }
+.ps-h b { font-size: 15px !important; }
+.ps-h span { font-size: 12.5px !important; }
+.ps-note { font-size: 12.5px !important; line-height: 1.55 !important; }
+.ps-acts a, .ps-acts button { font-size: 13px !important; padding: 8px 11px; }
+.copy-hint, .v4copy { font-size: 12.5px !important; line-height: 1.5 !important; }
+.poi { padding: 12px 12px 11px !important; border-radius: 14px; }
+.poi-h { gap: 8px; }
+.poi-nm { font-size: 16px !important; line-height: 1.38 !important; overflow-wrap: anywhere; }
+.poi-tag { font-size: 12.5px !important; padding: 2px 8px; }
+.poi-addr, .poi-note { font-size: 13.5px !important; line-height: 1.55 !important; }
+.poi-acts { gap: 6px; margin-top: 8px; }
+.poi-acts a, .poi-acts button { font-size: 13px !important; line-height: 1.3 !important; padding: 8px 11px !important; min-height: 38px; display: inline-flex; align-items: center; }
+.pl-hours { font-size: 13px !important; line-height: 1.5 !important; }
+.pl-meta, .pl-why { font-size: 12.5px !important; line-height: 1.5 !important; }
+.sns-b { font-size: 12.5px !important; padding: 3px 8px; }
+.pl-tag { font-size: 13px !important; }
+
+/* 시·군 명소 카드(.spot) + 상세(.xspot) */
+.spot { padding: 15px 15px 13px; }
+.spot h3 { font-size: 20px !important; line-height: 1.3 !important; overflow-wrap: anywhere; }
+.spot-desc { font-size: 14px !important; line-height: 1.6 !important; }
+.spot-line { font-size: 14px !important; }
+.sf-k { font-size: 13px !important; line-height: 1.5 !important; }
+.sf-v { font-size: 13.5px !important; line-height: 1.5 !important; }
+.spot-access { font-size: 13.5px !important; line-height: 1.55 !important; }
+.spot-access b { font-size: 13px !important; }
+.access-h b { font-size: 15px !important; }
+.access-h span { font-size: 12.5px !important; }
+.access-note { font-size: 13px !important; line-height: 1.55 !important; }
+.access-list li { font-size: 13px !important; line-height: 1.55 !important; }
+.access-list b { font-size: 13px !important; }
+.spot-verified { font-size: 12.5px !important; }
+.spot-leg { font-size: 13px !important; }
+.spot-leg b { font-size: 13px !important; }
+.spot-leg .lg-sub { font-size: 12.5px !important; }
+.spot-thumb .vf { font-size: 12.5px !important; }
+.spot-thumb .thumb-kind { font-size: 12.5px !important; }
+.winter-flag { font-size: 13px !important; line-height: 1.55 !important; }
+.addr { font-size: 13px !important; line-height: 1.5 !important; }
+.acts a, .acts button { font-size: 13px !important; }
+.xspot h3 { font-size: 16px !important; line-height: 1.32 !important; overflow-wrap: anywhere; }
+.xspot .xs-meta { font-size: 12.5px !important; line-height: 1.45 !important; }
+.xspot .addr { font-size: 13px !important; line-height: 1.5 !important; -webkit-line-clamp: 2; }
+.xspot .xs-hours, .xs-hours { font-size: 13px !important; line-height: 1.45 !important; }
+.xs-eta { font-size: 12.5px !important; line-height: 1.45 !important; }
+.xs-eta b { font-size: 13px !important; }
+.xspot .v23-facts .sf-k { font-size: 12.5px !important; }
+.xspot .v23-facts .sf-v { font-size: 13px !important; line-height: 1.45 !important; }
+.xspot .xs-badges .sns-b { font-size: 12.5px !important; }
+.xs-cp { font-size: 12.5px !important; padding: 4px 9px; }
+.xspot .save { width: 30px; height: 30px; font-size: 15px !important; }
+.xs-h b { font-size: 16px !important; }
+.xs-h span { font-size: 13px !important; }
+.xs-note { font-size: 13px !important; line-height: 1.5 !important; }
+.xspot .xs-th.xs-no span { font-size: 12.5px !important; }
+.xspot .xs-body { padding: 11px 12px 12px; gap: 4px; }
+
+/* 🎯 테마별 여행 패널 */
+#gwpThemeList.gw26b-listfold:not(.gw26b-open) { max-height: none; }
+#gwpThemeList.gw26b-listfold.gw26b-open { max-height: 62vh; }
+.gwpt-panel .gwt-k { font-size: 13.5px !important; line-height: 1.5 !important; }
+.gwpt-chip { font-size: 13.5px !important; padding: 8px 13px; min-height: 38px; }
+.gwpt-row { padding: 10px 0; gap: 8px; }
+.gwpt-row b { font-size: 15.5px !important; line-height: 1.35 !important; overflow-wrap: anywhere; }
+.gwpt-row span { font-size: 13px !important; line-height: 1.5 !important; }
+.gwpt-row button, .gwpt-row a { font-size: 13px !important; padding: 7px 10px !important; min-height: 34px; display: inline-flex; align-items: center; }
+.gwpt-row .gwpt-acts { gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.gwpt-foot button { font-size: 13.5px !important; padding: 10px 12px; }
+.gwp .gwt-empty { font-size: 13.5px !important; line-height: 1.55 !important; }
+
+/* 계절·혼잡·동절기 안내 */
+.gwp .gwp-cong li, .gwp .gwp-cong li b { font-size: 13.5px !important; line-height: 1.55 !important; }
+.winter-btn { font-size: 15px !important; }
+.winter-btn .wseason, .winter-btn .wmore { font-size: 12.5px !important; }
+.winter-list li { font-size: 13.5px !important; line-height: 1.55 !important; }
+.winter-list b { font-size: 13px !important; }
+.winter-src { font-size: 12.5px !important; line-height: 1.5 !important; }
+.winter-list { grid-template-columns: 38px 1fr; gap: 8px 10px; }
+
+/* 맞춤 코스(플래너) 폼·결과 */
+.gwp .gwp-outhead b { font-size: 16.5px !important; }
+.gwp .gwp-outhead span { font-size: 13px !important; }
+.gwp .gwp-stats span { font-size: 13px !important; }
+.gwp .gwp-t small { font-size: 12.5px !important; }
+.gwp .gwp-body b { font-size: 16px !important; line-height: 1.35 !important; }
+.gwp .gwp-kind { font-size: 12.5px !important; padding: 2px 8px; }
+.gwp .gwp-line { font-size: 13.5px !important; line-height: 1.55 !important; }
+.gwp .gwp-legline { font-size: 13px !important; line-height: 1.5 !important; }
+.gwp .gwp-legline em { font-size: 13px !important; }
+.gwp .gwp-lnk a, .gwp .gwp-lnk button { font-size: 13px !important; padding: 6px 10px; }
+.gwp-planb { font-size: 13px !important; line-height: 1.55 !important; }
+.gwp-planb button { font-size: 13px !important; padding: 6px 10px; }
+.v26-coords { font-size: 13px !important; line-height: 1.55 !important; }
+.gw26-nl-l { font-size: 13.5px !important; line-height: 1.55 !important; }
+.gw26-nl-in { font-size: 14.5px !important; }
+.gw26-nl-note { font-size: 12.5px !important; line-height: 1.55 !important; }
+.gw26-beta { font-size: 12px !important; }
+.gw26-nl-chips > span { font-size: 13px !important; }
+.gw26-nl-ph { font-size: 13.5px !important; }
+.gw26-foldbtn { font-size: 14.5px !important; }
+
+/* 경비 계산기·영수증·전국지도 모달 */
+.v23c-title { font-size: 18px !important; }
+.v23c-note { font-size: 13px !important; line-height: 1.55 !important; }
+.v23c-pchip, .v23c-period .v23c-pchip { font-size: 13px !important; min-height: 34px; }
+.v23c-reset, .v23c-receipt-lb { font-size: 13px !important; min-height: 34px; }
+.v23c-l b { font-size: 14px !important; }
+.v23c-l small { font-size: 12.5px !important; }
+.gw23c-mh b { font-size: 17px !important; }
+.gw23c-reclbl { font-size: 13px !important; }
+.gw23c-reccat { font-size: 13px !important; padding: 7px 12px; }
+.gw23c-recnote, .gw23c-krnote { font-size: 12.5px !important; line-height: 1.55 !important; }
+.gw23c-leg, .gw23c-leg-from { font-size: 13px !important; }
+.gw23c-krsum { font-size: 13px !important; }
+.gw23c-krsum b { font-size: 15px !important; }
+.gw23c-kr-acts a { font-size: 13px !important; }
+
+/* 상단·하단 내비게이션·전체 메뉴 */
+.gw19-bnav .lb { font-size: 12px !important; line-height: 1.2 !important; }
+.top-btn { font-size: 13px !important; }
+.top-btn b { font-size: 15px !important; }
+.gw20-menu { width: 30px; height: 32px; font-size: 15px !important; }
+.gw20-cat { font-size: 13.5px !important; padding: 10px 10px; }
+.gw20-mrow { font-size: 14px !important; padding: 11px 12px; }
+.gw20-tool { font-size: 13px !important; padding: 9px 13px; }
+.gw20-tool b { font-size: 12.5px !important; }
+#gw20Cities .gw20-tool b { font-size: 12px !important; }
+.gw20-dr-h b { font-size: 16.5px !important; }
+.gw20-dr-note { font-size: 12.5px !important; line-height: 1.55 !important; }
+.gw20-fbadge { font-size: 13px !important; }
+.gw19-lb-foot { font-size: 12.5px !important; }
+
+/* 경로·동선 목록의 지역 한 줄(.ri) */
+.ri .nm { font-size: 16px !important; line-height: 1.3 !important; }
+.ri .ad { font-size: 13px !important; line-height: 1.45 !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
+.ri .g { font-size: 12.5px !important; line-height: 1.45 !important; }
+.ri .rn { font-size: 13px !important; }
+
+/* 공지·소식·푸터·기타 안내문 */
+.foot { font-size: 12.5px !important; line-height: 1.6 !important; }
+.gw18-nl li { font-size: 13px !important; line-height: 1.55 !important; }
+.gw18-note, .gw18-sub, .gw18-lead { font-size: 13px !important; line-height: 1.55 !important; }
+.gw19-adnote { font-size: 12.5px !important; line-height: 1.5 !important; }
+.mode-note { font-size: 13px !important; line-height: 1.5 !important; }
+.map-hint { font-size: 12.5px !important; line-height: 1.5 !important; }
+.gwp-om-acts button { font-size: 13px !important; }
+.gwp-om-k { font-size: 12.5px !important; }
+
+@media (max-width: 400px) {
+  .gw23c-ac-acts a, .gw26b-fc-acts a, .gw26b-fc-acts button { letter-spacing: -.04em; }
+}
+
+</style>
 </head>
 <body>
 <svg class="th-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><symbol id="th-sea" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 98h320" stroke="var(--l)" stroke-width="1.6" opacity=".5"/><path d="M0 98h320v82H0z" fill="var(--l)" opacity=".42"/><path d="M0 118h320v62H0z" fill="var(--d)" opacity=".52"/><g stroke="#F5F0E3" stroke-width="2" opacity=".5" fill="none" stroke-linecap="round"><path d="M22 122q12-6 24 0t24 0"/><path d="M208 136q12-6 24 0t24 0"/><path d="M92 152q12-6 24 0t24 0"/></g><g transform="translate(152 110)"><path d="M-28 0h56l-9 13h-38z" fill="var(--d)"/><path d="M-2 0v-36" stroke="var(--d)" stroke-width="2.6"/><path d="M2 -34l22 32H2z" fill="#F5F0E3" opacity=".9"/><path d="M-4 -30l-18 28h18z" fill="#F5F0E3" opacity=".55"/></g><path d="M0 180v-20l18-8 20 10 12-8 12 8v18z" fill="var(--d)" opacity=".65"/><g stroke="var(--d)" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"><path d="M52 52q8-8 16 0M66 52q8-8 16 0"/><path d="M92 72q6-6 12 0"/></g></symbol><symbol id="th-lake" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 84q44-34 88-10t84 2q42-28 84 4l64 4v96H0z" fill="var(--l)" opacity=".35"/><path d="M0 112h320v68H0z" fill="var(--d)" opacity=".42"/><g stroke="#F5F0E3" stroke-width="2" opacity=".38" fill="none" stroke-linecap="round"><path d="M34 132h64"/><path d="M148 146h84"/><path d="M60 160h54"/></g><path d="M96 112h128" stroke="var(--d)" stroke-width="3" opacity=".85"/><g stroke="var(--d)" stroke-width="2" opacity=".6"><path d="M112 112v14"/><path d="M152 112v14"/><path d="M196 112v14"/></g><g transform="translate(236 96)"><path d="M-22 8h44l-7-14h-30z" fill="var(--d)"/><path d="M0 -6v-16" stroke="var(--d)" stroke-width="2"/><path d="M1 -22l16 12H1z" fill="#F5F0E3" opacity=".85"/></g></symbol><symbol id="th-mountain" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 126l62-62 42 36 46-52 56 60 40-32 74 58v46H0z" fill="var(--l)" opacity=".40"/><path d="M150 48l56 60-30-1-14 12-16-14-22 3z" fill="#F5F0E3" opacity=".5"/><path d="M104 100l42 36-22-3-14 12-18-16-24 5z" fill="#F5F0E3" opacity=".38"/><path d="M0 148l56-32 62 22 54-28 68 26 44-18 36 16v46H0z" fill="var(--d)" opacity=".72"/><g fill="var(--d)" opacity=".9"><path d="M58 148l12-22 12 22z"/><path d="M170 146l10-18 10 18z"/><path d="M256 150l11-20 11 20z"/></g></symbol><symbol id="th-forest" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 150h320v30H0z" fill="var(--d)" opacity=".38"/><g opacity=".9"><g fill="var(--d)"><path d="M34 150V96" stroke="var(--d)" stroke-width="5"/><path d="M34 66l26 32H8z"/><path d="M34 92l30 34H4z" opacity=".85"/></g><g fill="var(--d)" opacity=".92"><path d="M120 152V104" stroke="var(--d)" stroke-width="5"/><path d="M120 74l24 30h-48z"/><path d="M120 100l28 32h-56z" opacity=".85"/></g><g fill="var(--d)"><path d="M214 150V92" stroke="var(--d)" stroke-width="5"/><path d="M214 58l28 34h-56z"/><path d="M214 88l32 36h-64z" opacity=".85"/></g><g fill="var(--d)" opacity=".75"><path d="M292 150V110" stroke="var(--d)" stroke-width="4"/><path d="M292 88l20 24h-40z"/></g></g><g fill="var(--l)" opacity=".55"><path d="M76 150V116" stroke="var(--l)" stroke-width="4"/><path d="M76 98l18 22H58z"/><path d="M76 118l20 24H56z" opacity=".8"/></g><g fill="var(--l)" opacity=".45"><path d="M168 150V120" stroke="var(--l)" stroke-width="4"/><path d="M168 104l16 20h-32z"/></g><g stroke="#F5F0E3" stroke-width="2" opacity=".35" fill="none"><path d="M20 160h60"/><path d="M150 166h80"/></g></symbol><symbol id="th-market" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><rect y="126" width="320" height="54" fill="var(--d)" opacity=".14"/><g><path d="M18 96h120l-10-22H28z" fill="var(--d)"/><g fill="#F5F0E3" opacity=".9"><path d="M30 74h16l-3 22H27z"/><path d="M50 74h16l-3 22H47z"/><path d="M70 74h16l-3 22H67z"/><path d="M90 74h16l-3 22H87z"/><path d="M110 74h16l-3 22H107z"/></g><rect x="30" y="96" width="100" height="52" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="2" opacity=".95"/><g fill="var(--d)" opacity=".55"><rect x="40" y="106" width="30" height="12" rx="3"/><rect x="78" y="106" width="42" height="10" rx="3" opacity=".8"/><rect x="40" y="126" width="20" height="12" rx="3" opacity=".7"/><rect x="68" y="126" width="52" height="12" rx="3" opacity=".5"/></g></g><g><path d="M178 104h124l-9-20h-106z" fill="var(--l)" opacity=".9"/><path d="M178 104h124" stroke="var(--d)" stroke-width="2"/><rect x="190" y="104" width="100" height="44" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="2"/><g fill="var(--d)" opacity=".45"><rect x="200" y="114" width="34" height="10" rx="3"/><rect x="244" y="114" width="34" height="10" rx="3"/><rect x="200" y="132" width="78" height="8" rx="3"/></g></g></symbol><symbol id="th-temple" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 148h320v32H0z" fill="var(--d)" opacity=".22"/><g transform="translate(160 78)"><path d="M-96 4h192l-26-24H-70z" fill="var(--d)"/><path d="M-84 12h168" stroke="var(--d)" stroke-width="4"/><path d="M-64 24h128v44H-64z" fill="var(--card)" stroke="var(--d)" stroke-width="2"/><g stroke="var(--d)" stroke-width="3" opacity=".75"><path d="M-44 68V28"/><path d="M-16 68V28"/><path d="M12 68V28"/><path d="M40 68V28"/></g><path d="M-12 68V40h24v28" fill="var(--l)" opacity=".7"/><path d="M-96 4l-14-10M96 4l14-10" stroke="var(--d)" stroke-width="3" opacity=".6"/><g fill="var(--l)"><circle cx="-46" cy="12" r="4"/><circle cx="0" cy="8" r="5"/><circle cx="46" cy="12" r="4"/></g></g><g fill="var(--d)" opacity=".6"><path d="M20 148l10-20 10 20z"/><path d="M282 148l10-20 10 20z"/></g></symbol><symbol id="th-cave" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--d)" opacity=".85"/><path d="M0 180V88q44-40 96-24t70 44 74 26 80 10v36z" fill="var(--l)" opacity=".38"/><g fill="var(--d)"><path d="M56 0v46l12 26 12-26V0z"/><path d="M144 0v32l10 22 10-22V0z"/><path d="M238 0v44l13 24 13-24V0z"/></g><path d="M96 30l26 62-8 20-26-24z" fill="#F5F0E3" opacity=".12"/><path d="M188 26l20 54-10 18-18-22z" fill="#F5F0E3" opacity=".1"/><g fill="var(--l)" opacity=".6"><path d="M62 180v-44l12-20 12 20v44z"/><path d="M148 180v-34l10-16 10 16v34z"/><path d="M240 180v-40l12-18 12 18v40z"/></g><g fill="#F5F0E3" opacity=".35"><circle cx="196" cy="58" r="2.4"/><circle cx="112" cy="66" r="2"/><circle cx="266" cy="54" r="2"/></g></symbol><symbol id="th-bridge" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 132h320v48H0z" fill="var(--d)" opacity=".45"/><path d="M14 104h292" stroke="var(--l)" stroke-width="5" opacity=".85"/><g stroke="var(--d)" stroke-width="2.6" fill="none"><path d="M44 104v34"/><path d="M276 104v34"/><path d="M44 100q116 40 232 0"/><path d="M44 104q116 14 232 0"/></g><g stroke="var(--l)" stroke-width="2" opacity=".9"><path d="M86 106v18"/><path d="M124 112v16"/><path d="M160 115v14"/><path d="M198 112v16"/><path d="M236 106v18"/></g><g stroke="var(--d)" stroke-width="2" opacity=".6" fill="none"><path d="M0 132q30-8 60 0"/><path d="M240 144q30-8 60 0"/></g><g transform="translate(158 142)"><path d="M-16 6h32l-5-11h-22z" fill="var(--d)"/><circle cx="-5" cy="10" r="3" fill="#F5F0E3" opacity=".75"/><circle cx="6" cy="10" r="3" fill="#F5F0E3" opacity=".75"/></g></symbol><symbol id="th-harbor" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 108h320v72H0z" fill="var(--l)" opacity=".35"/><path d="M0 130h320v50H0z" fill="var(--d)" opacity=".48"/><g transform="translate(76 116)"><path d="M-38 0h76l-9 15h-58z" fill="var(--d)"/><path d="M-2 0v-44" stroke="var(--d)" stroke-width="3"/><path d="M2 -42l32 30H2z" fill="#F5F0E3" opacity=".85"/><path d="M-5 -38l-26 26h26z" fill="#F5F0E3" opacity=".55"/></g><g transform="translate(238 122)"><path d="M-30 0h60l-7 13h-46z" fill="var(--d)" opacity=".95"/><path d="M0 0v-32" stroke="var(--d)" stroke-width="2.6"/><path d="M2 -30l22 20H2z" fill="#F5F0E3" opacity=".7"/></g><g fill="var(--d)" opacity=".8"><rect x="16" y="84" width="9" height="24"/><rect x="150" y="92" width="7" height="18"/><rect x="288" y="88" width="9" height="22"/></g><g stroke="#F5F0E3" stroke-width="2" opacity=".4" fill="none"><path d="M20 146h56"/><path d="M196 154h60"/></g></symbol><symbol id="th-ski" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 74l84-30 58 24 62-20 116 32v100H0z" fill="var(--l)" opacity=".38"/><path d="M0 126l88-42 72 28 74-24 86 28v64H0z" fill="#F5F0E3" opacity=".5"/><path d="M0 152h320v28H0z" fill="var(--d)" opacity=".30"/><g stroke="var(--d)" stroke-width="1.8" opacity=".7" fill="none"><path d="M16 40h288"/></g><g transform="translate(154 40)"><rect x="-18" y="0" width="36" height="22" rx="5" fill="var(--d)"/><rect x="-12" y="5" width="24" height="9" rx="2" fill="#F5F0E3" opacity=".7"/><path d="M0 0v-8" stroke="var(--d)" stroke-width="2"/></g><g fill="var(--d)" opacity=".85"><path d="M56 150l12-24 12 24z"/><path d="M228 144l11-22 11 22z"/></g><g stroke="var(--d)" stroke-width="2" opacity=".45" fill="none"><path d="M86 150q26-10 48 2"/><path d="M196 158q22-8 40 2"/></g></symbol><symbol id="th-meadow" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 96q52-34 104-8t108-4 108 16v80H0z" fill="var(--l)" opacity=".42"/><path d="M0 128q58-24 116-2t104-6 100 10v50H0z" fill="var(--d)" opacity=".45"/><g stroke="var(--d)" stroke-width="2" opacity=".55"><path d="M0 150h320"/><path d="M40 150v-16"/><path d="M74 150v-16"/><path d="M108 150v-16"/><path d="M142 150v-16"/><path d="M176 150v-16"/><path d="M40 142h136"/></g><g fill="var(--card)"><ellipse cx="196" cy="126" rx="13" ry="9"/><circle cx="208" cy="120" r="5"/><ellipse cx="236" cy="138" rx="11" ry="8"/><circle cx="246" cy="133" r="4.5"/><ellipse cx="86" cy="120" rx="10" ry="7"/><circle cx="95" cy="116" r="4"/></g><g fill="var(--d)" opacity=".55"><circle cx="205" cy="118" r="1.2"/><circle cx="243" cy="131" r="1.1"/><circle cx="93" cy="114" r="1"/></g><g fill="var(--d)" opacity=".7"><path d="M268 150l8-22 8 22z"/><path d="M288 150l7-18 7 18z"/></g></symbol><symbol id="th-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><rect x="28" y="30" width="164" height="112" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="3"/><path d="M38 132l46-52 34 32 24-22 40 42z" fill="var(--l)" opacity=".55"/><circle cx="150" cy="60" r="12" fill="var(--d)" opacity=".5"/><g stroke="var(--line-2)" stroke-width="1" opacity=".5"><path d="M38 132h144"/></g><g transform="translate(238 104)"><path d="M-34 44h68l-9-58h-50z" fill="var(--d)" opacity=".85"/><circle cx="0" cy="-26" r="17" fill="var(--l)"/><path d="M-17 44h34" stroke="#F5F0E3" stroke-width="2" opacity=".4"/></g><g fill="var(--d)" opacity=".4"><circle cx="272" cy="30" r="6"/><circle cx="196" cy="24" r="4"/></g></symbol><symbol id="th-night" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--d)" opacity=".92"/><g fill="#F5F0E3"><circle cx="48" cy="34" r="2.6"/><circle cx="96" cy="62" r="2"/><circle cx="148" cy="26" r="2.8"/><circle cx="204" cy="54" r="2"/><circle cx="258" cy="30" r="2.6"/><circle cx="288" cy="74" r="1.8"/><circle cx="122" cy="92" r="1.6"/><circle cx="30" cy="78" r="1.8"/><circle cx="176" cy="86" r="1.4"/></g><path d="M0 146q54-24 112-6t116-2 92 6v36H0z" fill="var(--l)" opacity=".30"/><g transform="translate(214 128)"><path d="M-46 22h92l-7-22h-78z" fill="var(--l)" opacity=".85"/><path d="M-28 0a28 28 0 0 1 56 0z" fill="#F5F0E3" opacity=".92"/><rect x="-5" y="-2" width="10" height="24" fill="var(--d)"/><path d="M-20 22h40" stroke="var(--d)" stroke-width="2" opacity=".6"/></g><g transform="translate(74 132)"><path d="M-4 0l24-30" stroke="#F5F0E3" stroke-width="3" opacity=".8"/><circle cx="0" cy="4" r="6" fill="#F5F0E3" opacity=".85"/></g></symbol><symbol id="th-history" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 150h320v30H0z" fill="var(--d)" opacity=".26"/><g transform="translate(124 104)"><path d="M-74 2h148l-18-18H-56z" fill="var(--d)"/><path d="M-56 2h112" stroke="var(--d)" stroke-width="4"/><g stroke="var(--d)" stroke-width="6" opacity=".8"><path d="M-46 6v40"/><path d="M0 6v40"/><path d="M46 6v40"/></g><path d="M-64 50h128v7h-128z" fill="var(--d)"/><path d="M-8 6v40" stroke="var(--l)" stroke-width="6" opacity=".7"/></g><g transform="translate(258 118)"><path d="M-18 32h36l-5-34h-26z" fill="var(--l)" opacity=".55"/><path d="M-18 20h36" stroke="var(--d)" stroke-width="1.6" opacity=".35"/></g><path d="M0 98h320" stroke="var(--d)" stroke-width="1" opacity=".18"/><g fill="var(--d)" opacity=".35"><circle cx="42" cy="46" r="5"/><circle cx="286" cy="60" r="4"/></g></symbol><symbol id="th-festival" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--l)" opacity=".55"/><rect width="320" height="180" fill="var(--sea)" opacity=".55"/><g stroke="#F5F0E3" stroke-width="2" opacity=".65" fill="none"><circle cx="74" cy="84" r="30"/><circle cx="180" cy="112" r="24"/><circle cx="262" cy="66" r="20"/><path d="M0 44h320" opacity=".5"/><path d="M0 150h320" opacity=".5"/></g><g fill="var(--d)" opacity=".8"><path d="M58 92c10-9 20-9 30 0-10 9-20 9-30 0z"/><path d="M167 118c9-8 18-8 26 0-9 8-18 8-26 0z"/><path d="M252 74c7-7 15-7 22 0-7 7-15 7-22 0z"/></g><g stroke="var(--d)" stroke-width="3" opacity=".45" stroke-linecap="round"><path d="M132 26v18"/><path d="M40 156v16"/><path d="M212 30v14"/></g><g fill="var(--d)" opacity=".25"><rect x="0" y="160" width="320" height="20"/></g></symbol><symbol id="th-river" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 74l54-26 50 18 46-16 62 22 48-12 60 20v40H0z" fill="var(--l)" opacity=".32"/><path d="M0 108h320v72H0z" fill="var(--d)" opacity=".35"/><path d="M-10 180q40-30 78-26t70-26 74-30 58-6 60-10v48q-46 8-72 22t-76 28-72 22-58 18z" fill="var(--l)" opacity=".7"/><g stroke="#F5F0E3" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round"><path d="M118 120q18-10 36-2"/><path d="M182 104q18-10 36-2"/><path d="M64 148q18-10 36-2"/></g><g fill="var(--d)" opacity=".55"><path d="M222 60l14-18 14 18z"/><path d="M262 58l10-14 10 14z"/></g></symbol></defs></svg>
@@ -21620,6 +22589,8 @@ window.GW_EAT_PHOTO_DATA = Object.assign(window.GW_EAT_PHOTO_DATA || {}, {"속�
       ['treasure', '🏴‍☠️', '즐길 거리 — 보물찾기', '56'],
       ['rally', '🎟️', '즐길 거리 — 동행 랠리', ''],
       ['photo', '📷', '즐길 거리 — 인생사진', '56'],
+      ['activity', '🏂', '액티비티 · 스포츠', '53'],
+      ['festival', '🎉', '지금 강원도 — 축제·계절 명소', '9'],
       ['partner', '🏢', '업체 입점·제휴 안내', '']
     ];
     return items.map(function (x) {
@@ -21628,6 +22599,28 @@ window.GW_EAT_PHOTO_DATA = Object.assign(window.GW_EAT_PHOTO_DATA || {}, {"속�
     }).join('');
   }
   function goTool(k) {
+    /* v26b: ☰ 전체 메뉴 → 🏂 액티비티·스포츠 (목록 자동 펼침 + 이동) */
+    if (k === 'activity') {
+      if (window.__GW23C && window.__GW23C.openActivity) window.__GW23C.openActivity('all');
+      return;
+    }
+    /* v26b: ☰ 전체 메뉴 → 🎉 지금 강원도(축제·계절 명소) (섹션·카드 펼침 + 이동) */
+    if (k === 'festival') {
+      if (window.__gw26 && window.__gw26.openFold) window.__gw26.openFold('v22Fest');
+      var fcard = el('gwpNowCard');
+      if (fcard && !fcard.classList.contains('v21-open')) {
+        var fmore = document.querySelector('[data-v21-more="now"]');
+        if (fmore) fmore.click(); else fcard.classList.add('v21-open');
+      }
+      var fbtn = el('gwpNowBtn'); if (fbtn) fbtn.setAttribute('aria-expanded', 'true');
+      var fsec = el('v22Fest');
+      if (fsec) {
+        fsec.style.scrollMarginTop = '104px';
+        try { fsec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+        fsec.classList.remove('v22-flash'); void fsec.offsetWidth; fsec.classList.add('v22-flash');
+      }
+      return;
+    }
     if (k === 'routeMap') {
       var mc = document.querySelector('.map-card') || document.getElementById('mapInner');
       if (mc) { mc.style.scrollMarginTop = '104px'; try { mc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
@@ -27812,7 +28805,381 @@ var GW23_PASSES = [
 })();
 
 </script>
-<!--v26:built-->
+<script id="gw-v26b-js">
+/* ══ 강원도착 v26b ══
+   ① 🏂 액티비티·스포츠 접기/펼치기 — 기본 6곳 + `▾ 액티비티 53곳 펼치기 / ▴ 접기`
+      · 상단 빠른 메뉴(액티비티·스포츠) · ☰ 전체 메뉴 · 해시(#v23cAct) · 종류 필터 칩을 누르면 자동 펼침
+   ② 첫 화면의 긴 목록 통일 접기 — 맛집·카페·숙소·명소 패널 목록(#panelList) · 테마별 여행(#gwpThemeList) ·
+      겨울 추천(#gwpWinter) 도 10개 이상이면 기본 6개 + 같은 스타일 `▾ … N곳 펼치기 / ▴ 접기`
+   ③ 🎉 축제·계절 명소 카드 — 액티비티와 같은 2열 카드(컬러 아이콘 배지 · 시·군명 · 한 줄 설명/일정 ·
+      네이버지도 · 카카오맵 · + 담기). 기존 계절 탭·접기·지역화폐·데이터는 그대로.
+   ④ 가독성 상향은 v26b.css 에서 전체 UI 에 일관 적용 */
+(function () {
+  'use strict';
+
+  var VISIBLE = 6;
+
+  function el(id) { return document.getElementById(id); }
+  function qsa(sel, r) { return Array.prototype.slice.call((r || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function enc(s) { return encodeURIComponent(s); }
+  function naverUrl(q) { return 'https://map.naver.com/p/search/' + enc(q); }
+  function kakaoUrl(q) { return 'https://map.kakao.com/?q=' + enc(q); }
+  function toast(msg) {
+    try { if (window.__GWP && window.__GWP.toast) { window.__GWP.toast(msg); return; } } catch (e) {}
+  }
+  function cityName(id) {
+    try { if (window.__GWP && window.__GWP.cityName) return window.__GWP.cityName(id); } catch (e) {}
+    var D = window.__GWP_DATA || {}; var cs = D.cities || [];
+    for (var i = 0; i < cs.length; i++) if (cs[i].i === id) return cs[i].n;
+    return id || '';
+  }
+  function spotOf(id) {
+    try { if (window.__GWP && window.__GWP.SPOT && window.__GWP.SPOT[id]) return window.__GWP.SPOT[id]; } catch (e) {}
+    return null;
+  }
+  function hasSave(sid) {
+    try { return !!document.querySelector('[data-save="' + sid + '"]'); } catch (e) { return false; }
+  }
+
+  /* ═══════════ ① 공통 접기 버튼 (v26 .gw26-foldbtn 과 같은 스타일) ═══════════ */
+  function makeBtn(id) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = id; b.className = 'gw26-foldbtn gw26b-foldbtn';
+    b.setAttribute('data-v23-notr', '');
+    return b;
+  }
+  function setBtn(btn, open, label, n) {
+    if (!btn) return;
+    btn.hidden = !(n > VISIBLE);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? '▴ 접기' : ('▾ ' + label + ' ' + n + '곳 펼치기');
+  }
+
+  /* ═══════════ ② 🏂 액티비티·스포츠 접기/펼치기 ═══════════ */
+  var actSec = el('v23cAct'), actList = el('gw23cActList'), actBtn = null;
+  function actCount() { return actList ? actList.querySelectorAll('.gw23c-ac').length : 0; }
+  function actSetBtn() {
+    if (!actBtn || !actSec) return;
+    setBtn(actBtn, actSec.classList.contains('gw26b-open'), '액티비티', actCount());
+  }
+  function actOpen() {
+    if (!actSec) return;
+    if (!actSec.classList.contains('gw26b-open')) {
+      actSec.classList.add('gw26b-open');
+      actSetBtn();
+    }
+  }
+  function initAct() {
+    if (!actSec || !actList || actBtn) return;
+    actSec.classList.add('gw26b-actfold');
+    actBtn = makeBtn('gw26bActFold');
+    actBtn.setAttribute('aria-controls', 'gw23cActList');
+    actList.parentNode.insertBefore(actBtn, actList.nextSibling);
+    actBtn.addEventListener('click', function () {
+      actSec.classList.toggle('gw26b-open');
+      actSetBtn();
+    });
+    actSetBtn();
+    if (window.MutationObserver) {
+      try { new MutationObserver(actSetBtn).observe(actList, { childList: true }); } catch (e) {}
+    }
+  }
+
+  /* ═══════════ ③ 맛집·카페·숙소·명소 패널 목록 접기 ═══════════ */
+  var panelList = el('panelList'), panelBtn = null, panelSig = '';
+  function panelLabel() {
+    var t = el('panelT');
+    var s = t ? (t.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    return s.replace(/\s*거점$/, '') || '목록';
+  }
+  function panelCount() {
+    if (!panelList) return 0;
+    var n = 0, ch = panelList.children;
+    for (var i = 0; i < ch.length; i++) if (ch[i].tagName === 'LI') n++;
+    return n;
+  }
+  function panelSet() {
+    if (!panelList || !panelBtn) return;
+    var n = panelCount();
+    var sig = panelLabel() + '|' + n;
+    if (sig !== panelSig) { panelSig = sig; panelList.classList.remove('gw26b-open'); }
+    panelList.classList.toggle('gw26b-listfold', n > VISIBLE);
+    setBtn(panelBtn, panelList.classList.contains('gw26b-open'), panelLabel(), n);
+  }
+  function initPanel() {
+    if (!panelList || panelBtn) return;
+    panelBtn = makeBtn('gw26bPanelFold');
+    panelBtn.setAttribute('aria-controls', 'panelList');
+    panelList.parentNode.insertBefore(panelBtn, panelList.nextSibling);
+    panelBtn.addEventListener('click', function () {
+      panelList.classList.toggle('gw26b-open');
+      panelSet();
+    });
+    panelSet();
+    if (window.MutationObserver) {
+      try { new MutationObserver(panelSet).observe(panelList, { childList: true }); } catch (e) {}
+    }
+  }
+
+  /* ═══════════ ④ 🎯 테마별 여행 목록 접기 ═══════════ */
+  var thList = el('gwpThemeList'), thBtn = null, thSig = '';
+  function thCount() { return thList ? thList.querySelectorAll('.gwpt-row').length : 0; }
+  function thSet() {
+    if (!thList || !thBtn) return;
+    var n = thCount();
+    var lead = thList.firstElementChild ? (thList.firstElementChild.textContent || '') : '';
+    var sig = lead + '|' + n;
+    if (sig !== thSig) { thSig = sig; thList.classList.remove('gw26b-open'); }
+    thList.classList.toggle('gw26b-listfold', n > VISIBLE);
+    setBtn(thBtn, thList.classList.contains('gw26b-open'), '테마 장소', n);
+  }
+  function initTheme() {
+    if (!thList || thBtn) return;
+    thBtn = makeBtn('gw26bThemeFold');
+    thBtn.setAttribute('aria-controls', 'gwpThemeList');
+    thList.parentNode.insertBefore(thBtn, thList.nextSibling);
+    thBtn.addEventListener('click', function () {
+      thList.classList.toggle('gw26b-open');
+      thSet();
+    });
+    thSet();
+    if (window.MutationObserver) {
+      try { new MutationObserver(thSet).observe(thList, { childList: true }); } catch (e) {}
+    }
+  }
+
+  /* ═══════════ ⑤ 🎉 축제·계절 명소 카드 (액티비티와 같은 2열 카드) ═══════════ */
+  var SEASON_BADGE = { spring: '🌸 봄꽃', summer: '🌊 여름 바다', autumn: '🍁 가을 단풍', winter: '❄️ 겨울 설경' };
+  var FEST_BADGE = { spring: '🎉 봄 축제', summer: '🎉 여름 축제', autumn: '🎉 가을 축제', winter: '🎉 겨울 축제' };
+
+  function curSeasonId() {
+    var b = document.querySelector('#gwpSeason [data-gwp-sea][aria-pressed="true"]');
+    return b ? b.getAttribute('data-gwp-sea') : 'winter';
+  }
+  function fcCard(o) {
+    var tag = o.tag || 'article';
+    var add = '';
+    if (o.sid && hasSave(o.sid)) {
+      add = '<button type="button" class="gw26b-add" data-gwp-add-one="' + esc(o.sid) + '" aria-label="' + esc(o.name) + ' 내 동선에 담기">+ 담기</button>';
+    } else if (o.noAdd) {
+      add = '<button type="button" class="gw26b-add" data-gw26b-noadd="1">+ 담기</button>';
+    }
+    return '<' + tag + ' class="gw26b-fc' + (o.cls ? ' ' + o.cls : '') + '" data-tone="' + esc(o.tone) + '"' + (o.attrs || '') + '>' +
+      '<div class="gw26b-fc-top"><span class="gw26b-bdg" data-tone="' + esc(o.tone) + '">' + esc(o.badge) + '</span>' +
+      '<span class="gw26b-fc-city">' + esc(o.city) + '</span>' + (o.status || '') + '</div>' +
+      '<b class="gw26b-fc-n">' + esc(o.name) + '</b>' +
+      (o.note ? '<p class="gw26b-fc-note">' + esc(o.note) + '</p>' : '') +
+      (o.sub ? '<p class="gw26b-fc-sub">' + esc(o.sub) + '</p>' : '') +
+      '<div class="gw26b-fc-acts">' +
+      '<a class="gw26b-na" href="' + esc(naverUrl(o.q)) + '" target="_blank" rel="noopener">네이버지도</a>' +
+      '<a class="gw26b-ka" href="' + esc(kakaoUrl(o.q)) + '" target="_blank" rel="noopener">카카오맵</a>' +
+      add + '</div></' + tag + '>';
+  }
+
+  /* 계절 명소 — 기존 renderSeason 자리를 카드형으로 대체 (계절 탭 클릭 시 이 함수가 불린다) */
+  function renderSeasonCards() {
+    var body = el('gwpSeasonBody'); if (!body) return;
+    var D = window.__GWP_DATA || {};
+    var sid = curSeasonId();
+    var season = null;
+    (D.seasons || []).forEach(function (x) { if (x.i === sid) season = x; });
+    if (!season) { sid = 'winter'; (D.seasons || []).forEach(function (x) { if (x.i === sid) season = x; }); }
+    if (!season) return;
+    body.classList.add('gw26b-cardgrid');
+    body.innerHTML = (season.items || []).map(function (it) {
+      var sp = spotOf(it[2]) || {};
+      var nm = it[0], desc = it[1], id = it[2];
+      var isFest = /축제/.test(nm) || /festival/i.test(id || '');
+      var tone = isFest ? 'fest' : sid;
+      var badge = isFest ? (FEST_BADGE[sid] || '🎉 축제') : (SEASON_BADGE[sid] || '명소');
+      var city = sp.r ? cityName(sp.r) : '';
+      var kind = sp.k ? (' · ' + sp.k) : '';
+      return fcCard({
+        tag: 'li', tone: tone, badge: badge, city: city + kind, name: nm, note: desc,
+        q: (city ? city + ' ' : '') + nm, sid: id
+      });
+    }).join('');
+  }
+
+  /* 겨울에 특히 좋은 곳 (12곳) — 카드 + 접기 */
+  var winBtn = null;
+  function winSet() {
+    var host = el('gwpWinter'); if (!host || !winBtn) return;
+    var n = host.querySelectorAll('.gw26b-fc').length;
+    host.classList.toggle('gw26b-listfold', n > VISIBLE);
+    winBtn.hidden = !(n > VISIBLE);
+    var open = host.classList.contains('gw26b-open');
+    winBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    winBtn.textContent = open ? '▴ 접기' : ('▾ 겨울 추천 ' + n + '곳 펼치기');
+  }
+  function renderWinterCards() {
+    var host = el('gwpWinter'); if (!host) return;
+    var D = window.__GWP_DATA || {};
+    var list = D.winter || [];
+    host.classList.add('gw26b-cardgrid');
+    host.innerHTML = list.map(function (id) {
+      var sp = spotOf(id); if (!sp) return '';
+      var ski = /리조트|파크|스키|high1|vivaldi|wellihilli/i.test(id + ' ' + (sp.n || ''));
+      var tone = ski ? 'ski' : 'winter';
+      var badge = ski ? '🎿 스키·설원' : '❄️ 겨울 설경';
+      var city = sp.r ? cityName(sp.r) : '';
+      var kind = sp.k ? (' · ' + sp.k) : '';
+      return fcCard({
+        tag: 'article', tone: tone, badge: badge, city: city + kind, name: sp.n,
+        note: sp.fr || '', q: (city ? city + ' ' : '') + sp.n, sid: id
+      });
+    }).join('');
+    if (!winBtn) {
+      winBtn = makeBtn('gw26bWinterFold');
+      winBtn.setAttribute('aria-controls', 'gwpWinter');
+      host.parentNode.insertBefore(winBtn, host.nextSibling);
+      winBtn.addEventListener('click', function () {
+        host.classList.toggle('gw26b-open');
+        winSet();
+      });
+    }
+    winSet();
+  }
+
+  /* 이달·다음 달 축제 (9곳) — 카드형. <li> 개수·순서는 그대로 두어 decorateFests() 와 호환 */
+  function festMonth(w) {
+    var s = String(w || '').replace(/20\d\d\./, '');
+    var m = s.match(/(\d{1,2})\.\d/);
+    if (!m) return null;
+    var mon = parseInt(m[1], 10);
+    return (mon >= 1 && mon <= 12) ? mon : null;
+  }
+  function festSeason(w) {
+    var m = festMonth(w);
+    if (m == null) return 'winter';
+    if (m === 12 || m <= 2) return 'winter';
+    if (m <= 5) return 'spring';
+    if (m <= 8) return 'summer';
+    return 'autumn';
+  }
+  function festAnchor(f) {
+    var D = window.__GWP_DATA || {};
+    var spots = D.spots || [];
+    var fn = String(f.n || '').replace(/\s+/g, '');
+    for (var i = 0; i < spots.length; i++) {
+      var s = spots[i];
+      if (s.r !== f.r) continue;
+      var sn = String(s.n || '').replace(/\s+/g, '');
+      if (sn && fn && (fn.indexOf(sn) >= 0 || sn.indexOf(fn) >= 0)) return s.i;
+    }
+    return '';
+  }
+  function renderFestCards() {
+    var host = el('gwpFest'); if (!host) return;
+    var D = window.__GWP_DATA || {};
+    var fests = D.fests || [];
+    host.classList.add('gw26b-cardgrid');
+    host.innerHTML = fests.map(function (f) {
+      var season = festSeason(f.w);
+      var badge = FEST_BADGE[season] || '🎉 축제';
+      var soon = /2027\.\d{1,2}\.\d/.test(f.w || '');
+      var tbd = /미확인|미개최/.test(f.w || '');
+      var status = soon ? '<span class="gwp-soon">곧 열림</span>'
+        : (tbd ? '<span class="gwp-past">일정 미정</span>' : '<span class="gwp-past">지난 회차</span>');
+      var sid = festAnchor(f);
+      var city = cityName(f.r);
+      return fcCard({
+        tag: 'li', tone: 'fest', badge: badge, city: city, name: f.n, note: f.w, sub: f.nt || '',
+        q: city + ' ' + f.n, sid: sid, noAdd: !sid, cls: 'gw26b-fc-fest', status: status,
+        attrs: ' data-soon="' + (soon ? 1 : 0) + '"'
+      });
+    }).join('');
+    try { if (window.__GW23 && window.__GW23.decorateFests) window.__GW23.decorateFests(); } catch (e) {}
+  }
+
+  /* ═══════════ ⑥ 진입·필터 동작 훅 ═══════════ */
+  function wrapApis() {
+    try {
+      if (window.__GW23C && !window.__GW23C.__gw26b) {
+        var o = window.__GW23C.openActivity;
+        if (typeof o === 'function') {
+          window.__GW23C.openActivity = function (cat) { actOpen(); return o.apply(this, arguments); };
+        }
+        var f = window.__GW23C.actFilter;
+        if (typeof f === 'function') {
+          window.__GW23C.actFilter = function (c) { actOpen(); return f.apply(this, arguments); };
+        }
+        window.__GW23C.__gw26b = 1;
+      }
+    } catch (e) {}
+  }
+
+  /* 계절 탭: 원래 renderSeason 은 IIFE 내부 함수라 밖에서 바꿀 수 없다 →
+     버튼을 복제해 기존 리스너를 떼고 카드 렌더러로 다시 연결한다(aria-pressed·S.season 대신 눌린 버튼을 읽음). */
+  function initSeasonTabs() {
+    var seas = el('gwpSeason'); if (!seas) return;
+    qsa('[data-gwp-sea]', seas).forEach(function (b) {
+      if (b.getAttribute('data-gw26b') === '1') return;
+      var nb = b.cloneNode(true);
+      nb.setAttribute('data-gw26b', '1');
+      b.parentNode.replaceChild(nb, b);
+      nb.addEventListener('click', function () {
+        qsa('[data-gwp-sea]', seas).forEach(function (x) { x.setAttribute('aria-pressed', x === nb ? 'true' : 'false'); });
+        renderSeasonCards();
+      });
+    });
+  }
+
+  function boot() {
+    initSeasonTabs();
+    wrapApis();
+    renderSeasonCards();
+    renderWinterCards();
+    renderFestCards();
+    initAct();
+    initPanel();
+    initTheme();
+
+    /* 빠른 메뉴 · 허브 · 종류 필터 칩 · 해시로 들어오면 액티비티 목록을 자동으로 펼친다 */
+    document.addEventListener('click', function (ev) {
+      var t = ev.target; if (!t || !t.closest) return;
+      if (t.closest('#gw23cActFilters [data-gw23c-actf]')) actOpen();
+      if (t.closest('[data-v22q="activity"], [data-act="activity"], [data-gw20tool="activity"]')) actOpen();
+      var a = t.closest('a[href="#v23cAct"]');
+      if (a) actOpen();
+      /* 동선에 담을 수 없는 축제장 카드(+ 담기) 안내 */
+      if (t.closest('[data-gw26b-noadd]')) {
+        toast('이 축제장은 아직 내 동선에 바로 담을 수 없어요 — 카드 아래 주변 추천 명소를 담아 보세요');
+      }
+    }, true);
+
+    window.addEventListener('hashchange', function () {
+      if ((location.hash || '') === '#v23cAct') actOpen();
+    });
+    if ((location.hash || '') === '#v23cAct') actOpen();
+  }
+
+  window.__gw26b = {
+    version: 'v26b',
+    openActivity: actOpen,
+    visible: VISIBLE,
+    rerender: function () { renderSeasonCards(); renderWinterCards(); renderFestCards(); },
+    count: function () {
+      return {
+        act: actCount(), panel: panelCount(), theme: thCount(),
+        winter: document.querySelectorAll('#gwpWinter .gw26b-fc').length,
+        season: document.querySelectorAll('#gwpSeasonBody .gw26b-fc').length,
+        fest: document.querySelectorAll('#gwpFest .gw26b-fc').length
+      };
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+<!--v26b:built-->
 
 <script>
   if ('serviceWorker' in navigator) {
