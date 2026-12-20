@@ -3828,6 +3828,8 @@
   /* ── 코스 계산 ────────────────────────────────────────── */
   function curMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
   function startNow() {
+    /* v37: 출발 시각 선택값(기본 09:00) — 9단계 일정표 시간표 기준 */
+    try { if (window.__gw37 && window.__gw37.startMin) { var s37 = window.__gw37.startMin(); if (s37 != null && s37 >= 0) return s37; } } catch (e37) {}
     var m = curMin();
     if (m >= 8 * 60 && m <= 15 * 60) return Math.ceil((m + 15) / 5) * 5;
     return 9 * 60 + 30;
@@ -3853,6 +3855,7 @@
     else if (S.weather === 'cold') pen = s.s > 100 ? 8 : (s.in ? -4 : 0);
     /* 복수 취향: 고른 취향 중 많이 겹치는 곳을 조금 앞세운다 */
     var sc31 = d + pen - themeHits(s) * 4;
+    try { if (window.__gw37 && window.__gw37.ageScore) sc31 += window.__gw37.ageScore(s); } catch (e37s) {}
     /* v31: 🔄 일정 자동 재구성 — 이번에 쓴 조합의 대체 후보는 뒤로 보낸다 */
     try { if (window.__gw31 && window.__gw31.skipSpot && window.__gw31.skipSpot(s.i)) sc31 += 1000; } catch (e31) {}
     return sc31;
@@ -3998,6 +4001,7 @@
     var maxN = B.days >= 3 ? 9 : (B.days === 2 ? 8 : (B.min <= 170 ? Math.min(2, ids.length)
       : (B.min <= 320 ? Math.max(3, Math.min(4, ids.length + 1))
       : Math.max(4, Math.min(5, ids.length + 1)))));
+    try { if (window.__gw37 && window.__gw37.countAdj) maxN = window.__gw37.countAdj(maxN); } catch (e37c) {}
     var out = [], idx = {}, added = true;
     while (out.length < maxN && added) {
       added = false;
@@ -4090,6 +4094,7 @@
 
   function pickChain(O, pool, B, maxNOverride) {
     var maxN = maxNOverride || (B.dawn ? 6 : (B.days >= 3 ? 9 : (B.days === 2 ? 6 : (B.min <= 170 ? 2 : (B.min <= 320 ? 3 : 4)))));
+    if (!maxNOverride) { try { if (window.__gw37 && window.__gw37.countAdj) maxN = window.__gw37.countAdj(maxN); } catch (e37d) {} }
     var rest = pool.slice(0, 16), chain = [], used = {}, prev = O;
     var left = B.days >= 3 ? 18 * 60 : (B.days === 2 ? 9 * 60 : B.min - 55);
     var guard = 0;
@@ -4140,6 +4145,7 @@
 
     function runDay(spots, startT, origin, dawnMode) {
       var t = startT, prev = origin, rows = [], travel = 0, stay = 0, meal = false, dinner = false, cafeDone = false;
+      var age2030_37 = !!(window.__gw37 && window.__gw37.hasAge && window.__gw37.hasAge('2030'));
       spots.forEach(function (sp) {
         var l = leg(prev, sp, S.move);
         if (!meal && t + l.min >= 12 * 60 + 10 && t <= 13 * 60 + 40) {
@@ -4153,7 +4159,8 @@
           }
         }
         rows.push({ type: 'spot', ref: sp, arrive: t + l.min, leg: l, phase: dawnMode ? (meal ? 'afternoon' : 'morning') : '' });
-        t += l.min + sp.s; travel += l.min; stay += sp.s;
+        var spS37 = (window.__gw37 && window.__gw37.stayMin) ? window.__gw37.stayMin(sp) : sp.s;
+        t += l.min + spS37; travel += l.min; stay += spS37;
         prev = sp;
         /* v25: 점심 자동 편성 — 12:10 이후 14:30 전이면 가까운 맛집에서 55분 */
         if (!meal && t >= 12 * 60 + 10 && t <= 14 * 60 + 30) {
@@ -4182,12 +4189,23 @@
           var ce = nearestEat(prev, 22, usedE);
           if (ce) {
             var lce = leg(prev, ce, S.move);
-            rows.push({ type: 'eat', ref: ce, arrive: t + lce.min, leg: lce, phase: 'cafe', mealMin: 35 });
+            rows.push({ type: 'eat', ref: ce, arrive: t + lce.min, leg: lce, phase: 'cafe', mealMin: 35, v37: age2030_37 ? '2030' : '' });
             t += lce.min + 35; travel += lce.min; stay += 35;
             prev = ce; cafeDone = true;
           }
         }
       });
+      /* v37: 2030 청년 — 카페 가중치: 일정에 카페 한 곳을 한 번 더 넣는다 (점심·저녁 편성이 없거나 eatBoost 가 꺼져 있어도) */
+      if (!dawnMode && !cafeDone && age2030_37 && t < 20 * 60) {
+        var usedE37 = {};
+        rows.forEach(function (r) { if (r.type === 'eat') usedE37[r.ref.i] = 1; });
+        var ce37 = nearestEat(prev, 22, usedE37);
+        if (ce37) {
+          var lce37 = leg(prev, ce37, S.move);
+          rows.push({ type: 'eat', ref: ce37, arrive: t + lce37.min, leg: lce37, phase: 'cafe', mealMin: 35, v37: '2030' });
+          t += lce37.min + 35; travel += lce37.min; stay += 35; prev = ce37; cafeDone = true;
+        }
+      }
       return { rows: rows, start: startT, end: t, travel: travel, stay: stay, last: prev, origin: origin };
     }
 
@@ -4239,9 +4257,10 @@
       if (night) {
         var ln = leg(dprev, night, S.move);
         d1.rows.push({ type: 'spot', ref: night, arrive: dt + ln.min, leg: ln, phase: 'night' });
-        dt += ln.min + night.s;
-        d1.travel += ln.min; d1.stay += night.s;
-        res.travel += ln.min; res.stay += night.s;
+        var nS37 = (window.__gw37 && window.__gw37.stayMin) ? window.__gw37.stayMin(night) : night.s;
+        dt += ln.min + nS37;
+        d1.travel += ln.min; d1.stay += nS37;
+        res.travel += ln.min; res.stay += nS37;
         dprev = night;
       }
       var lr = leg(dprev, O, S.move);
@@ -4294,10 +4313,11 @@
       var theme = D.themes.filter(function (t) { return s.th.indexOf(t.i) >= 0; })
         .map(function (t) { return t.n.replace(/^\S+\s/, ''); }).join(' · ');
       var w = s.w ? '<p class="gwp-line">❄️ ' + esc(s.w) + '</p>' : '';
-      return '<li class="gwp-stop" data-gw26-la="' + s.la + '" data-gw26-ln="' + s.lo + '">' +
+      return '<li class="gwp-stop" data-gw26-la="' + s.la + '" data-gw26-ln="' + s.lo + '"' +
+        (window.__gw37 && window.__gw37.hasAge && window.__gw37.hasAge('senior') ? ' data-v37senior="1"' : '') + '>' +
         '<span class="gwp-t">' + hhmm(row.arrive) + '<small>' + dur(row.leg.min) + ' 이동 · ' + kmTxt(row.leg.k) + '</small></span>' +
         '<div class="gwp-body">' + dawnPhaseTag(row) + '<b>' + esc(s.n) + '</b>' +
-        '<span class="gwp-kind">' + esc(s.k) + ' · 체류 ' + dur(s.s) + '</span>' +
+        '<span class="gwp-kind">' + esc(s.k) + ' · 체류 ' + dur((window.__gw37 && window.__gw37.stayMin) ? window.__gw37.stayMin(s) : s.s) + '</span>' +
         '<p class="gwp-line">' + theme + ' · ' + G.cityName(s.r) + (s.th.indexOf('dog') >= 0 ? ' · 🐾 목줄 산책' : '') + '</p>' + w +
         (s.ho ? '<p class="gwp-line">🕒 이용 가능시간 ' + esc(s.ho) + (s.hos ? ' · 계절 확인' : '') + '</p>' : '') +
         '<p class="gwp-line">🅿️ ' + esc(s.pk) + '</p>' +
@@ -4306,7 +4326,8 @@
     if (row.type === 'eat') {
       var e = row.ref;
       var mealMin = row.mealMin || 55;
-      return '<li class="gwp-stop gwp-meal" data-gw26-la="' + e.la + '" data-gw26-ln="' + e.lo + '">' +
+      return '<li class="gwp-stop gwp-meal" data-gw26-la="' + e.la + '" data-gw26-ln="' + e.lo + '"' +
+        (row.v37 === '2030' ? ' data-v37cafe="1"' : '') + '>' +
         '<span class="gwp-t">' + hhmm(row.arrive) + '<small>' + kmTxt(row.leg.k) + ' · ' + dur(row.leg.min) + ' 이동<br>식사 ' + mealMin + '분</small></span>' +
         '<div class="gwp-body">' + dawnPhaseTag(row) + '<b>' + esc(e.n) + '</b><span class="gwp-kind">맛집·카페</span>' +
         '<p class="gwp-line">' + esc(e.pt) + ' · ' + esc(e.rv) + '</p>' +
@@ -8980,7 +9001,7 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
   function targetOf(k) {
     if (k === 'home') return el('top');
     if (k === 'map') return document.querySelector('.map-card') || el('mapInner');
-    if (k === 'trip') return el('route');
+    if (k === 'trip') return el('v23Budget') || el('route');   /* v37: 경비 계산기(⑧ 아래) → 저장된 동선은 [역으로 보기] 버튼 */
     if (k === 'ai') return el('r-planner');
     return null;
   }
@@ -21189,7 +21210,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     box.setAttribute('data-count', String(list.length));
     var cnt = el('v30AdminReqCount'); if (cnt) cnt.textContent = String(list.length);
     if (!list.length) {
-      listBox.innerHTML = '<p class="v30-admreq-empty">아직 접수된 입점·제휴 요청이 없어요 — ⑩ 업체 입점·제휴의 접수 폼에서 접수하면 여기에 쌓입니다.</p>';
+      listBox.innerHTML = '<p class="v30-admreq-empty">아직 접수된 입점·제휴 요청이 없어요 — ⑨ 업체 입점·제휴의 접수 폼에서 접수하면 여기에 쌓입니다.</p>';
       return;
     }
     listBox.innerHTML = list.slice().reverse().map(function (r) {
@@ -21348,6 +21369,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     var routeTxt = (orgTxt || '출발지 미정') + ' → ' + (cnames.length ? cnames.join(' · ') : '도착지 미정');
     var tags = [];
     tags.push('<span class="v30-tag">🕒 ' + esc(BD_LB[p.budget] || '당일') + '</span>');
+    try { if (window.__gw37 && window.__gw37.aiTags) tags = tags.concat(window.__gw37.aiTags('ko')); } catch (e37t) {}
     (p.themes || []).forEach(function (t) { tags.push('<span class="v30-tag' + (t === 'dog' ? ' pet' : '') + '">' + esc(TH_LB[t] || t) + '</span>'); });
     if (p.eat) tags.push('<span class="v30-tag">🍽️ 맛집 포함</span>');
     tags.push('<span class="v30-tag">' + esc(MV_LB[p.move || 'car'] || '🚗 자가용') + '</span>');
@@ -21520,6 +21542,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     }
 
     html += '<div class="v30-res-head"><b>✨ 9단계 여행 일정</b><span class="v30-ai-badge">규칙 기반 베타 · 실제 LLM 연동 전</span><small>' + esc(cnames.length ? cnames.join(' · ') : '조건 확인 필요') + '</small></div>';
+    try { if (window.__gw37 && window.__gw37.mapBtn) html += '<div class="v37-ai-top" data-v37top="1">' + window.__gw37.mapBtn('ko') + '</div>'; } catch (e37b) {}
     html += '<ol class="v30-steps">';
     html += resRow(1, '출발지·도착지 분석', s1);
     html += resRow(2, '관광지 자동 선정', s2);
@@ -21529,14 +21552,19 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     html += resRow(6, '이동거리 및 시간 계산', s6);
     html += resRow(7, '예상 여행경비 산출', s7);
     html += resRow(8, '지도에 전체 동선 자동 표시', s8);
-    html += resRow(9, '시간대별 여행 일정 생성', s9);
+    var v37note = ''; try { if (window.__gw37 && window.__gw37.ageNote) v37note = window.__gw37.ageNote('ko'); } catch (e37n) {}
+    html += resRow(9, '시간대별 여행 일정 생성', v37note + s9);
     html += '</ol>';
+    var v37mb = ''; try { if (window.__gw37 && window.__gw37.mapBtn) v37mb = window.__gw37.mapBtn('ko'); } catch (e37m) {}
     html += '<p class="v30-ai-foot">⚠️ 규칙 기반(베타) 추천 — 이동·경비는 추정치, 영업시간·요금·날씨는 현장 확인 필수. <button type="button" class="v33-info-btn" data-v33info="beta">ⓘ 자세히</button> <button type="button" class="v30-mini" data-v30goplan="1">조건 상세 조정 →</button></p>';
+    if (v37mb) html += '<div class="v37-ai-bot" data-v37bot="1">' + v37mb + '</div>';
 
     out.innerHTML = html;
     out.hidden = false;
     last9 = {
       text: txt, parsed: p,
+      start: (window.__gw37 && window.__gw37.startMin) ? window.__gw37.startMin() : null,
+      ages: (window.__gw37 && window.__gw37.ages) ? window.__gw37.ages() : [],
       cities: cities, stops: stops.length, ids: ids.slice(),
       total: { km: tot.km || 0, min: tot.min || 0 }, src: os.status,
       cost: calc && calc.active ? ((calc.items.trans || 0) + (calc.items.food || 0) + (calc.items.lodge || 0) + (calc.items.fee || 0)) : null,
@@ -23752,8 +23780,24 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     '케이블카·레일바이크': ['Cable car · rail bike', 'ケーブルカー・レールバイク', '缆车·铁道自行车'],
     '카트·루지': ['Kart · luge', 'カート・ルージュ', '卡丁车·滑车'], '패러글라이딩·체험': ['Paragliding · experience', 'パラグライダー・体験', '滑翔伞·体验'],
     '빠지·수상레저': ['Water leisure', 'ウォーターリジャー', '水上休闲']
+    ,'먹거리': ['Food', 'グルメ', '美食'], '미술관': ['Art museum', '美術館', '美术馆'], '휴양림': ['Recreation forest', '休養林', '休养林'],
+    '수목원': ['Arboretum', '樹木園', '植物园'], '액티비티': ['Activities', 'アクティビティ', '体验活动'], '역사유적': ['Historic site', '歴史遺跡', '历史遗迹'],
+    '문학관': ['Literature house', '文学館', '文学馆'], '동굴': ['Cave', '洞窟', '溶洞'],
+    '체험관': ['Experience hall', '体験館', '体验馆'], '체험농장': ['Experience farm', '体験農場', '体验农场'], '드라이브': ['Scenic drive', 'ドライブ', '兜风路线'],
+    '산': ['Mountain', '山', '山'], '산·바위': ['Mountain · rock', '山・岩', '山·岩石'], '고원': ['Highland', '高原', '高原'],
+    '기념관': ['Memorial hall', '記念館', '纪念馆'], '마을': ['Village', '村', '村落'], '마을길': ['Village lane', '村の道', '村道'],
+    '전통마을': ['Traditional village', '伝統的な村', '传统村落'], '해안명소': ['Coastal attraction', '海岸名所', '海岸景点'],
+    '해안산책로': ['Coastal walkway', '海岸遊歩道', '海岸步道'], '해변·공원': ['Beach · park', 'ビーチ・公園', '海滩·公园'],
+    '호수': ['Lake', '湖', '湖'], '호수·공원': ['Lake · park', '湖・公園', '湖·公园'], '강·나루': ['River · ferry', '川・渡し場', '河流·渡口'],
+    '계곡·공원': ['Valley · park', '渓谷・公園', '溪谷·公园'], '계곡·사찰': ['Valley · temple', '渓谷・寺', '溪谷·寺刹'],
+    '계곡·유원지': ['Valley · resort', '渓谷・遊園地', '溪谷·游园地'], '공연·전시관': ['Performance · exhibition hall', '公演・展示館', '演出·展览馆'],
+    '다리': ['Bridge', '橋', '桥'], '댐·전망': ['Dam · view', 'ダム・展望', '水坝·观景'], '목장': ['Ranch', '牧場', '牧场'],
+    '산책로': ['Walking path', '遊歩道', '步道'], '섬': ['Island', '島', '岛'], '섬·공원': ['Island · park', '島・公園', '岛·公园'],
+    '실내 워터파크': ['Indoor water park', '屋内ウォーターパーク', '室内水上乐园'], '약수터': ['Mineral spring', '薬水場', '矿泉'],
+    '온천': ['Hot spring', '温泉', '温泉'], '유원지': ['Amusement park', '遊園地', '游乐园'], '지질명소': ['Geological site', '地質名所', '地质景点'],
+    '케이블카': ['Cable car', 'ケーブルカー', '缆车'], '탐방로': ['Trail', '探訪路', '探访路'], '항구': ['Port', '港', '港口']
   };
-  var LIDX = { en: 0, ja: 1, zh: 2 };
+   var LIDX = { en: 0, ja: 1, zh: 2 };
   function dur(m, l) {
     m = Math.max(0, Math.round(Number(m) || 0));
     var h = Math.floor(m / 60), mm = m % 60;
@@ -24033,6 +24077,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     var tags = [];
     tags.push('<span class="v30-tag">' + esc(t.bd[p.budget] || t.bd.day) + '</span>');
     (p.themes || []).forEach(function (th) { if (t.th[th]) tags.push('<span class="v30-tag' + (th === 'dog' ? ' pet' : '') + '">' + esc(t.th[th]) + '</span>'); });
+    try { if (window.__gw37 && window.__gw37.aiTags) tags = tags.concat(window.__gw37.aiTags(l)); } catch (e37t2) {}
     if (p.eat) tags.push('<span class="v30-tag">' + esc(t.eatTag) + '</span>');
     tags.push('<span class="v30-tag">' + esc(t.mv[p.move || 'car'] || t.mv.car) + '</span>');
     if (p.people && t.ppl[p.people]) tags.push('<span class="v30-tag">' + esc(t.ppl[p.people]) + '</span>');
@@ -24231,6 +24276,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     var ind = 0; spotStops.forEach(function (s) { var sp = sb[s.name]; if (sp && sp.in === 1) ind++; });
     var noteTxt = wx === 'rain' ? t.noteRain(ind, spotStops.length, spotStops.length && ind < spotStops.length, aiS.note || '') : t.noteClear;
     html += '<div class="v30-res-head"><b>' + esc(t.head) + '</b><span class="v30-ai-badge">' + esc(t.badge) + '</span><small>' + esc(cnames.length ? cnames.join(' · ') : '') + '</small></div>';
+    try { if (window.__gw37 && window.__gw37.mapBtn) html += '<div class="v37-ai-top" data-v37top="1">' + window.__gw37.mapBtn(l) + '</div>'; } catch (e37b2) {}
     html += '<div class="v31-ai-tools gw35-ai" role="group" aria-label="' + esc(t.toolsL) + '">' +
       '<span class="v31-ai-tools-l">' + esc(t.toolsL) + '</span>' +
       '<button type="button" class="v31-wx-btn" data-v31wx="clear" aria-pressed="' + (wx === 'clear' ? 'true' : 'false') + '">' + esc(t.wxClear) + '</button>' +
@@ -24248,9 +24294,11 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     html += resRow35(6, titles[5], s6);
     html += resRow35(7, titles[6], s7);
     html += resRow35(8, titles[7], s8);
-    html += resRow35(9, titles[8], s9);
+    var v37note2 = ''; try { if (window.__gw37 && window.__gw37.ageNote) v37note2 = window.__gw37.ageNote(l); } catch (e37n2) {}
+    html += resRow35(9, titles[8], v37note2 + s9);
     html += '</ol>';
     html += '<p class="v30-ai-foot">' + esc(t.foot) + ' <button type="button" class="v33-info-btn" data-v33info="beta">' + esc(t.infoBtn) + '</button> <button type="button" class="v30-mini" data-v30goplan="1">' + esc(t.btnPlan) + ' →</button></p>';
+    try { if (window.__gw37 && window.__gw37.mapBtn) html += '<div class="v37-ai-bot" data-v37bot="1">' + window.__gw37.mapBtn(l) + '</div>'; } catch (e37b3) {}
     html += '<p class="v31-basis" data-v31basis="1">' + t.basis + '</p>';
     return html;
   }
@@ -24613,6 +24661,13 @@ window.__GW36_PH = {
   '오시는 길': ['Getting here', 'アクセス', '交通方式'],
   '내 동선 자동 일정 — 일정표 뽑기': ['Auto plan for my route — timetable', 'ルート自動日程 — 行程表', '我的路线自动行程 — 时刻表']
 };
+
+;
+/* ══ 강원도착 v37 — 새 UI 문구 사전(EN/日/中) — v36 사전에 병합 ══ */
+window.__GW37_PH = {"출발 시각":["Departure time","出発時刻","出发时间"],"9단계 일정표 시간표 기준":["9-step itinerary timeline basis","9ステップ日程表の時間割基準","以9步行程表时间为准"],"출발 시각 고르기":["Choose departure time","出発時刻を選ぶ","选择出发时间"],"🌅 이른 아침 (06:00)":["🌅 Early morning (06:00)","🌅 早朝 (06:00)","🌅 清晨 (06:00)"],"☀️ 오전 (09:00)":["☀️ Morning (09:00)","☀️ 午前 (09:00)","☀️ 上午 (09:00)"],"🌤️ 낮 (12:00)":["🌤️ Midday (12:00)","🌤️ 昼 (12:00)","🌤️ 中午 (12:00)"],"🌇 오후 (15:00)":["🌇 Afternoon (15:00)","🌇 午後 (15:00)","🌇 下午 (15:00)"],"⏰ 시간 직접 선택":["⏰ Pick a time directly","⏰ 時刻を直接選択","⏰ 直接选择时间"],"출발 시각 직접 선택":["Choose a departure time directly","出発時刻を直接選択","直接选择出发时间"],"출발 시각 직접 선택 (간편)":["Choose departure time directly (quick)","出発時刻を直接選択（簡易）","直接选择出发时间（快捷）"],"출발 시각을 바꾸면 9단계 일정표의 도착·체류·식사·숙소 시간이 그 시각 기준으로 다시 계산됩니다.":["Changing the departure time recalculates arrival, stay, meal and lodging times in the 9-step itinerary from that time.","出発時刻を変えると、9ステップ日程表の到着・滞在・食事・宿泊の時刻がその時刻を基準に再計算されます。","更改出发时间后，9步行程表中的到达、停留、用餐和住宿时间会以该时间为准重新计算。"],"연령대":["Age group","年齢層","年龄段"],"여러 개 선택 가능":["Multiple choice","複数選択可","可多选"],"복수 선택":["multi-select","複数選択","多选"],"연령대 고르기 — 복수 선택 가능":["Choose age group — multiple choice","年齢層を選ぶ — 複数選択可","选择年龄段 — 可多选"],"👶 영유아·어린이":["👶 Infants · kids","👶 乳幼児・子ども","👶 婴幼儿·儿童"],"🧑 2030 청년":["🧑 20s–30s","🧑 20〜30代","🧑 20·30岁"],"👨‍👩‍👧 4050 중년":["👨‍👩‍👧 40s–50s","👨‍👩‍👧 40〜50代","👨‍👩‍👧 40·50岁"],"👴 60+ 시니어":["👴 60+ seniors","👴 60代以上","👴 60岁以上"],"60+ 시니어·영유아는 걷기 부담 적은 곳과 여유 체류, 2030은 카페·액티비티를 우선합니다.":["60+ seniors and infants get low-walk places and relaxed stays; 20s–30s get cafés and activities first.","60代以上・乳幼児は歩く負担の少ない場所とゆとりの滞在、20〜30代はカフェ・アクティビティを優先します。","60岁以上和婴幼儿优先选择步行负担小的地点并留足停留时间，20·30岁优先咖啡厅和体验活动。"],"AI 일정 조건 — 출발 시각 · 연령대":["AI trip conditions — departure time · age group","AI日程条件 — 出発時刻・年齢層","AI行程条件 — 出发时间·年龄段"],"⏰ 직접":["⏰ Direct","⏰ 直接","⏰ 直接"],"조건을 바꾸면 9단계 일정표가 바로 다시 계산됩니다.":["Changing a condition immediately recalculates the 9-step itinerary.","条件を変えると9ステップ日程表がすぐ再計算されます。","更改条件后立即重新计算9步行程表。"],"🗺️ 이 일정 지도로 순서대로 보기 (1→2→3)":["🗺️ View this itinerary on the map in order (1→2→3)","🗺️ この日程を地図で順番に表示 (1→2→3)","🗺️ 在地图上按顺序查看此行程 (1→2→3)"],"이 AI 일정의 경유지 순서대로 지도에 ①→②→③ 번호 핀과 이동 시간을 표시합니다":["Show this AI itinerary on the map in stop order with ①→②→③ numbered pins and travel times","このAI日程の立ち寄り順に地図へ①→②→③の番号ピンと移動時間を表示します","按此AI行程的停靠顺序在地图上显示①→②→③编号图钉和移动时间"],"AI 일정 번호 핀 타임라인":["AI itinerary numbered-pin timeline","AI日程番号ピンのタイムライン","AI行程编号图钉时间线"],"AI 맞춤 여행 만들기":["AI custom trip builder","AIオーダーメイド旅行づくり","AI定制旅行制作"],"AI 맞춤 여행 만들기 — 출발지·날짜·출발시각·교통수단·여행 유형·연령대":["AI custom trip builder — origin · date · departure time · transport · trip type · age group","AIオーダーメイド旅行づくり — 出発地・日付・出発時刻・交通手段・旅行タイプ・年齢層","AI定制旅行制作 — 出发地·日期·出发时间·交通方式·旅行类型·年龄段"],"지도 기반 여행 코스 — 18개 시·군 지도 · 번호 핀 · 경로 · 이동시간":["Map-based trip course — 18 cities map · numbered pins · route · travel time","地図ベースの旅行コース — 18市・郡地図・番号ピン・ルート・移動時間","基于地图的旅行路线 — 18个市郡地图·编号图钉·路线·移动时间"],"지도에서 동선을 그리고 번호 핀·이동시간을 봐요":["draw a route on the map and see numbered pins · travel time","地図でルートを描き、番号ピン・移動時間を見る","在地图上画路线并查看编号图钉·移动时间"],"강원도 인기 여행지 — 지금 떠나기 좋은 강원도":["Gangwon popular destinations — great places to go now","江原道の人気旅行地 — 今行きたい江原道","江原道热门旅行地 — 现在值得去的江原道"],"테마별 여행 · 반려견 추천":["Theme trips · dog-friendly picks","テーマ別旅行・犬同伴おすすめ","主题旅行·宠物狗推荐"],"18개 시·군 관광 안내":["18 cities & counties tourism guide","18市・郡観光案内","18个市郡观光指南"],"숙박·맛집·체험 예약":["Stays · food · experiences booking","宿泊・グルメ・体験予約","住宿·美食·体验预订"],"체험·액티비티 예약":["Experiences · activities booking","体験・アクティビティ予約","体验·活动预订"],"🤝 렌터카 예약 제휴":["🤝 Car rental booking partners","🤝 レンタカー予約提携","🤝 租车预订合作"],"축제·행사·지역화폐":["Festivals · events · local currency","祭り・イベント・地域通貨","节庆·活动·地方货币"],"🪙 지역화폐 · 지역 소비 활성화 — 리워드":["🪙 Local currency · boost local spending — rewards","🪙 地域通貨・地域消費の活性化 — リワード","🪙 地方货币·激活地方消费 — 奖励"],"지역화폐·쿠폰은 바로 아래 ⑦ 지역화폐·리워드에서 이어집니다.":["Local currency & coupons continue in ⑦ Local currency · rewards right below.","地域通貨・クーポンはすぐ下の⑦地域通貨・リワードへ続きます。","地方货币·优惠券在下方⑦地方货币·奖励中继续。"],"🎁 여행자 혜택 — 쿠폰·스탬프·여행 기록·보물찾기 게임":["🎁 Traveler benefits — coupons · stamps · travel log · treasure hunt game","🎁 旅行者の特典 — クーポン・スタンプ・旅行記録・宝探しゲーム","🎁 旅行者福利 — 优惠券·印章·旅行记录·寻宝游戏"],"업체 입점·제휴 — 광고·입점·홍보 신청":["Business listing · partnership — ads · listing · promotion requests","事業者掲載・提携 — 広告・出店・広報申込","商家入驻·合作 — 广告·入驻·宣传申请"],"⑩ 업체 입점·제휴의 접수 폼에서 접수하면 여기에 쌓입니다.":["Requests submitted in the ⑨ Business listing · partnership form appear here.","⑨事業者掲載・提携の受付フォームから送信するとここに溜まります。","通过⑨商家入驻·合作受理表单提交后会显示在这里。"],"🧮 여행 경비 계산기 & 엔빵":["🧮 Trip Cost Calculator & Split","🧮 旅行費用計算＆割り勘","🧮 旅行费用计算器 & 分摊"],"AI 코스·내 동선 기준 교통비·식비·숙박비·입장료 자동 추산 · 엔빵 1~20명 · 📋 정산 내역 복사":["Auto-estimated transport, food, lodging and entry fees from your AI course / route · split among 1–20 people · 📋 copy settlement","AIコース・マイコース基準で交通費・食費・宿泊費・入場料を自動試算 · 割り勘1〜20人 · 📋 精算内訳コピー","按AI行程·我的路线自动估算交通费·餐费·住宿费·门票 · 分摊1~20人 · 📋 复制结算明细"],"🧭 AI 코스 기준":["🧭 Based on AI course","🧭 AIコース基準","🧭 按AI行程"],"🗺️ 내 동선 기준":["🗺️ Based on my route","🗺️ マイコース基準","🗺️ 按我的路线"],"🧳 내 저장된 여행 동선 보기 ↑":["🧳 View my saved trip route ↑","🧳 保存した旅行ルートを見る ↑","🧳 查看已保存的旅行路线 ↑"],"🧮 여행 경비 계산기 & 엔빵 보기 ↓":["🧮 See the trip cost calculator & split ↓","🧮 旅行費用計算＆割り勘を見る ↓","🧮 查看旅行费用计算器 & 分摊 ↓"],"경비 계산기는 아래 ⑧ 여행자 혜택 아래로 옮겼어요.":["The cost calculator has moved below ⑧ Traveler benefits.","費用計算は下の⑧旅行者の特典の下へ移動しました。","费用计算器已移至下方⑧旅行者福利之下。"]};
+;(function () { var A = window.__GW36_PH || {}, B = window.__GW37_PH || {}, k;
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k) && !Object.prototype.hasOwnProperty.call(A, k)) A[k] = B[k];
+  window.__GW36_PH = A; })();
 
 ;
 /* ══ 강원도착 v36 — ① 전수 다국어(892곳 tr) UI 번역 레이어 ② window.__gwTranslateApi ③ 관리자 번역 API 설정 ══
@@ -25722,3 +25777,654 @@ window.__GW36_PH = {
 })();
 
 /* v36:built */
+
+;
+/* ══ 강원도착 v37 추가분 (출발 시각·연령대 · AI 일정 지도 ①→②→③ 번호 핀 · 9단계 화면 구성) ══ */
+/* ══ 강원도착 v37 — ① AI 일정 출발 시각·연령대 ② AI 일정 → 지도 ①→②→③ 번호 핀·타임라인 ③ 9단계 화면 구성 ══
+   - 출발 시각(06:00/09:00/12:00/15:00 + 직접 선택) · 연령대(영유아·어린이 / 2030 / 4050 / 60+ 시니어, 복수 선택)
+     → 맞춤 코스 계산(출발 시각 기준 시간표 · 연령대별 장소 가중치·체류시간·방문 수) + 9단계 결과 카드 반영
+   - 9단계 AI 일정 결과의 `🗺️ 이 일정 지도로 순서대로 보기 (1→2→3)` 버튼
+     → 지도 동선(GW17)을 AI 일정 경유지 순서대로 즉시 세팅 + 지도 위 ①→②→③ 번호 핀·구간 실선·이동시간 + 타임라인 패널
+   - 새 문구는 모두 한/EN/日/中 (정적 문구는 v36 사전 __GW37_PH, 동적 문구는 이 모듈의 TX) */
+(function () {
+  'use strict';
+  var DEF_START = 9 * 60;
+  var AGE_IDS = ['infant', '2030', '4050', 'senior'];
+  var AGE_LB = {
+    ko: { infant: '👶 영유아·어린이', '2030': '🧑 2030 청년', '4050': '👨‍👩‍👧 4050 중년', senior: '👴 60+ 시니어' },
+    en: { infant: '👶 Infants · kids', '2030': '🧑 20s–30s', '4050': '👨‍👩‍👧 40s–50s', senior: '👴 60+ seniors' },
+    ja: { infant: '👶 乳幼児・子ども', '2030': '🧑 20〜30代', '4050': '👨‍👩‍👧 40〜50代', senior: '👴 60代以上' },
+    zh: { infant: '👶 婴幼儿·儿童', '2030': '🧑 20·30岁', '4050': '👨‍👩‍👧 40·50岁', senior: '👴 60岁以上' }
+  };
+  var TX = {
+    ko: {
+      depart: '{t} 출발', arrive: '도착', legMove: '이동', stayLeg: '🏨 1박 · 숙박',
+      mapBtn: '🗺️ 이 일정 지도로 순서대로 보기 (1→2→3)',
+      mapBtnAria: '이 AI 일정의 경유지 순서대로 지도에 ①→②→③ 번호 핀과 이동 시간을 표시합니다',
+      tlTitle: '🗺️ 이 일정 지도로 순서대로 보기 (1→2→3)',
+      tlSub: '번호 핀 = 일정 순서 · 실선 = 구간 이동 · 핀을 누르면 해당 순서로 이동',
+      tlClose: 'AI 일정 핀 닫기',
+      toastMap: '지도에 AI 일정을 ①→②→③ 순서로 그렸어요',
+      noPlan: '먼저 AI 맞춤 여행 코스를 만들어 주세요',
+      toastStart: '🕒 출발 시각을 {t}(으)로 바꿨어요 — 일정을 다시 계산합니다',
+      toastAge: '👥 연령대 조건을 바꿨어요 — 일정을 다시 계산합니다',
+      noteTitle: '🎯 연령대 맞춤',
+      note_senior: '👴 60+ 시니어 — 걷기 부담 적은 곳 우선 · 체류 15% 여유 · 하루 방문 수 축소',
+      note_infant: '👶 영유아·어린이 — 걷기 적은 곳·체험 위주 · 체류 짧게',
+      note_2030: '🧑 2030 — 카페·액티비티 가중치 ↑ · 카페 1곳 추가',
+      note_4050: '👨‍👩‍👧 4050 중년 — 전망·사찰·자연명소 위주',
+      cond: '🕒 {t} 출발 · {ages} — 조건을 바꾸면 9단계 일정표가 바로 다시 계산됩니다.',
+      noAge: '연령대 선택 없음',
+      allAges: '연령대 선택 없음',
+      lead: '🧳 담은 곳 {n}곳 · 지역 {m}곳'
+    },
+    en: {
+      depart: 'Depart {t}', arrive: 'arrive', legMove: 'move', stayLeg: '🏨 Overnight stay',
+      mapBtn: '🗺️ View this itinerary on the map in order (1→2→3)',
+      mapBtnAria: 'Show the AI itinerary on the map in stop order with ①→②→③ numbered pins and travel times',
+      tlTitle: '🗺️ This itinerary on the map in order (1→2→3)',
+      tlSub: 'Numbered pins = itinerary order · line = leg between stops · tap a pin to jump',
+      tlClose: 'Close AI itinerary pins',
+      toastMap: 'Drew the AI itinerary on the map in ①→②→③ order',
+      noPlan: 'Build an AI trip first',
+      toastStart: '🕒 Departure time changed to {t} — recalculating the plan',
+      toastAge: '👥 Age group changed — recalculating the plan',
+      noteTitle: '🎯 Age fit',
+      note_senior: '👴 60+ seniors — low-walk places first · 15% longer stays · fewer stops per day',
+      note_infant: '👶 Infants · kids — low-walk & hands-on places · shorter stays',
+      note_2030: '🧑 20s–30s — more cafés & activities · one extra café stop',
+      note_4050: '👨‍👩‍👧 40s–50s — viewpoints, temples and nature',
+      cond: '🕒 Depart {t} · {ages} — change a condition to recalculate the 9-step plan.',
+      noAge: 'no age group', allAges: 'no age group',
+      lead: '🧳 Saved {n} places · {m} cities'
+    },
+    ja: {
+      depart: '{t} 出発', arrive: '到着', legMove: '移動', stayLeg: '🏨 1泊・宿泊',
+      mapBtn: '🗺️ この日程を地図で順番に表示 (1→2→3)',
+      mapBtnAria: 'AI日程の立ち寄り順に地図へ①→②→③の番号ピンと移動時間を表示します',
+      tlTitle: '🗺️ この日程を地図で順番に表示 (1→2→3)',
+      tlSub: '番号ピン＝日程順・実線＝区間の移動・ピンを押すと該当順へ移動',
+      tlClose: 'AI日程ピンを閉じる',
+      toastMap: 'AI日程を地図に①→②→③の順で描きました',
+      noPlan: '先にAIオーダーメイド旅行を作ってください',
+      toastStart: '🕒 出発時刻を{t}に変えました — 日程を再計算します',
+      toastAge: '👥 年齢層の条件を変えました — 日程を再計算します',
+      noteTitle: '🎯 年齢層に合わせて',
+      note_senior: '👴 60代以上 — 歩く負担の少ない場所優先・滞在15%ゆとり・1日の訪問数を縮小',
+      note_infant: '👶 乳幼児・子ども — 歩く負担の少ない場所・体験中心・滞在は短め',
+      note_2030: '🧑 20〜30代 — カフェ・アクティビティ重視・カフェ1か所追加',
+      note_4050: '👨‍👩‍👧 40〜50代 — 展望台・寺・自然名所中心',
+      cond: '🕒 {t} 出発 · {ages} — 条件を変えると9ステップ日程表がすぐ再計算されます。',
+      noAge: '年齢層の選択なし', allAges: '年齢層の選択なし',
+      lead: '🧳 保存 {n}か所・地域 {m}か所'
+    },
+    zh: {
+      depart: '{t} 出发', arrive: '到达', legMove: '移动', stayLeg: '🏨 1晚·住宿',
+      mapBtn: '🗺️ 在地图上按顺序查看此行程 (1→2→3)',
+      mapBtnAria: '按AI行程的停靠顺序在地图上显示①→②→③编号图钉和移动时间',
+      tlTitle: '🗺️ 在地图上按顺序查看此行程 (1→2→3)',
+      tlSub: '编号图钉＝行程顺序 · 实线＝区间移动 · 点击图钉跳到对应顺序',
+      tlClose: '关闭AI行程图钉',
+      toastMap: '已在地图上按①→②→③顺序画出AI行程',
+      noPlan: '请先制作AI定制旅行',
+      toastStart: '🕒 已将出发时间改为{t} — 重新计算行程',
+      toastAge: '👥 已更改年龄段条件 — 重新计算行程',
+      noteTitle: '🎯 按年龄段定制',
+      note_senior: '👴 60岁以上 — 优先步行负担小的地点 · 停留时间增加15% · 减少每日景点数',
+      note_infant: '👶 婴幼儿·儿童 — 以步行少·体验为主 · 停留较短',
+      note_2030: '🧑 20·30岁 — 提高咖啡厅·体验活动权重 · 增加1处咖啡厅',
+      note_4050: '👨‍👩‍👧 40·50岁 — 以观景台·寺刹·自然景点为主',
+      cond: '🕒 {t} 出发 · {ages} — 更改条件后立即重新计算9步行程表。',
+      noAge: '未选择年龄段', allAges: '未选择年龄段',
+      lead: '🧳 已收藏 {n}处 · 地区 {m}处'
+    }
+  };
+  var st = { start: DEF_START, ages: [], active: false, stops: [], ids: [] };
+
+  function el(id) { return document.getElementById(id); }
+  function qs(s, r) { return (r || document).querySelector(s); }
+  function qsa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function hhmm(m) { m = Math.round(Number(m) || 0) % 1440; if (m < 0) m += 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  function parseHH(v) {
+    if (typeof v === 'number' && isFinite(v)) return Math.max(0, Math.min(1439, Math.round(v)));
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(v == null ? '' : v).trim());
+    if (!m) return null;
+    var h = parseInt(m[1], 10), mm = parseInt(m[2], 10);
+    if (h > 23 || mm > 59) return null;
+    return h * 60 + mm;
+  }
+  function circ(i) { return i < 20 ? String.fromCharCode(0x2460 + i) : String(i + 1); }
+  function lang() {
+    try { if (window.__GW23 && window.__GW23.lang) { var l = window.__GW23.lang(); if (l && TX[l]) return l; } } catch (e) {}
+    try { var s = localStorage.getItem('gw.lang.v23'); if (s && TX[s]) return s; } catch (e2) {}
+    return 'ko';
+  }
+  function tTxt() { return TX[lang()] || TX.ko; }
+  function durTxt(m, l) {
+    l = l || lang();
+    m = Math.max(0, Math.round(Number(m) || 0));
+    var h = Math.floor(m / 60), mm = m % 60;
+    if (l === 'en') return (h ? h + 'h ' : '') + (mm ? mm + 'm' : (h ? '' : '0m'));
+    if (l === 'ja') return (h ? h + '時間' : '') + (mm ? mm + '分' : (h ? '' : '0分'));
+    if (l === 'zh') return (h ? h + '小时' : '') + (mm ? mm + '分钟' : (h ? '' : '0分钟'));
+    return (h ? h + '시간 ' : '') + (mm ? mm + '분' : (h ? '' : '0분'));
+  }
+  function toast(msg) {
+    try { if (window.__GWP && window.__GWP.toast) { window.__GWP.toast(msg); return; } } catch (e) {}
+    var t = el('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  /* ── 조건 상태 (맞춤 코스 계산기가 그대로 읽는다) ── */
+  function hasAge(a) { return st.ages.indexOf(a) >= 0; }
+  function ageList() { return st.ages.slice(); }
+  function startMin() { return st.start; }
+  function countAdj(n) {
+    if (hasAge('senior') || hasAge('infant')) return Math.max(2, (Number(n) || 2) - 1);
+    return n;
+  }
+  function heavyWalk(s) {
+    if (!s) return false;
+    var k = String(s.k || ''), nm = String(s.n || '');
+    if ((Number(s.s) || 0) >= 120) return true;
+    if (k === '액티비티' || k === '휴양림' || k === '계곡' || k === '산') return true;
+    if (/등산|트레킹|탐방|정상|능선|암릉|계곡|휴양림/.test(nm)) return true;
+    return false;
+  }
+  function ageScore(s) {
+    if (!st.ages.length || !s) return 0;
+    var sc = 0, k = String(s.k || ''), nm = String(s.n || '');
+    var hv = heavyWalk(s), ind = s.in === 1;
+    if (hasAge('senior')) {
+      if (hv) sc += 45; else sc -= 6;
+      if (ind) sc -= 4;
+      if (/박물관|미술관|전시관|전망대|사찰|시장|먹거리|해변|공원|전망·정자/.test(k)) sc -= 5;
+    }
+    if (hasAge('infant')) {
+      if (hv) sc += 30; else sc -= 3;
+      if (ind) sc -= 4;
+      if (/체험|박물관|미술관|미술|동굴|해변|시장|공원|전시관/.test(k)) sc -= 4;
+    }
+    if (hasAge('2030')) {
+      if (k === '액티비티' || /체험/.test(k)) sc -= 10;
+      if ((s.th || []).indexOf('couple') >= 0) sc -= 2;
+    }
+    if (hasAge('4050')) {
+      if (/전망대|사찰|계곡|자연명소|고원|미술관|박물관|전망·정자/.test(k)) sc -= 4;
+    }
+    return sc;
+  }
+  function stayMin(s) {
+    var base = Number(s && s.s) || 0;
+    if (!base) return base;
+    if (hasAge('senior')) return Math.max(30, Math.round(base * 1.15 / 5) * 5);
+    if (hasAge('infant')) return Math.max(25, Math.round(base * 0.9 / 5) * 5);
+    return base;
+  }
+
+  /* ── 9단계 결과 카드에 넣는 태그·안내·지도 버튼 (ko/en/ja/zh) ── */
+  function aiTags(l) {
+    l = l || 'ko';
+    var t = TX[l] || TX.ko, out = [], hv = hhmm(st.start);
+    out.push('<span class="v30-tag v37-tag" data-v36-notr data-v37tag="start" data-v37start="' + hv + '">🕒 ' + esc(t.depart.replace('{t}', hv)) + '</span>');
+    var lb = AGE_LB[l] || AGE_LB.ko;
+    st.ages.forEach(function (a) {
+      if (lb[a]) out.push('<span class="v30-tag v37-tag" data-v36-notr data-v37tag="age" data-age="' + esc(a) + '">' + esc(lb[a]) + '</span>');
+    });
+    return out;
+  }
+  function ageNote(l) {
+    l = l || 'ko';
+    if (!st.ages.length) return '';
+    var t = TX[l] || TX.ko, parts = [];
+    st.ages.forEach(function (a) { if (t['note_' + a]) parts.push(t['note_' + a]); });
+    if (!parts.length) return '';
+    return '<div class="v37-agenote" data-v36-notr data-v37agenote="1" data-v37age="' + esc(st.ages.join(',')) + '"><b>' + esc(t.noteTitle) + '</b> ' +
+      parts.map(esc).join(' · ') + '</div>';
+  }
+  function mapBtn(l) {
+    l = l || 'ko';
+    var t = TX[l] || TX.ko;
+    return '<button type="button" class="v30-mini pri v37-mapbtn" data-v36-notr data-v37gomap="1" aria-label="' + esc(t.mapBtnAria) + '">' + esc(t.mapBtn) + '</button>';
+  }
+
+  /* ── 조건 UI 동기화 ── */
+  function condNote() {
+    var t = tTxt(), hv = hhmm(st.start), lb = AGE_LB[lang()] || AGE_LB.ko;
+    var ages = st.ages.length ? st.ages.map(function (a) { return lb[a] || a; }).join(' · ') : t.noAge;
+    return t.cond.replace('{t}', hv).replace('{ages}', ages);
+  }
+  function syncUi() {
+    var hv = hhmm(st.start);
+    qsa('[data-gwp-start]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-gwp-start') === hv ? 'true' : 'false');
+    });
+    qsa('input.v37-time').forEach(function (i) { if (i.value !== hv) i.value = hv; });
+    qsa('[data-gwp-age]').forEach(function (b) {
+      b.setAttribute('aria-pressed', st.ages.indexOf(b.getAttribute('data-gwp-age')) >= 0 ? 'true' : 'false');
+    });
+    var n = el('v37AiCondNote');
+    if (n) n.textContent = condNote();
+    var hs = el('v37StartHint2');
+    if (hs) hs.textContent = hhmm(st.start) + ' — ' + (st.ages.length ? st.ages.map(function (a) { return (AGE_LB[lang()] || AGE_LB.ko)[a] || a; }).join(' · ') : tTxt().noAge);
+  }
+
+  /* ── 다시 계산 ── */
+  function rerun(kind) {
+    var t = tTxt();
+    var out = el('v30AiOut');
+    var L9 = null; try { L9 = window.__gw30 && window.__gw30.last9 ? window.__gw30.last9() : null; } catch (e) {}
+    var hasAi = !!(out && !out.hidden && out.querySelector('.v30-res-head') && L9 && L9.text);
+    if (hasAi) {
+      try { window.__gw30.runAi(L9.text); } catch (e2) {}
+          toast(kind === 'start' ? t.toastStart.replace('{t}', hhmm(st.start)) : t.toastAge);
+      return true;
+    }
+    var go = el('gwpOut');
+    if (go && (go.hasAttribute('data-ids') || go.querySelector('.gwp-tl')) && window.__GWP && window.__GWP.plan) {
+      try { window.__GWP.plan(); } catch (e3) {}
+      toast(kind === 'start' ? t.toastStart.replace('{t}', hhmm(st.start)) : t.toastAge);
+      return true;
+    }
+    return false;
+  }
+  function setStart(v, opts) {
+    var m = parseHH(v);
+    if (m == null) return st.start;
+    st.start = m;
+    syncUi();
+    if (!opts || !opts.silent) rerun('start');
+    return st.start;
+  }
+  function toggleAge(id, val) {
+    if (AGE_IDS.indexOf(id) < 0) return st.ages.slice();
+    var i = st.ages.indexOf(id);
+    if (val === true) { if (i < 0) st.ages.push(id); }
+    else if (val === false) { if (i >= 0) st.ages.splice(i, 1); }
+    else if (i >= 0) st.ages.splice(i, 1);
+    else st.ages.push(id);
+    st.ages = AGE_IDS.filter(function (a) { return st.ages.indexOf(a) >= 0; });
+    syncUi();
+    rerun('age');
+    return st.ages.slice();
+  }
+  function setAges(arr, opts) {
+    st.ages = AGE_IDS.filter(function (a) { return (arr || []).indexOf(a) >= 0; });
+    syncUi();
+    if (!opts || !opts.silent) rerun('age');
+    return st.ages.slice();
+  }
+
+  /* ── AI 일정 DOM → 순서대로 스팟 목록 ── */
+  function parseLeg(txt) {
+    var t = String(txt || '').replace(/\s+/g, ' ');
+    var km = (/([\d.]+)\s*km/i.exec(t) || [])[1] || '';
+    var h = /(\d+)\s*(?:시간|時間|小时)/.exec(t);
+    var m = /(\d+)\s*(?:분|分|分钟|min)/.exec(t);
+    var mins = (h ? parseInt(h[1], 10) * 60 : 0) + (m ? parseInt(m[1], 10) : 0);
+    return { km: km, mins: mins };
+  }
+  function segOf(b, tt) {
+    if (b && b.type === 'stay') return tt.stayLeg || '🏨 1박';
+    var p = parseLeg(b.leg), parts = [];
+    if (p.mins) parts.push(durTxt(p.mins, lang()));
+    if (p.km) parts.push(p.km + 'km');
+    var s = parts.join(' · ');
+    if (!s) return String(b.leg || '').slice(0, 40);
+    return '🚗 ' + s + (tt.legMove ? ' ' + tt.legMove : '');
+  }
+  function stopsFromPlan() {
+    var out = el('gwpOut'); if (!out) return [];
+    var res = [];
+    qsa('.gwp-tl', out).forEach(function (ol, di) {
+      qsa('.gwp-stop', ol).forEach(function (li) {
+        var cls = li.className || '';
+        if (/gwp-return/.test(cls)) return;
+        var tEl = li.querySelector('.gwp-t');
+        var time = (tEl && tEl.firstChild) ? String(tEl.firstChild.textContent || '').trim() : '';
+        var sm = tEl ? tEl.querySelector('small') : null;
+        var leg = sm ? String(sm.textContent || '').replace(/\s+/g, ' ').trim() : '';
+        var bEl = li.querySelector('.gwp-body > b');
+        var name = bEl ? String(bEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+        var kindEl = li.querySelector('.gwp-kind');
+        var kind = kindEl ? String(kindEl.textContent || '').trim() : '';
+        var type = /gwp-meal/.test(cls) ? 'eat' : (/숙박|宿泊|住宿|Stay/.test(kind) ? 'stay' : 'spot');
+        var la = parseFloat(li.getAttribute('data-gw26-la')), ln = parseFloat(li.getAttribute('data-gw26-ln'));
+        if (!(la === la && ln === ln)) return;
+        if (!name) return;
+        res.push({ day: di + 1, time: time, leg: leg, name: name, kind: kind, type: type, la: la, ln: ln });
+      });
+    });
+    return res;
+  }
+  function cityOfStop(s) {
+    var G = window.__GWP || {};
+    var objs = [G.SPOT, G.EAT, G.STAY], a, k, p;
+    for (a = 0; a < objs.length; a++) {
+      var o = objs[a]; if (!o) continue;
+      for (k in o) { p = o[k]; if (p && p.n === s.name && Math.abs((p.la || 0) - s.la) < 0.001 && Math.abs((p.lo || 0) - s.ln) < 0.001) return p.r; }
+    }
+    for (a = 0; a < objs.length; a++) {
+      var o2 = objs[a]; if (!o2) continue;
+      for (k in o2) { p = o2[k]; if (p && Math.abs((p.la || 0) - s.la) < 0.0004 && Math.abs((p.lo || 0) - s.ln) < 0.0004) return p.r; }
+    }
+    var d = window.GW17_DATA || {}, best = '', bd = 1e9;
+    (d.cities || []).forEach(function (c) { var dd = Math.abs(c[2] - s.la) + Math.abs(c[3] - s.ln); if (dd < bd) { bd = dd; best = c[0]; } });
+    return best;
+  }
+
+  /* ── 좌표 → 지도(mapInner) % (GW17 핀·OSRM 과 같은 아핀 최소제곱 근사) ── */
+  var _pf;
+  function projFit37() {
+    if (_pf !== undefined) return _pf;
+    var d = window.GW17_DATA || {}, pins = {};
+    qsa('#mapInner [data-pin]').forEach(function (p) {
+      var m = /left:\s*([\d.]+)%;\s*top:\s*([\d.]+)%/.exec(p.getAttribute('style') || '');
+      if (m) pins[p.getAttribute('data-pin')] = [parseFloat(m[1]), parseFloat(m[2])];
+    });
+    var pts = [];
+    (d.cities || []).forEach(function (c) { var pin = pins[c[0]]; if (pin) pts.push([c[3], c[2], pin[0], pin[1]]); });
+    if (pts.length < 6) { _pf = false; return _pf; }
+    var S = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], bx = [0, 0, 0], by = [0, 0, 0];
+    pts.forEach(function (p) {
+      var v = [p[0], p[1], 1];
+      for (var i = 0; i < 3; i++) {
+        for (var j = 0; j < 3; j++) S[i][j] += v[i] * v[j];
+        bx[i] += v[i] * p[2]; by[i] += v[i] * p[3];
+      }
+    });
+    function solve(A, b) {
+      var M = A.map(function (r) { return r.slice(); }), y = b.slice();
+      for (var i = 0; i < 3; i++) {
+        var piv = i;
+        for (var k = i + 1; k < 3; k++) if (Math.abs(M[k][i]) > Math.abs(M[piv][i])) piv = k;
+        var tr = M[i]; M[i] = M[piv]; M[piv] = tr;
+        var ty = y[i]; y[i] = y[piv]; y[piv] = ty;
+        var div = M[i][i] || 1e-9;
+        for (var j = i; j < 3; j++) M[i][j] /= div;
+        y[i] /= div;
+        for (var k2 = 0; k2 < 3; k2++) {
+          if (k2 === i) continue;
+          var f = M[k2][i]; if (!f) continue;
+          for (var j2 = i; j2 < 3; j2++) M[k2][j2] -= f * M[i][j2];
+          y[k2] -= f * y[i];
+        }
+      }
+      return y;
+    }
+    _pf = { cx: solve(S, bx), cy: solve(S, by) };
+    return _pf;
+  }
+  function proj37(la, ln) {
+    var pj = projFit37();
+    if (!pj) return { x: 50, y: 50 };
+    var x = pj.cx[0] * ln + pj.cx[1] * la + pj.cx[2];
+    var y = pj.cy[0] * ln + pj.cy[1] * la + pj.cy[2];
+    if (!isFinite(x) || !isFinite(y)) return { x: 50, y: 50 };
+    return { x: Math.max(1.5, Math.min(98.5, x)), y: Math.max(1.5, Math.min(98.5, y)) };
+  }
+
+  /* ── 지도 위 ①→②→③ 번호 핀 + 구간 실선 + 타임라인 ── */
+  function clearMapLayer() {
+    var old = el('v37MapLayer');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+  }
+  function clearAll(hideTl) {
+    clearMapLayer();
+    if (hideTl) {
+      var box = el('v37MapTl');
+      if (box) { box.hidden = true; box.innerHTML = ''; }
+      st.active = false;
+    }
+  }
+  function buildMapLayer(stops) {
+    var mi = el('mapInner'); if (!mi) return false;
+    clearMapLayer();
+    var layer = document.createElement('div');
+    layer.id = 'v37MapLayer'; layer.className = 'v37-mlayer';
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'v37-msvg'); svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+    var pts = [];
+    var placed = [];
+    stops.forEach(function (s) {
+      var p = proj37(s.la, s.ln);
+      /* 같은 도시 안에 겹치는 핀은 살짝 밀어 번호가 보이게 */
+      var tries = [[0, 0], [3.0, -1.8], [-3.0, 1.8], [3.0, 1.8], [-3.0, -1.8], [0, 2.8], [0, -2.8], [4.2, 0], [-4.2, 0]];
+      var bx = p.x, by = p.y;
+      for (var ti = 0; ti < tries.length; ti++) {
+        var cx = Math.max(1.5, Math.min(98.5, p.x + tries[ti][0])), cy = Math.max(1.5, Math.min(98.5, p.y + tries[ti][1]));
+        var ok = true;
+        for (var pi = 0; pi < placed.length; pi++) {
+          if (Math.abs(placed[pi][0] - cx) < 2.4 && Math.abs(placed[pi][1] - cy) < 2.4) { ok = false; break; }
+        }
+        if (ok) { bx = cx; by = cy; break; }
+      }
+      placed.push([bx, by]);
+      s._x = bx; s._y = by;
+      pts.push(bx.toFixed(2) + ',' + by.toFixed(2));
+    });
+    svg.innerHTML = '<polyline class="v37-mhalo" points="' + pts.join(' ') + '"></polyline>' +
+      '<polyline class="v37-mline" id="v37MapLine" points="' + pts.join(' ') + '"></polyline>';
+    layer.appendChild(svg);
+    var tt = tTxt();
+    stops.forEach(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'v37-mpin' + (s.type === 'eat' ? ' is-eat' : (s.type === 'stay' ? ' is-stay' : ''));
+      b.setAttribute('data-v37pin', String(i + 1));
+      b.setAttribute('data-v37seq', String(i + 1));
+      b.setAttribute('aria-label', circ(i) + ' ' + s.name + ' — ' + s.time + ' ' + tt.arrive);
+      b.style.left = s._x.toFixed(2) + '%'; b.style.top = s._y.toFixed(2) + '%';
+      b.innerHTML = '<span class="v37-mpin-n" aria-hidden="true">' + circ(i) + '</span>' +
+        '<span class="v37-mpin-t">' + esc(s.name) + '</span>';
+      layer.appendChild(b);
+    });
+    for (var i = 1; i < stops.length; i++) {
+      var a = stops[i - 1], c = stops[i];
+      if (c.type === 'stay') continue;
+      var sp = document.createElement('span');
+      sp.className = 'v37-mseg'; sp.setAttribute('data-v37seg', String(i));
+      sp.textContent = segOf(c, tt);
+      sp.style.left = ((a._x + c._x) / 2).toFixed(2) + '%';
+      sp.style.top = ((a._y + c._y) / 2).toFixed(2) + '%';
+      layer.appendChild(sp);
+    }
+    mi.appendChild(layer);
+    return true;
+  }
+  function buildTimeline(stops) {
+    var box = el('v37MapTl'); if (!box) return;
+    var tt = tTxt();
+    var h = '<div class="v37-tl-h"><b>' + esc(tt.tlTitle) + '</b><span class="v37-tl-sub">' + esc(tt.tlSub) + '</span>' +
+      '<button type="button" class="v37-tl-x" data-v37close aria-label="' + esc(tt.tlClose) + '">✕</button></div><ol class="v37-tl-ol">';
+    stops.forEach(function (s, i) {
+      if (i > 0) h += '<li class="v37-tleg" data-v37leg="' + i + '"><span aria-hidden="true">↳</span> ' + esc(segOf(s, tt)) + '</li>';
+      var ic = s.type === 'eat' ? '🍽️' : (s.type === 'stay' ? '🏨' : '📍');
+      h += '<li class="v37-tli" data-v37tli="' + (i + 1) + '" tabindex="-1"><span class="v37-tli-n" aria-hidden="true">' + circ(i) + '</span>' +
+        '<span class="v37-tli-b"><b>' + ic + ' ' + esc(s.name) + '</b><span>' + esc(s.time) + ' ' + esc(tt.arrive) + '</span></span></li>';
+    });
+    h += '</ol>';
+    box.innerHTML = h;
+    box.hidden = false;
+  }
+  function applyGw17(stops) {
+    var ids = [];
+    stops.forEach(function (s) { var r = cityOfStop(s); if (r && ids.indexOf(r) < 0) ids.push(r); });
+    try {
+      if (window.__GW17 && ids.length) {
+        if (!window.__GW17.on()) window.__GW17.toggle(true);
+        window.__GW17.setIds(ids);
+      }
+    } catch (e) {}
+    return ids;
+  }
+  function hlItem(n) {
+    qsa('#v37MapLayer [data-v37pin]').forEach(function (b) {
+      b.classList.toggle('is-hl', b.getAttribute('data-v37pin') === String(n));
+    });
+    qsa('#v37MapTl [data-v37tli]').forEach(function (li) {
+      var on = li.getAttribute('data-v37tli') === String(n);
+      li.classList.toggle('is-hl', on);
+      if (on) { try { li.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+    });
+  }
+  function goMap() {
+    var stops = stopsFromPlan();
+    if (!stops.length) { toast(tTxt().noPlan); return false; }
+    st.active = true;
+    st.userScroll = false;
+    st.stops = stops;
+    st.ids = applyGw17(stops);
+    buildMapLayer(stops);
+    buildTimeline(stops);
+    var mc = qs('.map-card') || el('mapInner');
+    if (mc) {
+      mc.style.scrollMarginTop = '92px';
+      try { mc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { mc.scrollIntoView(); } catch (e2) {} }
+      try { mc.classList.remove('v22-flash'); void mc.offsetWidth; mc.classList.add('v22-flash'); setTimeout(function () { mc.classList.remove('v22-flash'); }, 1500); } catch (e3) {}
+      /* 결과 카드가 늦게 다시 그려져 높이가 바뀌면(OSRM 등) 지도가 제자리에서 벗어난다 — 6초 동안 자리 보정 */
+      if (!st.settleTimer) {
+        st.settleTimer = setInterval(function () {
+          if (!st.active) { clearInterval(st.settleTimer); st.settleTimer = 0; return; }
+          if (Date.now() > (st.settleUntil || 0)) { clearInterval(st.settleTimer); st.settleTimer = 0; return; }
+          if (st.userScroll) return;
+          var c = qs('.map-card'); if (!c) return;
+          var r = c.getBoundingClientRect();
+          if (r.top < -48 || r.top > 430) { try { c.style.scrollMarginTop = '92px'; c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e4) {} }
+        }, 450);
+      }
+      st.settleUntil = Date.now() + 6500;
+    }
+    toast(tTxt().toastMap);
+    return true;
+  }
+  function refreshFromPlan() {
+    if (!st.active) return;
+    var stops = stopsFromPlan();
+    if (!stops.length) return;
+    st.stops = stops;
+    st.ids = applyGw17(stops);
+    buildMapLayer(stops);
+    buildTimeline(stops);
+  }
+
+  /* ── ⑧ 아래 여행 경비 계산기 섹션 안내줄 (담은 곳·지역 수) ── */
+  function syncBudgetLead() {
+    var out = el('v37BudgetLive'); if (!out) return;
+    var n = String((el('routeCount') || {}).textContent || '0').trim();
+    var m = String((el('routeRegions') || {}).textContent || '0').trim();
+    var tt = TX[lang()] || TX.ko;
+    var s = String(tt.lead || '').replace('{n}', n).replace('{m}', m);
+    if (out.textContent !== s) out.textContent = s;
+  }
+
+  /* ── 언어 전환 ── */
+  function onLang() {
+    setTimeout(function () { try { syncUi(); syncBudgetLead(); } catch (e) {} }, 300);
+    setTimeout(function () { try { syncUi(); syncBudgetLead(); if (st.active) refreshFromPlan(); } catch (e2) {} }, 760);
+  }
+  function hookLang() {
+    try {
+      if (window.__GW23 && window.__GW23.setLang && !window.__GW23.__gw37hook) {
+        var orig = window.__GW23.setLang;
+        window.__GW23.setLang = function (l) { var r = orig.apply(this, arguments); onLang(); return r; };
+        window.__GW23.__gw37hook = 1;
+      }
+    } catch (e) {}
+    document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('[data-gw23lang]')) onLang();
+    });
+  }
+
+  /* ── 이벤트 ── */
+  function bindEvents() {
+    ['wheel', 'touchmove', 'keydown'].forEach(function (evn) {
+      window.addEventListener(evn, function () { st.userScroll = true; }, { passive: true });
+    });
+    document.addEventListener('gw:osrmstate', function () {
+      if (st.active) st.settleUntil = Math.max(st.settleUntil || 0, Date.now() + 1600);
+    });
+    document.addEventListener('click', function (ev) {
+      var t = ev.target; if (!t || !t.closest) return;
+      var sb = t.closest('[data-gwp-start]');
+      if (sb) { ev.preventDefault(); setStart(sb.getAttribute('data-gwp-start')); return; }
+      var ab = t.closest('[data-gwp-age]');
+      if (ab) { ev.preventDefault(); toggleAge(ab.getAttribute('data-gwp-age')); return; }
+      if (t.closest('#gwpReset')) { st.start = DEF_START; st.ages = []; setTimeout(syncUi, 0); return; }
+      if (t.closest('[data-v37gomap]')) { ev.preventDefault(); goMap(); return; }
+      if (t.closest('[data-v37close]')) { ev.preventDefault(); clearAll(true); return; }
+      if (t.closest('#gw17Reset') || t.closest('[data-gw17-act="clear"]')) { clearAll(true); return; }
+      if (t.closest('#gw17Toggle')) { setTimeout(function () { try { if (window.__GW17 && !window.__GW17.on()) clearAll(true); } catch (e) {} }, 60); return; }
+      var pin = t.closest('#v37MapLayer [data-v37pin]');
+      if (pin) { ev.preventDefault(); hlItem(parseInt(pin.getAttribute('data-v37pin'), 10) || 1); return; }
+      var jb = t.closest('[data-v37jump]');
+      if (jb) {
+        ev.preventDefault();
+        var to = jb.getAttribute('data-v37jump');
+        var tgt = to === 'route' ? el('route') : el('v23Budget');
+        if (tgt) {
+          tgt.style.scrollMarginTop = '84px';
+          try { tgt.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { tgt.scrollIntoView(); } catch (e2) {} }
+          try { tgt.classList.remove('v37-flash'); void tgt.offsetWidth; tgt.classList.add('v37-flash'); setTimeout(function () { tgt.classList.remove('v37-flash'); }, 1700); } catch (e3) {}
+        }
+        return;
+      }
+      var tli = t.closest('#v37MapTl [data-v37tli]');
+      if (tli) { var n = parseInt(tli.getAttribute('data-v37tli'), 10) || 1; hlItem(n); return; }
+    }, false);
+    document.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (t && t.id && (t.id === 'gwpStartTime' || t.id === 'v37AiStartTime')) {
+        var m = parseHH(t.value);
+        if (m != null) setStart(m);
+      }
+    }, false);
+    /* 플래너 결과가 다시 그려지면(OSRM 반영 등) 지도 핀·타임라인도 따라 갱신 */
+    var out = el('gwpOut');
+    if (out && window.MutationObserver) {
+      var tm = null;
+      try {
+        new MutationObserver(function () {
+          if (!st.active) return;
+          clearTimeout(tm);
+          tm = setTimeout(function () { try { refreshFromPlan(); } catch (e) {} }, 320);
+        }).observe(out, { childList: true, subtree: true });
+      } catch (e2) {}
+    }
+  }
+
+  function boot() {
+    hookLang();
+    bindEvents();
+    try { syncUi(); } catch (e) {}
+    try { syncBudgetLead(); } catch (e1) {}
+    try {
+      var rc = el('routeCount');
+      if (rc && window.MutationObserver) new MutationObserver(syncBudgetLead).observe(rc, { childList: true, characterData: true, subtree: true });
+      var rr = el('routeRegions');
+      if (rr && window.MutationObserver) new MutationObserver(syncBudgetLead).observe(rr, { childList: true, characterData: true, subtree: true });
+    } catch (e2) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  window.__gw37 = {
+    version: 'v37',
+    DEF_START: DEF_START, AGE_IDS: AGE_IDS,
+    startMin: startMin, setStart: setStart,
+    ages: ageList, setAges: setAges, toggleAge: toggleAge, hasAge: hasAge,
+    ageScore: ageScore, stayMin: stayMin, countAdj: countAdj, heavyWalk: heavyWalk,
+    aiTags: aiTags, ageNote: ageNote, mapBtn: mapBtn,
+    goMap: goMap, stops: function () { return stopsFromPlan(); }, active: function () { return st.active; },
+    timeline: function () { var b = el('v37MapTl'); return !!(b && !b.hidden); },
+    clearMap: function () { clearAll(true); },
+    condNote: condNote, syncUi: syncUi, proj: proj37, TX: TX
+  };
+})();
+
+/* v37:built */

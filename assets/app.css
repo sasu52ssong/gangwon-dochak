@@ -9169,3 +9169,160 @@ body.v33-large-text .v34-credit { font-size: 12.5px !important; }
   }
   html[lang="ja"] .top-in .brand-name, html[lang="zh"] .top-in .brand-name { font-size: 18px; max-width: 96px; }
 }
+
+/* v37:css */
+/* ══ 강원도착 v37 — ① 출발 시각·연령대 조건 ② AI 일정 → 지도 ①→②→③ 번호 핀·타임라인 ══ */
+
+/* ① 맞춤 코스 조건 — 08 출발 시각 · 09 연령대 */
+.v37-field { margin-top: 2px; }
+.v37-field .gwp-lbl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; }
+.v37-field .gwp-lbl small.gwp-multi { font-weight: 600; opacity: .82; }
+.v37-hint { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted, #5b6b62); overflow-wrap: anywhere; word-break: normal; }
+.v37-timewrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin-top: 7px; }
+.v37-timelbl { font-size: 12.5px; font-weight: 700; color: inherit; }
+.v37-time {
+  font: inherit; font-size: 14px; font-weight: 700; padding: 5px 9px; min-height: 38px;
+  border-radius: 10px; border: 1.5px solid var(--line-2, #9db0a6);
+  background: var(--card, #FFFDF5); color: var(--ink, #14230F);
+  color-scheme: light dark;
+}
+.v37-time:focus-visible { outline: 2px solid #00C4B4; outline-offset: 2px; }
+.v37-ai-out-tagline { display: inline-block; margin-top: 4px; font-size: 11.5px; font-weight: 700; }
+
+/* v30Ai 간편 입력 — 출발 시각·연령대 조건 줄 (gold 카드 위) */
+.v37-ai-cond {
+  margin: 9px 0 4px; padding: 9px 10px 8px; border-radius: 14px;
+  border: 1.5px solid rgba(18, 54, 43, .55); background: rgba(255, 253, 245, .62);
+  color: #14230F;
+}
+.v37-ai-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin: 3px 0; }
+.v37-ai-lab { flex: 0 0 auto; font-family: var(--round, inherit); font-size: 13px; font-weight: 700; line-height: 1.25; color: #14230F; }
+.v37-ai-lab small { font-weight: 600; font-size: 11px; opacity: .8; }
+.v37-ai-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; }
+.v37-achip {
+  display: inline-flex; align-items: center; gap: 3px; min-height: 38px; padding: 7px 11px;
+  border-radius: 999px; border: 1.5px solid rgba(20, 35, 15, .48); background: #FFFDF5; color: #14230F;
+  font-family: var(--body, inherit); font-size: 13px; font-weight: 700; line-height: 1.2;
+  cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  transition: background .14s ease, border-color .14s ease;
+}
+.v37-achip:hover, .v37-achip:focus-visible { border-color: #14230F; }
+.v37-achip[aria-pressed="true"] { background: #00C4B4; border-color: #007A70; color: #04231F; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4); }
+.v37-atime-l { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #14230F; }
+.v37-atime-l .v37-time { min-height: 36px; padding: 4px 6px; font-size: 13px; background: #FFFDF5; border-color: rgba(20, 35, 15, .48); color: #14230F; }
+.v37-ai-note { margin: 5px 0 0; font-size: 11.5px; line-height: 1.45; color: rgba(20, 35, 15, .86); overflow-wrap: anywhere; word-break: normal; }
+
+/* ② AI 일정 결과 카드 — 상단·하단 지도 보기 버튼 + 연령대 안내 */
+.v37-ai-top { margin: 6px 0 2px; display: flex; flex-wrap: wrap; gap: 6px; }
+.v37-ai-bot { margin: 7px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.v37-mapbtn { font-size: 13px !important; min-height: 40px; padding: 8px 12px !important; font-weight: 700; }
+.v37-tag[data-v37tag="start"] { border-color: color-mix(in srgb, #0E8F84 55%, var(--line, #cbd6cf)); background: color-mix(in srgb, #00C4B4 16%, var(--card, #fff)); }
+.v37-tag[data-v37tag="age"] { border-color: color-mix(in srgb, var(--gold, #E0A63B) 65%, var(--line, #cbd6cf)); background: color-mix(in srgb, var(--gold, #E0A63B) 16%, var(--card, #fff)); }
+.v37-agenote {
+  margin: 0 0 5px; padding: 6px 8px; border-radius: 9px;
+  border: 1px dashed color-mix(in srgb, var(--gold, #E0A63B) 70%, var(--line, #cbd6cf));
+  background: color-mix(in srgb, var(--gold, #E0A63B) 12%, var(--card, #fff));
+  font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; word-break: normal;
+}
+.v37-agenote b { font-weight: 800; }
+
+/* ③ 지도 위 ①→②→③ 번호 핀 레이어 */
+.v37-mlayer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.v37-msvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.v37-msvg .v37-mhalo { fill: none; stroke: rgba(255, 253, 247, .9); stroke-width: 7.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.v37-msvg .v37-mline { fill: none; stroke: #E0721B; stroke-width: 3.6; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 9 5; vector-effect: non-scaling-stroke; }
+html[data-theme="dark"] .v37-msvg .v37-mhalo { stroke: rgba(11, 18, 14, .8); }
+html[data-theme="dark"] .v37-msvg .v37-mline { stroke: #FFB25A; }
+.v37-mpin {
+  position: absolute; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 3px; padding: 0; border: 0; background: transparent;
+  max-width: 132px; font-family: var(--body, inherit); -webkit-tap-highlight-color: transparent;
+  z-index: 2;
+}
+.v37-mpin-n {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 999px;
+  background: #F2C14E; color: #14230F; border: 2px solid #12362B;
+  font-family: var(--round, inherit); font-size: 15px; font-weight: 700; line-height: 1;
+  box-shadow: 0 2px 7px -1px rgba(0, 0, 0, .55);
+}
+.v37-mpin.is-eat .v37-mpin-n { background: #FF9A6B; }
+.v37-mpin.is-stay .v37-mpin-n { background: #9BB4FF; }
+.v37-mpin-t {
+  display: none; max-width: 98px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 2px 6px; border-radius: 7px; background: rgba(15, 25, 20, .88); color: #FFF6E0;
+  font-size: 10.5px; font-weight: 700; line-height: 1.3;
+}
+.v37-mpin:hover .v37-mpin-t, .v37-mpin:focus-visible .v37-mpin-t, .v37-mpin.is-hl .v37-mpin-t { display: inline-block; }
+.v37-mpin:hover, .v37-mpin:focus-visible { z-index: 5; }
+.v37-mpin.is-hl .v37-mpin-n { box-shadow: 0 0 0 3px #00C4B4, 0 2px 8px -1px rgba(0, 0, 0, .6); transform: scale(1.12); }
+.v37-mpin.is-hl { z-index: 4; }
+.v37-mseg {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(255, 246, 224, .55);
+  background: rgba(15, 25, 20, .9); color: #FFE9B8;
+  font-family: var(--round, inherit); font-size: 10.5px; font-weight: 700; line-height: 1.35;
+  pointer-events: none; z-index: 1;
+}
+.v37-mpin { z-index: 3; }
+.v37-mpin.has-hl { z-index: 5; }
+
+/* 지도 아래 AI 일정 타임라인 패널 (.map-card flex order 2 — map-hint 다음) */
+.v37-maptl {
+  order: 2; margin: 8px 2px 2px; padding: 9px 10px 8px; border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, #E0721B 45%, var(--line, #cbd6cf));
+  background: var(--card, #fff); color: var(--ink, #14230F);
+  box-shadow: var(--shadow-sm, 0 4px 12px -6px rgba(0, 0, 0, .3));
+}
+.v37-maptl[hidden] { display: none !important; }
+.v37-tl-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-bottom: 6px; }
+.v37-tl-h b { font-family: var(--round, inherit); font-size: 14px; line-height: 1.3; }
+.v37-tl-sub { flex: 1 1 60%; font-size: 11px; color: var(--muted, #5b6b62); line-height: 1.4; }
+.v37-tl-x {
+  margin-left: auto; min-width: 34px; min-height: 34px; border-radius: 9px; cursor: pointer;
+  border: 1px solid var(--line-2, #cbd6cf); background: var(--card, #fff); color: inherit; font-size: 13px;
+}
+.v37-tl-ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.v37-tli { display: flex; align-items: baseline; gap: 6px; padding: 4px 6px; border-radius: 9px; font-size: 12.5px; line-height: 1.45; }
+.v37-tli.is-hl { background: color-mix(in srgb, #00C4B4 20%, transparent); }
+.v37-tli-n { flex: 0 0 auto; font-size: 15px; font-weight: 700; color: #B25A0E; }
+html[data-theme="dark"] .v37-tli-n { color: #FFB25A; }
+.v37-tli-b { display: flex; flex-wrap: wrap; gap: 2px 8px; min-width: 0; }
+.v37-tli-b b { font-weight: 700; word-break: break-word; }
+.v37-tli-b span { font-size: 11.5px; color: var(--muted, #5b6b62); white-space: nowrap; }
+.v37-tleg { padding: 1px 6px 1px 28px; font-size: 11.5px; font-weight: 700; color: var(--ink-2, #2c4a3c); line-height: 1.45; }
+html[data-theme="dark"] .v37-tleg { color: #BFE6D3; }
+
+@media (max-width: 420px) {
+  .v37-mpin-t { max-width: 72px; font-size: 10px; }
+  .v37-mpin-n { width: 23px; height: 23px; font-size: 13.5px; }
+  .v37-mseg { font-size: 9.5px; padding: 1px 5px; }
+}
+body.v33-large-text .v37-achip { min-height: 48px; font-size: 15px; }
+body.v33-large-text .v37-time { min-height: 46px; }
+
+/* ⑧ 아래로 내린 🧮 여행 경비 계산기 & 엔빵 섹션 */
+.v37-budget { margin-top: clamp(24px, 5vw, 40px); padding-top: 16px; border-top: 1px solid var(--line, #cbd6cf); scroll-margin-top: 100px; }
+.v37-budget .v21-secbar-sub { overflow-wrap: anywhere; }
+.v37-budget-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 2px 0 4px; }
+.v37-budget-live { font-size: 12px; font-weight: 700; color: var(--muted, #5b6b62); }
+.v37-budget-sub { margin: 14px 0 0; font-family: var(--round, inherit); font-size: 13.5px; font-weight: 800; line-height: 1.35; color: var(--ink, #14230F); }
+.v37-budget-sub:has(+ .v23-cost[hidden]) { display: none; }
+.v37-budget .v23-cost { margin-top: 6px; }
+.v37-jump {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 40px; padding: 7px 12px; border-radius: 11px; cursor: pointer;
+  border: 1.5px solid var(--line-2, #9db0a6); background: var(--card, #FFFDF5); color: var(--ink, #14230F);
+  font-family: var(--round, inherit); font-size: 13px; font-weight: 700; line-height: 1.25;
+  -webkit-tap-highlight-color: transparent;
+}
+.v37-jump:hover, .v37-jump:focus-visible { border-color: #00C4B4; }
+.v37-jump.pri { border-color: #00A99C; background: color-mix(in srgb, #00C4B4 16%, var(--card, #fff)); }
+.v37-jumpwrap { margin: 10px 0 2px; padding: 9px 10px 8px; border-radius: 12px; border: 1px dashed color-mix(in srgb, #00C4B4 55%, var(--line, #cbd6cf)); background: color-mix(in srgb, #00C4B4 6%, var(--card, #fff)); }
+.v37-jump-note { margin: 5px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--muted, #5b6b62); overflow-wrap: anywhere; }
+.v37-flash { animation: v37flash 1.6s ease both; }
+@keyframes v37flash {
+  0%, 100% { box-shadow: none; }
+  18%, 62% { box-shadow: 0 0 0 3px #00C4B4, 0 8px 20px -10px rgba(0, 0, 0, .4); border-radius: 16px; }
+}
+
