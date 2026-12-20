@@ -9326,3 +9326,21 @@ body.v33-large-text .v37-time { min-height: 46px; }
   18%, 62% { box-shadow: 0 0 0 3px #00C4B4, 0 8px 20px -10px rgba(0, 0, 0, .4); border-radius: 16px; }
 }
 
+/* v38:css */
+/* v38 — 다국어 브랜드 폭 보정 + 비한국어 줄바꿈(keep-all 로 인한 가로 넘침 방지) */
+html:not([lang="ko"]) body * { word-break: normal !important; overflow-wrap: anywhere !important; }
+.hub-in { grid-template-columns: minmax(0, 1fr); }
+.gwp-shell, .gwp-form, .gwp-field { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
+.gwp-card, .gwp-chips { min-width: 0; max-width: 100%; }
+html:not([lang="ko"]) .gwp-chip { white-space: normal !important; max-width: 100%; }
+html:not([lang="ko"]) .gwp-h-note { max-width: 100%; }
+.top-in .brand-name { white-space: nowrap; }
+html[lang="en"] .top-in { gap: 3px; }
+html[lang="en"] .top-in .brand-name { font-size: 13px; letter-spacing: -.02em; max-width: none; }
+html[lang="ja"] .top-in .brand-name, html[lang="zh"] .top-in .brand-name { font-size: 18px; max-width: 96px; }
+@media (max-width: 380px) {
+  html[lang="en"] .top-in { gap: 2px; }
+  html[lang="en"] .top-in .brand-name { font-size: 10px; }
+  html[lang="en"] .top-in .top-btn { padding-left: 5px; padding-right: 5px; font-size: 11px; }
+}
+
