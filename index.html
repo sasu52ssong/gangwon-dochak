@@ -8121,7 +8121,7 @@ html[data-theme="dark"] .v28-stopnav a.v28-ka, html:not([data-theme="light"]) .v
    ① 관광지 상세 — 인근 숙박·맛집·체험 예약 연결
    ② 관광지 방문 인증 후 쿠폰 지급 (실제 GPS vs 시연용 근접 테스트 구분) · 쿠폰함
    ③ 제휴 업체 전용 관리 대시보드 (매장 정보·제휴 쿠폰·예약 요청)
-   ④ 관리자(828852) 통계 대시보드 3탭 (실시간 브라우저 집계 / 샘플 리포트)
+   ④ 관리자 잠금 해제 통계 대시보드 3탭 (실시간 브라우저 집계 / 샘플 리포트)
    ⑤ 간편 로그인·회원가입(데모) · 여행 일정 코드 백업·불러오기 */
 
 /* ── 공통 버튼·칩 ─────────────────────────────────────────── */
@@ -8803,7 +8803,7 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
 .v30-req-mini b { font-family: var(--num); font-size: 13px; color: var(--ink); }
 .v30-req-mini .v30-mini { margin-left: auto; }
 
-/* 관리자(828852) 접수 내역 */
+/* 관리자 잠금 해제 접수 내역 */
 .v30-admreq {
   margin: 10px 0 4px; padding: 11px 12px; border-radius: 14px;
   border: 1px solid color-mix(in srgb, var(--gold) 60%, var(--line-2));
@@ -8863,6 +8863,297 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
 }
 
 </style>
+<style id="gw-v31-style">
+/* ══ 강원도착 v31 CSS ═════════════════════════════════════════════════════
+   ① 첫 화면 간결화 — 메인 사진 · 통합 검색 → AI 맞춤 여행 코스
+   ② AI 실전 도구 — 날씨 전환(☀️/🌧️) · 일정 자동 재구성 · 계산 근거 배지
+   ③ 7대 정보 검증 블록 · 정보 수정·폐업 제보 · 관리자 보안 안내 배너
+   ④ 업체 관리 대시보드 — 회원가입 · 광고 상품/패키지 · 수수료·정산 표(데모)
+   ⑤ 🐶 반려견 여행 전문관
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 첫 화면: 중복 버튼은 ☰ 메뉴로 옮기고 히어로는 사진·검색·AI만 ── */
+.mast #v27MoreBtn, .mast #v27MorePanel { display: none !important; }
+.v31-hero-photo {
+  position: relative; margin: 10px 0 6px; border-radius: 16px; overflow: hidden; max-width: 620px;
+  border: 1px solid rgba(224, 166, 59, .5); background: #0C2018;
+  box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .8);
+}
+.v31-hero-photo img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 5.4; object-fit: cover;
+}
+.v31-hero-photo figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+  padding: 18px 12px 8px; background: linear-gradient(to top, rgba(6, 16, 12, .9), rgba(6, 16, 12, 0));
+  color: #F5F0E3; font-family: var(--body); font-size: 11px; line-height: 1.35;
+}
+.v31-hero-photo figcaption b { font-family: var(--round); font-weight: 400; font-size: 13.5px; }
+.v31-hero-photo figcaption span { color: rgba(245, 240, 227, .82); word-break: keep-all; }
+@media (min-width: 1160px) {
+  .v31-hero-photo {
+    position: absolute; right: 16px; top: 108px; width: min(400px, 30vw); max-width: none;
+    margin: 0; aspect-ratio: auto; z-index: 1;
+  }
+  .v31-hero-photo img { aspect-ratio: 16 / 10; }
+  .mast .mast-stamp { top: auto; bottom: clamp(14px, 2.6vw, 30px); transform: rotate(-9deg); right: clamp(20px, 4vw, 60px); }
+}
+
+/* ☰ 메뉴로 옮긴 빠른 메뉴·2대 행동·계정 칩 */
+.v31-drsec .v29-mastrow { margin: 0 0 8px; }
+.v31-drsec .v22-quick { margin: 0; max-width: none; gap: 6px; }
+.v31-drsec .v27-acts { margin: 0; max-width: none; }
+.v31-drsec .v31-dr-acts { display: grid; gap: 6px; margin-bottom: 8px; }
+.v31-drsec .v31-dr-acts .v27-act { width: 100%; min-height: 46px; padding: 8px 10px; }
+.v31-drsec .v31-dr-acts .v27-act-tx span { font-size: 11px; }
+.v31-drsec .v31-dr-quick { display: block; margin-bottom: 8px; }
+.v31-drsec .v31-dr-quick .v22-q {
+  flex-direction: row; align-items: center; justify-content: flex-start; gap: 7px;
+  min-height: 44px; padding: 8px 10px; border-radius: 12px; white-space: nowrap;
+}
+.v31-drsec .v31-dr-quick .v22-q-ic { margin: 0; font-size: 17px; flex: 0 0 auto; }
+.v31-drsec .v31-dr-quick .v22-q-sub { display: none !important; }
+.v31-drsec .v31-dr-quick .v22-q b { font-size: 13.5px !important; white-space: nowrap; }
+.v31-drsec .v31-dr-quick .v22-q--act { grid-column: 1 / -1; }
+.v31-drnote { margin: 4px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+
+/* AI 카드 문구 */
+.mast .v30-ai-kick b { font-size: 12.5px; }
+
+/* ── ② AI 실전 도구: 날씨 전환 · 자동 재구성 · 계산 근거 배지 ── */
+.v31-ai-tools {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  margin: 0 0 8px; padding: 7px 8px; border-radius: 11px;
+  border: 1px dashed color-mix(in srgb, var(--gold) 65%, var(--line));
+  background: color-mix(in srgb, var(--gold) 10%, var(--card));
+}
+.v31-ai-tools-l { flex: 0 0 auto; font-family: var(--num); font-size: 10.5px; letter-spacing: .08em; color: var(--muted); }
+.v31-wx-btn, .v31-rebuild-btn {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 5px 10px;
+  border-radius: 999px; border: 1.5px solid var(--line-2, var(--line)); background: var(--card);
+  color: var(--ink-2); font-family: var(--round); font-weight: 400; font-size: 12px; line-height: 1.2;
+  cursor: pointer; word-break: keep-all; transition: background .15s, border-color .15s, color .15s;
+}
+.v31-wx-btn[aria-pressed="true"] {
+  background: #00C4B4; border-color: #00C4B4; color: #05231F;
+  box-shadow: 0 4px 12px -6px rgba(0, 196, 180, .8);
+}
+.v31-rebuild-btn { background: #12362B; border-color: #12362B; color: #F5F0E3; }
+.v31-rebuild-btn:hover, .v31-rebuild-btn:focus-visible { background: #0C2018; }
+.v31-wx-btn:focus-visible, .v31-rebuild-btn:focus-visible { outline: 2px solid #00C4B4; outline-offset: 1px; }
+.v31-ai-tools-n, .v31-wxnote { flex: 1 1 100%; font-size: 11px; line-height: 1.45; color: var(--muted); }
+.v31-ai-tools-n:empty { display: none; }
+.v31-ai-tools-n b { color: var(--ink); }
+
+.v31-bdgs { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; max-width: 100%; }
+.v30-res-list li > span:last-child .v31-bdgs { white-space: normal; }
+.v31-res-v .v31-bdgs { display: flex; }
+.v31-bdg {
+  display: inline-flex; align-items: center; gap: 2px; padding: 1px 6px; border-radius: 999px;
+  border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 70%, var(--paper, #fff));
+  font-family: var(--num); font-size: 10.5px; line-height: 1.45; color: var(--ink-2); word-break: keep-all;
+}
+.v31-bdg.meal { border-color: color-mix(in srgb, #00A99C 60%, var(--line)); background: color-mix(in srgb, #00C4B4 14%, var(--card)); color: var(--ink); }
+.v31-bdg.warn { border-color: color-mix(in srgb, var(--gold) 65%, var(--line)); background: color-mix(in srgb, var(--gold) 14%, var(--card)); color: var(--ink); }
+.v31-basis {
+  margin: 5px 0 0; padding: 6px 8px; border-radius: 9px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--gold) 8%, var(--card));
+  font-size: 11px; line-height: 1.55; color: var(--ink-2); word-break: keep-all;
+}
+.v31-basis b { color: var(--ink); }
+.v31-stopbdg {
+  display: inline-flex; flex-wrap: wrap; gap: 3px; margin: 2px 0 3px;
+}
+.v31-stopbdg .v31-bdg { font-size: 10px; }
+
+/* ── ③ 7대 정보 검증 · 제보 ── */
+.v31-rel7 {
+  margin-top: 8px; padding: 8px 9px; border-radius: 11px;
+  border: 1px solid color-mix(in srgb, #00A99C 45%, var(--line));
+  background: color-mix(in srgb, #00C4B4 7%, var(--card));
+}
+.v31-rel7-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 5px; }
+.v31-rel7-h b { font-family: var(--round); font-weight: 400; font-size: 12.5px; color: var(--ink); }
+.v31-rel7-h small { margin-left: auto; font-size: 10px; color: var(--muted); }
+.v31-rel7-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; }
+@media (max-width: 380px) { .v31-rel7-list { grid-template-columns: 1fr; } }
+.v31-rel7-list li {
+  min-width: 0; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--card);
+  font-size: 10.5px; line-height: 1.4;
+}
+.v31-rel7-list li b { display: block; font-family: var(--round); font-weight: 400; font-size: 11px; color: var(--ink); }
+.v31-rel7-list li span { display: block; color: var(--ink-2); word-break: break-word; overflow-wrap: anywhere; }
+.v31-rel7-list li[data-state="ok"] { border-color: color-mix(in srgb, #2E7D5B 45%, var(--line)); }
+.v31-rel7-list li[data-state="ok"] span { color: color-mix(in srgb, #2E7D5B 82%, var(--ink)); }
+.v31-rel7-list li[data-state="check"] { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
+.v31-rel7-list li[data-state="check"] span { color: color-mix(in srgb, #9A6B12 80%, var(--ink)); }
+html:not([data-theme="light"]) .v31-rel7-list li[data-state="check"] span { color: color-mix(in srgb, var(--gold) 82%, var(--ink)); }
+.v31-rel7-list li[data-state="report"] { border-color: #C0392B; background: color-mix(in srgb, #C0392B 12%, var(--card)); }
+.v31-rel7-list li[data-state="report"] span { color: color-mix(in srgb, #C0392B 75%, var(--ink)); }
+.v31-report-btn {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; min-height: 36px; padding: 5px 10px;
+  border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold) 70%, var(--line));
+  background: var(--card); color: var(--ink); font-family: var(--round); font-weight: 400; font-size: 11.5px;
+  cursor: pointer; word-break: keep-all;
+}
+.v31-report-btn:hover, .v31-report-btn:focus-visible { background: color-mix(in srgb, var(--gold) 18%, var(--card)); }
+
+.v31-modal { z-index: 285; }
+.v31-form-note { margin: 0 0 8px; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.v31-form-ok {
+  margin-top: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid #2E7D5B;
+  background: color-mix(in srgb, #2E7D5B 12%, var(--card)); font-size: 12px; color: var(--ink);
+}
+.v31-rep-item-lb { font-family: var(--round); }
+
+/* 관리자 보안 안내 배너 */
+.v31-secbanner {
+  margin: 10px 0 4px; padding: 11px 12px; border-radius: 14px;
+  border: 2px solid #D35400; background: color-mix(in srgb, #E67E22 16%, var(--card)); color: var(--ink);
+  font-family: var(--body); font-size: 12px; line-height: 1.6; word-break: keep-all;
+}
+.v31-secbanner[hidden] { display: none !important; }
+.v31-secbanner b { font-family: var(--round); font-weight: 400; font-size: 13px; }
+.v31-secbanner code { font-family: var(--num); font-size: 11px; padding: 1px 4px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 10%, var(--card)); }
+
+/* 관리자 7대 검증 현황 · 제보 내역 */
+.v31-adm {
+  margin: 10px 0 4px; padding: 12px; border-radius: 14px;
+  border: 1px solid color-mix(in srgb, #00A99C 55%, var(--line)); background: var(--card);
+}
+.v31-adm[hidden] { display: none !important; }
+.v31-adm-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 8px; }
+.v31-adm-h b { font-family: var(--round); font-weight: 400; font-size: 14px; color: var(--ink); }
+.v31-adm-h small { margin-left: auto; font-size: 10.5px; color: var(--muted); }
+.v31-adm-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+.v31-adm-tab {
+  padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+  font-family: var(--round); font-weight: 400; font-size: 12px; color: var(--ink-2); cursor: pointer;
+}
+.v31-adm-tab[aria-selected="true"] { background: #00C4B4; border-color: #00C4B4; color: #05231F; }
+.v31-adm-tbl { display: grid; gap: 4px; }
+.v31-adm-row {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .55fr) minmax(0, .65fr) minmax(0, .5fr) minmax(0, 1.55fr);
+  gap: 6px; align-items: start; padding: 5px 7px; border-radius: 8px; border: 1px solid var(--line);
+  font-size: 11px; line-height: 1.45; color: var(--ink-2);
+}
+.v31-adm-row.hd { background: color-mix(in srgb, #00C4B4 10%, var(--card)); color: var(--ink); font-family: var(--round); font-weight: 400; }
+.v31-adm-row b { color: var(--ink); font-family: var(--round); font-weight: 400; font-size: 11.5px; }
+.v31-adm-row span { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.v31-adm-row .ok { color: color-mix(in srgb, #2E7D5B 82%, var(--ink)); }
+.v31-adm-row .chk { color: color-mix(in srgb, #9A6B12 80%, var(--ink)); }
+.v31-adm-replist { display: grid; gap: 6px; }
+.v31-adm-rep {
+  padding: 8px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+  font-size: 11.5px; line-height: 1.5; color: var(--ink-2);
+}
+.v31-adm-rep .hd { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 3px; }
+.v31-adm-rep .hd b { font-family: var(--round); font-weight: 400; font-size: 12.5px; color: var(--ink); }
+.v31-adm-rep .hd time { margin-left: auto; font-size: 10px; color: var(--muted); }
+.v31-adm-tag { padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--gold) 20%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); font-size: 10px; color: var(--ink); }
+.v31-adm-tag.closed { background: color-mix(in srgb, #C0392B 14%, var(--card)); border-color: #C0392B; }
+.v31-adm-empty { padding: 8px; font-size: 11.5px; color: var(--muted); }
+.v31-adm-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+
+/* ── ④ 업체 관리 대시보드 v31 탭 ── */
+.v31-biz-note {
+  margin: 0 0 8px; padding: 8px 10px; border-radius: 10px; border: 1px dashed var(--gold);
+  background: color-mix(in srgb, var(--gold) 10%, var(--card)); font-size: 11.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all;
+}
+.v31-biz-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+@media (max-width: 520px) { .v31-biz-grid2 { grid-template-columns: 1fr; } }
+.v31-pkg-list { display: grid; gap: 6px; margin: 8px 0; }
+.v31-pkg {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 9px; padding: 9px 10px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--card); cursor: pointer;
+}
+.v31-pkg:has(input:checked) { border-color: #00C4B4; background: color-mix(in srgb, #00C4B4 10%, var(--card)); }
+.v31-pkg input { margin-top: 3px; accent-color: #00A99C; width: 17px; height: 17px; }
+.v31-pkg-tx { flex: 1 1 190px; min-width: 0; }
+.v31-pkg-tx b { display: block; font-family: var(--round); font-weight: 400; font-size: 13px; color: var(--ink); }
+.v31-pkg-tx span { display: block; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.v31-pkg-price { flex: 0 0 auto; font-family: var(--num); font-size: 12px; color: var(--ink); }
+.v31-biz-sum { margin: 6px 0; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font-size: 12px; color: var(--ink-2); }
+.v31-biz-sum b { color: var(--ink); }
+.v31-tbl-wrap { margin-top: 8px; overflow-x: auto; }
+.v31-tbl { width: 100%; border-collapse: collapse; font-size: 11px; line-height: 1.45; }
+.v31-tbl th, .v31-tbl td { padding: 5px 5px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; word-break: keep-all; }
+.v31-tbl th { font-family: var(--round); font-weight: 400; color: var(--ink); background: color-mix(in srgb, #00C4B4 8%, var(--card)); white-space: nowrap; }
+.v31-tbl td { color: var(--ink-2); }
+.v31-tbl td.num { font-family: var(--num); white-space: nowrap; color: var(--ink); }
+.v31-tbl tfoot td { font-family: var(--round); font-weight: 400; color: var(--ink); background: color-mix(in srgb, var(--gold) 10%, var(--card)); }
+.v31-biz-save { margin-top: 8px; }
+.v31-biz-signup-entry { margin-top: 8px; padding: 9px 10px; border-radius: 12px; border: 1px dashed #00A99C; background: color-mix(in srgb, #00C4B4 7%, var(--card)); }
+
+/* ── ⑤ 🐶 반려견 여행 전문관 ── */
+.v31-pethub {
+  border: 1.5px solid color-mix(in srgb, #00A99C 55%, var(--line));
+  background: linear-gradient(160deg, color-mix(in srgb, #00C4B4 8%, var(--card)), var(--card) 60%);
+}
+.v31-new {
+  display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px;
+  background: #00C4B4; color: #05231F; font-family: var(--num); font-size: 9.5px; letter-spacing: .06em; vertical-align: 1px;
+}
+.v31-pet-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0 9px; }
+.v31-pet-plan {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 46px; padding: 8px 14px; border-radius: 14px;
+  border: 1.5px solid #0C2018; background: #12362B; color: #F5F0E3;
+  font-family: var(--round); font-weight: 400; font-size: 14px; line-height: 1.25; cursor: pointer; word-break: keep-all;
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .7);
+}
+.v31-pet-plan:hover, .v31-pet-plan:focus-visible { background: #0C2018; }
+.v31-pet-cta-n { flex: 1 1 180px; min-width: 0; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.v31-pet-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+.v31-pet-tab {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 5px 11px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink-2);
+  font-family: var(--round); font-weight: 400; font-size: 12.5px; cursor: pointer; word-break: keep-all;
+}
+.v31-pet-tab b { font-family: var(--num); font-size: 11px; }
+.v31-pet-tab[aria-selected="true"] { background: #00C4B4; border-color: #00C4B4; color: #05231F; }
+.v31-pet-tab[aria-selected="true"] b { color: #05231F; }
+.v31-pet-body { display: grid; gap: 7px; }
+.v31-pet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+@media (max-width: 560px) { .v31-pet-grid { grid-template-columns: 1fr; } }
+.v31-pet-card {
+  min-width: 0; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card);
+  font-size: 11.5px; line-height: 1.5; color: var(--ink-2); display: flex; flex-direction: column; gap: 3px;
+}
+.v31-pet-card-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.v31-pet-card-h b { font-family: var(--round); font-weight: 400; font-size: 13.5px; color: var(--ink); word-break: keep-all; }
+.v31-pet-city { padding: 1px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, #00A99C 55%, var(--line)); background: color-mix(in srgb, #00C4B4 10%, var(--card)); font-size: 10px; color: var(--ink); white-space: nowrap; }
+.v31-pet-badge { padding: 1px 7px; border-radius: 999px; font-size: 10px; white-space: nowrap; border: 1px solid var(--line); }
+.v31-pet-badge.ok { border-color: color-mix(in srgb, #2E7D5B 55%, var(--line)); color: color-mix(in srgb, #2E7D5B 82%, var(--ink)); background: color-mix(in srgb, #2E7D5B 8%, var(--card)); }
+.v31-pet-badge.warn { border-color: color-mix(in srgb, var(--gold) 65%, var(--line)); color: color-mix(in srgb, #9A6B12 80%, var(--ink)); background: color-mix(in srgb, var(--gold) 10%, var(--card)); }
+.v31-pet-card p { margin: 0; word-break: keep-all; }
+.v31-pet-acts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.v31-pet-acts a, .v31-pet-acts button {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 3px 8px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+  font-family: var(--body); font-size: 10.5px; text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.v31-pet-acts button.pri { background: #12362B; border-color: #12362B; color: #F5F0E3; }
+.v31-pet-course {
+  padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card);
+  font-size: 11.5px; line-height: 1.5; color: var(--ink-2);
+}
+.v31-pet-course h4 { margin: 0 0 4px; font-family: var(--round); font-weight: 400; font-size: 13.5px; color: var(--ink); }
+.v31-pet-course h4 small { margin-left: 4px; font-family: var(--body); font-size: 10.5px; color: var(--muted); }
+.v31-pet-course ol { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.v31-pet-course li b { color: var(--ink); font-family: var(--round); font-weight: 400; font-size: 12px; }
+.v31-pet-course li span { margin-left: 4px; font-size: 10.5px; color: var(--muted); }
+.v31-pet-course p { margin: 4px 0 0; font-size: 10.5px; color: var(--muted); }
+.v31-pet-note { margin: 8px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.v31-pet-empty { padding: 10px; border-radius: 10px; border: 1px dashed var(--line); font-size: 11.5px; color: var(--muted); }
+
+/* dark mode 미세 보정 */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .v31-rel7-list li[data-state="ok"] span { color: #7FD3AE; }
+  html:not([data-theme="light"]) .v31-wx-btn, html:not([data-theme="light"]) .v31-rebuild-btn { color: var(--ink-2); }
+  html:not([data-theme="light"]) .v31-wx-btn[aria-pressed="true"] { color: #05231F; }
+  html:not([data-theme="light"]) .v31-pet-tab[aria-selected="true"], html:not([data-theme="light"]) .v31-adm-tab[aria-selected="true"] { color: #05231F; }
+}
+
+</style>
 </head>
 <body>
 <svg class="th-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><symbol id="th-sea" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 98h320" stroke="var(--l)" stroke-width="1.6" opacity=".5"/><path d="M0 98h320v82H0z" fill="var(--l)" opacity=".42"/><path d="M0 118h320v62H0z" fill="var(--d)" opacity=".52"/><g stroke="#F5F0E3" stroke-width="2" opacity=".5" fill="none" stroke-linecap="round"><path d="M22 122q12-6 24 0t24 0"/><path d="M208 136q12-6 24 0t24 0"/><path d="M92 152q12-6 24 0t24 0"/></g><g transform="translate(152 110)"><path d="M-28 0h56l-9 13h-38z" fill="var(--d)"/><path d="M-2 0v-36" stroke="var(--d)" stroke-width="2.6"/><path d="M2 -34l22 32H2z" fill="#F5F0E3" opacity=".9"/><path d="M-4 -30l-18 28h18z" fill="#F5F0E3" opacity=".55"/></g><path d="M0 180v-20l18-8 20 10 12-8 12 8v18z" fill="var(--d)" opacity=".65"/><g stroke="var(--d)" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"><path d="M52 52q8-8 16 0M66 52q8-8 16 0"/><path d="M92 72q6-6 12 0"/></g></symbol><symbol id="th-lake" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 84q44-34 88-10t84 2q42-28 84 4l64 4v96H0z" fill="var(--l)" opacity=".35"/><path d="M0 112h320v68H0z" fill="var(--d)" opacity=".42"/><g stroke="#F5F0E3" stroke-width="2" opacity=".38" fill="none" stroke-linecap="round"><path d="M34 132h64"/><path d="M148 146h84"/><path d="M60 160h54"/></g><path d="M96 112h128" stroke="var(--d)" stroke-width="3" opacity=".85"/><g stroke="var(--d)" stroke-width="2" opacity=".6"><path d="M112 112v14"/><path d="M152 112v14"/><path d="M196 112v14"/></g><g transform="translate(236 96)"><path d="M-22 8h44l-7-14h-30z" fill="var(--d)"/><path d="M0 -6v-16" stroke="var(--d)" stroke-width="2"/><path d="M1 -22l16 12H1z" fill="#F5F0E3" opacity=".85"/></g></symbol><symbol id="th-mountain" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 126l62-62 42 36 46-52 56 60 40-32 74 58v46H0z" fill="var(--l)" opacity=".40"/><path d="M150 48l56 60-30-1-14 12-16-14-22 3z" fill="#F5F0E3" opacity=".5"/><path d="M104 100l42 36-22-3-14 12-18-16-24 5z" fill="#F5F0E3" opacity=".38"/><path d="M0 148l56-32 62 22 54-28 68 26 44-18 36 16v46H0z" fill="var(--d)" opacity=".72"/><g fill="var(--d)" opacity=".9"><path d="M58 148l12-22 12 22z"/><path d="M170 146l10-18 10 18z"/><path d="M256 150l11-20 11 20z"/></g></symbol><symbol id="th-forest" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 150h320v30H0z" fill="var(--d)" opacity=".38"/><g opacity=".9"><g fill="var(--d)"><path d="M34 150V96" stroke="var(--d)" stroke-width="5"/><path d="M34 66l26 32H8z"/><path d="M34 92l30 34H4z" opacity=".85"/></g><g fill="var(--d)" opacity=".92"><path d="M120 152V104" stroke="var(--d)" stroke-width="5"/><path d="M120 74l24 30h-48z"/><path d="M120 100l28 32h-56z" opacity=".85"/></g><g fill="var(--d)"><path d="M214 150V92" stroke="var(--d)" stroke-width="5"/><path d="M214 58l28 34h-56z"/><path d="M214 88l32 36h-64z" opacity=".85"/></g><g fill="var(--d)" opacity=".75"><path d="M292 150V110" stroke="var(--d)" stroke-width="4"/><path d="M292 88l20 24h-40z"/></g></g><g fill="var(--l)" opacity=".55"><path d="M76 150V116" stroke="var(--l)" stroke-width="4"/><path d="M76 98l18 22H58z"/><path d="M76 118l20 24H56z" opacity=".8"/></g><g fill="var(--l)" opacity=".45"><path d="M168 150V120" stroke="var(--l)" stroke-width="4"/><path d="M168 104l16 20h-32z"/></g><g stroke="#F5F0E3" stroke-width="2" opacity=".35" fill="none"><path d="M20 160h60"/><path d="M150 166h80"/></g></symbol><symbol id="th-market" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><rect y="126" width="320" height="54" fill="var(--d)" opacity=".14"/><g><path d="M18 96h120l-10-22H28z" fill="var(--d)"/><g fill="#F5F0E3" opacity=".9"><path d="M30 74h16l-3 22H27z"/><path d="M50 74h16l-3 22H47z"/><path d="M70 74h16l-3 22H67z"/><path d="M90 74h16l-3 22H87z"/><path d="M110 74h16l-3 22H107z"/></g><rect x="30" y="96" width="100" height="52" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="2" opacity=".95"/><g fill="var(--d)" opacity=".55"><rect x="40" y="106" width="30" height="12" rx="3"/><rect x="78" y="106" width="42" height="10" rx="3" opacity=".8"/><rect x="40" y="126" width="20" height="12" rx="3" opacity=".7"/><rect x="68" y="126" width="52" height="12" rx="3" opacity=".5"/></g></g><g><path d="M178 104h124l-9-20h-106z" fill="var(--l)" opacity=".9"/><path d="M178 104h124" stroke="var(--d)" stroke-width="2"/><rect x="190" y="104" width="100" height="44" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="2"/><g fill="var(--d)" opacity=".45"><rect x="200" y="114" width="34" height="10" rx="3"/><rect x="244" y="114" width="34" height="10" rx="3"/><rect x="200" y="132" width="78" height="8" rx="3"/></g></g></symbol><symbol id="th-temple" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 148h320v32H0z" fill="var(--d)" opacity=".22"/><g transform="translate(160 78)"><path d="M-96 4h192l-26-24H-70z" fill="var(--d)"/><path d="M-84 12h168" stroke="var(--d)" stroke-width="4"/><path d="M-64 24h128v44H-64z" fill="var(--card)" stroke="var(--d)" stroke-width="2"/><g stroke="var(--d)" stroke-width="3" opacity=".75"><path d="M-44 68V28"/><path d="M-16 68V28"/><path d="M12 68V28"/><path d="M40 68V28"/></g><path d="M-12 68V40h24v28" fill="var(--l)" opacity=".7"/><path d="M-96 4l-14-10M96 4l14-10" stroke="var(--d)" stroke-width="3" opacity=".6"/><g fill="var(--l)"><circle cx="-46" cy="12" r="4"/><circle cx="0" cy="8" r="5"/><circle cx="46" cy="12" r="4"/></g></g><g fill="var(--d)" opacity=".6"><path d="M20 148l10-20 10 20z"/><path d="M282 148l10-20 10 20z"/></g></symbol><symbol id="th-cave" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--d)" opacity=".85"/><path d="M0 180V88q44-40 96-24t70 44 74 26 80 10v36z" fill="var(--l)" opacity=".38"/><g fill="var(--d)"><path d="M56 0v46l12 26 12-26V0z"/><path d="M144 0v32l10 22 10-22V0z"/><path d="M238 0v44l13 24 13-24V0z"/></g><path d="M96 30l26 62-8 20-26-24z" fill="#F5F0E3" opacity=".12"/><path d="M188 26l20 54-10 18-18-22z" fill="#F5F0E3" opacity=".1"/><g fill="var(--l)" opacity=".6"><path d="M62 180v-44l12-20 12 20v44z"/><path d="M148 180v-34l10-16 10 16v34z"/><path d="M240 180v-40l12-18 12 18v40z"/></g><g fill="#F5F0E3" opacity=".35"><circle cx="196" cy="58" r="2.4"/><circle cx="112" cy="66" r="2"/><circle cx="266" cy="54" r="2"/></g></symbol><symbol id="th-bridge" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 132h320v48H0z" fill="var(--d)" opacity=".45"/><path d="M14 104h292" stroke="var(--l)" stroke-width="5" opacity=".85"/><g stroke="var(--d)" stroke-width="2.6" fill="none"><path d="M44 104v34"/><path d="M276 104v34"/><path d="M44 100q116 40 232 0"/><path d="M44 104q116 14 232 0"/></g><g stroke="var(--l)" stroke-width="2" opacity=".9"><path d="M86 106v18"/><path d="M124 112v16"/><path d="M160 115v14"/><path d="M198 112v16"/><path d="M236 106v18"/></g><g stroke="var(--d)" stroke-width="2" opacity=".6" fill="none"><path d="M0 132q30-8 60 0"/><path d="M240 144q30-8 60 0"/></g><g transform="translate(158 142)"><path d="M-16 6h32l-5-11h-22z" fill="var(--d)"/><circle cx="-5" cy="10" r="3" fill="#F5F0E3" opacity=".75"/><circle cx="6" cy="10" r="3" fill="#F5F0E3" opacity=".75"/></g></symbol><symbol id="th-harbor" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 108h320v72H0z" fill="var(--l)" opacity=".35"/><path d="M0 130h320v50H0z" fill="var(--d)" opacity=".48"/><g transform="translate(76 116)"><path d="M-38 0h76l-9 15h-58z" fill="var(--d)"/><path d="M-2 0v-44" stroke="var(--d)" stroke-width="3"/><path d="M2 -42l32 30H2z" fill="#F5F0E3" opacity=".85"/><path d="M-5 -38l-26 26h26z" fill="#F5F0E3" opacity=".55"/></g><g transform="translate(238 122)"><path d="M-30 0h60l-7 13h-46z" fill="var(--d)" opacity=".95"/><path d="M0 0v-32" stroke="var(--d)" stroke-width="2.6"/><path d="M2 -30l22 20H2z" fill="#F5F0E3" opacity=".7"/></g><g fill="var(--d)" opacity=".8"><rect x="16" y="84" width="9" height="24"/><rect x="150" y="92" width="7" height="18"/><rect x="288" y="88" width="9" height="22"/></g><g stroke="#F5F0E3" stroke-width="2" opacity=".4" fill="none"><path d="M20 146h56"/><path d="M196 154h60"/></g></symbol><symbol id="th-ski" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 74l84-30 58 24 62-20 116 32v100H0z" fill="var(--l)" opacity=".38"/><path d="M0 126l88-42 72 28 74-24 86 28v64H0z" fill="#F5F0E3" opacity=".5"/><path d="M0 152h320v28H0z" fill="var(--d)" opacity=".30"/><g stroke="var(--d)" stroke-width="1.8" opacity=".7" fill="none"><path d="M16 40h288"/></g><g transform="translate(154 40)"><rect x="-18" y="0" width="36" height="22" rx="5" fill="var(--d)"/><rect x="-12" y="5" width="24" height="9" rx="2" fill="#F5F0E3" opacity=".7"/><path d="M0 0v-8" stroke="var(--d)" stroke-width="2"/></g><g fill="var(--d)" opacity=".85"><path d="M56 150l12-24 12 24z"/><path d="M228 144l11-22 11 22z"/></g><g stroke="var(--d)" stroke-width="2" opacity=".45" fill="none"><path d="M86 150q26-10 48 2"/><path d="M196 158q22-8 40 2"/></g></symbol><symbol id="th-meadow" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 96q52-34 104-8t108-4 108 16v80H0z" fill="var(--l)" opacity=".42"/><path d="M0 128q58-24 116-2t104-6 100 10v50H0z" fill="var(--d)" opacity=".45"/><g stroke="var(--d)" stroke-width="2" opacity=".55"><path d="M0 150h320"/><path d="M40 150v-16"/><path d="M74 150v-16"/><path d="M108 150v-16"/><path d="M142 150v-16"/><path d="M176 150v-16"/><path d="M40 142h136"/></g><g fill="var(--card)"><ellipse cx="196" cy="126" rx="13" ry="9"/><circle cx="208" cy="120" r="5"/><ellipse cx="236" cy="138" rx="11" ry="8"/><circle cx="246" cy="133" r="4.5"/><ellipse cx="86" cy="120" rx="10" ry="7"/><circle cx="95" cy="116" r="4"/></g><g fill="var(--d)" opacity=".55"><circle cx="205" cy="118" r="1.2"/><circle cx="243" cy="131" r="1.1"/><circle cx="93" cy="114" r="1"/></g><g fill="var(--d)" opacity=".7"><path d="M268 150l8-22 8 22z"/><path d="M288 150l7-18 7 18z"/></g></symbol><symbol id="th-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><rect x="28" y="30" width="164" height="112" rx="3" fill="var(--card)" stroke="var(--d)" stroke-width="3"/><path d="M38 132l46-52 34 32 24-22 40 42z" fill="var(--l)" opacity=".55"/><circle cx="150" cy="60" r="12" fill="var(--d)" opacity=".5"/><g stroke="var(--line-2)" stroke-width="1" opacity=".5"><path d="M38 132h144"/></g><g transform="translate(238 104)"><path d="M-34 44h68l-9-58h-50z" fill="var(--d)" opacity=".85"/><circle cx="0" cy="-26" r="17" fill="var(--l)"/><path d="M-17 44h34" stroke="#F5F0E3" stroke-width="2" opacity=".4"/></g><g fill="var(--d)" opacity=".4"><circle cx="272" cy="30" r="6"/><circle cx="196" cy="24" r="4"/></g></symbol><symbol id="th-night" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--d)" opacity=".92"/><g fill="#F5F0E3"><circle cx="48" cy="34" r="2.6"/><circle cx="96" cy="62" r="2"/><circle cx="148" cy="26" r="2.8"/><circle cx="204" cy="54" r="2"/><circle cx="258" cy="30" r="2.6"/><circle cx="288" cy="74" r="1.8"/><circle cx="122" cy="92" r="1.6"/><circle cx="30" cy="78" r="1.8"/><circle cx="176" cy="86" r="1.4"/></g><path d="M0 146q54-24 112-6t116-2 92 6v36H0z" fill="var(--l)" opacity=".30"/><g transform="translate(214 128)"><path d="M-46 22h92l-7-22h-78z" fill="var(--l)" opacity=".85"/><path d="M-28 0a28 28 0 0 1 56 0z" fill="#F5F0E3" opacity=".92"/><rect x="-5" y="-2" width="10" height="24" fill="var(--d)"/><path d="M-20 22h40" stroke="var(--d)" stroke-width="2" opacity=".6"/></g><g transform="translate(74 132)"><path d="M-4 0l24-30" stroke="#F5F0E3" stroke-width="3" opacity=".8"/><circle cx="0" cy="4" r="6" fill="#F5F0E3" opacity=".85"/></g></symbol><symbol id="th-history" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><path d="M0 150h320v30H0z" fill="var(--d)" opacity=".26"/><g transform="translate(124 104)"><path d="M-74 2h148l-18-18H-56z" fill="var(--d)"/><path d="M-56 2h112" stroke="var(--d)" stroke-width="4"/><g stroke="var(--d)" stroke-width="6" opacity=".8"><path d="M-46 6v40"/><path d="M0 6v40"/><path d="M46 6v40"/></g><path d="M-64 50h128v7h-128z" fill="var(--d)"/><path d="M-8 6v40" stroke="var(--l)" stroke-width="6" opacity=".7"/></g><g transform="translate(258 118)"><path d="M-18 32h36l-5-34h-26z" fill="var(--l)" opacity=".55"/><path d="M-18 20h36" stroke="var(--d)" stroke-width="1.6" opacity=".35"/></g><path d="M0 98h320" stroke="var(--d)" stroke-width="1" opacity=".18"/><g fill="var(--d)" opacity=".35"><circle cx="42" cy="46" r="5"/><circle cx="286" cy="60" r="4"/></g></symbol><symbol id="th-festival" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--l)" opacity=".55"/><rect width="320" height="180" fill="var(--sea)" opacity=".55"/><g stroke="#F5F0E3" stroke-width="2" opacity=".65" fill="none"><circle cx="74" cy="84" r="30"/><circle cx="180" cy="112" r="24"/><circle cx="262" cy="66" r="20"/><path d="M0 44h320" opacity=".5"/><path d="M0 150h320" opacity=".5"/></g><g fill="var(--d)" opacity=".8"><path d="M58 92c10-9 20-9 30 0-10 9-20 9-30 0z"/><path d="M167 118c9-8 18-8 26 0-9 8-18 8-26 0z"/><path d="M252 74c7-7 15-7 22 0-7 7-15 7-22 0z"/></g><g stroke="var(--d)" stroke-width="3" opacity=".45" stroke-linecap="round"><path d="M132 26v18"/><path d="M40 156v16"/><path d="M212 30v14"/></g><g fill="var(--d)" opacity=".25"><rect x="0" y="160" width="320" height="20"/></g></symbol><symbol id="th-river" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--paper-2)"/><circle cx="248" cy="44" r="28" fill="var(--gold)" opacity=".22"/><circle cx="248" cy="44" r="16" fill="#F0CF8B"/><circle cx="248" cy="44" r="16" fill="none" stroke="#E0A63B" stroke-width="1.4" opacity=".55"/><path d="M0 74l54-26 50 18 46-16 62 22 48-12 60 20v40H0z" fill="var(--l)" opacity=".32"/><path d="M0 108h320v72H0z" fill="var(--d)" opacity=".35"/><path d="M-10 180q40-30 78-26t70-26 74-30 58-6 60-10v48q-46 8-72 22t-76 28-72 22-58 18z" fill="var(--l)" opacity=".7"/><g stroke="#F5F0E3" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round"><path d="M118 120q18-10 36-2"/><path d="M182 104q18-10 36-2"/><path d="M64 148q18-10 36-2"/></g><g fill="var(--d)" opacity=".55"><path d="M222 60l14-18 14 18z"/><path d="M262 58l10-14 10 14z"/></g></symbol></defs></svg>
@@ -8909,41 +9200,38 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
         <h1 class="mast-title v22-title" data-v23h="heroTitle">일단 강원도<span class="a">착</span>!</h1>
     <p class="mast-line v22-line">강원도 여행, 어디부터 가볼까요?</p>
     <p class="mast-lede v22-lede"><span aria-hidden="true">📍</span> 18개 시·군의 여행을 한곳에서</p>
-<div class="v29-mastrow" role="group" aria-label="간편 로그인 · 쿠폰함"><button type="button" class="v29-chipbtn" id="v29LoginBtn" data-v29open="auth" aria-label="간편 로그인·회원가입 (데모)"><span data-v29usertx data-v29anon="👤 로그인">👤 로그인</span></button><button type="button" class="v29-chipbtn" id="v29CouponBtn" data-v29open="coupons" aria-label="내 쿠폰함 열기">🎁 쿠폰함 <b data-v29cpn>0</b></button></div>
+  <figure class="v31-hero-photo" aria-label="강원도 메인 사진 — 경포해변">
+    <img src="img/gangneung-gyeongpo.webp" alt="강원 강릉 경포해변의 겨울 동해 바다" width="600" height="338" decoding="async">
+    <figcaption><b>경포해변 · 강릉</b><span>겨울 동해 바다 — 메인 사진 · Google Maps 장소 사진(2026.12.17 확인)</span></figcaption>
+  </figure>
 
-<div class="v30-hero-search" id="v30HeroSearch" data-v30step="2">
-<p class="v21-step v21-step-search v22-stepline v28-hero-step v30-step"><b>②</b> <span aria-hidden="true">🔍</span> 어디로 여행 가시나요? <em>지역·관광지·맛집·숙소 통합 검색</em></p>
+
+<div class="v30-hero-search" id="v30HeroSearch" data-v30step="1">
 <div class="gw19-searchwrap"><div class="gw19-search" id="gw19Search"><div class="gw19-box"><span class="gw19-ic" aria-hidden="true">🔍</span><input class="gw19-q" id="gw19Q" type="search" autocomplete="off" enterkeyhint="search" placeholder="지역, 관광지, 맛집, 숙소 검색" aria-label="지역·관광지·맛집·숙소 통합 검색" aria-controls="gw19Sres" aria-expanded="false" role="combobox" aria-autocomplete="list"><button class="gw19-clr" type="button" id="gw19Clear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button><!--v20:go--><button class="gw20-go" type="button" id="gw19Go" aria-label="검색 실행"><span aria-hidden="true">🔍</span> 검색</button><!--/v20:go--></div><div class="gw19-res" id="gw19Sres" role="listbox" aria-label="검색 결과" hidden></div></div></div>
 </div>
-<section class="v30-ai" id="v30Ai" data-v30step="3" aria-labelledby="v30AiT">
+<section class="v30-ai" id="v30Ai" data-v30step="2" aria-labelledby="v30AiT">
   <div class="v30-ai-h">
-    <p class="v30-ai-kick"><b aria-hidden="true">③</b> <span aria-hidden="true">✨</span> AI 여행 일정 만들기</p>
+    <p class="v30-ai-kick"><b aria-hidden="true">②</b> <span aria-hidden="true">✨</span> AI 맞춤 여행 코스 만들기</p>
     <span class="v30-ai-badge" title="실제 LLM 연동 전 규칙 기반 추천">규칙 기반 · 베타</span>
   </div>
-  <h2 class="v30-ai-t" id="v30AiT">문장 한 줄로 9단계 여행 일정</h2>
+  <h2 class="v30-ai-t" id="v30AiT">문장 한 줄로 AI 맞춤 여행 코스</h2>
   <p class="v30-ai-sub">출발지 분석부터 지도 동선·시간대별 일정까지 9단계 · 실제 AI(LLM) 연동 전 <b>규칙 기반 베타</b></p>
   <label class="v30-ai-lab" for="v30AiInput">여행 문장 <span>(출발지·시·군·기간·반려견·맛집)</span></label>
-  <textarea class="v30-ai-in" id="v30AiInput" rows="2" maxlength="300" aria-label="여행 문장 입력 — 9단계 일정 만들기" placeholder="예: 서울에서 출발해서 강릉과 양양을 여행하고 싶어. 반려견과 함께하는 1박 2일 여행이고 맛집도 포함해 줘."></textarea>
+  <textarea class="v30-ai-in" id="v30AiInput" rows="2" maxlength="300" aria-label="여행 문장 입력 — AI 맞춤 여행 코스 9단계" placeholder="예: 서울에서 출발해서 강릉과 양양을 여행하고 싶어. 반려견과 함께하는 1박 2일 여행이고 맛집도 포함해 줘."></textarea>
   <div class="v30-ai-ex" role="group" aria-label="예시 문장">
     <button type="button" class="v30-ex" data-v30ex="0">① 서울→강릉·양양 1박2일 🐶</button>
     <button type="button" class="v30-ex" data-v30ex="1">② 서울→속초·고성 1박2일 🐶</button>
     <button type="button" class="v30-ex" data-v30ex="2">③ 서울→춘천·홍천 당일 가족</button>
   </div>
   <div class="v30-ai-row">
-    <button type="button" class="v30-ai-go" id="v30AiGo">✨ 9단계 여행 일정 만들기</button>
+    <button type="button" class="v30-ai-go" id="v30AiGo">✨ AI 맞춤 여행 코스 만들기</button>
     <button type="button" class="v30-ai-clr" id="v30AiClear" aria-label="입력 지우기">↺ 지우기</button>
   </div>
   <p class="v30-ai-note">⚠️ 규칙 기반(베타) 추천 — 실제 AI(LLM) 연동 전 · 시간·요금은 추정치라 현장에서 확인하세요.</p>
   <div class="v30-ai-out" id="v30AiOut" aria-live="polite" hidden></div>
 </section>
-<div class="v27-acts" id="v25Acts" role="group" aria-label="핵심 행동 2가지 — 바로 코스 추천받기 · 지도에서 동선 찍기" data-v23-notr><button type="button" class="v27-act v27-act-course" data-v25act="ai" id="v25ActAi"><span class="v27-act-n" aria-hidden="true">①</span><span class="v27-act-ic" aria-hidden="true">🧭</span><span class="v27-act-tx"><b>바로 코스 추천받기</b><span>출발지·취향만 고르면 최단 코스를 자동 편성</span></span><span class="v27-act-go" aria-hidden="true">→</span></button><button type="button" class="v27-act v27-act-map" data-v25act="map" id="v25ActMap"><span class="v27-act-n" aria-hidden="true">②</span><span class="v27-act-ic" aria-hidden="true">🗺️</span><span class="v27-act-tx"><b>지도에서 동선 찍기</b><span>시·군 핀을 눌러 순서대로 경유지 담기</span></span><span class="v27-act-go" aria-hidden="true">→</span></button></div>
-    <div class="v22-quick" role="group" aria-label="빠른 메뉴 5가지">
-      <button type="button" class="v22-q" data-v22q="cities"><span class="v22-q-ic" aria-hidden="true">🗺️</span><b>지역별 여행</b><span class="v22-q-sub">18개 시·군 둘러보기</span></button>
-      <button type="button" class="v22-q" data-v22q="eat"><span class="v22-q-ic" aria-hidden="true">🍽️</span><b>맛집·카페</b><span class="v22-q-sub">현지 인기 장소</span></button>
-      <button type="button" class="v22-q" data-v22q="stay"><span class="v22-q-ic" aria-hidden="true">🏨</span><b>숙박·예약</b><span class="v22-q-sub">여행 숙소 찾기</span></button>
-      <button type="button" class="v22-q" data-v22q="theme"><span class="v22-q-ic" aria-hidden="true">🐶</span><b>테마 여행</b><span class="v22-q-sub">반려견·가족·커플</span></button>
-      <button type="button" class="v22-q v22-q--act" data-v22q="activity"><span class="v22-q-ic" aria-hidden="true">🏂</span><b>액티비티 · 스포츠</b><span class="v22-q-sub">빠지·스키·카트·서핑</span></button>
-    </div>
+
+    
     <button type="button" class="v27-morebtn" id="v27MoreBtn" aria-expanded="false" aria-controls="v27MorePanel" data-v23-notr>🔍 검색 · 빠른 메뉴 · 테마 더 보기 <span aria-hidden="true">▾</span></button>
     <div class="v27-more" id="v27MorePanel" hidden>
 <!--v19:search-->
@@ -8971,10 +9259,10 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
 <main class="wrap shell">
 <aside class="v25-foreign" id="v25Foreign" hidden data-v23-notr aria-live="polite"></aside>
 <!--v22:recs-->
-<section class="v22-recs" id="v22Recs" data-v30step="4" aria-labelledby="v22RecsT">
+<section class="v22-recs" id="v22Recs" data-v30step="3" aria-labelledby="v22RecsT">
   <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">④</span> 🔥 오늘의 강원도 추천</p>
-    <h2 id="v22RecsT">🔥 지금 떠나기 좋은 강원도 여행</h2>
+    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">③</span> 🔥 강원도 인기 여행지</p>
+    <h2 id="v22RecsT">🔥 강원도 인기 여행지</h2>
     <p class="v22-sub">12월 겨울, 지금 가기 좋은 실사진 명소 3곳 — 카드를 누르면 그 명소 카드가 열립니다.</p>
   </div>
   <div class="v22-rec-grid">
@@ -8994,9 +9282,9 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
 </section>
 <!--/v22:recs-->
 <!--v21:cities-->
-<section class="v21-cities" id="v21Cities" data-v30step="5" aria-labelledby="v21CitiesT">
+<section class="v21-cities" id="v21Cities" data-v30step="4" aria-labelledby="v21CitiesT">
   <div class="v21-ch">
-    <p class="v21-ch-kicker"><span class="v30-stepn" aria-hidden="true">⑤</span> <span aria-hidden="true">🗺️</span> 18개 시·군 가이드</p>
+    <p class="v21-ch-kicker"><span class="v30-stepn" aria-hidden="true">④</span> <span aria-hidden="true">🗺️</span> 18개 시·군 가이드</p>
     <h2 id="v21CitiesT">강원도 어디로 떠나볼까요?</h2>
     <p class="v21-ch-sub">권역으로 거르거나 시·군 카드를 고르면, 고른 시·군 1곳의 관광정보만 바로 아래에 열립니다.</p>
     <div class="v22-badges" aria-label="강원도착 정보 범위"><span>18개 시·군</span><span>327곳</span><span>정보 검증 2026.12.15~17</span><button type="button" class="v27-info" data-v27info="data" aria-label="데이터 출처·검증 안내">ⓘ</button></div>
@@ -12823,9 +13111,9 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
 
 <!--/gwp:sections-->
     </div>
-<div class="cols v21-core v21c-core" data-v30step="6">
+<div class="cols v21-core v21c-core" data-v30step="5">
 <aside class="map-col">
-      <p class="v21-step v21c-step-map" id="v21cStepMap"><b>⑥</b> 어떻게 이동할까? — 지도에서 동선을 먼저 그려요</p>
+      <p class="v21-step v21c-step-map" id="v21cStepMap"><b>⑤</b> 어떻게 이동할까? — 지도에서 동선을 먼저 그려요</p>
       
       
 
@@ -12987,9 +13275,9 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
   <span class="go" aria-hidden="true">보기 →</span>
 </button>
 <!--v21:top-->
-<section class="region gwp v21-planner" id="r-planner" data-v30step="6" role="region" aria-label="맞춤 코스 자동 추천 — 오늘 어디 가지?" data-v21-sec="planner" style="--d:#12362B;--l:#E0A63B">
+<section class="region gwp v21-planner" id="r-planner" data-v30step="5" role="region" aria-label="맞춤 코스 자동 추천 — 오늘 어디 가지?" data-v21-sec="planner" style="--d:#12362B;--l:#E0A63B">
   <div class="gwp-hero">
-    <p class="v21-step v21-step-dark"><b>⑥</b> 어떻게 여행할까? — 조건 고르면 맞춤 코스 자동 추천</p>
+    <p class="v21-step v21-step-dark"><b>⑤</b> 어떻게 여행할까? — 조건 고르면 맞춤 코스 자동 추천</p>
     <p class="gwp-kicker"><b aria-hidden="true">🧭</b> · GANGWON PLANNER · 맞춤 코스 자동 추천</p>
     <h2 class="gwp-title" data-v23h="planTitle">오늘 <em>어디</em> 가지?</h2>
     <p class="gwp-tag">지도에 그린 동선이 있으면 그 순서대로, 없으면 출발지에서 가까운 순서로 — 조건만 고르면 최단 코스를 바로 짭니다.</p>
@@ -13099,9 +13387,9 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
 </section>
 <!--/v21:top-->
 <!--v22:eat-->
-<section class="v22-sec v22-eat" id="v22Eat" data-v30step="7" aria-labelledby="v22EatT">
+<section class="v22-sec v22-eat" id="v22Eat" data-v30step="6" aria-labelledby="v22EatT">
   <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑦</span> 편의 카테고리 · 편의 허브</p>
+    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑥</span> 편의 카테고리 · 편의 허브</p>
     <h2 id="v22EatT">🍽️ 맛집·카페·숙소</h2>
     <p class="v22-sub">편의 카테고리로 거르고, 내 주변 기준 가격·리뷰·가성비로 정렬합니다. 아래 24개 편의 허브도 바로 열립니다.</p>
   </div>
@@ -13157,48 +13445,10 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
 <!--/v21:hub-->
 </section>
 <!--/v22:eat-->
-<!--v23c:act-->
-<section class="v22-sec gw23c-act gwp" id="v23cAct" data-v30step="7" aria-labelledby="v23cActT">
-  <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑦</span> 액티비티 · 스포츠</p>
-    <h2 id="v23cActT">🏂 액티비티 · 스포츠</h2>
-    <p class="v22-sub">빠지·수상레저, 스키장, 카트·루지, 서핑, 케이블카·레일바이크, 패러글라이딩 — 강원에서 해볼 수 있는 대표 레저 거점을 모았습니다.</p>
-  </div>
-  <div class="gw23c-actf" id="gw23cActFilters" role="group" aria-label="액티비티 종류 고르기"></div>
-  <div class="gw23c-actgrid" id="gw23cActList" aria-live="polite"></div>
-  <p class="gw23c-actfoot" id="gw23cActFoot">운영 시즌·요금·예약은 시설·지도앱에서 최종 확인하세요 · 확인 2026.12.18</p>
-</section>
-<!--/v23c:act-->
-<!--v30:rentcar-->
-<section class="v22-sec v30-rentcar" id="v30Rentcar" aria-labelledby="v30RentcarT">
-  <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑦</span> 렌터카 예약 제휴</p>
-    <h2 id="v30RentcarT">🚗 렌터카 — 시·군별 예약처 연결</h2>
-    <p class="v22-sub">기차·버스로 와서 강원을 돌려면 차가 필요할 때가 많습니다. 시·군을 고르면 그 지역 렌터카 검색과 도착역 주변 렌터카로 바로 이어집니다.</p>
-  </div>
-  <div class="v30-rent-head-links" role="group" aria-label="내 주변 렌터카 검색">
-    <a class="v30-mini pri" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/%EB%A0%8C%ED%84%B0%EC%B9%B4">🗺️ 내 주변 렌터카 찾기 ↗</a>
-    <a class="v30-mini" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=%EA%B0%95%EC%9B%90%20%EB%A0%8C%ED%84%B0%EC%B9%B4%20%EC%98%88%EC%95%BD">🔎 강원 렌터카 예약 검색 ↗</a>
-  </div>
-  <div class="v30-rent-chips" id="v30RentChips" role="group" aria-label="렌터카 지역 고르기"></div>
-  <div class="v30-rent-panel" id="v30RentPanel" aria-live="polite"></div>
-  <div class="v30-adslot" id="v30RentAd">
-    <span class="v30-badge-ad">제휴·광고(예정)</span>
-    <small>렌터카 제휴 예약 자리 — 정식 제휴 시 이 자리에 요금·예약 링크가 표시됩니다. 지금은 외부 검색 연결만 제공하며, 제휴가 아닌 검색 결과는 일반 정보입니다.</small>
-    <button type="button" class="v30-mini" data-v30req="rentcar">렌터카 입점·제휴 접수</button>
-  </div>
-</section>
-<!--/v30:rentcar-->
-<!--v23c:ad-mid-->
-<aside class="gw23c-ad" id="gw23cAdMid" data-ad-slot="0" aria-label="광고">
-  <span class="gw23c-ad-badge" aria-hidden="true">AD</span>
-  <div class="gw23c-ad-body"><b>Google AdSense 연동 자리</b><span>승인 후 ca-pub ID 연결 · 지자체 데모 시 숨김 가능</span></div>
-</aside>
-<!--/v23c:ad-mid-->
 <!--v22:theme-->
-<section class="v22-sec v22-theme gwp" id="v22Theme" data-v30step="8" aria-labelledby="v22ThemeT">
+<section class="v22-sec v22-theme gwp" id="v22Theme" data-v30step="7" aria-labelledby="v22ThemeT">
   <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑧</span> 취향 여행</p>
+    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑦</span> 취향 여행</p>
     <h2 id="v22ThemeT">🎯 테마별 여행</h2>
     <p class="v22-sub">반려견·가족·커플·혼자·캠핑 — 취향을 고르면 테마 카드가 열리고 지도 핀이 켜집니다.</p>
   </div>
@@ -13228,12 +13478,33 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
   </div>
 </section>
 <!--/v22:theme-->
-<!--v22:fest-->
-<section class="v22-sec v22-fest gwp" id="v22Fest" data-v30step="9" aria-labelledby="v22FestT">
+<!--v31:pethub-->
+<section class="v22-sec v31-pethub" id="v31PetHub" aria-labelledby="v31PetHubT">
   <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑨</span> 지금 강원도 · 지역화폐</p>
+    <p class="v22-kicker"><span aria-hidden="true">🐶</span> 반려견 여행 전문관 <span class="v31-new">NEW</span></p>
+    <h2 id="v31PetHubT">🐶 반려견 여행 전문관 — 명소 · 식당/카페 · 숙소 · 산책 코스</h2>
+    <p class="v22-sub">반려견과 함께 갈 수 있는 곳만 모았습니다. 확인된 반려견 동반 명소 13곳 · 애견동반 숙소 25곳 · 산책 코스 · 해변 인근 식당·카페 후보. 출입 가능 여부는 꼭 현장에서 한 번 더 확인하세요.</p>
+  </div>
+  <div class="v31-pet-cta">
+    <button type="button" class="v31-pet-plan" id="v31PetPlanBtn">🐶 반려견 맞춤 1박 2일 바로 짜기</button>
+    <span class="v31-pet-cta-n">서울 출발 · 강릉·양양 · 1박 2일 · 애견동반 숙소 우선 — AI 맞춤 여행 코스가 바로 짜집니다</span>
+  </div>
+  <div class="v31-pet-tabs" role="tablist" aria-label="반려견 전문관 4탭">
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="spot" aria-selected="true">🐾 명소 <b data-v31petn="spot">0</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="eat" aria-selected="false">🍽️ 식당/카페 <b data-v31petn="eat">0</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="stay" aria-selected="false">🏨 숙소 <b data-v31petn="stay">0</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="walk" aria-selected="false">🚶 산책 코스 <b data-v31petn="walk">0</b></button>
+  </div>
+  <div class="v31-pet-body" id="v31PetBody" aria-live="polite"></div>
+  <p class="v31-pet-note">ℹ️ 반려견 동반 정보는 지도·공식 등록 기준(2026.12.18 확인 기준)이며, 식당·카페는 반려견 출입이 확인된 곳이 아직 없어 해변·야외 인접 후보를 참고로 보여 드립니다. 방문 전 전화로 출입·목줄·배변봉투·체급 기준을 확인하세요.</p>
+</section>
+<!--/v31:pethub-->
+<!--v22:fest-->
+<section class="v22-sec v22-fest gwp" id="v22Fest" data-v30step="8" aria-labelledby="v22FestT">
+  <div class="v22-sec-h">
+    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑧</span> 🎉 축제 및 액티비티</p>
     <h2 id="v22FestT">🎉 축제·체험·지역 이벤트</h2>
-    <p class="v22-sub">이달·다음 달 축제 9곳, 계절 명소, 혼잡 경향과 🪙 지역화폐·완주 쿠폰을 한곳에.</p>
+    <p class="v22-sub">이달·다음 달 축제 9곳, 계절 명소, 겨울 추천, 주말 혼잡 경향을 한곳에. 🪙 지역화폐·쿠폰은 아래 ⑨에서 이어집니다.</p>
   </div>
   <button type="button" class="v30-transitbar" id="v30FestHallBtn" data-v30open="fest" aria-haspopup="dialog">
     <span><span aria-hidden="true">🎪</span> 지역 축제 공식 홍보관 — 축제 9곳</span>
@@ -13258,16 +13529,31 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
         <button type="button" id="gwpParkGo">🅿️ 공영주차장 55곳 지도에서 보기</button>
         <button type="button" id="gwpSeasonPlan">🧭 이 계절로 코스 짜기</button>
       </div>
-      <p class="gwp-note">축제 일정은 주최 측 공지(확인 2026.12.17)이고, 혼잡은 실시간이 아니라 지난 안내문에서 뽑은 <b>경향</b>입니다. 떠나기 전에 운영시간·결빙·주차를 한 번 더 확인하세요.</p>
+      <p class="gwp-note">축제 일정은 주최 측 공지(2026.12.17 확인)이고, 혼잡은 실시간이 아니라 지난 안내문에서 뽑은 <b>경향</b>입니다. 떠나기 전에 운영시간·결빙·주차를 한 번 더 확인하세요.</p>
     </div>
-<section class="region gwp v21-reward" id="r-reward" role="region" aria-label="리워드 — 지역화폐 · 보물찾기 적립 · 완주 쿠폰" data-v21-sec="reward" style="--d:#2B2D42;--l:#E0A63B">
-  <div class="v21-secbar"><h2>🪙 리워드</h2><span class="v21-secbar-sub">지역화폐 18개 시·군 + 강원상품권 · 보물찾기 적립·완주 쿠폰</span></div>
+
+</section>
+<!--/v22:fest-->
+<!--v23c:act-->
+<section class="v22-sec gw23c-act gwp" id="v23cAct" data-v30step="8" aria-labelledby="v23cActT">
+  <div class="v22-sec-h">
+    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑧</span> 액티비티 · 스포츠</p>
+    <h2 id="v23cActT">🏂 액티비티 · 스포츠</h2>
+    <p class="v22-sub">빠지·수상레저, 스키장, 카트·루지, 서핑, 케이블카·레일바이크, 패러글라이딩 — 강원에서 해볼 수 있는 대표 레저 거점을 모았습니다.</p>
+  </div>
+  <div class="gw23c-actf" id="gw23cActFilters" role="group" aria-label="액티비티 종류 고르기"></div>
+  <div class="gw23c-actgrid" id="gw23cActList" aria-live="polite"></div>
+  <p class="gw23c-actfoot" id="gw23cActFoot">운영 시즌·요금·예약은 시설·지도앱에서 최종 확인하세요 · 확인 2026.12.18</p>
+</section>
+<!--/v23c:act-->
+<section class="region gwp v21-reward" id="r-reward" data-v30step="9" role="region" aria-label="리워드 — 지역화폐 · 보물찾기 적립 · 완주 쿠폰" data-v21-sec="reward" style="--d:#2B2D42;--l:#E0A63B">
+  <div class="v21-secbar"><h2><span class="v30-stepn" aria-hidden="true">⑨</span> 🪙 지역화폐 · 쿠폰 리워드</h2><span class="v21-secbar-sub">지역화폐 18개 시·군 + 강원상품권 · 보물찾기 적립·완주 쿠폰</span></div>
   <div class="gwp-hero">
     <p class="gwp-kicker"><b aria-hidden="true">🪙</b> · GANGWON LOCAL MONEY</p>
     <h2 class="gwp-title">강원도착 <em>지역화폐</em> 리워드</h2>
     <p class="gwp-tag">18개 시·군 지역화폐를 한 표에, 내 소비 구간별 쿠폰까지</p>
     <p class="gwp-sub">강원은 도 단위 <b>강원상품권</b>과 시·군별 <b>지역사랑상품권</b>이 따로 운영됩니다. 아래 표는 2026년 12월 공개 자료로 확인한 명칭·혜택이고, 지갑·쿠폰은 앱 안에서 도는 <b>시안 데모</b>입니다.</p>
-    <div class="gwp-meta"><span>시·군 18</span><span>도 단위 1</span><span>혜택 확인 2026.12</span></div>
+    <div class="gwp-meta"><span>시·군 18</span><span>도 단위 1</span><span>혜택 확인일 2026.12</span></div>
   </div>
 
   <div class="gwp-shell">
@@ -13341,16 +13627,14 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
     <div class="v23-reward-extra" id="gw23RewardsExtra"></div>
 
     <div class="gwp-card">
-      <div class="gwp-h"><h3>확인한 출처</h3><span>확인 2026.12.17</span></div>
+      <div class="gwp-h"><h3>확인한 출처</h3><span>2026.12.17 확인</span></div>
       <ul class="gwp-cong" id="gwpCurSrc" style="gap:8px"></ul>
     </div>
   </div>
 </section>
-</section>
-<!--/v22:fest-->
 <!--v21:play-->
-<section class="v21-play" id="v21Play" aria-labelledby="v21PlayT">
-  <div class="v21-secbar v22-playbar"><h2 id="v21PlayT">🎮 즐길 거리</h2><button type="button" class="gw20d-cp" id="gw20dCoupon" aria-label="🎁 쿠폰 게임 — 강원도 보물찾기·제휴 쿠폰으로 바로 이동"><span class="gw20d-g" aria-hidden="true">🎁</span><span class="gw20d-t">쿠폰 게임</span><span class="gw20d-f" aria-hidden="true">👈</span></button><div class="mast-rally v22-play-rally"><button class="mast-rally-btn" type="button" id="mastRally">
+<section class="v21-play" id="v21Play" data-v30step="9" aria-labelledby="v21PlayT">
+  <div class="v21-secbar v22-playbar"><h2 id="v21PlayT"><span class="v30-stepn" aria-hidden="true">⑨</span> 🎮 즐길 거리 · 쿠폰 게임</h2><button type="button" class="gw20d-cp" id="gw20dCoupon" aria-label="🎁 쿠폰 게임 — 강원도 보물찾기·제휴 쿠폰으로 바로 이동"><span class="gw20d-g" aria-hidden="true">🎁</span><span class="gw20d-t">쿠폰 게임</span><span class="gw20d-f" aria-hidden="true">👈</span></button><div class="mast-rally v22-play-rally"><button class="mast-rally-btn" type="button" id="mastRally">
         <span class="mr-ico" aria-hidden="true">🎟️</span>
         <span class="mr-txt">동행 랠리 — 혼자도 1분</span>
         <span class="mr-arw" aria-hidden="true">→</span>
@@ -13625,10 +13909,36 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
 </section>
 </section>
 <!--/v21:play-->
+<!--v23c:ad-mid-->
+<aside class="gw23c-ad" id="gw23cAdMid" data-ad-slot="0" data-v30step="10" aria-label="광고">
+  <span class="gw23c-ad-badge" aria-hidden="true">AD</span>
+  <div class="gw23c-ad-body"><b>Google AdSense 연동 자리</b><span>승인 후 ca-pub ID 연결 · 지자체 데모 시 숨김 가능</span></div>
+</aside>
+<!--/v23c:ad-mid-->
+<!--v30:rentcar-->
+<section class="v22-sec v30-rentcar" id="v30Rentcar" data-v30step="10" aria-labelledby="v30RentcarT">
+  <div class="v22-sec-h">
+    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑩</span> 렌터카 예약 제휴</p>
+    <h2 id="v30RentcarT">🚗 렌터카 — 시·군별 예약처 연결</h2>
+    <p class="v22-sub">기차·버스로 와서 강원을 돌려면 차가 필요할 때가 많습니다. 시·군을 고르면 그 지역 렌터카 검색과 도착역 주변 렌터카로 바로 이어집니다.</p>
+  </div>
+  <div class="v30-rent-head-links" role="group" aria-label="내 주변 렌터카 검색">
+    <a class="v30-mini pri" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/%EB%A0%8C%ED%84%B0%EC%B9%B4">🗺️ 내 주변 렌터카 찾기 ↗</a>
+    <a class="v30-mini" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=%EA%B0%95%EC%9B%90%20%EB%A0%8C%ED%84%B0%EC%B9%B4%20%EC%98%88%EC%95%BD">🔎 강원 렌터카 예약 검색 ↗</a>
+  </div>
+  <div class="v30-rent-chips" id="v30RentChips" role="group" aria-label="렌터카 지역 고르기"></div>
+  <div class="v30-rent-panel" id="v30RentPanel" aria-live="polite"></div>
+  <div class="v30-adslot" id="v30RentAd">
+    <span class="v30-badge-ad">제휴·광고(예정)</span>
+    <small>렌터카 제휴 예약 자리 — 정식 제휴 시 이 자리에 요금·예약 링크가 표시됩니다. 지금은 외부 검색 연결만 제공하며, 제휴가 아닌 검색 결과는 일반 정보입니다.</small>
+    <button type="button" class="v30-mini" data-v30req="rentcar">렌터카 입점·제휴 접수</button>
+  </div>
+</section>
+<!--/v30:rentcar-->
 <!--v30:partner-->
 <section class="v22-sec v30-partner" id="v30Partner" data-v30step="10" aria-labelledby="v30PartnerT">
   <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑩</span> 업체 입점 및 제휴</p>
+    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑩</span> 업체 제휴 및 광고</p>
     <h2 id="v30PartnerT">🏢 업체 입점 · 제휴 — 6대 수익 구조</h2>
     <p class="v22-sub">숙박 · 맛집·카페 · 관광 체험 · 렌터카 · 지자체 · 지역 축제 — 강원도착의 6대 수익 모델입니다. 지금은 예비창업 시안(데모) 단계라 입점·제휴 접수함과 메일 초안으로 받습니다. 광고·제휴 업체는 <b>제휴·광고(예정)</b> 배지로 일반 관광정보(<b>일반 정보</b>)와 엄격히 구분합니다.</p>
   </div>
@@ -13672,7 +13982,7 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
   </div>
   <div class="v30-reqbox" id="v30ReqBox">
     <h3>📥 입점·제휴 접수</h3>
-    <p class="v30-req-sub">아래 내용을 접수하면 <b>이 브라우저 접수함에 저장</b>되고, 같은 내용으로 <b>메일 초안(mailto)</b>이 열립니다. 접수 내역은 관리자(828852) 잠금 해제 시 함께 보입니다.</p>
+    <p class="v30-req-sub">아래 내용을 접수하면 <b>이 브라우저 접수함에 저장</b>되고, 같은 내용으로 <b>메일 초안(mailto)</b>이 열립니다. 접수 내역은 관리자 잠금 해제 시 함께 보입니다.</p>
     <form class="v30-reqform" id="v30ReqForm" autocomplete="off" novalidate>
       <div class="v30-frow">
         <label class="v30-fld" for="v30ReqName"><span>업체 · 기관명 *</span><input id="v30ReqName" type="text" maxlength="60" placeholder="예: 속초 ○○펜션"></label>
@@ -13690,7 +14000,7 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
       <p class="v30-req-note">접수 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 받는 메일 주소는 정식 오픈 때 게시하며, 지금은 메일 초안의 받는 사람을 직접 적어 보내면 됩니다.</p>
     </form>
     <div class="v30-req-done" id="v30ReqDone" hidden aria-live="polite"></div>
-    <div class="v30-req-mini"><span>접수함 <b id="v30ReqCount">0</b>건</span><button type="button" class="v30-mini" id="v30AdminJump">🔒 관리자(828852)에서 접수 내역 보기</button></div>
+    <div class="v30-req-mini"><span>접수함 <b id="v30ReqCount">0</b>건</span><button type="button" class="v30-mini" id="v30AdminJump">🔒 관리자 화면에서 접수 내역 보기</button></div>
   </div>
 </section>
 <!--/v30:partner-->
@@ -13720,8 +14030,15 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
 <button type="button" class="v21-more v21-news-more" id="v21NewsMore" data-v21-more="news" aria-expanded="false">이전 업데이트 보기 ▾</button><div class="gw18-nacts"><button type="button" id="gw18Install">📲 홈 화면에 추가</button><button type="button" id="gw18Share">🔗 공유 링크 복사</button><button type="button" class="pri" data-v21-partner-open="1">🏢 업체 입점·제휴 안내</button></div></div>
   <div class="gw18-hubrow v21-footrow"><button type="button" class="gw18-pill" data-v21-partner-open="1">🏢 업체 입점·제휴 안내</button><button type="button" class="gw18-pill q" data-gw18-open="stats">📊 이용 통계 보기</button></div>
   <div class="gw23g-adminrow" id="gwAdminRow"><button type="button" class="gw23g-adminbtn" id="gwAdminBtn" data-v23-notr aria-pressed="false" aria-controls="gwAdminForm gw18News">🔒 관리자 · 업데이트 기록</button><form class="gw23g-adminform" id="gwAdminForm" hidden autocomplete="off" aria-label="관리자 비밀번호 입력"><label class="gw23g-adminlbl" id="gwAdminLbl" data-v23-notr for="gwAdminPw">관리자 비밀번호</label><input class="gw23g-adminpw" id="gwAdminPw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" placeholder="비밀번호" aria-label="관리자 비밀번호"><button type="submit" class="gw23g-adminok" id="gwAdminOk" data-v23-notr>확인</button><span class="gw23g-adminmsg" id="gwAdminMsg" role="alert" aria-live="assertive"></span></form><button type="button" class="gw23g-adminlock" id="gwAdminLock" data-v23-notr hidden>🔒 잠금 · 숨기기</button></div>
+<section class="v31-secbanner" id="v31AdminBanner" hidden role="note" aria-label="관리자 보안 안내">
+  🛡️ <b>보안 안내 — 관리자 화면</b> · 현재 정적 웹 시연용 잠금이며, 정식 상업 출시 시 반드시 서버 측 인증(세션·OAuth)으로 전환해야 합니다. 지금은 비밀번호를 <b>SHA-256 해시</b>로만 비교해 소스에 평문 비밀번호가 없고, 관리자 데이터(접수·제보·통계)는 이 브라우저(localStorage)에만 저장됩니다. 주소의 <code>?admin=1</code> 우회는 시연용이라 정식 출시 전 제거합니다.
+</section>
+<section class="v31-adm" id="v31AdminReports" hidden aria-label="7대 관광정보 검증 현황 · 오류·폐업 제보 (관리자)">
+  <div class="v31-adm-h"><b>🛡️ 7대 관광정보 검증 현황 · 오류·폐업 제보</b><small>관리자 잠금 해제 시 표시 · 이 브라우저(localStorage)</small></div>
+  <div id="v31AdmBody"></div>
+</section>
 <section class="v30-admreq" id="v30AdminReq" hidden aria-label="입점·제휴 접수 내역 (관리자)">
-  <div class="v30-admreq-h"><b>📥 입점·제휴 접수 내역</b><small>관리자 828852 잠금 해제 시 표시 · 이 브라우저 접수함 · <b id="v30AdminReqCount">0</b>건</small></div>
+  <div class="v30-admreq-h"><b>📥 입점·제휴 접수 내역</b><small>관리자 잠금 해제 시 표시 · 이 브라우저 접수함 · <b id="v30AdminReqCount">0</b>건</small></div>
   <div class="v30-admreq-list" id="v30AdminReqList"></div>
   <div class="v30-admreq-foot"><button type="button" class="v30-mini" data-v30go="partner">📝 입점·제휴 접수 열기</button><button type="button" class="v30-mini" data-v30reqsee="1">🔓 관리자 비밀번호 입력</button></div>
 </section>
@@ -17566,7 +17883,10 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
     if (S.weather === 'rain') pen = s.in ? -8 : 10;
     else if (S.weather === 'cold') pen = s.s > 100 ? 8 : (s.in ? -4 : 0);
     /* 복수 취향: 고른 취향 중 많이 겹치는 곳을 조금 앞세운다 */
-    return d + pen - themeHits(s) * 4;
+    var sc31 = d + pen - themeHits(s) * 4;
+    /* v31: 🔄 일정 자동 재구성 — 이번에 쓴 조합의 대체 후보는 뒤로 보낸다 */
+    try { if (window.__gw31 && window.__gw31.skipSpot && window.__gw31.skipSpot(s.i)) sc31 += 1000; } catch (e31) {}
+    return sc31;
   }
   function pickPool(O) {
     var rIds = viaIds();
@@ -17595,9 +17915,11 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
       out.sort(function (a, b) {
         return (score(a, O, anchors) + (a.in ? 0 : 45)) - (score(b, O, anchors) + (b.in ? 0 : 45));
       });
+      try { if (window.__gw31 && window.__gw31.rainFilter) out = window.__gw31.rainFilter(out); } catch (e31a) {}
       return out;
     }
     out.sort(function (a, b) { return score(a, O, anchors) - score(b, O, anchors); });
+    try { if (window.__gw31 && window.__gw31.rainFilter) out = window.__gw31.rainFilter(out); } catch (e31b) {}
     return out;
   }
 
@@ -17715,6 +18037,7 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
         if (n < list.length) { out.push(list[n]); idx[ids[k]] = n + 1; added = true; }
       }
     }
+    try { if (window.__gw31 && window.__gw31.filterChosen) out = window.__gw31.filterChosen(out); } catch (e31c) {}
     return out;
   }
   function orderNames(list) {
@@ -17746,6 +18069,7 @@ html[data-theme="dark"] .v30-req-submit { background: #E0A63B; border-color: #E0
     var best = null, bd = 1e9;
     D.eats.forEach(function (e) {
       if (skip && skip[e.i]) return;
+      if (window.__gw31 && window.__gw31.skipEat && window.__gw31.skipEat(e.i)) return; /* v31: 자동 재구성 */
       if (window.__gw25 && window.__gw25.skipDay && window.__gw25.skipDay(e)) return;
       var d = km(pt, e);
       if (d < bd) { bd = d; best = e; }
@@ -22852,7 +23176,13 @@ window.GW_EAT_PHOTO_DATA = Object.assign(window.GW_EAT_PHOTO_DATA || {}, {"속�
   };
 })();
 </script>
-<!--v20:chrome--><div class="gw20-sbar" id="gw20Sbar" aria-hidden="true"><i class="gw20-sb-thumb" id="gw20Sthumb"></i></div><button class="gw20-top" type="button" id="gw20Top" hidden><span aria-hidden="true">⬆️</span> 맨 위로</button><div class="gw20-png" id="gw20Png" role="dialog" aria-modal="true" aria-labelledby="gw20PngT" hidden><div class="gw20-png-in"><div class="gw20-png-h"><b id="gw20PngT">🖼️ 강원도착 내 동선</b><button type="button" data-gw20-pngclose aria-label="동선 이미지 닫기">✕</button></div><div class="gw20-png-box"><img id="gw20PngImg" alt="강원도착 내 동선 요약 카드"></div><div class="gw20-png-acts"><button type="button" class="pri" id="gw20PngSave">⬇️ 이미지 저장</button><button type="button" data-gw20-pngclose>닫기</button></div><p class="gw20-png-note">이미지를 길게 눌러 ‘이미지 저장’해도 됩니다. 카톡·인스타에 그대로 붙여넣을 수 있어요.</p></div></div></div><!--/v20:chrome--><!--v20:drawer--><div class="gw20-drawer" id="gw20Drawer" role="dialog" aria-modal="true" aria-labelledby="gw20DrawerT" hidden><div class="gw20-dr-bd" data-gw20-drclose></div><div class="gw20-dr-panel" role="document"><div class="gw20-dr-h"><b id="gw20DrawerT">☰ 전체 메뉴</b><button type="button" class="gw20-dr-x" data-gw20-drclose aria-label="메뉴 닫기">✕</button></div><div class="gw20-dr-body"><section class="gw20-sec"><h3><span aria-hidden="true">🏞️</span> 시·군 바로 가기</h3><p class="gw20-sec-n">누르면 그 시·군 1곳의 상세가 바로 아래에 열립니다 — 18개 시·군</p><div class="gw20-tools" id="gw20Cities"></div></section><section class="gw20-sec"><h3><span aria-hidden="true">🗺️</span> 지도에서 보기</h3><p class="gw20-sec-n">누르면 그 카테고리의 목록이 바로 열립니다</p><div class="gw20-cats" id="gw20Cats"></div></section><section class="gw20-sec"><h3><span aria-hidden="true">🍽️</span> 맛집·카페 메뉴별</h3><p class="gw20-sec-n">상호·대표 메뉴로 나눴습니다 — 누르면 그 메뉴 음식점만 보입니다</p><div class="gw20-ms" id="gw20Menus"></div></section><section class="gw20-sec"><h3><span aria-hidden="true">🧭</span> 여행 도구</h3><div class="gw20-tools" id="gw20Tools"></div></section><section class="gw20-sec v29-drsec"><h3><span aria-hidden="true">🆕</span> 계정 · 쿠폰 · 업체 관리</h3><p class="gw20-sec-n">간편 로그인, 방문 인증 쿠폰함, 여행 일정 코드, 업체 전용 관리 대시보드</p><div class="gw20-tools"><button type="button" class="gw20-tool" data-v29open="auth"><span data-v29usertx data-v29anon="👤 로그인·회원가입 (데모)">👤 로그인·회원가입 (데모)</span></button><button type="button" class="gw20-tool" data-v29open="coupons">🎁 내 쿠폰함 <b data-v29cpn>0</b></button><button type="button" class="gw20-tool" data-v29open="code">🗂 여행 일정 코드 백업·불러오기</button><button type="button" class="gw20-tool" data-v29open="biz">🏢 업체 관리 대시보드 (데모)</button></div></section><section class="gw20-sec v30-drsec"><h3><span aria-hidden="true">✨</span> v30 새 기능</h3><p class="gw20-sec-n">대중교통 환승 안내 · 렌터카 · 축제 공식 홍보관 · 입점·제휴 접수</p><div class="gw20-tools"><button type="button" class="gw20-tool" data-v30open="transit">🚌 대중교통 환승 안내</button><button type="button" class="gw20-tool" data-v30go="rentcar">🚗 렌터카 예약 제휴</button><button type="button" class="gw20-tool" data-v30open="fest">🎪 축제 공식 홍보관</button><button type="button" class="gw20-tool" data-v30go="partner">📥 업체 입점·제휴 접수</button></div></section><p class="gw20-dr-note" id="gw20DrNote">분류는 상호·태그·대표 메뉴 기준입니다. 장소 정보는 2026.12.15~17 확인 · 요금·영업시간은 현장 확인이 필요합니다.</p></div></div></div><!--/v20:drawer-->
+<!--v20:chrome--><div class="gw20-sbar" id="gw20Sbar" aria-hidden="true"><i class="gw20-sb-thumb" id="gw20Sthumb"></i></div><button class="gw20-top" type="button" id="gw20Top" hidden><span aria-hidden="true">⬆️</span> 맨 위로</button><div class="gw20-png" id="gw20Png" role="dialog" aria-modal="true" aria-labelledby="gw20PngT" hidden><div class="gw20-png-in"><div class="gw20-png-h"><b id="gw20PngT">🖼️ 강원도착 내 동선</b><button type="button" data-gw20-pngclose aria-label="동선 이미지 닫기">✕</button></div><div class="gw20-png-box"><img id="gw20PngImg" alt="강원도착 내 동선 요약 카드"></div><div class="gw20-png-acts"><button type="button" class="pri" id="gw20PngSave">⬇️ 이미지 저장</button><button type="button" data-gw20-pngclose>닫기</button></div><p class="gw20-png-note">이미지를 길게 눌러 ‘이미지 저장’해도 됩니다. 카톡·인스타에 그대로 붙여넣을 수 있어요.</p></div></div></div><!--/v20:chrome--><!--v20:drawer--><div class="gw20-drawer" id="gw20Drawer" role="dialog" aria-modal="true" aria-labelledby="gw20DrawerT" hidden><div class="gw20-dr-bd" data-gw20-drclose></div><div class="gw20-dr-panel" role="document"><div class="gw20-dr-h"><b id="gw20DrawerT">☰ 전체 메뉴</b><button type="button" class="gw20-dr-x" data-gw20-drclose aria-label="메뉴 닫기">✕</button></div><div class="gw20-dr-body"><section class="gw20-sec v31-drsec" id="v31DrSec"><h3><span aria-hidden="true">⚡</span> 바로가기 — 첫 화면에서 옮긴 메뉴</h3><p class="gw20-sec-n">첫 화면을 간결하게 하려고 로그인·쿠폰, 코스 버튼 2개, 빠른 메뉴 5칩을 여기로 모았습니다. 눌러도 그대로 동작합니다.</p><div class="v29-mastrow" role="group" aria-label="간편 로그인 · 쿠폰함"><button type="button" class="v29-chipbtn" id="v29LoginBtn" data-v29open="auth" aria-label="간편 로그인·회원가입 (데모)"><span data-v29usertx data-v29anon="👤 로그인">👤 로그인</span></button><button type="button" class="v29-chipbtn" id="v29CouponBtn" data-v29open="coupons" aria-label="내 쿠폰함 열기">🎁 쿠폰함 <b data-v29cpn>0</b></button></div><div class="v31-dr-acts"><div class="v27-acts" id="v25Acts" role="group" aria-label="핵심 행동 2가지 — 바로 코스 추천받기 · 지도에서 동선 찍기" data-v23-notr><button type="button" class="v27-act v27-act-course" data-v25act="ai" id="v25ActAi"><span class="v27-act-n" aria-hidden="true">①</span><span class="v27-act-ic" aria-hidden="true">🧭</span><span class="v27-act-tx"><b>바로 코스 추천받기</b><span>출발지·취향만 고르면 최단 코스를 자동 편성</span></span><span class="v27-act-go" aria-hidden="true">→</span></button><button type="button" class="v27-act v27-act-map" data-v25act="map" id="v25ActMap"><span class="v27-act-n" aria-hidden="true">②</span><span class="v27-act-ic" aria-hidden="true">🗺️</span><span class="v27-act-tx"><b>지도에서 동선 찍기</b><span>시·군 핀을 눌러 순서대로 경유지 담기</span></span><span class="v27-act-go" aria-hidden="true">→</span></button></div></div><div class="v31-dr-quick"><div class="v22-quick" role="group" aria-label="빠른 메뉴 5가지">
+      <button type="button" class="v22-q" data-v22q="cities"><span class="v22-q-ic" aria-hidden="true">🗺️</span><b>지역별 여행</b><span class="v22-q-sub">18개 시·군 둘러보기</span></button>
+      <button type="button" class="v22-q" data-v22q="eat"><span class="v22-q-ic" aria-hidden="true">🍽️</span><b>맛집·카페</b><span class="v22-q-sub">현지 인기 장소</span></button>
+      <button type="button" class="v22-q" data-v22q="stay"><span class="v22-q-ic" aria-hidden="true">🏨</span><b>숙박·예약</b><span class="v22-q-sub">여행 숙소 찾기</span></button>
+      <button type="button" class="v22-q" data-v22q="theme"><span class="v22-q-ic" aria-hidden="true">🐶</span><b>테마 여행</b><span class="v22-q-sub">반려견·가족·커플</span></button>
+      <button type="button" class="v22-q v22-q--act" data-v22q="activity"><span class="v22-q-ic" aria-hidden="true">🏂</span><b>액티비티 · 스포츠</b><span class="v22-q-sub">빠지·스키·카트·서핑</span></button>
+    </div></div><div class="gw20-tools"><button type="button" class="gw20-tool" data-v31go="planner">🎨 조건으로 코스 맞춤 설정</button><button type="button" class="gw20-tool" data-v31go="pethub">🐶 반려견 여행 전문관</button></div></section><section class="gw20-sec"><h3><span aria-hidden="true">🏞️</span> 시·군 바로 가기</h3><p class="gw20-sec-n">누르면 그 시·군 1곳의 상세가 바로 아래에 열립니다 — 18개 시·군</p><div class="gw20-tools" id="gw20Cities"></div></section><section class="gw20-sec"><h3><span aria-hidden="true">🗺️</span> 지도에서 보기</h3><p class="gw20-sec-n">누르면 그 카테고리의 목록이 바로 열립니다</p><div class="gw20-cats" id="gw20Cats"></div></section><section class="gw20-sec"><h3><span aria-hidden="true">🍽️</span> 맛집·카페 메뉴별</h3><p class="gw20-sec-n">상호·대표 메뉴로 나눴습니다 — 누르면 그 메뉴 음식점만 보입니다</p><div class="gw20-ms" id="gw20Menus"></div></section><section class="gw20-sec"><h3><span aria-hidden="true">🧭</span> 여행 도구</h3><div class="gw20-tools" id="gw20Tools"></div></section><section class="gw20-sec v29-drsec"><h3><span aria-hidden="true">🆕</span> 계정 · 쿠폰 · 업체 관리</h3><p class="gw20-sec-n">간편 로그인, 방문 인증 쿠폰함, 여행 일정 코드, 업체 전용 관리 대시보드</p><div class="gw20-tools"><button type="button" class="gw20-tool" data-v29open="auth"><span data-v29usertx data-v29anon="👤 로그인·회원가입 (데모)">👤 로그인·회원가입 (데모)</span></button><button type="button" class="gw20-tool" data-v29open="coupons">🎁 내 쿠폰함 <b data-v29cpn>0</b></button><button type="button" class="gw20-tool" data-v29open="code">🗂 여행 일정 코드 백업·불러오기</button><button type="button" class="gw20-tool" data-v29open="biz">🏢 업체 관리 대시보드 (데모)</button></div></section><section class="gw20-sec v30-drsec"><h3><span aria-hidden="true">✨</span> v30 새 기능</h3><p class="gw20-sec-n">대중교통 환승 안내 · 렌터카 · 축제 공식 홍보관 · 입점·제휴 접수</p><div class="gw20-tools"><button type="button" class="gw20-tool" data-v30open="transit">🚌 대중교통 환승 안내</button><button type="button" class="gw20-tool" data-v30go="rentcar">🚗 렌터카 예약 제휴</button><button type="button" class="gw20-tool" data-v30open="fest">🎪 축제 공식 홍보관</button><button type="button" class="gw20-tool" data-v30go="partner">📥 업체 입점·제휴 접수</button></div></section><p class="gw20-dr-note" id="gw20DrNote">분류는 상호·태그·대표 메뉴 기준입니다. 장소 정보는 2026.12.15~17 확인 · 요금·영업시간은 현장 확인이 필요합니다.</p></div></div></div><!--/v20:drawer-->
 <script id="gw-v20-js">
 /* v20: 첫 화면 정리 · 동선 공유 · 구글 검색 · 스크롤 커서 · 시·군 이름 강조 */
 (function () {
@@ -24988,11 +25318,11 @@ var GW23_T = {
     passTitle: '🎫 강원 지역별 여행 패스', passDemo: '시안 · 안내',
     passLead: '강원을 권역별로 나눠 돌아보는 여행 패스 아이디어입니다 — 실제 판매·결제가 아닌 시안이며, 지역 관광패스·교통패스를 묶는 안내용입니다.',
     passNote: '가격·혜택은 모두 시안 데모입니다. 실제 판매·제휴·정산은 지자체·사업자 협의 후입니다.', passBadge: '시안',
-    revTitle: '✍️ 여행자 후기 · 방문 인증', revDemo: '이 기기 저장 · 시안',
+    revTitle: '✍️ 여행자 후기 · 방문 인증', revDemo: '이 브라우저 저장 · 시안',
     revCity: '다녀온 시·군', revPlaceholder: '짧은 후기를 남겨 보세요 (예: 바다 바람이 좋았어요)',
     revVisit: '방문 인증 ✓', revSubmit: '후기 남기기', revShare: '📋 코스 공유 텍스트 복사',
     revEmpty: '아직 남긴 후기가 없어요. 다녀온 시·군을 고르고 첫 후기를 남겨 보세요.',
-    revSaved: '후기를 저장했어요 (이 기기 저장 · 시안)', revNeedText: '후기 내용을 먼저 적어 주세요',
+    revSaved: '후기를 저장했어요 (이 브라우저 저장 · 시안)', revNeedText: '후기 내용을 먼저 적어 주세요',
     revCopied: '코스 공유 텍스트를 복사했어요', revDel: '삭제',
     revShareTitle: '강원도착 여행 기록', revRoute: '내 코스', revVisits: '방문 인증', revReviews: '후기',
     revNoRoute: '(아직 담은 동선 없음)', revShareFooter: '강원도착에서 만든 공유 텍스트 (시안)'
@@ -27454,9 +27784,62 @@ var GW23_PASSES = [
     catch (e) { try { out.scrollIntoView(true); } catch (e2) {} }
   }
 
-  /* ══════════ ⑧ 업데이트·시즌 소식 카드 기본 숨김 · 관리자(비밀번호 828852 / ?admin=1·?dev=1) ══════════ */
+  /* ══════════ ⑧ 업데이트·시즌 소식 카드 기본 숨김 · 관리자(잠금 해제 / ?admin=1·?dev=1) ══════════ */
   var AKEY = 'gw.admin.v1';
-  var APW = '828852';
+
+  /* v31 보안 수정: 관리자 비밀번호는 SHA-256 해시로만 비교한다 — 소스에 평문 비밀번호를 두지 않는다.
+     ※ 현재 정적 웹 시연용 잠금이며, 정식 상업 출시 시 반드시 서버 측 인증(세션·OAuth)으로 전환해야 합니다. */
+  var APW_HASH = '58c5c1842a4d744ce9a455b31addc8d3ed8832855a1507d763a08e7b3615b64d';
+  function sha256Hex(str) {
+    function utf8(s) {
+      var out = [], i, c;
+      for (i = 0; i < s.length; i++) {
+        c = s.charCodeAt(i);
+        if (c < 0x80) out.push(c);
+        else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+        else if (c < 0xD800 || c >= 0xE000) out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+        else { i++; c = 0x10000 + (((c & 0x3FF) << 10) | (s.charCodeAt(i) & 0x3FF)); out.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+      }
+      return out;
+    }
+    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var b = utf8(String(str)), bitLen = b.length * 8;
+    b.push(0x80);
+    while (b.length % 64 !== 56) b.push(0);
+    b.push(0, 0, 0, 0, (bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+    var W = new Array(64);
+    function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+    for (var off = 0; off < b.length; off += 64) {
+      var i;
+      for (i = 0; i < 16; i++) W[i] = (b[off + i * 4] << 24) | (b[off + i * 4 + 1] << 16) | (b[off + i * 4 + 2] << 8) | b[off + i * 4 + 3];
+      for (i = 16; i < 64; i++) {
+        var s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+        var s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0;
+      }
+      var a = H[0], bb = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[i] + W[i]) | 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & bb) ^ (a & c) ^ (bb & c);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + bb) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
   function updateCard() { return document.getElementById('gw18News'); }
   function adminParam() {
     try {
@@ -27504,7 +27887,7 @@ var GW23_PASSES = [
   function submitAdminPw() {
     var pw = el('gwAdminPw'), msg = el('gwAdminMsg');
     var v = pw ? String(pw.value || '').trim() : '';
-    if (v === APW) {
+    if (v && sha256Hex(v) === APW_HASH) {
       setAdminFlag(true);
       applyUpdateCard();
       var m0 = el('gwAdminMsg'); if (m0) { m0.textContent = ''; m0.removeAttribute('data-kind'); }
@@ -27643,7 +28026,7 @@ var GW23_PASSES = [
     var goBtn = el('gwpGo');
     if (goBtn) goBtn.addEventListener('click', function () { setTimeout(planDoneFeedback, 30); });
 
-    /* ⑧ 관리자 · 업데이트 기록 (비밀번호 828852) */
+    /* ⑧ 관리자 · 업데이트 기록 (v31: SHA-256 해시 검증) */
     var ab = el('gwAdminBtn');
     if (ab) ab.addEventListener('click', function () { openAdminForm(); });
     var af = el('gwAdminForm');
@@ -32491,7 +32874,7 @@ var GW23_PASSES = [
    ① 관광지 상세 — 인근 숙박·맛집·체험(액티비티) 자동 추천 · 예약·문의 확인 · 장소 보기
    ② 관광지 방문 인증 후 쿠폰 지급 — 실제 GPS(반경 500m) vs 🧪 시연용 근접 테스트 구분 · 쿠폰함
    ③ 제휴 업체 전용 관리 대시보드(데모) — 매장 정보(실시간 미리보기) · 제휴 쿠폰 ON/OFF · 예약·문의 요청
-   ④ 관리자(828852) 통계 대시보드 3탭 — 광고·방문자 / 업체 예약 전환율 / 지역별 유입
+   ④ 관리자 잠금 해제 통계 대시보드 3탭 — 광고·방문자 / 업체 예약 전환율 / 지역별 유입
       (실시간 브라우저 집계 ↔ 샘플 리포트(예시 데이터) 토글, CSS·SVG 차트·표)
    ⑤ 간편 로그인·회원가입(데모) · 여행 일정 코드 내보내기·불러오기
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -32698,7 +33081,7 @@ var GW23_PASSES = [
     var k = String(key).split(':'); return placeById(k.slice(1).join(':'), k[0]);
   }
 
-  /* ══════════ ④-2. 관리자 통계 대시보드 (비밀번호 828852 잠금 해제 시) ══════════ */
+  /* ══════════ ④-2. 관리자 통계 대시보드 (관리자 잠금 해제 시) ══════════ */
   var adminState = { mode: 'live', tab: 'ads' };
   var SAMPLE = {
     live: false,
@@ -32963,7 +33346,7 @@ var GW23_PASSES = [
     sec.hidden = true;
     sec.setAttribute('aria-label', '관리자 통계 대시보드');
     sec.innerHTML =
-      '<div class="v29-adash-h"><b>📊 관리자 통계 대시보드</b><small>🔒 비밀번호 828852 잠금 해제 시 표시 · 업데이트 기록과 함께</small></div>' +
+      '<div class="v29-adash-h"><b>📊 관리자 통계 대시보드</b><small>🔒 관리자 잠금 해제 시 표시 · 업데이트 기록과 함께</small></div>' +
       '<div class="v29-amodes" role="group" aria-label="통계 출처 전환">' +
         '<button type="button" class="v29-amode is-live" data-v29amode="live" aria-pressed="true">🟢 실시간 브라우저 집계</button>' +
         '<button type="button" class="v29-amode is-sample" data-v29amode="sample" aria-pressed="false">🧪 샘플 리포트(예시 데이터)</button>' +
@@ -33486,7 +33869,10 @@ var GW23_PASSES = [
         '<button type="button" class="v29-biztab" role="tab" data-v29biztab="info" aria-selected="' + (bizState.tab === 'info' ? 'true' : 'false') + '">① 매장 정보</button>' +
         '<button type="button" class="v29-biztab" role="tab" data-v29biztab="coupon" aria-selected="' + (bizState.tab === 'coupon' ? 'true' : 'false') + '">② 제휴 할인 쿠폰 <b>' + st.coupons.length + '</b></button>' +
         '<button type="button" class="v29-biztab" role="tab" data-v29biztab="req" aria-selected="' + (bizState.tab === 'req' ? 'true' : 'false') + '">③ 예약·문의 요청 <b>' + reqs.length + '</b></button>' +
-      '</div><div id="v29BizTabBody"></div>';
+      '<button type="button" class="v29-biztab" role="tab" data-v29biztab="signup" aria-selected="' + (bizState.tab === 'signup' ? 'true' : 'false') + '">④ 업체 회원가입 <small>데모</small></button>' +
+        '<button type="button" class="v29-biztab" role="tab" data-v29biztab="ads" aria-selected="' + (bizState.tab === 'ads' ? 'true' : 'false') + '">⑤ 광고 상품·패키지</button>' +
+        '<button type="button" class="v29-biztab" role="tab" data-v29biztab="settle" aria-selected="' + (bizState.tab === 'settle' ? 'true' : 'false') + '">⑥ 수수료·정산 <small>데모</small></button>' +
+        '</div><div id="v29BizTabBody"></div>';
     body.innerHTML = h;
     var tb = el('v29BizTabBody');
     if (bizState.tab === 'info') {
@@ -34138,7 +34524,7 @@ var GW23_PASSES = [
    ③ 문장 입력 여행 일정 추천 9단계 자동 출력
       (출발지·도착지 → 관광지 → 맛집 → 🐶 반려견 → 숙박 → 이동거리·시간 → 경비 → 지도 동선 → 시간대별 일정)
    ④ 6대 수익 구조 실동작 — 렌터카 예약 제휴 · 축제 공식 홍보관 · 입점·제휴 접수함(localStorage + mailto)
-      · 관리자(828852) 접수 내역 확인 · 제휴·광고(예정) / 일반 정보 배지 구분 유지
+      · 관리자 잠금 해제 접수 내역 확인 · 제휴·광고(예정) / 일반 정보 배지 구분 유지
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -34658,7 +35044,7 @@ var GW23_PASSES = [
   }
 
   /* ══════════════════════════════════════════════════════════════════════
-     📥 입점·제휴 접수 (localStorage 접수함 + mailto) · 관리자(828852) 내역
+     📥 입점·제휴 접수 (localStorage 접수함 + mailto) · 관리자 잠금 해제 내역
      ══════════════════════════════════════════════════════════════════════ */
   var FIELD_LB = { stay: '숙박', eat: '맛집·카페', act: '관광 체험', rentcar: '렌터카', city: '지자체', fest: '지역 축제', other: '기타' };
   function reqList() {
@@ -35309,7 +35695,1098 @@ var GW23_PASSES = [
 })();
 
 </script>
-<!--v30:built-->
+<script id="gw-v31-js">
+/* ══ 강원도착 v31 JS ═══════════════════════════════════════════════════════
+   ① AI 맞춤 여행 코스 실전 도구 — ☀️ 맑음(야외) / 🌧️ 비·눈(실내 위주) 날씨 전환
+      · 🔄 일정 자동 재구성(같은 조건 · 대체 관광지·맛집 조합) · 계산 근거 배지
+   ② 7대 관광정보 검증 체계 — 카드 하단 📋 정보 신뢰성 블록 확장
+      (폐업·영업중단 / 주소 / 주차장 위치 / 입장료 / 영업시간 / 반려견 출입 / 운영·통제상황)
+      + ✏️ 정보 수정·폐업 제보(localStorage) + 관리자 7대 검증 현황·제보 내역
+   ③ 업체 관리 대시보드(데모) — ④ 업체 회원가입 · ⑤ 광고 상품/패키지(시연) · ⑥ 수수료·정산 표(데모)
+   ④ 🐶 반려견 여행 전문관 — 명소 · 식당/카페 · 숙소 · 산책 코스 4탭 + 1박 2일 바로 짜기
+   ⑤ 관리자 보안 안내 배너(정적 시연용 잠금 · 정식 상시 서버 인증 전환 고지)
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var K_REP = 'gw.v31.infoReports.v1';
+  var K_SIGNUP = 'gw.v31.bizSignup.v1';
+  var K_ADPKG = 'gw.v31.adPackage.v1';
+  var K_ADMIN = 'gw.admin.v1';
+  var TEAL = '#00C4B4';
+  var CAT_LB = { spot: '명소', eat: '맛집·카페', stay: '숙박', act: '액티비티', park: '주차장', fuel: '주유', mart: '마트', market: '시장', festival: '축제' };
+
+  function el(id) { return document.getElementById(id); }
+  function qs(s, r) { return (r || document).querySelector(s); }
+  function qsa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function enc(s) { return encodeURIComponent(String(s == null ? '' : s)); }
+  function nf(v) { return String(Math.round(Number(v) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function durTxt(m) {
+    m = Math.max(0, Math.round(Number(m) || 0));
+    var h = Math.floor(m / 60), mm = m % 60;
+    return (h ? h + '시간 ' : '') + (mm ? mm + '분' : (h ? '' : '0분'));
+  }
+  function kmTxt(k) { k = Number(k) || 0; return (k < 10 ? (Math.round(k * 10) / 10) : Math.round(k)) + 'km'; }
+  function hav(a, b, c, d) {
+    var R = 6371, r = Math.PI / 180;
+    var dLa = (c - a) * r, dLo = (d - b) * r;
+    var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function toast(msg) {
+    try { if (window.__GWP && window.__GWP.toast) { window.__GWP.toast(msg); return; } } catch (e) {}
+    var t = el('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).then(function () { return true; }).catch(function () { return false; });
+    }
+    return Promise.resolve(false);
+  }
+  function GD() { return window.__GWP_DATA || {}; }
+  function PL() { return window.__gwPL || []; }
+  function cityName(id) {
+    var cs = GD().cities || [];
+    for (var i = 0; i < cs.length; i++) if (cs[i].i === id) return cs[i].n;
+    return id || '';
+  }
+  function cityList() { return (GD().cities || []).map(function (c) { return { i: c.i, n: c.n }; }); }
+  function scrollToNode(node, block) {
+    if (!node) return;
+    node.style.scrollMarginTop = '96px';
+    try { node.scrollIntoView({ behavior: 'smooth', block: block || 'start' }); }
+    catch (e) { window.scrollTo(0, node.getBoundingClientRect().top + window.pageYOffset - 96); }
+  }
+  function flash(node) {
+    if (!node || !node.classList) return;
+    node.classList.add('v22-flash');
+    setTimeout(function () { try { node.classList.remove('v22-flash'); } catch (e) {} }, 1300);
+  }
+  function shortTxt(s, n) {
+    s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+  function cleanName(t) {
+    return String(t || '').replace(/^[^0-9A-Za-z가-힣]+/, '').replace(/\s*🐾\s*$/, '').trim();
+  }
+  function spotsByName() {
+    var m = {}, sp = (GD().spots || []);
+    for (var i = 0; i < sp.length; i++) m[sp[i].n] = sp[i];
+    return m;
+  }
+  function placeByName(nm, cat) {
+    var list = PL(), hit = null, i;
+    for (i = 0; i < list.length; i++) if (list[i].n === nm && (!cat || list[i].c === cat)) { hit = list[i]; break; }
+    if (!hit) for (i = 0; i < list.length; i++) if (list[i].n === nm) { hit = list[i]; break; }
+    return hit;
+  }
+  function closedTxt(p) {
+    var t = String((p && p.w) || '') + ' ' + String((p && p.ho) || '');
+    var m = /매월\s*(\d+)\s*일\s*휴무/.exec(t);
+    if (m) return '매월 ' + m[1] + '일 휴무';
+    m = /(매주\s*)?([월화수목금토일](?:\s*[·,]\s*[월화수목금토일])*)\s*(?:요일)?\s*휴무/.exec(t);
+    if (m) {
+      var days = m[2].replace(/\s+/g, '').split(/[·,]/).map(function (d) { return d + '요일'; });
+      return (m[1] ? '매주 ' : '') + days.join('·') + ' 휴무';
+    }
+    if (/연중\s*무휴/.test(t)) return '연중무휴';
+    if (/상시\s*개방|24시간\s*영업/.test(t)) return '상시 개방';
+    return '';
+  }
+  function plannerState() {
+    try { if (window.__GWP && window.__GWP.getState) return window.__GWP.getState() || {}; } catch (e) {}
+    return {};
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     ① AI 맞춤 여행 코스 — 실전 도구 (날씨 전환 · 자동 재구성 · 계산 근거)
+     ══════════════════════════════════════════════════════════════════════ */
+  var aiState = { wx: 'clear', rebuilds: 0, txt: '', skipSpot: {}, skipEat: {}, note: '' };
+
+  function syncWxFromPlanner() {
+    var st = plannerState();
+    aiState.wx = st.weather === 'rain' ? 'rain' : 'clear';
+    return aiState.wx;
+  }
+  function skipSpotHook(id) { return !!aiState.skipSpot[id]; }
+  function skipEatHook(id) { return !!aiState.skipEat[id]; }
+
+  function namesFromOut() {
+    var out = el('v30AiOut');
+    var res = { spots: [], eats: [], stays: [] };
+    if (!out) return res;
+    function list(step) {
+      var li = out.querySelector('.v30-res[data-v30st="' + step + '"]');
+      if (!li) return [];
+      return qsa('.v30-res-list li', li).map(function (x) {
+        var b = x.querySelector('b');
+        return cleanName(b ? b.textContent : '');
+      }).filter(Boolean);
+    }
+    res.spots = list(2); res.eats = list(3);
+    var s5 = out.querySelector('.v30-res[data-v30st="5"] .v30-res-v b');
+    if (s5) res.stays = [cleanName(s5.textContent)];
+    return res;
+  }
+  function indoorCount(names) {
+    var idx = spotsByName(), n = 0;
+    names.forEach(function (nm) { var s = idx[nm]; if (s && s.in === 1) n++; });
+    return n;
+  }
+
+  /* 🌧️ 비·눈(실내 위주): 각 시·군에 실내 후보가 있으면 실내 명소만 남긴다 */
+  function rainFilter(out) {
+    if (syncWxFromPlanner() !== 'rain') return out;
+    var has = {};
+    out.forEach(function (s) { if (s.in === 1 && !has[s.r]) has[s.r] = 1; });
+    var res = out.filter(function (s) { return s.in === 1 || !has[s.r]; });
+    return res.length ? res : out;
+  }
+  /* 🔄 자동 재구성: 이번에 쓴 후보를 뺀다 — 시·군에 후보가 없으면 그 시·군 대표 1곳은 남긴다 */
+  function filterChosen(out) {
+    if (!Object.keys(aiState.skipSpot).length) return out;
+    var byCity = {}, res = [];
+    out.forEach(function (s) { (byCity[s.r] = byCity[s.r] || []).push(s); });
+    Object.keys(byCity).forEach(function (r) {
+      var arr = byCity[r];
+      var non = arr.filter(function (s) { return !aiState.skipSpot[s.i]; });
+      res = res.concat(non.length ? non : arr.slice(0, 1));
+    });
+    return res.length ? res : out;
+  }
+  function toastLater(msg) { setTimeout(function () { toast(msg); }, 420); }
+
+  /* AI 맞춤 코스 결과가 만들어지면 플래너 자동 스크롤(아래) 대신 결과 카드로 초점을 되돌린다 */
+  function stayOnAiResult() {
+    setTimeout(function () {
+      var e = el('v30AiOut');
+      if (!e || e.hidden || !e.querySelector('.v30-res')) return;
+      try { window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + window.pageYOffset - 66)); } catch (e2) {}
+      flash(e);
+    }, 480);
+  }
+
+  function rowBadges(timeTxt, slotTxt, name, kindTxt) {
+    var out = [];
+    var p = placeByName(name);
+    var sp = spotsByName()[name];
+    var isEat = /맛집|카페/.test(kindTxt) || !!(p && p.c === 'eat');
+    var isStay = /숙박/.test(kindTxt) || !!(p && p.c === 'stay');
+    var mins = -1;
+    var m = /(\d{1,2}):(\d{2})/.exec(timeTxt || '');
+    if (m) mins = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    if (isStay) {
+      out.push('<span class="v31-bdg meal">🏨 1박 배정</span>');
+    } else if (isEat) {
+      var meal;
+      if (mins >= 0) {
+        if (mins < 14 * 60 + 30) meal = '🍽️ 점심 시간대 배정';
+        else if (mins >= 17 * 60) meal = '🌇 저녁 시간대 배정';
+        else meal = '☕ 카페·간식 시간대 배정';
+      } else if (/점심/.test(slotTxt)) meal = '🍽️ 점심 시간대 배정';
+      else if (/저녁/.test(slotTxt)) meal = '🌇 저녁 시간대 배정';
+      else meal = '🍽️ 식사 시간대 배정';
+      out.push('<span class="v31-bdg meal">' + meal + '</span>');
+    } else {
+      var st = sp ? Number(sp.s) || 0 : 0;
+      if (st) out.push('<span class="v31-bdg">⏱ 체류 ' + durTxt(st) + ' 배정</span>');
+      else {
+        var cm = /체류\s*([^·]+)/.exec(kindTxt || '');
+        if (cm) out.push('<span class="v31-bdg">⏱ 체류 ' + esc(cm[1].trim()) + '</span>');
+      }
+    }
+    if (p) {
+      var chk = !p.ho || /현장 확인|상이/.test(p.ho);
+      if (p.ho) out.push('<span class="v31-bdg' + (chk ? ' warn' : '') + '" title="근거: 운영시간 데이터(확인 ' + esc(p.vd || '2026.12') + ')">🕒 영업 ' + esc(shortTxt(p.ho, 22)) + '</span>');
+      else out.push('<span class="v31-bdg warn">🕒 영업시간 현장 확인</span>');
+      var cl = closedTxt(p);
+      if (cl) out.push('<span class="v31-bdg' + (/휴무/.test(cl) && !/연중무휴|상시/.test(cl) ? ' warn' : '') + '">🚫 ' + esc(cl) + '</span>');
+      else out.push('<span class="v31-bdg warn">🚫 휴무일 현장 확인</span>');
+    } else {
+      out.push('<span class="v31-bdg warn">🕒 영업시간·휴무일 현장 확인</span>');
+    }
+    return out.join('');
+  }
+
+  function decorateAiStep9() {
+    var out = el('v30AiOut'); if (!out) return;
+    var li = out.querySelector('.v30-res[data-v30st="9"]'); if (!li) return;
+    qsa('.v30-res-list > li', li).forEach(function (row) {
+      if (row.getAttribute('data-v31row') === '1') return;
+      row.setAttribute('data-v31row', '1');
+      var tt = row.querySelector('.tt');
+      var bEl = row.querySelector('b');
+      var sp = null, spans = row.querySelectorAll('span');
+      for (var i = 0; i < spans.length; i++) {
+        if (spans[i].classList && spans[i].classList.contains('tt')) continue;
+        if (!sp) sp = spans[i];
+      }
+      var timeTxt = tt ? String(tt.textContent || '').trim() : '';
+      var slotTxt = bEl ? String(bEl.textContent || '').trim() : '';
+      var desc = sp ? String(sp.textContent || '').trim() : '';
+      var parts = desc.split('·').map(function (x) { return x.trim(); });
+      var name = parts.shift() || '';
+      var kindTxt = parts.join(' · ');
+      var badges = rowBadges(timeTxt, slotTxt, name, kindTxt);
+      if (!badges) return;
+      if (sp) sp.insertAdjacentHTML('beforeend', '<span class="v31-bdgs" data-v31bdgs="1">' + badges + '</span>');
+      else row.insertAdjacentHTML('beforeend', '<span class="v31-bdgs" data-v31bdgs="1">' + badges + '</span>');
+    });
+  }
+  function decorateBasis() {
+    var out = el('v30AiOut'); if (!out) return;
+    var li = out.querySelector('.v30-res[data-v30st="9"]'); if (!li) return;
+    if (li.querySelector('.v31-basis')) return;
+    var box9 = li.querySelector('.v30-res-v') || li;
+    box9.insertAdjacentHTML('beforeend', '<p class="v31-basis" data-v31basis="1">🧮 <b>계산 근거</b> — 도착 시각 = 이전 시각 + 이동시간(추정) · <b>체류시간</b>은 장소별 권장 체류(운영 데이터) · <b>영업시간·휴무일</b>은 확인된 운영 정보(2026.12)로 휴무일 장소는 일정에서 제외 · <b>식사 시간 배정</b>은 점심(14:30 전)·저녁(17시 이후) 시간대로 자동 배정. 날씨 전환(☀️/🌧️)과 자동 재구성도 같은 규칙으로 다시 계산합니다. <b>규칙 기반 베타</b> 계산입니다.</p>');
+  }
+  function updateAiTools() {
+    var out = el('v30AiOut'); if (!out) return;
+    syncWxFromPlanner();
+    var tools = out.querySelector('.v31-ai-tools'); if (!tools) return;
+    qsa('.v31-wx-btn', tools).forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-v31wx') === aiState.wx ? 'true' : 'false');
+    });
+    var names = namesFromOut();
+    var ind = indoorCount(names.spots);
+    var cnt = tools.querySelector('.v31-ai-tools-n');
+    if (cnt) cnt.textContent = (aiState.rebuilds ? '재구성 ' + aiState.rebuilds + '회' : '');
+    var note = tools.querySelector('.v31-wxnote');
+    if (!note) { note = document.createElement('span'); note.className = 'v31-wxnote'; note.setAttribute('data-v31wxnote', '1'); tools.appendChild(note); }
+    if (aiState.wx === 'rain') {
+      note.textContent = '🌧️ 실내 위주 편성 — 실내 명소 ' + ind + '/' + names.spots.length + '곳' +
+        (names.spots.length && ind < names.spots.length ? ' · 실내 후보가 적어 야외 일부가 남았어요(현장 확인)' : '') +
+        ' · 영업시간·휴무일 데이터(2026.12) 반영';
+    } else {
+      note.textContent = '☀️ 야외 일정 — 위 🌧️ 버튼으로 실내 위주 즉시 전환' + (aiState.note ? ' · ' + aiState.note : '');
+    }
+    out.setAttribute('data-v31wx', aiState.wx);
+    out.setAttribute('data-v31spots', names.spots.join('|'));
+    out.setAttribute('data-v31eats', names.eats.join('|'));
+    out.setAttribute('data-v31rebuilds', String(aiState.rebuilds));
+  }
+  function decorateAi() {
+    var out = el('v30AiOut'); if (!out || out.hidden) return;
+    if (!out.querySelector('.v30-res-head')) return;
+    if (!out.querySelector('.v31-ai-tools')) {
+      var head = out.querySelector('.v30-res-head');
+      var tools = document.createElement('div');
+      tools.className = 'v31-ai-tools';
+      tools.setAttribute('role', 'group');
+      tools.setAttribute('aria-label', '일정 실전 도구 — 날씨 전환 · 자동 재구성');
+      tools.innerHTML = '<span class="v31-ai-tools-l">실전 도구</span>' +
+        '<button type="button" class="v31-wx-btn" data-v31wx="clear" aria-pressed="' + (syncWxFromPlanner() === 'clear' ? 'true' : 'false') + '">☀️ 맑음(야외)</button>' +
+        '<button type="button" class="v31-wx-btn" data-v31wx="rain" aria-pressed="' + (syncWxFromPlanner() === 'rain' ? 'true' : 'false') + '">🌧️ 비·눈(실내 위주)</button>' +
+        '<button type="button" class="v31-rebuild-btn" data-v31rebuild="1">🔄 일정 자동 재구성</button>' +
+        '<span class="v31-ai-tools-n" data-v31count="1"></span>';
+      head.insertAdjacentElement('afterend', tools);
+    }
+    decorateAiStep9();
+    decorateBasis();
+    updateAiTools();
+  }
+  function applyPlanWeather(w) {
+    var chip = qs('#gwpForm [data-gwp-w="' + w + '"]');
+    if (chip && chip.getAttribute('aria-pressed') !== 'true') { try { chip.click(); } catch (e) {} }
+    var planb = qs('#gwpOut .gwp-planb');
+    if (w === 'rain') {
+      if (!planb) { var pb = el('gwpPlanB'); if (pb) { try { pb.click(); } catch (e2) {} } }
+    } else {
+      if (planb) { var back = el('gwpPlanBBack'); if (back) { try { back.click(); } catch (e3) {} } }
+    }
+  }
+  function currentAiText() {
+    var inp = el('v30AiInput');
+    return inp ? String(inp.value || '').trim() : (aiState.txt || '');
+  }
+  function setWeather(w) {
+    if (w !== 'clear' && w !== 'rain') return aiState.wx;
+    aiState.skipSpot = {}; aiState.skipEat = {}; aiState.rebuilds = 0; aiState.note = '';
+    var txt = currentAiText() || aiState.txt;
+    applyPlanWeather(w);
+    if (txt) { aiState.txt = txt; try { window.__gw30.runAi(txt); } catch (e) {} }
+    toastLater(w === 'rain' ? '🌧️ 비·눈(실내 위주) — 실내 명소·카페·박물관 위주로 다시 짰어요' : '☀️ 맑음(야외) — 야외 일정으로 되돌렸어요');
+    decorateAi();
+    stayOnAiResult();
+    return w;
+  }
+  function rebuildAi() {
+    var out = el('v30AiOut');
+    var txt = currentAiText() || aiState.txt;
+    if (!txt || !out || !out.querySelector('.v30-res')) { toast('먼저 AI 맞춤 여행 코스를 만들어 주세요'); return null; }
+    var before = namesFromOut();
+    if (!before.spots.length && !before.eats.length) { toast('먼저 AI 맞춤 여행 코스를 만들어 주세요'); return null; }
+    var sIdx = spotsByName(), eIdx = {};
+    PL().forEach(function (x) { if (x.c === 'eat') eIdx[x.n] = x; });
+    before.spots.forEach(function (n) { if (sIdx[n]) aiState.skipSpot[sIdx[n].i] = 1; });
+    before.eats.forEach(function (n) { if (eIdx[n]) aiState.skipEat[eIdx[n].i] = 1; });
+    var prevRebuilds = aiState.rebuilds;
+    aiState.rebuilds++; aiState.txt = txt; aiState.note = '';
+    try { window.__gw30.runAi(txt); } catch (e) {}
+    var after = namesFromOut();
+    function same(a, b) { return a.slice().sort().join('|') === b.slice().sort().join('|'); }
+    if (same(before.spots, after.spots) && same(before.eats, after.eats)) {
+      aiState.skipSpot = {}; aiState.skipEat = {};
+      aiState.rebuilds = prevRebuilds;
+      aiState.note = '대체 후보 소진 — 같은 조합';
+      try { window.__gw30.runAi(txt); } catch (e2) {}
+      toastLater('🔄 대체 후보를 모두 써서 처음 조합으로 돌아왔어요 — 조건을 조금 바꿔 보세요');
+    } else {
+      toastLater('🔄 일정 자동 재구성 — 대체 관광지·맛집 조합으로 다시 짰어요 (' + aiState.rebuilds + '회)');
+    }
+    decorateAi();
+    stayOnAiResult();
+    return namesFromOut();
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     ② 7대 관광정보 검증 · 오류·폐업 제보
+     ══════════════════════════════════════════════════════════════════════ */
+  var CHECK7 = [
+    ['closed', '폐업·영업중단'], ['addr', '주소'], ['park', '주차장 위치'], ['fee', '입장료'],
+    ['hours', '영업시간'], ['pet', '반려견 출입'], ['ops', '운영·통제상황']
+  ];
+  var CHECK7_LB = {};
+  CHECK7.forEach(function (x) { CHECK7_LB[x[0]] = x[1]; });
+
+  function repList() {
+    try { var a = JSON.parse(localStorage.getItem(K_REP) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function repSave(list) { try { localStorage.setItem(K_REP, JSON.stringify(list.slice(-80))); } catch (e) {} }
+
+  function placeFromCard(card) {
+    if (!card) return null;
+    var list = PL(), i;
+    var sid = card.getAttribute('data-spot') || card.getAttribute('data-id');
+    if (sid) { for (i = 0; i < list.length; i++) if (list[i].i === sid) return list[i]; }
+    var nmEl = card.querySelector('.poi-nm, .gw23c-ac-n, h3, .spot-nm, .v22-rec-tx b');
+    var nm = nmEl ? String(nmEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    if (nm) { for (i = 0; i < list.length; i++) if (list[i].n === nm) return list[i]; }
+    return null;
+  }
+  function cardExtra(card) {
+    var ex = {};
+    if (!card) return ex;
+    function tx(sel) { var e = card.querySelector(sel); return e ? String(e.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+    ex.addr = tx('.addr');
+    ex.fee = tx('.sf-price .sf-v');
+    ex.hours = tx('.sf-hours .sf-v');
+    ex.park = tx('.sf-park .sf-v');
+    return ex;
+  }
+  function verified7(p, extra) {
+    extra = extra || {};
+    var reps = repList(), closedRep = null;
+    reps.forEach(function (r) { if (r.placeId === p.i && r.item === 'closed') closedRep = r; });
+    var sp = spotsByName()[p.n];
+    var out = [];
+    out.push({ k: 'closed', label: CHECK7_LB.closed, state: closedRep ? 'report' : 'ok',
+      txt: closedRep ? ('🚨 폐업·영업중단 제보 접수 (' + shortTxt(closedRep.at, 16) + ') — 확인 필요') : '✅ 운영 중(제보 없음) · 현장 확인' });
+    var addr = String(p.a || extra.addr || '').trim();
+    out.push({ k: 'addr', label: CHECK7_LB.addr, state: addr ? 'ok' : 'check', txt: addr ? ('✅ ' + addr) : '⚠️ 주소 미확인 — 현장 확인' });
+    var park = '';
+    if (p.pkx && p.pkx.n) park = p.pkx.n + (p.pkx.d != null ? ' (' + Number(p.pkx.d).toFixed(1) + 'km)' : '');
+    else if (extra.park && !/현장 확인|정보 없음/.test(extra.park)) park = extra.park;
+    else if (sp && sp.pk) park = sp.pk;
+    out.push({ k: 'park', label: CHECK7_LB.park, state: park ? 'ok' : 'check', txt: park ? ('✅ ' + park) : '⚠️ 주차장 위치 미확인 — 현장 확인' });
+    var fee = String(p.pt || (sp && sp.fr) || extra.fee || '').trim();
+    var feeChk = !fee || /현장 확인|미확인/.test(fee);
+    out.push({ k: 'fee', label: CHECK7_LB.fee, state: feeChk ? 'check' : 'ok', txt: fee ? ((feeChk ? '⚠️ ' : '✅ ') + fee) : '⚠️ 입장료 현장 확인' });
+    var ho = String(p.ho || extra.hours || '').trim();
+    var hoChk = !ho || /현장 확인|상이/.test(ho);
+    out.push({ k: 'hours', label: CHECK7_LB.hours, state: hoChk ? 'check' : 'ok', txt: ho ? ((hoChk ? '⚠️ ' : '✅ ') + ho) : '⚠️ 영업시간 현장 확인' });
+    var petOk = false, petTxt = '';
+    if (p.c === 'stay' && p.pet === true) { petOk = true; petTxt = '✅ 반려견 동반 숙소 · ' + (p.pnote || '체급·요금은 예약처 확인'); }
+    else if (sp && (sp.th || []).indexOf('dog') >= 0) { petOk = true; petTxt = '✅ 목줄 산책 가능(야외) · 현장 확인'; }
+    out.push({ k: 'pet', label: CHECK7_LB.pet, state: petOk ? 'ok' : 'check', txt: petOk ? petTxt : '⚠️ 반려견 출입 미확인 — 방문 전 문의' });
+    var w = String(p.w || (sp && sp.w) || '').trim();
+    out.push({ k: 'ops', label: CHECK7_LB.ops, state: 'check', txt: w ? ('⚠️ ' + w + ' · 실시간 통제는 현장 확인') : '⚠️ 실시간 통제 미연동 — 현장·공식 채널 확인' });
+    return out;
+  }
+  function rel7OuterHtml(p, extra) {
+    var items = verified7(p, extra);
+    var okN = items.filter(function (x) { return x.state === 'ok'; }).length;
+    return '<div class="v31-rel7" data-v31rel7="1" data-v31pid="' + esc(p.i) + '" data-v31ok="' + okN + '">' +
+      '<p class="v31-rel7-h"><b>🛡️ 7대 정보 검증</b><small>확인 ' + okN + ' · 현장 확인 ' + (items.length - okN) + ' · 확인일 ' + esc(p.vd || '2026.12') + '</small></p>' +
+      '<ul class="v31-rel7-list">' + items.map(function (x) {
+        return '<li data-v31chk="' + x.k + '" data-state="' + x.state + '"><b>' + esc(x.label) + '</b><span>' + esc(x.txt) + '</span></li>';
+      }).join('') + '</ul>' +
+      '<button type="button" class="v31-report-btn" data-v31report="' + esc(p.i) + '">✏️ 정보 수정·폐업 제보</button>' +
+      '</div>';
+  }
+  function decorateRel7All() {
+    qsa('.v28-rel:not([data-v31r7])').forEach(function (rel) {
+      var card = rel.closest('[data-spot], [data-id], .gw23c-ac, .poi, .spot') || rel.parentElement;
+      var p = placeFromCard(card);
+      if (!p) { rel.setAttribute('data-v31r7', 'skip'); return; }
+      rel.setAttribute('data-v31r7', '1');
+      var ex = cardExtra(card);
+      /* 기존 v28 신뢰성 블록(그리드·출처 줄) 뒤에 7대 검증 블록을 이어 붙인다 */
+      rel.insertAdjacentHTML('beforeend', rel7OuterHtml(p, ex));
+    });
+  }
+  function rerenderRel7(pid) {
+    var p = null, list = PL();
+    for (var i = 0; i < list.length; i++) if (list[i].i === pid) { p = list[i]; break; }
+    if (!p) return;
+    qsa('.v31-rel7[data-v31pid]').forEach(function (blk) {
+      if (blk.getAttribute('data-v31pid') !== pid) return;
+      var card = blk.closest('[data-spot], [data-id], .gw23c-ac, .poi, .spot') || blk.parentElement;
+      blk.outerHTML = rel7OuterHtml(p, cardExtra(card));
+    });
+  }
+
+  function ensureReportModal() {
+    if (el('v31ReportModal')) return;
+    var d = document.createElement('div');
+    d.className = 'v29-modal v31-modal';
+    d.id = 'v31ReportModal';
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'v31ReportTitle');
+    d.hidden = true;
+    d.innerHTML = '<div class="v29-mbd" data-v31mclose></div>' +
+      '<div class="v29-min" role="document">' +
+        '<div class="v29-mh"><b id="v31ReportTitle">✏️ 정보 수정·폐업 제보</b><button type="button" class="v29-mx" data-v31mclose aria-label="닫기">✕</button></div>' +
+        '<div class="v29-mb" id="v31ReportBody"></div>' +
+      '</div>';
+    document.body.appendChild(d);
+  }
+  var reportTarget = null;
+  function openReport(pid) {
+    ensureReportModal();
+    var list = PL(), p = null;
+    for (var i = 0; i < list.length; i++) if (list[i].i === pid) { p = list[i]; break; }
+    if (!p) { toast('제보할 장소를 찾지 못했어요'); return; }
+    reportTarget = p;
+    var body = el('v31ReportBody');
+    body.innerHTML = '<p class="v31-form-note">🧪 <b>제보 폼(시연)</b> — 제보 내용은 <b>이 브라우저(localStorage)</b>에만 저장되고, 관리자 잠금 해제 시 <b>🛡️ 7대 검증 현황 · 제보 내역</b>에서 확인합니다. 정식 서비스에서는 서버 접수·운영자 알림으로 전환합니다.</p>' +
+      '<div class="v29-field"><span>장소</span><b id="v31RepPlace">' + esc(p.n) + '</b> <small>' + esc(cityName(p.r) + ' · ' + (CAT_LB[p.c] || p.c)) + '</small></div>' +
+      '<label class="v29-field"><span>제보 항목 (7대 검증)</span><select class="v29-select" id="v31RepItem">' +
+        CHECK7.map(function (x) { return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('') +
+        '<option value="other">기타·단순 오류</option></select></label>' +
+      '<label class="v29-field"><span>내용 *</span><textarea class="v29-input" id="v31RepMsg" rows="3" maxlength="500" placeholder="예: 2026년 12월 기준 폐업했어요 / 주차장 위치가 이전과 달라요"></textarea></label>' +
+      '<label class="v29-field"><span>연락처 (선택)</span><input class="v29-input" id="v31RepContact" type="text" maxlength="80" autocomplete="off" placeholder="전화·메일 (선택)"></label>' +
+      '<div class="v29-crow"><button type="button" class="v29-btn v29-btn-pri" id="v31RepSubmit">📨 제보 접수</button>' +
+      '<button type="button" class="v29-btn v29-btn-ghost" data-v31mclose>닫기</button></div>' +
+      '<div id="v31RepDone" hidden aria-live="polite"></div>';
+    var mdl = el('v31ReportModal'); if (mdl) mdl.hidden = false;
+    try { document.documentElement.classList.add('v29-lock'); } catch (e) {}
+  }
+  function closeV31Modal(node) {
+    if (node && node.hidden !== undefined && node.classList && node.classList.contains('v29-modal')) node.hidden = true;
+    else qsa('.v31-modal:not([hidden])').forEach(function (m) { m.hidden = true; });
+    if (!qs('.v29-modal:not([hidden])')) { try { document.documentElement.classList.remove('v29-lock'); } catch (e) {} }
+  }
+  function submitReport() {
+    if (!reportTarget) return null;
+    var item = (el('v31RepItem') || {}).value || 'other';
+    var msg = ((el('v31RepMsg') || {}).value || '').trim();
+    var contact = ((el('v31RepContact') || {}).value || '').trim();
+    if (msg.length < 2) { toast('제보 내용을 2자 이상 적어 주세요'); try { el('v31RepMsg').focus(); } catch (e) {} return null; }
+    var p = reportTarget;
+    var r = {
+      id: 'IREP-' + Date.now().toString(36), at: new Date().toLocaleString('ko-KR', { hour12: false }),
+      placeId: p.i, placeName: p.n, cat: p.c, city: p.r, item: item,
+      itemLabel: CHECK7_LB[item] || '기타·단순 오류', msg: msg, contact: contact
+    };
+    var list = repList(); list.push(r); repSave(list);
+    var done = el('v31RepDone');
+    if (done) {
+      done.hidden = false;
+      done.innerHTML = '<div class="v31-form-ok">✅ <b>제보를 접수했어요</b> — ' + esc(r.placeName) + ' · ' + esc(r.itemLabel) + ' · ' + esc(r.at) +
+        '<br>관리자 잠금 해제 시 <b>🛡️ 7대 검증 현황 · 제보 내역</b>에서 이 제보를 확인합니다. (이 브라우저 저장)</div>';
+    }
+    rerenderRel7(p.i);
+    renderAdmin31();
+    toast('제보를 접수했어요 — 관리자 화면에서 확인할 수 있어요');
+    return r;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     관리자 보안 안내 배너 · 7대 검증 현황 · 제보 내역
+     ══════════════════════════════════════════════════════════════════════ */
+  function adminOn31() {
+    try { if (localStorage.getItem(K_ADMIN) === '1') return true; } catch (e) {}
+    return /[?&](admin|dev)=(1|true)(&|$)/.test(location.search || '');
+  }
+  var admTab = 'check7';
+  var admSig = '';
+  function summary7() {
+    var list = PL(), tot = list.length, reps = repList();
+    var closedRep = reps.filter(function (r) { return r.item === 'closed'; }).length;
+    var addr = list.filter(function (p) { return String(p.a || '').trim(); }).length;
+    var park = list.filter(function (p) { return p.pkx && p.pkx.n; }).length;
+    var fee = list.filter(function (p) { var fe = String(p.pt || '').trim(); return fe && !/현장 확인|미확인/.test(fe); }).length;
+    var hours = list.filter(function (p) { var ho = String(p.ho || '').trim(); return ho && !/현장 확인|상이/.test(ho); }).length;
+    var pet = list.filter(function (p) { return p.c === 'stay' && p.pet === true; }).length +
+      (GD().spots || []).filter(function (s) { return (s.th || []).indexOf('dog') >= 0; }).length;
+    return [
+      { k: 'closed', label: '폐업·영업중단', ok: tot - closedRep, chk: 0, rep: closedRep, note: '제보 없으면 운영 중 표시 · 실시간 폐업 조회는 서버·공공데이터 연동 필요' },
+      { k: 'addr', label: '주소', ok: addr, chk: tot - addr, rep: 0, note: '지도·지자체 공개 주소 기준' },
+      { k: 'park', label: '주차장 위치', ok: park, chk: tot - park, rep: 0, note: '연결된 공영주차장 좌표(pkx) 기준' },
+      { k: 'fee', label: '입장료', ok: fee, chk: tot - fee, rep: 0, note: '확인된 요금만 확인됨 · “현장 확인” 문구는 제외' },
+      { k: 'hours', label: '영업시간', ok: hours, chk: tot - hours, rep: 0, note: '운영시간 데이터(2026.12 확인)' },
+      { k: 'pet', label: '반려견 출입', ok: pet, chk: tot - pet, rep: 0, note: '애견동반 숙소 + 반려견 동반 명소(목줄 산책)' },
+      { k: 'ops', label: '운영·통제상황', ok: 0, chk: tot, rep: 0, note: '실시간 통제·결빙·기상 API 미연동 — 현장 확인' }
+    ];
+  }
+  function admin31Html() {
+    var rows = summary7(), reps = repList();
+    var head = '<div class="v31-adm-tabs" role="tablist" aria-label="관리자 7대 검증 탭">' +
+      '<button type="button" class="v31-adm-tab" role="tab" data-v31admtab="check7" aria-selected="' + (admTab === 'check7' ? 'true' : 'false') + '">① 7대 검증 현황</button>' +
+      '<button type="button" class="v31-adm-tab" role="tab" data-v31admtab="reports" aria-selected="' + (admTab === 'reports' ? 'true' : 'false') + '">② 오류·폐업 제보 <b data-v31repcnt>' + reps.length + '</b></button>' +
+      '</div>';
+    if (admTab === 'reports') {
+      var listHtml = reps.length ? reps.slice().reverse().map(function (r) {
+        return '<div class="v31-adm-rep" data-v31rep="' + esc(r.id) + '">' +
+          '<div class="hd"><b>' + esc(r.placeName) + '</b><span class="v31-adm-tag' + (r.item === 'closed' ? ' closed' : '') + '">' + esc(r.itemLabel) + '</span>' +
+          '<span class="v31-adm-tag">' + esc(cityName(r.city) || '') + '</span><time>' + esc(r.at) + '</time></div>' +
+          '<div>' + esc(r.msg) + '</div>' +
+          (r.contact ? '<div>📞 ' + esc(r.contact) + '</div>' : '') + '</div>';
+      }).join('') : '<p class="v31-adm-empty">아직 접수된 오류·폐업 제보가 없어요 — 장소 카드의 <b>✏️ 정보 수정·폐업 제보</b>에서 접수됩니다.</p>';
+      return head + '<div class="v31-adm-replist" id="v31AdmRepList">' + listHtml + '</div>' +
+        '<div class="v31-adm-foot"><button type="button" class="v30-mini" id="v31AdmRepClear">내역 비우기</button>' +
+        '<small>제보는 이 브라우저(localStorage) 저장 · 정식 서비스는 서버 접수·운영자 알림·공공데이터 대조로 전환</small></div>';
+    }
+    return head + '<div class="v31-adm-tbl" id="v31AdmTbl" role="table" aria-label="7대 관광정보 검증 현황">' +
+      '<div class="v31-adm-row hd" role="row"><span>검증 항목 (7대)</span><span>확인됨</span><span>현장 확인</span><span>제보</span><span>기준</span></div>' +
+      rows.map(function (r) {
+        return '<div class="v31-adm-row" data-v31chkrow="' + r.k + '" role="row">' +
+          '<b>' + esc(r.label) + '</b><span class="ok">' + nf(r.ok) + '</span><span class="chk">' + nf(r.chk) + '</span>' +
+          '<span>' + nf(r.rep) + '</span><span>' + esc(r.note) + '</span></div>';
+      }).join('') + '</div>' +
+      '<p class="v28-rel-src" style="margin:6px 0 0">대상 ' + nf(PL().length) + '곳 · 정보 검증일 ' + esc(GD().verified || '2026.12') + ' · 실시간 폐업·통제 조회는 정식 서버·공공데이터 연동 후 제공</p>';
+  }
+  function renderAdmin31(force) {
+    var box = el('v31AdmBody'); if (!box) return;
+    var sig = admTab + '|' + repList().length + '|' + JSON.stringify(repList().slice(-1));
+    if (!force && box.getAttribute('data-v31sig') === sig) return;
+    box.setAttribute('data-v31sig', sig);
+    box.innerHTML = admin31Html();
+  }
+  function syncAdmin31(force) {
+    var on = adminOn31();
+    var b = el('v31AdminBanner');
+    if (b && b.hidden !== !on) b.hidden = !on;
+    var s = el('v31AdminReports');
+    if (s) {
+      if (s.hidden !== !on) s.hidden = !on;
+      if (on) renderAdmin31(force || !s.getAttribute('data-v31shown'));
+      else s.removeAttribute('data-v31shown');
+      if (on) s.setAttribute('data-v31shown', '1');
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     ③ 업체 관리 대시보드(데모) v31 탭 — 회원가입 · 광고 상품/패키지 · 수수료·정산
+     ══════════════════════════════════════════════════════════════════════ */
+  var PKGS = [
+    { id: 'basic', icon: '🥉', name: '베이직 — 목록 상위 노출', desc: '맛집·카페·숙소 목록 상위 노출 자리 1개월 · 기본 정보 카드', price: 30000 },
+    { id: 'standard', icon: '🥈', name: '스탠다드 — 추천 입점 + 제휴 배지', desc: '목록 상위 + 추천 입점 + 카드 “제휴·광고” 배지 + 제휴 쿠폰 1개', price: 100000 },
+    { id: 'premium', icon: '🥇', name: '프리미엄 — 상단 배너 + 추천 입점', desc: '섹션 상단 배너 자리 + 추천 입점 + 제휴 배지 + 쿠폰·예약 연결', price: 250000 },
+    { id: 'festival', icon: '🎪', name: '축제·지자체 공식 홍보관 배너', desc: '축제·지자체 공식 홍보관 배너 자리 · 기간·규모 별도 협의', price: 0 }
+  ];
+  function signupList() { try { var a = JSON.parse(localStorage.getItem(K_SIGNUP) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function signupSave(l) { try { localStorage.setItem(K_SIGNUP, JSON.stringify(l.slice(-20))); } catch (e) {} }
+  function adPkgSel() { try { return JSON.parse(localStorage.getItem(K_ADPKG) || 'null'); } catch (e) { return null; } }
+
+  function signupFormHtml(prefix) {
+    var cs = cityList().map(function (c) { return '<option value="' + esc(c.i) + '">' + esc(c.n) + '</option>'; }).join('');
+    return '<p class="v31-biz-note">🧪 <b>업체 회원가입 (데모)</b> — 가입 정보는 <b>이 브라우저(localStorage)</b>에만 저장됩니다. 정식 서비스는 <b>사업자등록번호 인증 · 이메일 인증 · 서버 DB 계정</b>으로 전환하며, 비밀번호는 데모라 저장하지 않습니다.</p>' +
+      '<div class="v31-biz-grid2">' +
+      '<label class="v29-field"><span>업체명 *</span><input class="v29-input" id="' + prefix + 'Name" type="text" maxlength="60" autocomplete="off" placeholder="예: 속초 ○○펜션"></label>' +
+      '<label class="v29-field"><span>사업자등록번호 *</span><input class="v29-input" id="' + prefix + 'No" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="예: 123-45-67890"></label>' +
+      '<label class="v29-field"><span>업종</span><select class="v29-select" id="' + prefix + 'Kind"><option value="stay">🏨 숙박</option><option value="eat">🍽️ 맛집·카페</option><option value="act">🎢 체험·액티비티</option><option value="rentcar">🚗 렌터카</option><option value="other">기타</option></select></label>' +
+      '<label class="v29-field"><span>지역 (18개 시·군)</span><select class="v29-select" id="' + prefix + 'City">' + cs + '</select></label>' +
+      '<label class="v29-field"><span>대표자명 *</span><input class="v29-input" id="' + prefix + 'Owner" type="text" maxlength="30" autocomplete="off" placeholder="예: 홍길동"></label>' +
+      '<label class="v29-field"><span>연락처 *</span><input class="v29-input" id="' + prefix + 'Tel" type="text" maxlength="40" autocomplete="off" placeholder="예: 010-0000-0000"></label>' +
+      '<label class="v29-field"><span>이메일</span><input class="v29-input" id="' + prefix + 'Mail" type="email" maxlength="80" autocomplete="off" placeholder="예: biz@example.com"></label>' +
+      '<label class="v29-field"><span>비밀번호 (데모 — 저장 안 함)</span><input class="v29-input" id="' + prefix + 'Pw" type="password" maxlength="30" autocomplete="off" placeholder="정식 오픈 시 서버 인증"></label>' +
+      '</div>' +
+      '<label class="v29-check" style="display:flex;gap:6px;align-items:flex-start;margin:6px 0;font-size:11.5px"><input type="checkbox" id="' + prefix + 'Agree" style="margin-top:2px"><span>사업자 정보·운영 책임은 업체에 있으며, 제휴·광고 업체에는 <b>제휴·광고(예정)</b> 배지가 표시된다는 안내에 동의합니다. (데모)</span></label>' +
+      '<div class="v29-crow"><button type="button" class="v29-btn v29-btn-pri" id="' + prefix + 'Go">🏢 업체 회원가입 (데모)</button></div>' +
+      '<div id="' + prefix + 'Done" hidden aria-live="polite"></div>';
+  }
+  function signupListHtml() {
+    var l = signupList();
+    if (!l.length) return '';
+    return '<div class="v31-biz-sum"><b>🧪 데모 가입 업체 ' + l.length + '곳</b>' +
+      l.slice().reverse().slice(0, 5).map(function (s) {
+        return '<div data-v31signup="' + esc(s.id) + '">· ' + esc(s.name) + ' <small>(' + esc(cityName(s.city)) + ' · ' + esc(CAT_LB[s.kind] || s.kind) + ' · ' + esc(s.at) + ')</small></div>';
+      }).join('') + '<small> — 이 브라우저(localStorage) 저장 · 정식 서비스는 서버 DB 계정·사업자 인증</small></div>';
+  }
+  function collectSignup(prefix) {
+    function v(id) { var e = el(id); return e ? String(e.value || '').trim() : ''; }
+    var s = {
+      name: v(prefix + 'Name'), bizno: v(prefix + 'No'), kind: v(prefix + 'Kind') || 'other', city: v(prefix + 'City') || 'sokcho',
+      owner: v(prefix + 'Owner'), tel: v(prefix + 'Tel'), mail: v(prefix + 'Mail'), agree: !!(el(prefix + 'Agree') && el(prefix + 'Agree').checked)
+    };
+    return s;
+  }
+  function submitSignup(prefix) {
+    var s = collectSignup(prefix);
+    if (!s.name) { toast('업체명을 적어 주세요'); try { el(prefix + 'Name').focus(); } catch (e) {} return null; }
+    if (!s.bizno) { toast('사업자등록번호를 적어 주세요'); try { el(prefix + 'No').focus(); } catch (e2) {} return null; }
+    if (!s.owner) { toast('대표자명을 적어 주세요'); try { el(prefix + 'Owner').focus(); } catch (e3) {} return null; }
+    if (!s.tel) { toast('연락처를 적어 주세요'); try { el(prefix + 'Tel').focus(); } catch (e4) {} return null; }
+    if (!s.agree) { toast('사업자 정보·제휴 광고 배지 안내 동의에 체크해 주세요'); return null; }
+    var rec = {
+      id: 'BIZ-' + Date.now().toString(36), at: new Date().toLocaleString('ko-KR', { hour12: false }),
+      name: s.name, bizno: s.bizno, kind: s.kind, city: s.city, owner: s.owner, tel: s.tel, mail: s.mail
+    };
+    var l = signupList(); l.push(rec); signupSave(l);
+    var done = el(prefix + 'Done');
+    if (done) {
+      done.hidden = false;
+      done.innerHTML = '<div class="v31-form-ok">✅ <b>업체 회원가입(데모) 완료</b> — ' + esc(rec.name) + ' · ' + esc(cityName(rec.city)) + ' · 가입번호 ' + esc(rec.id) +
+        '<br>이 브라우저에만 저장됩니다. 정식 서비스에서는 <b>사업자등록번호 인증 · 서버 DB 계정</b>으로 전환합니다.</div>';
+    }
+    toast('업체 회원가입(데모) 완료 — 이 브라우저에 저장했어요');
+    return rec;
+  }
+  function adsTabHtml() {
+    var sel = adPkgSel();
+    var list = PKGS.map(function (p) {
+      var on = sel && sel.id === p.id;
+      return '<label class="v31-pkg" data-v31pkg="' + p.id + '">' +
+        '<input type="radio" name="v31AdPkg" value="' + p.id + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="v31-pkg-tx"><b>' + p.icon + ' ' + esc(p.name) + '</b><span>' + esc(p.desc) + '</span></span>' +
+        '<span class="v31-pkg-price">' + (p.price ? '월 ' + nf(p.price) + '원(예시)' : '별도 협의') + '</span></label>';
+    }).join('');
+    return '<p class="v31-biz-note">🧪 <b>광고 상품·패키지 선택 (시연)</b> — 아래 가격은 <b>예시 금액</b>이며 실제 판매·결제가 아닙니다. 정식 서비스는 <b>PG 결제 · 광고 노출 서버 · 계약 관리</b> 연동 후 제공합니다. 광고·제휴 업체에는 항상 <b>제휴·광고(예정)</b> 배지가 붙습니다.</p>' +
+      '<div class="v31-pkg-list" role="radiogroup" aria-label="광고 패키지 고르기">' + list + '</div>' +
+      '<div class="v31-biz-sum" id="v31AdSum">' + adsSumText() + '</div>' +
+      '<div class="v29-crow"><button type="button" class="v29-btn v29-btn-pri" id="v31AdPkgSave">💾 이 패키지로 시연 선택 저장</button>' +
+      (sel ? '<span class="v29-savedmsg is-ok" id="v31AdPkgMsg" role="status" aria-live="polite">✓ 시연 선택 저장됨 · ' + esc(sel.name) + '</span>'
+           : '<span class="v29-savedmsg" id="v31AdPkgMsg" role="status" aria-live="polite"></span>') + '</div>' +
+      '<p class="v29-note">실제 광고 집행·과금·정산은 PG·광고 서버·DB 연동이 필요한 Demo 단계입니다. 저장값은 이 브라우저(localStorage)에만 남습니다.</p>';
+  }
+  function adsSumText() {
+    var sel = adPkgSel();
+    if (!sel) return '선택한 패키지 없음 — 위에서 하나 골라 주세요.';
+    return '선택: <b>' + esc(sel.name) + '</b> · ' + (sel.price ? '예상 월 <b>' + nf(sel.price) + '원</b>(예시)' : '<b>별도 협의</b>') + ' · 시연 저장 ' + esc(shortTxt(sel.at || '', 20));
+  }
+  function settleRows() {
+    return [
+      { d: '2026-12-18', k: '숙박 예약', amt: 240000, rate: 8, st: '정산 완료(예시)' },
+      { d: '2026-12-16', k: '체험 상품 예약', amt: 120000, rate: 10, st: '정산 예정(예시)' },
+      { d: '2026-12-12', k: '맛집 제휴 쿠폰 사용', amt: 84000, rate: 5, st: '정산 완료(예시)' },
+      { d: '2026-12-05', k: '숙박 예약', amt: 310000, rate: 8, st: '정산 완료(예시)' }
+    ];
+  }
+  function settleTabHtml() {
+    var rows = settleRows();
+    var tot = 0, feeSum = 0;
+    var body = rows.map(function (r) {
+      var fee = Math.round(r.amt * r.rate / 100), net = r.amt - fee;
+      tot += r.amt; feeSum += fee;
+      return '<tr><td class="num">' + esc(r.d) + '</td><td>' + esc(r.k) + '</td><td class="num">' + nf(r.amt) + '원</td><td class="num">' + r.rate + '%</td><td class="num">' + nf(fee) + '원</td><td class="num">' + nf(net) + '원</td><td>' + esc(r.st) + '</td></tr>';
+    }).join('');
+    return '<p class="v31-biz-note">🧪 <b>수수료·정산 관리 표 (데모)</b> — 아래 숫자는 화면 시연용 <b>예시 데이터</b>이며 실제 거래가 아닙니다. 실제 결제·정산은 <b>PG 결제대행 · 정산 DB 서버 · 세금계산서</b> 연동이 필요합니다.</p>' +
+      '<div class="v31-tbl-wrap"><table class="v31-tbl" id="v31SettleTbl" aria-label="수수료·정산 관리 표(데모 예시)">' +
+      '<thead><tr><th>일자</th><th>구분</th><th>거래액</th><th>수수료율</th><th>수수료</th><th>정산 예정(입금)</th><th>상태</th></tr></thead>' +
+      '<tbody>' + body + '</tbody>' +
+      '<tfoot><tr><td colspan="2">합계 (예시)</td><td class="num">' + nf(tot) + '원</td><td class="num">—</td><td class="num">' + nf(feeSum) + '원</td><td class="num">' + nf(tot - feeSum) + '원</td><td>데모</td></tr></tfoot>' +
+      '</table></div>' +
+      '<div class="v31-biz-sum"><b>정산 주기(시안)</b> — 월 1회 말일 마감 · 익월 10일 입금(예시) · 수수료율은 업종·계약에 따라 협의 · 취소·환불 시 차감 정산.</div>' +
+      '<p class="v29-note">지금 단계는 서버·PG가 없는 <b>화면 시안(데모)</b>입니다. 실제 정산에는 사업자 정보·정산 계좌·PG 계약이 필요합니다.</p>';
+  }
+  function bizTabState() {
+    var sel = qs('#v29BizBody .v29-biztab[aria-selected="true"]');
+    return sel ? sel.getAttribute('data-v29biztab') : '';
+  }
+  var bizPrePrevHtml = null;
+  function renderBizV31() {
+    var body = el('v29BizBody'); if (!body) return;
+    var tab = bizTabState();
+    if (!tab && el('v29BizSelect')) {
+      if (!el('v31BizSignupEntry')) {
+        var entry = document.createElement('div');
+        entry.className = 'v31-biz-signup-entry';
+        entry.id = 'v31BizSignupEntry';
+        entry.innerHTML = '<p class="v31-biz-note" style="margin:0 0 6px">🏢 <b>아직 입점 전이세요?</b> 먼저 <b>업체 회원가입(데모)</b>으로 계정을 만들어 볼 수 있어요 — 매장 입점은 정식 서버 오픈 시 심사·계약으로 진행합니다.</p>' +
+          '<button type="button" class="v29-btn" id="v31BizSignupOpen">④ 업체 회원가입 (데모) — 먼저 가입하기</button>';
+        var enter = el('v29BizEnter');
+        if (enter) enter.insertAdjacentElement('afterend', entry); else body.appendChild(entry);
+      }
+      return;
+    }
+    if (tab !== 'signup' && tab !== 'ads' && tab !== 'settle') return;
+    var tb = el('v29BizTabBody'); if (!tb) return;
+    var sig = tab + '|' + signupList().length + '|' + JSON.stringify(adPkgSel());
+    if (tb.getAttribute('data-v31biz') === sig) return;
+    tb.setAttribute('data-v31biz', sig);
+    if (tab === 'signup') tb.innerHTML = signupFormHtml('v31Signup') + signupListHtml();
+    else if (tab === 'ads') tb.innerHTML = adsTabHtml();
+    else tb.innerHTML = settleTabHtml();
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     ④ 🐶 반려견 여행 전문관
+     ══════════════════════════════════════════════════════════════════════ */
+  var PET_TAB = 'spot';
+  var PET_WALK_RE = /테라스|야외|마당|정원|루프탑|바다뷰|오션뷰|해변|바닷가|해수욕장/;
+  function petData() {
+    var sp = (GD().spots || []).filter(function (s) { return (s.th || []).indexOf('dog') >= 0; });
+    var pl = PL(), byI = {};
+    pl.forEach(function (x) { byI[x.i] = x; });
+    var stays = pl.filter(function (x) { return x.c === 'stay' && x.pet === true; });
+    var eats = pl.filter(function (x) {
+      return x.c === 'eat' && PET_WALK_RE.test((x.n || '') + ' ' + (x.rv || '') + ' ' + (x.a || '') + ' ' + (x.x || ''));
+    });
+    return { spots: sp, stays: stays, eats: eats, byI: byI, walks: petWalks(sp) };
+  }
+  function petWalks(sp) {
+    var groups = {}, order = [];
+    sp.forEach(function (s) {
+      if (!groups[s.r]) { groups[s.r] = []; order.push(s.r); }
+      groups[s.r].push(s);
+    });
+    return order.map(function (cid) {
+      var g = groups[cid], km = 0;
+      for (var i = 1; i < g.length; i++) km += hav(g[i - 1].la, g[i - 1].lo, g[i].la, g[i].lo);
+      return { city: cid, stops: g, km: km, min: km / 4.5 * 60 };
+    });
+  }
+  function petSpotCard(s, byI) {
+    var p = byI[s.i] || {};
+    var cn = cityName(s.r);
+    var q = enc(s.n + ' ' + cn + ' 반려견');
+    return '<article class="v31-pet-card" data-v31petcard="spot" data-v31pid="' + esc(s.i) + '">' +
+      '<div class="v31-pet-card-h"><b>' + esc(s.n) + '</b><span class="v31-pet-city">' + esc(cn) + '</span><span class="v31-pet-badge ok">🐾 목줄 산책 가능(야외)</span></div>' +
+      '<p>' + esc((s.k || '명소') + ' · 권장 체류 ' + (s.s || 30) + '분' + (s.w ? ' · ❄️ ' + s.w : '')) + '</p>' +
+      (p.ho ? '<p>🕒 ' + esc(shortTxt(p.ho, 46)) + '</p>' : '') +
+      (p.a ? '<p>📍 ' + esc(p.a) + '</p>' : '') +
+      '<div class="v31-pet-acts">' +
+      '<button type="button" class="pri" data-v31petgo="' + esc(s.r + '|' + s.i) + '">카드 열기</button>' +
+      '<a target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=' + q + '">🔎 네이버 검색 ↗</a>' +
+      '<a target="_blank" rel="noopener" href="https://map.kakao.com/link/search/' + enc(s.n) + '">🗺️ 카카오맵 ↗</a>' +
+      '</div></article>';
+  }
+  function petEatCard(e) {
+    var cn = cityName(e.r);
+    return '<article class="v31-pet-card" data-v31petcard="eat" data-v31pid="' + esc(e.i) + '">' +
+      '<div class="v31-pet-card-h"><b>' + esc(e.n) + '</b><span class="v31-pet-city">' + esc(cn) + '</span><span class="v31-pet-badge warn">⚠️ 반려견 출입 미확인</span></div>' +
+      '<p>' + esc((e.x ? e.x + ' · ' : '') + (e.pt || '가격대 현장 확인') + (e.rv ? ' · ' + e.rv : '')) + '</p>' +
+      (e.a ? '<p>📍 ' + esc(e.a) + '</p>' : '') +
+      '<div class="v31-pet-acts">' +
+      '<a target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=' + enc(e.n + ' ' + cn + ' 반려견 동반') + '">🔎 반려견 동반 확인 검색 ↗</a>' +
+      '<a target="_blank" rel="noopener" href="https://map.kakao.com/link/search/' + enc(e.n) + '">🗺️ 카카오맵 ↗</a>' +
+      '</div></article>';
+  }
+  function petStayCard(s) {
+    var cn = cityName(s.r);
+    return '<article class="v31-pet-card" data-v31petcard="stay" data-v31pid="' + esc(s.i) + '">' +
+      '<div class="v31-pet-card-h"><b>' + esc(s.n) + '</b><span class="v31-pet-city">' + esc(cn) + '</span><span class="v31-pet-badge ok">🐶 반려견 동반 숙소</span></div>' +
+      '<p>' + esc((s.k || '숙소') + ' · ' + (s.pt || '요금 예약처 확인')) + '</p>' +
+      (s.pnote ? '<p>🐾 ' + esc(s.pnote) + '</p>' : '') +
+      (s.a ? '<p>📍 ' + esc(s.a) + '</p>' : '') +
+      '<div class="v31-pet-acts">' +
+      '<a target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=' + enc(s.n + ' 예약') + '">🔎 예약 검색 ↗</a>' +
+      '<a target="_blank" rel="noopener" href="https://map.kakao.com/link/search/' + enc(s.n) + '">🗺️ 카카오맵 ↗</a>' +
+      '</div></article>';
+  }
+  function petWalkCard(w) {
+    var cn = cityName(w.city);
+    var rows = w.stops.map(function (s, i) {
+      return '<li><b>' + esc(s.n) + '</b><span>' + (s.k || '명소') + ' · 체류 ' + (s.s || 30) + '분' + (i === 0 ? ' · 출발' : '') + '</span></li>';
+    }).join('');
+    return '<article class="v31-pet-course" data-v31petwalk="' + esc(w.city) + '">' +
+      '<h4>🚶 ' + esc(cn) + ' 반려견 산책 코스 <small>' + w.stops.length + '곳' + (w.km > 0 ? ' · 이동 직선 합계 약 ' + kmTxt(w.km) + ' · 도보 약 ' + durTxt(w.min) + '(추정)' : ' · 한 곳 산책') + '</small></h4>' +
+      '<ol>' + rows + '</ol>' +
+      '<p>🐾 목줄·배변봉투 지참, 야외 위주 코스입니다. 직선거리 기준 추정이며 실제 보행로·출입 가능 여부는 현장에서 확인하세요.</p>' +
+      '</article>';
+  }
+  function renderPetHub() {
+    var body = el('v31PetBody'); if (!body) return;
+    var d = petData();
+    qsa('.v31-pet-tab').forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-v31pettab') === PET_TAB ? 'true' : 'false');
+    });
+    var nEls = { spot: d.spots.length, eat: d.eats.length, stay: d.stays.length, walk: d.walks.length };
+    qsa('[data-v31petn]').forEach(function (b) { b.textContent = String(nEls[b.getAttribute('data-v31petn')] || 0); });
+    var html = '';
+    if (PET_TAB === 'spot') {
+      html = '<div class="v31-pet-grid">' + d.spots.map(function (s) { return petSpotCard(s, d.byI); }).join('') + '</div>';
+    } else if (PET_TAB === 'eat') {
+      html = '<p class="v31-pet-empty">⚠️ <b>반려견 동반이 확인된 식당·카페는 아직 데이터가 없어요.</b> 아래는 해변·야외와 가까워 야외 좌석이 있을 수 있는 후보입니다 — <b>방문 전 꼭 전화로 반려견 출입을 확인</b>하세요.</p>' +
+        '<div class="v31-pet-grid">' + d.eats.map(petEatCard).join('') + '</div>';
+    } else if (PET_TAB === 'stay') {
+      html = '<p class="v31-pet-empty">✅ <b>애견동반으로 등록된 숙소 ' + d.stays.length + '곳</b> — 크기·마릿수·요금 조건은 예약 전에 꼭 확인하세요.</p>' +
+        '<div class="v31-pet-grid">' + d.stays.map(petStayCard).join('') + '</div>';
+    } else {
+      html = d.walks.map(petWalkCard).join('');
+    }
+    body.innerHTML = html;
+    body.setAttribute('data-v31pettab', PET_TAB);
+  }
+  function petOneClick() {
+    var txt = '서울에서 출발해서 강릉과 양양을 여행하고 싶어. 반려견과 함께하는 1박 2일 여행이고 맛집도 포함해 줘.';
+    var inp = el('v30AiInput'); if (inp) inp.value = txt;
+    aiState.txt = txt; aiState.rebuilds = 0; aiState.note = ''; aiState.skipSpot = {}; aiState.skipEat = {};
+    var chipC = qs('#gwpForm [data-gwp-w="clear"]');
+    if (chipC && chipC.getAttribute('aria-pressed') !== 'true') { try { chipC.click(); } catch (e) {} }
+    var planb = qs('#gwpOut .gwp-planb');
+    if (planb) { var bk = el('gwpPlanBBack'); if (bk) { try { bk.click(); } catch (e2) {} } }
+    try { window.__gw30.runAi(txt); } catch (e3) {}
+    decorateAi();
+    var tgt = el('v30AiOut') || el('v30Ai');
+    if (tgt) { try { window.scrollTo(0, Math.max(0, tgt.getBoundingClientRect().top + window.pageYOffset - 66)); } catch (ee) {} flash(tgt); }
+    stayOnAiResult();
+    toastLater('🐶 반려견 맞춤 1박 2일 — AI 맞춤 여행 코스를 바로 짰어요');
+    return txt;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     일정표(#gwpOut) 정류장 배지 — 식사·체류·영업시간/휴무일 근거
+     ══════════════════════════════════════════════════════════════════════ */
+  function decorateStops() {
+    var out = el('gwpOut'); if (!out) return;
+    qsa('.gwp-stop', out).forEach(function (li) {
+      if (li.getAttribute('data-v31bdg') === '1') return;
+      var body = li.querySelector('.gwp-body'); if (!body) return;
+      var nameEl = null, i, ch = body.children;
+      for (i = 0; i < ch.length; i++) if (ch[i].tagName === 'B') { nameEl = ch[i]; break; }
+      if (!nameEl) return;
+      var name = cleanName(nameEl.textContent);
+      var kindEl = body.querySelector('.gwp-kind');
+      var kindTxt = kindEl ? String(kindEl.textContent || '') : '';
+      var tEl = li.querySelector('.gwp-t');
+      var timeTxt = tEl && tEl.firstChild ? String(tEl.firstChild.textContent || '').trim() : '';
+      var smallTxt = tEl && tEl.querySelector('small') ? String(tEl.querySelector('small').textContent || '') : '';
+      var p = placeByName(name);
+      var sp = spotsByName()[name];
+      var badges = '';
+      var mins = -1, m = /(\d{1,2}):(\d{2})/.exec(timeTxt || '');
+      if (m) mins = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      if (li.classList.contains('gwp-meal')) {
+        var meal = mins >= 0 && mins < 14 * 60 + 30 ? '🍽️ 점심 시간대 배정' : (mins >= 17 * 60 ? '🌇 저녁 시간대 배정' : '☕ 카페·간식 시간대 배정');
+        var mm = /식사\s*(\d+)\s*분/.exec(smallTxt);
+        badges += '<span class="v31-bdg meal">' + meal + (mm ? ' · 식사 ' + mm[1] + '분' : '') + '</span>';
+      } else if (/숙박/.test(kindTxt)) {
+        badges += '<span class="v31-bdg meal">🏨 1박 배정</span>';
+      } else if (li.classList.contains('gwp-return')) {
+        badges += '';
+      } else {
+        var km = /체류\s*([^·]+)/.exec(kindTxt);
+        var st = km ? km[1].trim() : (sp && sp.s ? durTxt(sp.s) : '');
+        if (st) badges += '<span class="v31-bdg">⏱ 체류 ' + esc(st) + '</span>';
+      }
+      if (p && !li.classList.contains('gwp-return')) {
+        if (p.ho) badges += '<span class="v31-bdg' + (/현장 확인|상이/.test(p.ho) ? ' warn' : '') + '">🕒 영업 ' + esc(shortTxt(p.ho, 20)) + '</span>';
+        var cl = closedTxt(p);
+        if (cl) badges += '<span class="v31-bdg' + (/휴무/.test(cl) && !/연중무휴|상시/.test(cl) ? ' warn' : '') + '">🚫 ' + esc(cl) + '</span>';
+      }
+      if (!badges) { li.setAttribute('data-v31bdg', '1'); return; }
+      li.setAttribute('data-v31bdg', '1');
+      if (kindEl) kindEl.insertAdjacentHTML('afterend', '<span class="v31-stopbdg" data-v31stopbdg="1">' + badges + '</span>');
+      else nameEl.insertAdjacentHTML('afterend', '<span class="v31-stopbdg" data-v31stopbdg="1">' + badges + '</span>');
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     클릭 위임 — v31 버튼 전부
+     ══════════════════════════════════════════════════════════════════════ */
+  function bindClicks() {
+    document.addEventListener('click', function (ev) {
+      var t = ev.target; if (!t || !t.closest) return;
+
+      /* 모달 닫기 */
+      if (t.closest('[data-v31mclose]')) { ev.preventDefault(); closeV31Modal(t.closest('.v31-modal')); return; }
+
+      /* AI 실전 도구 */
+      var wb = t.closest('.v31-wx-btn[data-v31wx]');
+      if (wb) { ev.preventDefault(); setWeather(wb.getAttribute('data-v31wx')); return; }
+      if (t.closest('[data-v31rebuild]')) { ev.preventDefault(); rebuildAi(); return; }
+
+      /* 7대 검증 제보 */
+      var rb = t.closest('[data-v31report]');
+      if (rb) { ev.preventDefault(); openReport(rb.getAttribute('data-v31report')); return; }
+      if (t.closest('#v31RepSubmit')) { ev.preventDefault(); submitReport(); return; }
+
+      /* 관리자 7대 검증 탭 */
+      var at = t.closest('[data-v31admtab]');
+      if (at) { ev.preventDefault(); admTab = at.getAttribute('data-v31admtab'); renderAdmin31(true); return; }
+      if (t.closest('#v31AdmRepClear')) {
+        ev.preventDefault();
+        repSave([]);
+        renderAdmin31(true);
+        qsa('.v31-rel7[data-v31pid]').forEach(function (blk) { rerenderRel7(blk.getAttribute('data-v31pid')); });
+        toast('제보 내역을 비웠어요');
+        return;
+      }
+
+      /* 업체 관리 대시보드 열림 → v31 회원가입 진입 버튼 바로 붙이기 */
+      if (t.closest('[data-v29open="biz"]')) { setTimeout(renderBizV31, 80); setTimeout(renderBizV31, 350); return; }
+      /* 업체 관리 대시보드 v31 탭 — v29 renderBiz 뒤에 바로 v31 내용으로 바꾼다 */
+      if (t.closest('.v29-biztab[data-v29biztab]')) {
+        setTimeout(renderBizV31, 0); setTimeout(renderBizV31, 60);
+        return;
+      }
+      if (t.closest('#v31BizSignupOpen')) {
+        ev.preventDefault();
+        var body = el('v29BizBody'); if (!body) return;
+        bizPrePrevHtml = body.innerHTML;
+        body.innerHTML = '<div class="v29-crow"><button type="button" class="v29-btn v29-btn-ghost" id="v31BizSignupBack">← 돌아가기</button></div>' + signupFormHtml('v31Pre') + signupListHtml();
+        body.setAttribute('data-v31pre', '1');
+        return;
+      }
+      if (t.closest('#v31BizSignupBack')) {
+        ev.preventDefault();
+        var b2 = el('v29BizBody'); if (b2 && bizPrePrevHtml != null) { b2.innerHTML = bizPrePrevHtml; b2.removeAttribute('data-v31pre'); }
+        renderBizV31();
+        return;
+      }
+      if (t.closest('#v31SignupGo')) { ev.preventDefault(); submitSignup('v31Signup'); return; }
+      if (t.closest('#v31PreGo')) { ev.preventDefault(); submitSignup('v31Pre'); return; }
+      if (t.closest('#v31AdPkgSave')) {
+        ev.preventDefault();
+        var r = qs('#v29BizTabBody input[name="v31AdPkg"]:checked');
+        if (!r) { toast('광고 패키지를 먼저 골라 주세요'); return; }
+        var pk = null, i;
+        for (i = 0; i < PKGS.length; i++) if (PKGS[i].id === r.value) pk = PKGS[i];
+        if (!pk) return;
+        var rec = { id: pk.id, name: pk.name, price: pk.price, at: new Date().toLocaleString('ko-KR', { hour12: false }) };
+        try { localStorage.setItem(K_ADPKG, JSON.stringify(rec)); } catch (e) {}
+        var sum = el('v31AdSum'); if (sum) sum.innerHTML = adsSumText();
+        var msg = el('v31AdPkgMsg');
+        if (msg) { msg.className = 'v29-savedmsg is-ok'; msg.textContent = '✓ 시연 선택 저장됨 · ' + rec.name; }
+        toast('광고 패키지(시연)를 선택했어요 — 실제 결제·집행은 PG·광고 서버 연동 후');
+        return;
+      }
+
+      /* 반려견 전문관 */
+      var pg = t.closest('[data-v31petgo]');
+      if (pg) {
+        ev.preventDefault();
+        var a = String(pg.getAttribute('data-v31petgo')).split('|');
+        var rg = a[0], sid = a[1];
+        try { if (window.__gwSelect) window.__gwSelect(rg, { scroll: false, tab: true }); } catch (e) {}
+        try { if (window.__GW21 && window.__GW21.revealSpot) window.__GW21.revealSpot(rg, sid); } catch (e2) {}
+        var card = document.querySelector('#regions [data-spot="' + sid + '"]');
+        if (card) { setTimeout(function () { scrollToNode(card, 'center'); flash(card); }, 140); toast('🐾 ' + cityName(rg) + ' 카드로 이동했어요'); }
+        return;
+      }
+      var ptb = t.closest('[data-v31pettab]');
+      if (ptb) { ev.preventDefault(); PET_TAB = ptb.getAttribute('data-v31pettab'); renderPetHub(); return; }
+      if (t.closest('#v31PetPlanBtn')) { ev.preventDefault(); petOneClick(); return; }
+
+      /* ☰ 메뉴 v31 바로가기 */
+      var g = t.closest('[data-v31go]');
+      if (g) {
+        ev.preventDefault();
+        var k = g.getAttribute('data-v31go');
+        if (k === 'planner') { var pl = el('r-planner'); if (pl) { scrollToNode(pl, 'start'); flash(pl); } }
+        else if (k === 'pethub') { var ph = el('v31PetHub'); if (ph) { scrollToNode(ph, 'start'); flash(ph); } renderPetHub(); }
+        return;
+      }
+      /* ☰ 메뉴로 옮긴 버튼: 누르면 서랍을 닫는다 */
+      if (t.closest('#v31DrSec [data-v22q], #v31DrSec [data-v25act], #v31DrSec [data-v29open]')) {
+        setTimeout(function () { try { if (window.__GW20 && window.__GW20.drawerClose) window.__GW20.drawerClose(); } catch (e) {} }, 30);
+      }
+
+      /* 추천 카드의 반려견 전문관 진입(있으면) */
+      if (t.closest('[data-v31openpet]')) { ev.preventDefault(); var hub = el('v31PetHub'); if (hub) { scrollToNode(hub, 'start'); flash(hub); } return; }
+    }, false);
+
+    document.addEventListener('change', function (ev) {
+      var t = ev.target; if (!t) return;
+      if (t.name === 'v31AdPkg') { var sum = el('v31AdSum'); if (sum) sum.textContent = '선택: ' + ((PKGS.filter(function (p) { return p.id === t.value; })[0] || {}).name || '') + ' — 아래 저장을 눌러 주세요.'; }
+    }, false);
+
+    /* 수동 재실행(새 문장·예시·지우기) → 재구성 카운터·스킵 초기화 */
+    document.addEventListener('click', function (ev) {
+      var t = ev.target; if (!t || !t.closest) return;
+      if (t.closest('#v30AiGo') || t.closest('.v30-ex') || t.closest('#gw26NlGo') || t.closest('#v30AiClear')) {
+        aiState.skipSpot = {}; aiState.skipEat = {}; aiState.rebuilds = 0; aiState.note = '';
+        setTimeout(function () { var inp = el('v30AiInput'); aiState.txt = inp ? String(inp.value || '').trim() : ''; }, 0);
+        if (!t.closest('#gw26NlGo')) stayOnAiResult();
+      }
+    }, true);
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' || ev.key === 'Esc') {
+        var m = qs('.v31-modal:not([hidden])');
+        if (m) { ev.preventDefault(); closeV31Modal(m); }
+      }
+    });
+  }
+
+  function observeAll() {
+    /* AI 결과 카드 다시 그려질 때마다 도구·배지 재적용 */
+    var out = el('v30AiOut');
+    if (out && window.MutationObserver) {
+      var pend = null;
+      new MutationObserver(function () {
+        if (pend) return;
+        pend = setTimeout(function () { pend = null; try { decorateAi(); } catch (e) {} }, 60);
+      }).observe(out, { childList: true, subtree: true });
+    }
+    /* 일정표(#gwpOut) 재렌더링 시 정류장 배지 다시 적용 */
+    var gwp = el('gwpOut');
+    if (gwp && window.MutationObserver) {
+      var pend2 = null;
+      new MutationObserver(function () {
+        if (pend2) return;
+        pend2 = setTimeout(function () { pend2 = null; try { decorateStops(); } catch (e) {} }, 80);
+      }).observe(gwp, { childList: true, subtree: true });
+    }
+    /* 카드 .v28-rel 추가 감지 */
+    if (window.MutationObserver) {
+      var pend3 = null;
+      try {
+        new MutationObserver(function () {
+          if (pend3) return;
+          pend3 = setTimeout(function () { pend3 = null; try { decorateRel7All(); } catch (e) {} }, 180);
+        }).observe(document.body, { childList: true, subtree: true });
+      } catch (e) {}
+    }
+  }
+
+  function boot() {
+    try { ensureReportModal(); } catch (e0) {}
+    try { renderPetHub(); } catch (e1) {}
+    try { decorateAi(); } catch (e2) {}
+    try { decorateRel7All(); } catch (e3) {}
+    try { decorateStops(); } catch (e4) {}
+    try { bindClicks(); } catch (e5) {}
+    try { observeAll(); } catch (e6) {}
+    try { syncAdmin31(true); } catch (e7) {}
+    setInterval(function () {
+      try { decorateAi(); } catch (a) {}
+      try { decorateStops(); } catch (b) {}
+      try { decorateRel7All(); } catch (c) {}
+      try { renderBizV31(); } catch (d) {}
+      try { syncAdmin31(false); } catch (e) {}
+      try { var bd = el('v29BizBody'); if (bd && !el('v29BizTabBody') && !bd.getAttribute('data-v31pre')) renderBizV31(); } catch (f) {}
+    }, 900);
+  }
+
+  window.__gw31 = {
+    version: 'v31',
+    skipSpot: skipSpotHook, skipEat: skipEatHook, rainFilter: rainFilter, filterChosen: filterChosen,
+    setWeather: setWeather, rebuild: rebuildAi,
+    aiState: function () { return aiState; },
+    decorateAi: decorateAi,
+    reports: repList, submitReport: submitReport, openReport: openReport, summary7: summary7,
+    petTab: function (k) { if (k) { PET_TAB = k; renderPetHub(); } return PET_TAB; },
+    petPlan: petOneClick, petData: petData,
+    bizTab: renderBizV31, signups: signupList, adPkg: adPkgSel,
+    adminOn: adminOn31
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+<!--v31:built-->
 
 <script>
   if ('serviceWorker' in navigator) {
