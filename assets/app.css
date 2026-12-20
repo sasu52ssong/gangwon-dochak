@@ -9119,3 +9119,53 @@ body.v33-large-text .v34-credit { font-size: 12.5px !important; }
 .gw35-dline span:last-child { font-weight: 600; }
 .v31-ai-tools .gw35-wxnote { font-size: 12px; color: var(--muted); line-height: 1.4; }
 .v25-detail .gw35-dline { margin-top: 2px; }
+
+/* v36:css */
+/* ══ 강원도착 v36 — 관리자 실시간 번역 API 연동 설정 섹션 ══ */
+.gw36-api {
+  margin: 14px 0 4px;
+  padding: 14px 16px;
+  border: 1px solid rgba(0, 196, 180, .45);
+  border-radius: 14px;
+  background: rgba(0, 196, 180, .07);
+}
+.gw36-api-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.gw36-api-h b { font-size: 1.02em; }
+.gw36-api-badge { font-size: .78em; padding: 2px 8px; border-radius: 999px; background: rgba(0, 196, 180, .18); color: inherit; }
+.gw36-api-p { font-size: .9em; line-height: 1.55; margin: 4px 0 10px; opacity: .92; }
+.gw36-api-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gw36-api-row label { flex: 1 1 100%; font-size: .88em; font-weight: 600; opacity: .9; }
+.gw36-api-row input[type="url"] {
+  flex: 1 1 260px; min-width: 0; padding: 9px 12px; border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, .45); background: rgba(255, 255, 255, .06); color: inherit; font-size: .92em;
+}
+.gw36-api-btn {
+  padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(128, 128, 128, .45);
+  background: transparent; color: inherit; font-weight: 600; cursor: pointer; font-size: .9em;
+}
+.gw36-api-btn.pri { background: #00C4B4; border-color: #00C4B4; color: #06302c; }
+.gw36-api-btn:disabled { opacity: .55; cursor: default; }
+.gw36-api-msg { margin: 8px 0 0; font-size: .88em; min-height: 1.2em; }
+.gw36-api-msg[data-kind="ok"] { color: #0aa58f; }
+.gw36-api-msg[data-kind="err"] { color: #e5484d; }
+.gw36-api-msg[data-kind="warn"] { color: #d9822b; }
+.gw36-api-st { margin: 6px 0 0; font-size: .82em; opacity: .82; line-height: 1.5; word-break: break-all; }
+.gw36-api-foot { margin: 6px 0 0; font-size: .8em; opacity: .75; line-height: 1.5; }
+.gw36-api-foot code { font-size: .95em; }
+
+/* ══ v36 — 외국어(EN·日·中) 긴 이름·문구가 카드·헤더 밖으로 넘치지 않게 ══ */
+.poi-nm, .poi-tag, .poi-note, .poi-addr, .pl-meta, .pl-hours, .v25-detail, .v28-rel,
+.spot h3, .xspot h3, .xs-meta, .spot-desc, .g16-bd, .bd, .v21-more, .gw26-foldbtn,
+.v31-pet-card-h b, .v31-pet-card p, .v29-nc-nm, .v29-nc-meta, .v30-res, .v30-res-v, .gw19-r, .gw19-r b {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+@media (max-width: 480px) {
+  html:not([lang="ko"]) .top-in { gap: 4px; }
+  html:not([lang="ko"]) .top-in .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+  html:not([lang="ko"]) .top-in .brand-name {
+    font-size: 15px; letter-spacing: -.02em;
+    display: block; max-width: 104px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[lang="ja"] .top-in .brand-name, html[lang="zh"] .top-in .brand-name { font-size: 18px; max-width: 96px; }
+}

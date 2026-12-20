@@ -1,5 +1,5 @@
 /* 강원도착 PWA 서비스워커 — 앱 셸 오프라인 캐시 */
-const CACHE = 'gangwon-dochak-v35';
+const CACHE = 'gangwon-dochak-v36';
 const ASSETS = [
   './',
   './index.html',
