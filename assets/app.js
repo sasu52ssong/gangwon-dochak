@@ -5177,6 +5177,13 @@
   window.__GWP.getState = function () {
     return { org: S.org, my: !!S.my, weather: S.weather, budget: S.budget, themes: S.themes.slice(), move: S.move, alt: S.alt, opt: S.opt, people: S.people, cost: S.cost, routeAuto: routeAuto, routeIds: drawnIds() };
   };
+  /* v43b: 새로고침 뒤 GPS 새 좌표를 01 출발 위치(플래너)의 내 위치에도 반영 */
+  window.__GWP.setMyPoint = function (la, lo) {
+    if (la == null || lo == null) return false;
+    S.my = { la: la, lo: lo, name: '내 위치' };
+    if (S.org === 'my') { try { syncLinkUi(); } catch (e) {} }
+    return true;
+  };
   window.__GWP.planInfo = function () {
     if (!lastPlanMeta) return null;
     return {
@@ -28884,3 +28891,273 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
 })();
 
 /* v43:built */
+
+; 
+/* ══ 강원도착 v43b 추가분 (↻ 새로고침 = 내 위치 복귀·GPS 재조회·전국지도 서울 폴백 교정 · EN/日/中) ══ */
+window.__GW43B_PH = {"↻ 📍 내 위치로 복귀했어요 — {a} 기준으로 도착시간·전국지도를 다시 계산했어요":["↻ 📍 Back to my location — arrival times and the Korea map recalculated from {a}","↻ 📍 現在地に戻りました — {a} を基準に到着時刻・全国地図を再計算しました","↻ 📍 已回到我的位置 — 已以 {a} 为基准重新计算到达时间和全国地图"],"↻ 📍 내 위치로 복귀했어요 — 도착시간·전국지도를 다시 계산했어요":["↻ 📍 Back to my location — arrival times and the Korea map recalculated","↻ 📍 現在地に戻りました — 到着時刻・全国地図を再計算しました","↻ 📍 已回到我的位置 — 已重新计算到达时间和全国地图"],"⚠️ 위치 권한이 필요해요 — 내 위치로 돌아왔지만 GPS를 새로 받지 못했어요. 브라우저·앱 설정에서 위치를 허용해 주세요":["⚠️ Location permission is needed — switched back to my location but could not refresh GPS. Please allow location in your browser or app settings","⚠️ 位置情報の権限が必要です — 現在地に戻しましたがGPSを再取得できませんでした。ブラウザ・アプリの設定で位置情報を許可してください","⚠️ 需要位置权限 — 已切回我的位置，但未能重新获取GPS。请在浏览器或应用设置中允许位置权限"],"↻ 위치를 새로 받지 못했어요 — 저장된 마지막 위치 기준으로 계산했어요":["↻ Could not refresh the location — calculated from the last saved location","↻ 位置を再取得できませんでした — 保存された最後の位置で計算しました","↻ 未能重新获取位置 — 已按上次保存的位置计算"],"↻ 이 화면에서는 위치를 새로 받을 수 없어요 — 내 위치 기준으로 다시 계산했어요":["↻ Location cannot be refreshed on this screen — recalculated from my location","↻ この画面では位置を再取得できません — 現在地を基準に再計算しました","↻ 此界面无法重新获取位置 — 已按我的位置重新计算"],"확인 중…":["Checking…","確認中…","确认中…"],"새로고침":["Refresh","更新","刷新"]};
+/* ══ 강원도착 v43b — ↻ 새로고침 = 무조건 현재 내 위치(my) 복귀 + GPS 재조회 ══
+   대상 버튼 3개: 상단 헤더 ↻(#v14Reload) · 지도 ↻ 새로고침(#gw20cRefresh) · 도착시간 옆 ↻(#etaRe)
+   ① 누르는 즉시 gw.place.v23g · gw.place.v24.custom · sessionStorage gw.eta.org 를 지우고 'my' 로 강제 복귀
+      → #etaSel · 01 출발 위치(#gwpOrg) · 전국지도 모달(내위치 결과보기) · 지도 도착시간 전부 'my' 동기화
+   ② navigator.geolocation.getCurrentPosition(enableHighAccuracy:true, maximumAge:0, timeout:10000)
+      새 좌표를 gw.lastLoc.v1 · 세션 좌표 · 역지오코딩 주소에 반영 → 완료 토스트에 현재 잡힌 위치 표시
+   ③ 위치 권한이 거부돼도 조용히 서울로 덮어쓰지 않고 위치 권한 안내 토스트를 띄운다
+   - 원인: 이전에 고른 전국 거점(n_seoul 등)이 localStorage gw.place.v23g · sessionStorage gw.eta.org 에
+     남아 있고, 헤더 ↻ 는 페이지를 다시 읽어 그 값을 그대로 복원했으며, 지도 ↻ 는 want 가 my/seoul 일 때만
+     my 로 되돌리고 eta ↻ 는 시간만 다시 계산했다 → 전국지도 모달이 서울 (서울역/시청 일대) 로 표시됨. */
+(function () {
+  'use strict';
+  var PKEY = 'gw.place.v23g', CKEY = 'gw.place.v24.custom';
+  var KH_ON = 'gw.eta.on', KH_LOC = 'gw.eta.loc', KH_ORG = 'gw.eta.org', LAST = 'gw.lastLoc.v1';
+  var LI = { en: 0, ja: 1, zh: 2 };
+  var busy = false, seq = 0, last = null;
+
+  function el(id) { return document.getElementById(id); }
+  function lang() {
+    try { if (window.__GW23 && window.__GW23.lang) { var l = window.__GW23.lang(); if (l && l !== 'ko') return l; } } catch (e) {}
+    try { var s = localStorage.getItem('gw.lang.v23'); if (s === 'en' || s === 'ja' || s === 'zh' || s === 'ko') return s; } catch (e2) {}
+    return 'ko';
+  }
+  function T(ko) {
+    var l = lang();
+    if (l === 'ko') return ko;
+    var P = window.__GW43B_PH || {}, v = P[ko];
+    if (v && v[LI[l] || 0]) return v[LI[l] || 0];
+    return ko;
+  }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssDel(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function toast(msg) {
+    try { if (window.__GWP && window.__GWP.toast) { window.__GWP.toast(msg); return; } } catch (e) {}
+    var t = el('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 3200);
+  }
+  function readLast() {
+    try {
+      var o = JSON.parse(lsGet(LAST) || 'null');
+      if (o && o.la != null && (o.ln != null || o.lo != null)) {
+        return { la: o.la, ln: (o.ln != null ? o.ln : o.lo), addr: o.addr || '', k: o.k || '', at: o.at || '' };
+      }
+    } catch (e) {}
+    return null;
+  }
+  function setBusyUi(on) {
+    var mb = el('gw20cRefresh'), ml = el('gw20cRefreshTx');
+    if (mb) mb.setAttribute('data-busy', on ? '1' : '0');
+    if (ml) ml.textContent = on ? T('확인 중…') : T('새로고침');
+    var hb = el('v14Reload'), eb = el('etaRe');
+    if (hb) hb.setAttribute('data-gw43b-busy', on ? '1' : '0');
+    if (eb) eb.setAttribute('data-gw43b-busy', on ? '1' : '0');
+  }
+
+  /* 모든 장소 카드 · 목록 · 날씨/일출 · 핀 · 전국지도 모달 다시 칠하기 */
+  function repaint() {
+    try { document.dispatchEvent(new CustomEvent('gw:lastloc')); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('gw:eta')); } catch (e) {}
+    try { sessionStorage.removeItem('gw.wx.v1'); } catch (e2) {}
+    var V = window.__GWV14;
+    if (V) {
+      ['paintWeather', 'paintSun', 'paintDate', 'paintCount', 'paintLoc'].forEach(function (k) {
+        if (typeof V[k] === 'function') { try { V[k](); } catch (e3) {} }
+      });
+    }
+    try { window.dispatchEvent(new Event('resize')); } catch (e4) {}
+    try { if (window.__GW17 && window.__GW17.refresh) window.__GW17.refresh(); } catch (e5) {}
+    try { if (window.__GW23b && window.__GW23b.sync) window.__GW23b.sync(); } catch (e6) {}
+  }
+
+  /* ① 저장된 출발지 삭제 + 'my' 강제 복귀 (동기) */
+  function resetToMy() {
+    lsDel(PKEY); lsDel(CKEY); ssDel(KH_ORG);
+    var ok = false;
+    try { ok = !!(window.__GW23G && window.__GW23G.restoreMy && window.__GW23G.restoreMy()); } catch (e) {}
+    try { if (window.__gwEta && window.__gwEta.setOrg) window.__gwEta.setOrg('my'); } catch (e2) {}
+    /* restoreMy / setOrg 가 다시 저장했을 수 있는 값도 한 번 더 비운 뒤 my 로 맞춘다 */
+    lsDel(PKEY); lsDel(CKEY);
+    ssSet(KH_ORG, 'my');
+    var g = el('gwpOrg');
+    if (g && g.querySelector && g.querySelector('option[value="my"]')) {
+      if (g.value !== 'my') {
+        g.value = 'my';
+        try { g.dispatchEvent(new Event('change', { bubbles: true })); } catch (e3) {}
+      }
+    }
+    var s = el('etaSel');
+    if (s && s.querySelector && s.querySelector('option[value="my"]')) s.value = 'my';
+    ssSet(KH_ORG, 'my');
+    repaint();
+    return ok;
+  }
+
+  function bestAddr(la, ln) {
+    try {
+      var ll = readLast();
+      if (ll && ll.addr && Math.abs(ll.la - la) < 0.02 && Math.abs(ll.ln - ln) < 0.02) return ll.addr;
+    } catch (e) {}
+    try { if (window.__GW23b && window.__GW23b.myAddr) { var a = window.__GW23b.myAddr(la, ln); if (a) return a; } } catch (e2) {}
+    try {
+      if (window.__gwEta && window.__gwEta.nearest) {
+        var n = window.__gwEta.nearest(la, ln);
+        if (n && n.n) return n.d <= 8 ? n.n : n.n + ' \u0020\ubd80\uadfc';
+      }
+    } catch (e3) {}
+    return '';
+  }
+
+  /* ② 새 GPS 좌표 반영 — gw.lastLoc.v1 · 세션 좌표 · 역지오코딩 주소 · 플래너 내 위치 */
+  function applyFreshLoc(la, ln) {
+    var p = { la: la, ln: ln };
+    ssSet(KH_LOC, JSON.stringify(p));
+    ssSet('gw_geo_v42', JSON.stringify(p));
+    try {
+      if (window.__GW23b && window.__GW23b.setMy) {
+        window.__GW23b.setMy(la, ln);
+      } else {
+        var n = null;
+        try { if (window.__gwEta && window.__gwEta.nearest) n = window.__gwEta.nearest(la, ln); } catch (e0) {}
+        var g = n && n.n ? (n.d <= 8 ? n.n : n.n + ' \u0020\ubd80\uadfc') : '';
+        try { if (window.__gwEta && window.__gwEta.saveLastLoc) window.__gwEta.saveLastLoc(p, g, 'guess'); } catch (e1) {}
+        try { if (window.__gwEtaSetLoc) window.__gwEtaSetLoc(p); } catch (e2) {}
+      }
+    } catch (e) {}
+    try { if (window.__GWP && window.__GWP.setMyPoint) window.__GWP.setMyPoint(la, ln); } catch (e3) {}
+    ssSet(KH_ORG, 'my');
+    repaint();
+  }
+
+  /* 역지오코딩 결과가 도착하면(gw.lastLoc.v1.k === gps) 완료 토스트를 더 정확한 주소로 갱신 */
+  function refineToast(la, ln, mySeq) {
+    var tries = 0;
+    var iv = setInterval(function () {
+      if (mySeq !== seq || tries++ >= 24) { clearInterval(iv); return; }
+      var ll = readLast();
+      if (ll && ll.k === 'gps' && ll.addr && Math.abs(ll.la - la) < 0.001 && Math.abs(ll.ln - ln) < 0.001) {
+        clearInterval(iv);
+        var a = ll.addr;
+        var msg = T('↻ 📍 내 위치로 복귀했어요 — {a} 기준으로 도착시간·전국지도를 다시 계산했어요').split('{a}').join(a);
+        toast(msg);
+        if (last) { last.addr = a; last.msg = msg; }
+      }
+    }, 150);
+  }
+
+  function finish(mySeq, src, err, p) {
+    busy = false;
+    setBusyUi(false);
+    var at = new Date().toTimeString().slice(0, 8), msg = '';
+    if (p) {
+      applyFreshLoc(p.la, p.ln);
+      var a = bestAddr(p.la, p.ln);
+      msg = a ? T('↻ 📍 내 위치로 복귀했어요 — {a} 기준으로 도착시간·전국지도를 다시 계산했어요').split('{a}').join(a)
+              : T('↻ 📍 내 위치로 복귀했어요 — 도착시간·전국지도를 다시 계산했어요');
+      toast(msg);
+      last = { at: at, ok: true, kind: 'gps', src: src, la: p.la, ln: p.ln, addr: a, msg: msg };
+      refineToast(p.la, p.ln, mySeq);
+    } else if (err && err.code === 1) {
+      repaint();
+      msg = T('⚠️ 위치 권한이 필요해요 — 내 위치로 돌아왔지만 GPS를 새로 받지 못했어요. 브라우저·앱 설정에서 위치를 허용해 주세요');
+      toast(msg);
+      last = { at: at, ok: false, kind: 'denied', src: src, msg: msg };
+    } else if (err && err.code === -1) {
+      repaint();
+      msg = T('↻ 이 화면에서는 위치를 새로 받을 수 없어요 — 내 위치 기준으로 다시 계산했어요');
+      toast(msg);
+      last = { at: at, ok: false, kind: 'unsupported', src: src, msg: msg };
+    } else {
+      repaint();
+      msg = T('↻ 위치를 새로 받지 못했어요 — 저장된 마지막 위치 기준으로 계산했어요');
+      toast(msg);
+      last = { at: at, ok: false, kind: 'unavailable', src: src, msg: msg };
+    }
+  }
+
+  function refresh(src) {
+    if (busy) return false;
+    var mySeq = ++seq;
+    busy = true; last = null;
+    setBusyUi(true);
+    resetToMy();
+    /* 헤더/지도 새로고침은 v40 시트 캐시도 다시 불러온다 */
+    if (src === 'header' || src === 'map') {
+      try { localStorage.removeItem('gw.sheet.v40'); } catch (e0) {}
+      try { if (window.__gw40 && window.__gw40.sync) window.__gw40.sync(true); } catch (e1) {}
+    }
+    var geo = navigator.geolocation;
+    if (!geo || !geo.getCurrentPosition) {
+      finish(mySeq, src, { code: -1 });
+      return true;
+    }
+    try {
+      geo.getCurrentPosition(function (pos) {
+        if (mySeq !== seq) return;
+        finish(mySeq, src, null, { la: pos.coords.latitude, ln: pos.coords.longitude });
+      }, function (err) {
+        if (mySeq !== seq) return;
+        finish(mySeq, src, { code: (err && err.code) || 2, message: (err && err.message) || '' });
+      }, { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 });
+    } catch (e2) {
+      finish(mySeq, src, { code: 2, message: String(e2) });
+    }
+    return true;
+  }
+
+  function state() {
+    var ll = readLast();
+    var sel = el('etaSel'), g = el('gwpOrg');
+    var eo = el('etaOrg'), addrTx = el('etaAddrTx'), auth = el('etaAddr');
+    var toastEl = el('toast');
+    var o = null; try { o = (window.__gwEta && window.__gwEta.origin) ? window.__gwEta.origin() : null; } catch (e) {}
+    var gs = null; try { gs = (window.__GWP && window.__GWP.getState) ? window.__GWP.getState() : null; } catch (e2) {}
+    var gm = ''; try { gm = (window.__GW23G && window.__GW23G.current) ? window.__GW23G.current() : ''; } catch (e3) {}
+    return {
+      pkey: lsGet(PKEY), ckey: lsGet(CKEY),
+      etaOrgSS: ssGet(KH_ORG), etaOnSS: ssGet(KH_ON), etaLocSS: ssGet(KH_LOC),
+      etaSel: sel ? sel.value : '', etaSelMyOpt: !!(sel && sel.querySelector && sel.querySelector('option[value="my"]')),
+      gwpOrg: g ? g.value : '', plannerOrg: gs ? gs.org : '', plannerMy: gs ? gs.my : null,
+      etaOrgTxt: eo ? eo.textContent : '', etaAddr: addrTx ? addrTx.textContent : '',
+      etaAddrKind: auth ? (auth.getAttribute('data-kind') || '') : '',
+      lastLoc: ll, origin: o, current23g: gm,
+      toast: toastEl ? toastEl.textContent : '', toastOn: !!(toastEl && toastEl.classList.contains('on')),
+      busy: busy, last: last
+    };
+  }
+
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var src = '';
+    if (t.closest('#v14Reload')) src = 'header';
+    else if (t.closest('#gw20cRefresh')) src = 'map';
+    else if (t.closest('#etaRe')) src = 'eta';
+    if (!src) return;
+    ev.preventDefault();
+    if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); else ev.stopPropagation();
+    refresh(src);
+  }
+  window.addEventListener('click', onClick, true);
+
+  try {
+    if (window.__GW20C) {
+      window.__GW20C.refresh = function () { return refresh('map'); };
+      window.__GW20C.busy = function () { return !!busy; };
+      window.__GW20C.last = function () { return last; };
+    }
+  } catch (e) {}
+
+  window.__GW43B = {
+    version: 'v43b',
+    refresh: refresh,
+    reset: resetToMy,
+    state: state,
+    last: function () { return last; },
+    busy: function () { return busy; },
+    GA: { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 },
+    T: T
+  };
+})();
+
+/* v43b:built */
