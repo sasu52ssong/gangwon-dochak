@@ -21267,6 +21267,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
   }
   function submitReq(ev) {
     if (ev && ev.preventDefault) ev.preventDefault();
+    if (window.__GW45 && window.__GW45.submitReq && window.__gw45Bridge) return window.__GW45.submitReq(ev, window.__gw45Bridge);
     var nameEl = el('v30ReqName'), fieldEl = el('v30ReqField'), cityEl = el('v30ReqCity'), contactEl = el('v30ReqContact'), msgEl = el('v30ReqMsg');
     if (!nameEl || !fieldEl) return null;
     var r = {
@@ -21298,6 +21299,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     toast('입점·제휴 접수를 접수함에 저장했어요');
     return r;
   }
+  try { window.__gw45Bridge = { reqList: reqList, reqSave: reqSave, renderAdminReq: renderAdminReq, syncAdminReq: syncAdminReq, reqMailHref: reqMailHref, reqBodyText: reqBodyText, updateReqForm: updateReqForm, cityName: cityName, toast: toast, copyText: copyText, esc: esc, FIELD_LB: FIELD_LB }; } catch (e45b) {}
   function prefillReq(field, festName) {
     var f = el('v30ReqField'); if (f && field) {
       var exists = qsa('option', f).some(function (o) { return o.value === field; });
@@ -29356,3 +29358,418 @@ window.__GW44_FORCE = ["맞춤 일정 만들기","맞춤 일정","정보 확인 
 })();
 
 /* v44:built */
+
+; 
+/* ══ 강원도착 v45 추가분 (업체 입점·제휴 Google 시트 실시간 접수 웹훅) ══ */
+window.__GW45_PH = {"⚪ 관리자 시트 연동 대기 모드 — 지금은 이 브라우저 접수함(localStorage)에만 저장되고 메일 초안(mailto)으로 보낼 수 있어요. 관리자가 웹훅 URL을 연결하면 Google 시트로 바로 접수됩니다.":["⚪ Admin sheet link pending — for now it is saved only in this browser inbox (localStorage) and can be sent via email draft (mailto). Once the admin connects the webhook URL, submissions go straight to the Google Sheet.","⚪ 管理者シート連携待機モード — 現在はこのブラウザの受付ボックス（localStorage）にのみ保存され、メール下書き（mailto）で送信できます。管理者がWebhook URLを接続するとGoogleシートへ直接受付されます。","⚪ 管理员表格联动等待模式 — 目前仅保存在此浏览器收件箱（localStorage），可通过邮件草稿（mailto）发送。管理员连接 Webhook URL 后将直接受理到 Google 表格。"],"🟢 실시간 시트 연동 중 — 접수하면 관리자 Google 시트(업체입점접수 탭)로 바로 전송됩니다.":["🟢 Live sheet connected — submissions are sent straight to the admin Google Sheet (partner intake tab).","🟢 リアルタイムシート連携中 — 送信すると管理者のGoogleシート（受付タブ）に直接送信されます。","🟢 实时表格联动中 — 提交后将直接发送到管理员 Google 表格（入驻受理标签页）。"],"📨 접수하기 (Google 시트로 실시간 전송)":["📨 Submit (send to Google Sheet live)","📨 送信（Googleシートへリアルタイム送信）","📨 提交（实时发送到 Google 表格）"],"📨 접수하기 (접수함 저장 + 메일 초안)":["📨 Submit (save to inbox + email draft)","📨 送信（受付ボックス保存＋メール下書き）","📨 提交（保存到收件箱＋邮件草稿）"],"접수 내용은 관리자 Google 시트의 업체입점접수 탭으로 실시간 전송됩니다. 접수번호를 꼭 보관해 주세요.":["Your submission is sent live to the admin Google Sheet (partner intake tab). Please keep your receipt number.","受付内容は管理者のGoogleシート（受付タブ）へリアルタイムで送信されます。受付番号は必ず保管してください。","受理内容将实时发送到管理员 Google 表格（入驻受理标签页）。请务必保存受理编号。"],"관리자 시트 연동 대기 모드 — 접수 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 메일 초안으로도 보낼 수 있습니다.":["Admin sheet link pending — your submission is saved only in this browser (localStorage) and is not sent to a server. You can also send it as an email draft.","管理者シート連携待機モード — 受付内容はこのブラウザ（localStorage）にのみ保存され、サーバーには送信されません。メール下書きでも送信できます。","管理员表格联动等待模式 — 受理内容仅保存在此浏览器（localStorage），不会发送到服务器。也可通过邮件草稿发送。"],"업체·기관명을 먼저 적어 주세요":["Please enter the business or organization name first","事業者・機関名を先に入力してください","请先填写公司·机构名称"],"연락처나 문의 내용 중 하나는 적어 주세요":["Please enter a contact or a message","連絡先かお問い合わせ内容のいずれかを入力してください","请填写联系方式或咨询内容之一"],"이메일 형식을 확인해 주세요 (예: hello@example.com)":["Please check the email format (e.g. hello@example.com)","メール形式を確認してください（例：hello@example.com）","请检查邮箱格式（例：hello@example.com）"],"입점·제휴 접수를 Google 시트로 전송했어요 (접수번호 {no})":["Sent the partner application to the Google Sheet (receipt no. {no})","入居・提携の受付をGoogleシートへ送信しました（受付番号 {no}）","已将入驻·合作申请发送到 Google 表格（受理编号 {no}）"],"시트로 전송하지 못했어요 — 브라우저 접수함에 저장됐습니다 (접수번호 {no})":["Could not send to the sheet — saved in the browser inbox (receipt no. {no})","シートへ送信できませんでした — ブラウザの受付ボックスに保存しました（受付番号 {no}）","无法发送到表格 — 已保存在浏览器收件箱（受理编号 {no}）"],"입점·제휴 접수를 접수함에 저장했어요 (접수번호 {no})":["Saved the partner application to the inbox (receipt no. {no})","入居・提携の受付を受付ボックスに保存しました（受付番号 {no}）","已将入驻·合作申请保存到收件箱（受理编号 {no}）"],"접수 완료 — 접수번호":["Received — receipt no.","受付完了 — 受付番号","受理完成 — 受理编号"],"관리자 Google 시트로 전송 요청을 보냈어요. 처리상태는 시트의 업체입점접수 탭에서 접수대기 → 확인 → 완료로 바뀝니다. 접수번호를 적어 두시면 진행 상황을 확인할 수 있어요.":["The request was sent to the admin Google Sheet. Status changes in the sheet's partner intake tab from Waiting → Checking → Done. Keep your receipt number to check progress.","管理者のGoogleシートへ送信リクエストを送りました。処理状況はシートの受付タブで「受付待ち → 確認 → 完了」と変わります。受付番号を控えておくと進捗を確認できます。","已向管理员 Google 表格发送传输请求。处理状态会在表格的入驻受理标签页中由“等待受理 → 确认 → 完成”更新。记下受理编号即可查询进度。"],"처리상태: 접수대기":["Status: Waiting","処理状況：受付待ち","处理状态：等待受理"],"시트 전송 요청을 보내지 못했어요 — 접수번호":["Could not send to the sheet — receipt no.","シートへの送信リクエストに失敗 — 受付番号","发送表格请求失败 — 受理编号"],"브라우저 접수함에는 저장됐습니다. 메일 초안이나 문구 복사로 보내 주세요. 관리자가 시트 연동을 마치면 다시 접수해 주세요.":["It was saved in this browser inbox. Please send it via the email draft or copy the text. Try again after the admin finishes the sheet connection.","ブラウザの受付ボックスには保存されました。メール下書きまたは文面コピーで送信してください。管理者がシート連携を完了したら再度ご送信ください。","已保存在浏览器收件箱中。请通过邮件草稿或复制文本发送。管理员完成表格联动后请重新提交。"],"접수함에 저장했어요 — 접수번호":["Saved to inbox — receipt no.","受付ボックスに保存しました — 受付番号","已保存到收件箱 — 受理编号"],"관리자 시트 연동 대기 모드 — 지금은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 메일 초안으로 보내거나 접수 문구를 복사해 둘 수 있어요.":["Admin sheet link pending — saved only in this browser (localStorage) and not sent to a server. You can send it as an email draft or copy the text.","管理者シート連携待機モード — 現在はこのブラウザ（localStorage）にのみ保存され、サーバーには送信されません。メール下書きか文面コピーで送信できます。","管理员表格联动等待模式 — 目前仅保存在此浏览器（localStorage），不会发送到服务器。可通过邮件草稿发送或复制受理文本。"],"✉️ 메일 앱에서 보내기":["✉️ Send from mail app","✉️ メールアプリで送信","✉️ 从邮件应用发送"],"📋 접수 문구 복사":["📋 Copy submission text","📋 受付文面をコピー","📋 复制受理文本"],"🔒 관리자 화면에서 보기":["🔒 View in admin screen","🔒 管理画面で見る","🔒 在管理员界面查看"],"접수 문구를 복사했어요":["Copied the submission text","受付文面をコピーしました","已复制受理文本"],"복사가 막혀 있어요":["Clipboard is blocked","コピーがブロックされています","复制被阻止"],"웹앱 URL을 먼저 저장해 주세요.":["Please save the web app URL first.","先にウェブアプリURLを保存してください。","请先保存 Web 应用 URL。"],"URL 형식을 확인해 주세요 — https://script.google.com/macros/s/…/exec":["Check the URL format — https://script.google.com/macros/s/…/exec","URL形式を確認してください — https://script.google.com/macros/s/…/exec","请检查 URL 格式 — https://script.google.com/macros/s/…/exec"],"URL 형식이 올바르지 않아요 — https://script.google.com/macros/s/…/exec":["Invalid URL format — https://script.google.com/macros/s/…/exec","URL形式が正しくありません — https://script.google.com/macros/s/…/exec","URL 格式不正确 — https://script.google.com/macros/s/…/exec"],"연결을 확인하는 중…":["Checking connection…","接続を確認中…","正在检查连接…"],"🟢 연결 정상 — 업체입점접수 탭과 헤더를 확인했어요.":["🟢 Connected — partner intake tab and header verified.","🟢 接続正常 — 受付タブとヘッダーを確認しました。","🟢 连接正常 — 已确认入驻受理标签页与表头。"],"🟢 연결 정상 — Apps Script 웹 앱이 응답했어요.":["🟢 Connected — the Apps Script web app responded.","🟢 接続正常 — Apps Scriptウェブアプリが応答しました。","🟢 连接正常 — Apps Script Web 应用已响应。"],"🟡 응답은 왔지만 확인이 필요해요 — 배포 권한이 모든 사용자인지 확인해 주세요.":["🟡 Got a response but it needs checking — make sure deployment access is set to Anyone.","🟡 応答はありましたが確認が必要です — デプロイのアクセス権限が「全員」か確認してください。","🟡 已收到响应但需确认 — 请检查部署访问权限是否为所有人。"],"⚪ 테스트 신호를 보냈어요 — 브라우저 보안(CORS) 때문에 응답을 직접 읽을 수는 없어요. 시트의 업체입점접수 탭 상태를 확인해 주세요.":["⚪ Sent a test signal — browser security (CORS) prevents reading the response. Please check the partner intake tab in the sheet.","⚪ テスト信号を送信しました — ブラウザのセキュリティ（CORS）のため応答を直接読めません。シートの受付タブの状態を確認してください。","⚪ 已发送测试信号 — 由于浏览器安全（CORS）无法直接读取响应。请检查表格的入驻受理标签页状态。"],"연결 테스트 실패 — URL을 다시 확인해 주세요.":["Connection test failed — please check the URL again.","接続テスト失敗 — URLをもう一度確認してください。","连接测试失败 — 请再次检查 URL。"],"웹앱 URL을 저장했어요 — 실시간 시트 연동 중":["Saved the web app URL — live sheet connected","ウェブアプリURLを保存しました — リアルタイムシート連携中","已保存 Web 应用 URL — 实时表格联动中"],"저장된 URL을 지웠어요 — 관리자 시트 연동 대기 모드":["Cleared the saved URL — admin sheet link pending","保存済みURLを消しました — 管理者シート連携待機モード","已清除保存的 URL — 管理员表格联动等待模式"],"웹앱 URL 저장됨 — 실시간 시트 연동 중":["Web app URL saved — live sheet connected","ウェブアプリURL保存済み — リアルタイムシート連携中","Web 应用 URL 已保存 — 实时表格联动中"],"미설정 — 관리자 시트 연동 대기 모드":["Not set — admin sheet link pending","未設定 — 管理者シート連携待機モード","未设置 — 管理员表格联动等待模式"],"✅ Code.gs를 클립보드에 복사했어요 — Apps Script 편집기에 붙여넣으세요.":["✅ Copied Code.gs to the clipboard — paste it into the Apps Script editor.","✅ Code.gsをクリップボードにコピーしました — Apps Scriptエディタに貼り付けてください。","✅ 已将 Code.gs 复制到剪贴板 — 请粘贴到 Apps Script 编辑器。"],"복사가 막혀 있어요 — 아래 코드 칸을 길게 눌러 전체 선택해 복사하세요.":["Clipboard is blocked — long-press the code box below, select all and copy.","コピーがブロックされています — 下のコード欄を長押しして全選択しコピーしてください。","复制被阻止 — 请长按下方代码框全选后复制。"],"담당자":["Contact person","担当者","负责人"],"이메일":["Email","メール","电子邮箱"],"희망상품":["Preferred offer","希望商品","意向商品"],"예: 김○○ 담당":["e.g. Ms. Kim, manager","例：キム担当","例：金○○ 负责人"],"예: hello@example.com":["e.g. hello@example.com","例：hello@example.com","例：hello@example.com"],"예: 반려견 동반 1박 패키지 · 추천 입점":["e.g. Pet-friendly 1-night package · featured listing","例：ペット同伴1泊パッケージ・おすすめ掲載","例：携宠1晚套餐·推荐入驻"],"아래 내용을 접수하면 접수번호가 발급되고, 접수 내역은 관리자 잠금 해제 시 함께 보입니다.":["When you submit, a receipt number is issued. Submissions are shown together once the admin lock is unlocked.","入力して送信すると受付番号が発行され、受付内容は管理者ロック解除時に一緒に表示されます。","提交后将生成受理编号，受理记录在管理员解锁后可一并查看。"],"📥 업체 입점 실시간 접수 설정 (Google Apps Script)":["📥 Partner intake live settings (Google Apps Script)","📥 店舗受付リアルタイム設定（Google Apps Script）","📥 商户入驻实时受理设置（Google Apps Script）"],"업체 입점 실시간 접수 설정 (Google Apps Script)":["Partner intake live settings (Google Apps Script)","店舗受付リアルタイム設定（Google Apps Script）","商户入驻实时受理设置（Google Apps Script）"],"관리자 잠금 해제 시 표시 · 서버 비용 없이 Google 시트에 바로 접수":["Shown after admin unlock · Receive directly into Google Sheets with no server cost","管理者ロック解除時に表示・サーバー費用なしでGoogleシートへ直接受付","管理员解锁后显示 · 无需服务器费用直接受理到 Google 表格"],"구글 시트 강원도착_장소관리_892곳의 업체입점접수 탭으로 입점·제휴 신청을 실시간 받습니다. 아래 3단계로 Apps Script를 배포하고 나온 웹 앱 URL을 저장하면, 방문자가 [접수하기]를 누를 때마다 새 행이 추가됩니다(처리상태=접수대기).":["Partner applications are received live in the partner intake tab of the admin Google Sheet. Deploy Apps Script in the 3 steps below and save the web app URL: every time a visitor presses Submit, a new row is added (status = Waiting).","管理者用Googleシートの受付タブへ入居・提携の申請をリアルタイムで受け付けます。下の3ステップでApps Scriptをデプロイし、発行されたウェブアプリURLを保存すると、訪問者が［送信］を押すたびに新しい行が追加されます（処理状況＝受付待ち）。","受理的商户入驻·合作申请会实时写入管理员 Google 表格的入驻受理标签页。按下方 3 步部署 Apps Script 并保存生成的 Web 应用 URL，访客每次点击［提交］都会新增一行（处理状态＝等待受理）。"],"웹앱 URL":["Web app URL","ウェブアプリURL","Web 应用 URL"],"저장":["Save","保存","保存"],"연결 테스트":["Test connection","接続テスト","测试连接"],"Code.gs — Google Apps Script":["Code.gs — Google Apps Script","Code.gs — Google Apps Script","Code.gs — Google Apps Script"],"📋 Code.gs 원클릭 복사":["📋 Copy Code.gs in one click","📋 Code.gsをワンクリックコピー","📋 一键复制 Code.gs"],"3줄 개통 안내":["3-step setup","3行セットアップ案内","3步开通指南"],"① 시트 열기 → 확장 프로그램 > Apps Script":["① Open the sheet → Extensions > Apps Script","① シートを開く → 拡張機能 > Apps Script","① 打开表格 → 扩展程序 > Apps Script"],"② 아래 Code.gs 전체를 붙여넣고 저장 (Ctrl+S)":["② Paste all of the Code.gs below and save (Ctrl+S)","② 下のCode.gs全体を貼り付けて保存（Ctrl+S）","② 粘贴下方全部 Code.gs 并保存（Ctrl+S）"],"③ 배포 > 새 배포 > 웹 앱 (실행 계정: 나 · 액세스 권한: 모든 사용자) → 나온 웹 앱 URL을 복사해 위에 붙여넣고 [저장]":["③ Deploy > New deployment > Web app (Execute as: Me · Who has access: Anyone) → copy the web app URL, paste it above and press Save","③ デプロイ > 新しいデプロイ > ウェブアプリ（実行ユーザー：自分・アクセスできるユーザー：全員）→ 発行されたウェブアプリURLをコピーして上に貼り付け［保存］","③ 部署 > 新建部署 > Web 应用（执行身份：我 · 访问权限：所有人）→ 复制生成的 Web 应用 URL，粘贴到上方并点击［保存］"],"저장된 URL:":["Saved URL:","保存済みURL：","已保存 URL："],"웹앱 URL을 붙여넣고 [저장]을 누르면 실시간 연동 중으로 바뀝니다.":["Paste the web app URL and press Save to switch to live connection.","ウェブアプリURLを貼り付けて［保存］を押すとリアルタイム連携中に変わります。","粘贴 Web 应用 URL 并点击［保存］即切换为实时联动。"],"💡 서버 비용 0원 — 방문자 브라우저에서 Apps Script 웹 앱으로 POST(mode: no-cors)만 보내고, Apps Script가 내 Google 시트에 appendRow로 기록합니다. URL을 비우고 [저장]하면 다시 대기 모드로 돌아갑니다.":["💡 Zero server cost — the visitor's browser only sends a POST (mode: no-cors) to the Apps Script web app, and Apps Script appends the row to your Google Sheet with appendRow. Clear the URL and press Save to return to pending mode.","💡 サーバー費用0円 — 訪問者のブラウザからApps ScriptウェブアプリへPOST（mode: no-cors）を送るだけで、Apps ScriptがGoogleシートへappendRowで記録します。URLを空にして［保存］すると待機モードに戻ります。","💡 零服务器成本 — 访客浏览器仅向 Apps Script Web 应用发送 POST（mode: no-cors），由 Apps Script 通过 appendRow 写入您的 Google 表格。清空 URL 并点击［保存］即可回到等待模式。"],"관리자 시트 연동 대기 모드":["Admin sheet link pending mode","管理者シート連携待機モード","管理员表格联动等待模式"]};
+window.__GW45_FORCE = ["⚪ 관리자 시트 연동 대기 모드 — 지금은 이 브라우저 접수함(localStorage)에만 저장되고 메일 초안(mailto)으로 보낼 수 있어요. 관리자가 웹훅 URL을 연결하면 Google 시트로 바로 접수됩니다.","🟢 실시간 시트 연동 중 — 접수하면 관리자 Google 시트(업체입점접수 탭)로 바로 전송됩니다.","📨 접수하기 (Google 시트로 실시간 전송)","📨 접수하기 (접수함 저장 + 메일 초안)","접수 내용은 관리자 Google 시트의 업체입점접수 탭으로 실시간 전송됩니다. 접수번호를 꼭 보관해 주세요.","관리자 시트 연동 대기 모드 — 접수 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 메일 초안으로도 보낼 수 있습니다.","업체·기관명을 먼저 적어 주세요","연락처나 문의 내용 중 하나는 적어 주세요","이메일 형식을 확인해 주세요 (예: hello@example.com)","입점·제휴 접수를 Google 시트로 전송했어요 (접수번호 {no})","시트로 전송하지 못했어요 — 브라우저 접수함에 저장됐습니다 (접수번호 {no})","입점·제휴 접수를 접수함에 저장했어요 (접수번호 {no})","접수 완료 — 접수번호","관리자 Google 시트로 전송 요청을 보냈어요. 처리상태는 시트의 업체입점접수 탭에서 접수대기 → 확인 → 완료로 바뀝니다. 접수번호를 적어 두시면 진행 상황을 확인할 수 있어요.","처리상태: 접수대기","시트 전송 요청을 보내지 못했어요 — 접수번호","브라우저 접수함에는 저장됐습니다. 메일 초안이나 문구 복사로 보내 주세요. 관리자가 시트 연동을 마치면 다시 접수해 주세요.","접수함에 저장했어요 — 접수번호","관리자 시트 연동 대기 모드 — 지금은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 메일 초안으로 보내거나 접수 문구를 복사해 둘 수 있어요.","✉️ 메일 앱에서 보내기","📋 접수 문구 복사","🔒 관리자 화면에서 보기","접수 문구를 복사했어요","복사가 막혀 있어요","웹앱 URL을 먼저 저장해 주세요.","URL 형식을 확인해 주세요 — https://script.google.com/macros/s/…/exec","URL 형식이 올바르지 않아요 — https://script.google.com/macros/s/…/exec","연결을 확인하는 중…","🟢 연결 정상 — 업체입점접수 탭과 헤더를 확인했어요.","🟢 연결 정상 — Apps Script 웹 앱이 응답했어요.","🟡 응답은 왔지만 확인이 필요해요 — 배포 권한이 모든 사용자인지 확인해 주세요.","⚪ 테스트 신호를 보냈어요 — 브라우저 보안(CORS) 때문에 응답을 직접 읽을 수는 없어요. 시트의 업체입점접수 탭 상태를 확인해 주세요.","연결 테스트 실패 — URL을 다시 확인해 주세요.","웹앱 URL을 저장했어요 — 실시간 시트 연동 중","저장된 URL을 지웠어요 — 관리자 시트 연동 대기 모드","웹앱 URL 저장됨 — 실시간 시트 연동 중","미설정 — 관리자 시트 연동 대기 모드","✅ Code.gs를 클립보드에 복사했어요 — Apps Script 편집기에 붙여넣으세요.","복사가 막혀 있어요 — 아래 코드 칸을 길게 눌러 전체 선택해 복사하세요.","담당자","이메일","희망상품","예: 김○○ 담당","예: hello@example.com","예: 반려견 동반 1박 패키지 · 추천 입점","아래 내용을 접수하면 접수번호가 발급되고, 접수 내역은 관리자 잠금 해제 시 함께 보입니다.","📥 업체 입점 실시간 접수 설정 (Google Apps Script)","업체 입점 실시간 접수 설정 (Google Apps Script)","관리자 잠금 해제 시 표시 · 서버 비용 없이 Google 시트에 바로 접수","구글 시트 강원도착_장소관리_892곳의 업체입점접수 탭으로 입점·제휴 신청을 실시간 받습니다. 아래 3단계로 Apps Script를 배포하고 나온 웹 앱 URL을 저장하면, 방문자가 [접수하기]를 누를 때마다 새 행이 추가됩니다(처리상태=접수대기).","웹앱 URL","저장","연결 테스트","Code.gs — Google Apps Script","📋 Code.gs 원클릭 복사","3줄 개통 안내","① 시트 열기 → 확장 프로그램 > Apps Script","② 아래 Code.gs 전체를 붙여넣고 저장 (Ctrl+S)","③ 배포 > 새 배포 > 웹 앱 (실행 계정: 나 · 액세스 권한: 모든 사용자) → 나온 웹 앱 URL을 복사해 위에 붙여넣고 [저장]","저장된 URL:","웹앱 URL을 붙여넣고 [저장]을 누르면 실시간 연동 중으로 바뀝니다.","💡 서버 비용 0원 — 방문자 브라우저에서 Apps Script 웹 앱으로 POST(mode: no-cors)만 보내고, Apps Script가 내 Google 시트에 appendRow로 기록합니다. URL을 비우고 [저장]하면 다시 대기 모드로 돌아갑니다.","관리자 시트 연동 대기 모드"];
+window.__GW45_CODE_GS = "/**\n * 강원도착 v45 — 업체 입점·제휴 실시간 접수 웹훅 (Google Apps Script)\n *\n * 대상 시트: 강원도착_장소관리_892곳 (1nifleD0EE23xw8NBgmpCXLYIVgZCizeMdlaUPoNk6Kg)\n * 대상 탭  : 업체입점접수  (헤더: 접수번호 | 접수일시 | 시·군 | 업체명 | 업종 | 담당자 | 연락처 | 이메일 | 희망상품 | 문의내용 | 처리상태)\n *\n * 3줄 개통 안내\n *  ① 시트 열기 → 확장 프로그램 > Apps Script\n *  ② 아래 Code.gs 전체를 붙여넣고 저장 (Ctrl+S)\n *  ③ 배포 > 새 배포 > 웹 앱 (실행 계정: 나 · 액세스 권한: 모든 사용자) → 나온 웹 앱 URL을 복사해\n *     강원도착 관리자 화면 '📥 업체 입점 실시간 접수 설정'에 붙여넣고 [저장]\n *\n * 동작\n *  - doPost(e): JSON(text/plain) 또는 FormData(e.parameter)를 받아 업체입점접수 탭에 appendRow(...)로 기록.\n *    처리상태는 항상 '접수대기'로 들어갑니다. 접수번호가 없으면 여기서 GW-P-YYYYMMDD-XXXX 를 발급합니다.\n *  - doGet(e): ?ping=1 연결 테스트용 — 탭과 헤더 상태를 JSON으로 돌려줍니다.\n *  - data.test === true 로 오는 연결 테스트 신호는 시트에 행을 추가하지 않습니다.\n */\nvar SHEET_ID = '1nifleD0EE23xw8NBgmpCXLYIVgZCizeMdlaUPoNk6Kg';\nvar TAB_NAME = '업체입점접수';\nvar HEADER = ['접수번호', '접수일시', '시·군', '업체명', '업종', '담당자', '연락처', '이메일', '희망상품', '문의내용', '처리상태'];\nvar STATUS_WAIT = '접수대기';\n\nfunction getSheet_() {\n  var ss = SpreadsheetApp.openById(SHEET_ID);\n  var sh = ss.getSheetByName(TAB_NAME);\n  if (!sh) {\n    sh = ss.insertSheet(TAB_NAME);\n    sh.appendRow(HEADER);\n  }\n  if (sh.getLastRow() === 0) {\n    sh.appendRow(HEADER);\n  }\n  return sh;\n}\n\nfunction json_(obj) {\n  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction makeNo_() {\n  var ymd = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd');\n  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';\n  var suf = '';\n  for (var i = 0; i < 4; i++) suf += chars.charAt(Math.floor(Math.random() * chars.length));\n  return 'GW-P-' + ymd + '-' + suf;\n}\n\nfunction doGet(e) {\n  try {\n    var p = (e && e.parameter) || {};\n    if (p.ping) {\n      var sh = getSheet_();\n      var hdr = sh.getRange(1, 1, 1, HEADER.length).getValues()[0];\n      return json_({ ok: true, pong: true, tab: TAB_NAME, header: hdr, rows: Math.max(0, sh.getLastRow() - 1), at: new Date().toISOString() });\n    }\n    return json_({ ok: true, service: 'gangwon-dochak-partner-intake', tab: TAB_NAME });\n  } catch (err) {\n    return json_({ ok: false, error: String(err) });\n  }\n}\n\nfunction doPost(e) {\n  try {\n    var data = {};\n    if (e && e.postData && e.postData.contents) {\n      var raw = String(e.postData.contents);\n      try { data = JSON.parse(raw); } catch (err0) { data = {}; }\n    }\n    if (e && e.parameter) {\n      for (var k in e.parameter) {\n        if (!Object.prototype.hasOwnProperty.call(data, k)) data[k] = e.parameter[k];\n      }\n    }\n    if (data.test === true || data.test === 'true') {\n      return json_({ ok: true, test: true, tab: TAB_NAME });\n    }\n    var name = String(data.name || data['업체명'] || '').trim();\n    if (!name) return json_({ ok: false, error: 'name required' });\n    var no = String(data.no || data['접수번호'] || '').trim() || makeNo_();\n    var at = String(data.at || data['접수일시'] || '').trim() ||\n      Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');\n    var row = [\n      no,\n      at,\n      String(data.city || data['시·군'] || ''),\n      name,\n      String(data.field || data['업종'] || ''),\n      String(data.manager || data['담당자'] || ''),\n      String(data.contact || data['연락처'] || ''),\n      String(data.email || data['이메일'] || ''),\n      String(data.product || data['희망상품'] || ''),\n      String(data.msg || data['문의내용'] || ''),\n      STATUS_WAIT\n    ];\n    var sh = getSheet_();\n    var lock = LockService.getScriptLock();\n    try { lock.waitLock(10000); } catch (le0) {}\n    try {\n      sh.appendRow(row);\n    } finally {\n      try { lock.releaseLock(); } catch (le1) {}\n    }\n    return json_({ ok: true, no: no, status: STATUS_WAIT });\n  } catch (err) {\n    return json_({ ok: false, error: String(err) });\n  }\n}\n";
+; (function () { var A = window.__GW36_PH || {}, B = window.__GW45_PH || {}, F = window.__GW45_FORCE || [], i, k;
+  for (i = 0; i < F.length; i++) if (Object.prototype.hasOwnProperty.call(B, F[i])) A[F[i]] = B[F[i]];
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k)) A[k] = B[k];
+  window.__GW36_PH = A; })();
+/* ══ 강원도착 v45 — 업체 입점·제휴 실시간 접수 (Google 시트 업체입점접수 탭 웹훅) ══
+   - 관리자 전용 #v45WebhookPanel: 웹앱 URL 저장(localStorage gw.partnerWebhook.v45) · 연결 테스트 · Code.gs 원클릭 복사 · 3줄 개통 안내
+   - #v30ReqForm 제출: 웹앱 URL 설정 시 fetch(url, {method:'POST', mode:'no-cors'}) 로 Apps Script 전송 + 접수번호 GW-P-YYYYMMDD-XXXX 발급
+     미설정 시 브라우저 접수함(localStorage) + mailto 안내 + '관리자 시트 연동 대기 모드' 정직 표시
+   - 새 문구는 ph45 사전(__GW45_PH)으로 EN/日/中 번역, 언어 전환 때 relabel */
+(function () {
+  'use strict';
+  var PH = window.__GW45_PH || {};
+  var LI = { en: 0, ja: 1, zh: 2 };
+  var HANG = /[\uac00-\ud7a3]/;
+  var K_HOOK = 'gw.partnerWebhook.v45';
+  var K_REQ = 'gw.v30.partnerReq.v1';
+  var SHEET_ID = '1nifleD0EE23xw8NBgmpCXLYIVgZCizeMdlaUPoNk6Kg';
+  var CODE_GS = window.__GW45_CODE_GS || '';
+  var ST_WAIT = '\uc811\uc218\ub300\uae30';
+  var TIMEOUT = 9000;
+  var lastR = null, lastMail = '', lastStatus = '', hmsg = null;
+
+  function el(id) { return document.getElementById(id); }
+  function qsa(sel, root) { try { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); } catch (e) { return []; } }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function curLang() {
+    try { if (window.__GW23 && window.__GW23.lang) { var l = window.__GW23.lang(); if (l && l !== 'ko') return l; } } catch (e) {}
+    try { var s = localStorage.getItem('gw.lang.v23'); if (s === 'en' || s === 'ja' || s === 'zh') return s; } catch (e2) {}
+    return 'ko';
+  }
+  function T(ko, lang) {
+    var l = lang || curLang();
+    if (l === 'ko') return ko;
+    var v = PH[ko];
+    if (v && v[LI[l] || 0]) return v[LI[l] || 0];
+    try { var d = window.__gwTranslateApi && window.__gwTranslateApi.dictLookup ? window.__gwTranslateApi.dictLookup(ko, l) : null; if (d && !HANG.test(d)) return d; } catch (e) {}
+    return ko;
+  }
+  function toast(msg) {
+    try { if (window.__gw45Bridge && window.__gw45Bridge.toast) { window.__gw45Bridge.toast(msg); return; } } catch (e) {}
+    var t = el('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2400);
+  }
+
+  /* ── 웹훅 URL 저장/읽기 ── */
+  function hookUrl() { try { return String(localStorage.getItem(K_HOOK) || '').trim(); } catch (e) { return ''; } }
+  function setHookUrl(u) {
+    u = String(u == null ? '' : u).trim();
+    try { if (u) localStorage.setItem(K_HOOK, u); else localStorage.removeItem(K_HOOK); } catch (e) {}
+  }
+  function validUrl(u) { return /^https?:\/\/[\w.-]+(:\d+)?(\/|$)/i.test(String(u || '')); }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function genNo() {
+    var d = new Date();
+    var ymd = '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var s = '', i, buf = null;
+    try { if (window.crypto && window.crypto.getRandomValues) { buf = new Uint8Array(4); window.crypto.getRandomValues(buf); } } catch (e) { buf = null; }
+    for (i = 0; i < 4; i++) {
+      var r = buf ? buf[i] : Math.floor(Math.random() * 256);
+      s += chars.charAt(r % chars.length);
+    }
+    return 'GW-P-' + ymd + '-' + s;
+  }
+
+  /* ── 표시 모드(웹훅 연결 / 대기) ── */
+  function applyMode(lang) {
+    var l = lang || curLang();
+    var url = hookUrl();
+    var on = !!url;
+    var mode = el('v45ReqMode');
+    if (mode) {
+      mode.setAttribute('data-mode', on ? 'webhook' : 'local');
+      mode.textContent = T(on
+        ? '🟢 실시간 시트 연동 중 — 접수하면 관리자 Google 시트(업체입점접수 탭)로 바로 전송됩니다.'
+        : '⚪ 관리자 시트 연동 대기 모드 — 지금은 이 브라우저 접수함(localStorage)에만 저장되고 메일 초안(mailto)으로 보낼 수 있어요. 관리자가 웹훅 URL을 연결하면 Google 시트로 바로 접수됩니다.', l);
+    }
+    var btn = el('v30ReqSubmit');
+    if (btn) btn.textContent = T(on
+      ? '📨 접수하기 (Google 시트로 실시간 전송)'
+      : '📨 접수하기 (접수함 저장 + 메일 초안)', l);
+    var note = el('v45ReqNote');
+    if (note) note.textContent = T(on
+      ? '접수 내용은 관리자 Google 시트의 업체입점접수 탭으로 실시간 전송됩니다. 접수번호를 꼭 보관해 주세요.'
+      : '관리자 시트 연동 대기 모드 — 접수 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 메일 초안으로도 보낼 수 있습니다.', l);
+    var st = el('v45HookStatus');
+    if (st) st.textContent = T(on ? '웹앱 URL 저장됨 — 실시간 시트 연동 중' : '미설정 — 관리자 시트 연동 대기 모드', l);
+    var inp = el('v45HookUrl');
+    if (inp && document.activeElement !== inp && inp.value !== url) inp.value = url;
+    var cur = el('v45HookUrlCur');
+    if (cur) cur.textContent = T('저장된 URL:', l) + ' ' + (url || '\u2014');
+  }
+
+  function renderHookMsg(lang) {
+    var m = el('v45HookMsg'); if (!m) return;
+    if (!hmsg) { m.textContent = ''; m.removeAttribute('data-kind'); return; }
+    var tx = T(hmsg.key, lang || curLang());
+    if (hmsg.extra) tx += ' ' + hmsg.extra;
+    m.textContent = tx;
+    if (hmsg.kind) m.setAttribute('data-kind', hmsg.kind); else m.removeAttribute('data-kind');
+  }
+  function setHookMsg(key, kind, extra) {
+    hmsg = key ? { key: key, kind: kind || '', extra: extra || '' } : null;
+    renderHookMsg();
+  }
+
+  /* ── 접수 완료 안내(접수번호 + 상태 확인) ── */
+  function actsHtml(l) {
+    return '<span class="v30-req-acts" style="display:inline-flex;gap:5px;flex-wrap:wrap;margin-top:4px">' +
+      '<a class="v30-mini pri" href="' + esc(lastMail) + '">' + esc(T('✉️ 메일 앱에서 보내기', l)) + '</a>' +
+      '<button type="button" class="v30-mini" data-v30copymail="1">' + esc(T('📋 접수 문구 복사', l)) + '</button>' +
+      '<button type="button" class="v30-mini" data-v30reqsee="1">' + esc(T('🔒 관리자 화면에서 보기', l)) + '</button></span>';
+  }
+  function renderDone(lang) {
+    var l = lang || curLang();
+    var done = el('v30ReqDone'); if (!done) return;
+    if (!lastR) { done.hidden = true; done.innerHTML = ''; done.removeAttribute('data-v45status'); return; }
+    var r = lastR, html = '', st = lastStatus;
+    if (st === 'webhook' || st === 'sending') {
+      html = '<div class="v45-done-h">✅ <b>' + esc(T('접수 완료 — 접수번호', l)) + ' <span class="v45-no" data-v45no="1">' + esc(r.no) + '</span></b></div>' +
+        '<p class="v45-done-p">' + esc(T('관리자 Google 시트로 전송 요청을 보냈어요. 처리상태는 시트의 업체입점접수 탭에서 접수대기 → 확인 → 완료로 바뀝니다. 접수번호를 적어 두시면 진행 상황을 확인할 수 있어요.', l)) + '</p>' +
+        '<p class="v45-done-st" data-v45st="' + esc(ST_WAIT) + '">' + esc(T('처리상태: 접수대기', l)) + '</p>' + actsHtml(l);
+    } else if (st === 'error') {
+      html = '<div class="v45-done-h">⚠️ <b>' + esc(T('시트 전송 요청을 보내지 못했어요 — 접수번호', l)) + ' <span class="v45-no" data-v45no="1">' + esc(r.no) + '</span></b></div>' +
+        '<p class="v45-done-p">' + esc(T('브라우저 접수함에는 저장됐습니다. 메일 초안이나 문구 복사로 보내 주세요. 관리자가 시트 연동을 마치면 다시 접수해 주세요.', l)) + '</p>' + actsHtml(l);
+    } else {
+      html = '<div class="v45-done-h">✅ <b>' + esc(T('접수함에 저장했어요 — 접수번호', l)) + ' <span class="v45-no" data-v45no="1">' + esc(r.no) + '</span></b></div>' +
+        '<p class="v45-done-p">' + esc(T('관리자 시트 연동 대기 모드 — 지금은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 메일 초안으로 보내거나 접수 문구를 복사해 둘 수 있어요.', l)) + '</p>' + actsHtml(l);
+    }
+    done.innerHTML = html;
+    done.hidden = false;
+    done.setAttribute('data-v45status', lastStatus);
+    done.setAttribute('data-v45no', r.no);
+    done.setAttribute('data-mail', lastMail);
+  }
+
+  /* ── 메일 초안(mailto) — 본문은 기존 접수 문구 + 새 항목 ── */
+  function v45MailHref(r, B) {
+    var body = '';
+    try { body = B && B.reqBodyText ? B.reqBodyText(r) : ''; } catch (e) { body = ''; }
+    var extra = [
+      '\xb7 \uc811\uc218\ubc88\ud638: ' + (r.no || ''),
+      '\xb7 \ub2f4\ub2f9\uc790: ' + (r.manager || ''),
+      '\xb7 \uc774\uba54\uc77c: ' + (r.email || ''),
+      '\xb7 \ud76c\ub9dd\uc0c1\ud488: ' + (r.product || '')
+    ].join('\n');
+    if (body) body = body.replace(/\n/, '\n' + extra + '\n'); else body = extra;
+    var sub = '[\uac15\uc6d0\ub3c4\ucc29] \uc785\uc810\xb7\uc81c\ud734 \uc811\uc218 \u2014 ' + (r.name || '\uc5c5\uccb4\uba85');
+    return 'mailto:?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body);
+  }
+
+  /* ── Google 시트 웹훅 전송 ── */
+  function payloadOf(r, B) {
+    var city = r.city === 'other' ? '\uae30\ud0c0' : ((B && B.cityName && B.cityName(r.city)) || r.city || '');
+    return {
+      no: r.no, at: r.at, iso: r.iso, city: city, name: r.name,
+      field: (B && B.FIELD_LB && B.FIELD_LB[r.field]) || r.field || '', fieldKey: r.field || '',
+      manager: r.manager || '', contact: r.contact || '', email: r.email || '', product: r.product || '',
+      msg: r.msg || '', status: ST_WAIT, page: 'gangwon-dochak', v: 'v45'
+    };
+  }
+  function sendFormFallback(url, p) {
+    try {
+      var fd = new FormData();
+      Object.keys(p).forEach(function (k) { fd.append(k, p[k] == null ? '' : String(p[k])); });
+      return fetch(url, { method: 'POST', mode: 'no-cors', body: fd }).then(function () { return true; }).catch(function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+  function sendWebhook(url, r) {
+    var p = payloadOf(r, window.__gw45Bridge);
+    try {
+      return fetch(url, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(p)
+      }).then(function () { return true; }).catch(function () { return sendFormFallback(url, p); });
+    } catch (e) { return sendFormFallback(url, p); }
+  }
+
+  /* ── 입점·제휴 신청 제출 (app.js submitReq 에서 위임) ── */
+  function submitReq(ev, B) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var nameEl = el('v30ReqName'), fieldEl = el('v30ReqField'), cityEl = el('v30ReqCity'), contactEl = el('v30ReqContact'), msgEl = el('v30ReqMsg');
+    if (!nameEl || !fieldEl) return null;
+    var l = curLang();
+    var r = {
+      id: 'REQ-' + Date.now().toString(36),
+      no: genNo(),
+      at: new Date().toLocaleString('ko-KR', { hour12: false }),
+      iso: new Date().toISOString(),
+      name: nameEl.value.trim(),
+      field: fieldEl.value,
+      city: cityEl ? cityEl.value : 'other',
+      contact: contactEl ? contactEl.value.trim() : '',
+      manager: el('v45ReqManager') ? el('v45ReqManager').value.trim() : '',
+      email: el('v45ReqEmail') ? el('v45ReqEmail').value.trim() : '',
+      product: el('v45ReqProduct') ? el('v45ReqProduct').value.trim() : '',
+      msg: msgEl ? msgEl.value.trim() : '',
+      status: 'wait'
+    };
+    if (!r.name) { toast(T('업체·기관명을 먼저 적어 주세요', l)); try { nameEl.focus(); } catch (e) {} return null; }
+    if (!r.contact && !r.msg) { toast(T('연락처나 문의 내용 중 하나는 적어 주세요', l)); try { (contactEl || msgEl).focus(); } catch (e2) {} return null; }
+    if (r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.email)) { toast(T('이메일 형식을 확인해 주세요 (예: hello@example.com)', l)); try { el('v45ReqEmail').focus(); } catch (e3) {} return null; }
+    var url = hookUrl();
+    r.mode = url ? 'webhook' : 'local';
+    delete r.status;
+    var list = B.reqList(); list.push(r); B.reqSave(list);
+    var cnt = el('v30ReqCount'); if (cnt) cnt.textContent = String(B.reqList().length);
+    lastMail = v45MailHref(r, B);
+    var a = el('v30ReqMail'); if (a) a.setAttribute('href', lastMail);
+    lastR = r;
+    if (url) {
+      lastStatus = 'sending';
+      renderDone();
+      sendWebhook(url, r).then(function (ok) {
+        lastStatus = ok ? 'webhook' : 'error';
+        renderDone();
+        toast(ok
+          ? T('입점·제휴 접수를 Google 시트로 전송했어요 (접수번호 {no})', l).replace('{no}', r.no)
+          : T('시트로 전송하지 못했어요 — 브라우저 접수함에 저장됐습니다 (접수번호 {no})', l).replace('{no}', r.no));
+      });
+    } else {
+      lastStatus = 'local';
+      renderDone();
+      toast(T('입점·제휴 접수를 접수함에 저장했어요 (접수번호 {no})', l).replace('{no}', r.no));
+    }
+    try { B.renderAdminReq(); B.syncAdminReq(); } catch (e4) {}
+    return r;
+  }
+
+  /* ── 관리자: 저장 / 연결 테스트 / Code.gs 복사 ── */
+  function saveHook() {
+    var inp = el('v45HookUrl');
+    var url = inp ? String(inp.value || '').trim() : '';
+    if (url && !validUrl(url)) { setHookMsg('URL 형식이 올바르지 않아요 — https://script.google.com/macros/s/…/exec', 'err'); return; }
+    setHookUrl(url);
+    setHookMsg(url ? '웹앱 URL을 저장했어요 — 실시간 시트 연동 중' : '저장된 URL을 지웠어요 — 관리자 시트 연동 대기 모드', url ? 'ok' : 'info');
+    applyMode();
+  }
+  function testConnection() {
+    var inp = el('v45HookUrl');
+    var url = inp ? String(inp.value || '').trim() : '';
+    if (!url) url = hookUrl();
+    if (!url) { setHookMsg('웹앱 URL을 먼저 저장해 주세요.', 'warn'); return; }
+    if (!validUrl(url)) { setHookMsg('URL 형식을 확인해 주세요 — https://script.google.com/macros/s/…/exec', 'err'); return; }
+    setHookMsg('연결을 확인하는 중…', 'ing');
+    var ping = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'ping=1';
+    var done = false, tm = 0;
+    var finish = function (key, kind, extra) { if (done) return; done = true; clearTimeout(tm); setHookMsg(key, kind, extra); };
+    var fb = function () { pingFallback(url, finish); };
+    tm = setTimeout(fb, TIMEOUT);
+    try {
+      fetch(ping, { method: 'GET', cache: 'no-store' }).then(function (res) {
+        if (!res) { fb(); return; }
+        return res.text().then(function (txt) {
+          var j = null; try { j = JSON.parse(txt); } catch (e) {}
+          if (j && j.ok && j.pong) finish('🟢 연결 정상 — 업체입점접수 탭과 헤더를 확인했어요.', 'ok', (j.header && j.header.length) ? '[' + j.header.length + ']' : '');
+          else if (j && j.ok) finish('🟢 연결 정상 — Apps Script 웹 앱이 응답했어요.', 'ok');
+          else finish('🟡 응답은 왔지만 확인이 필요해요 — 배포 권한이 모든 사용자인지 확인해 주세요.', 'warn', txt ? txt.slice(0, 80) : '');
+        });
+      }).catch(fb);
+    } catch (e) { fb(); }
+  }
+  function pingFallback(url, finish) {
+    try {
+      fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ test: true, v: 'v45' }) })
+        .then(function () { finish('⚪ 테스트 신호를 보냈어요 — 브라우저 보안(CORS) 때문에 응답을 직접 읽을 수는 없어요. 시트의 업체입점접수 탭 상태를 확인해 주세요.', 'info'); })
+        .catch(function () { finish('연결 테스트 실패 — URL을 다시 확인해 주세요.', 'err'); });
+    } catch (e) { finish('연결 테스트 실패 — URL을 다시 확인해 주세요.', 'err'); }
+  }
+  function legacyCopyCode(code) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = code; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyCode() {
+    var code = CODE_GS || (el('v45HookCode') ? el('v45HookCode').textContent : '');
+    if (!code) return;
+    var doneCopy = function (ok) {
+      setHookMsg(ok ? '✅ Code.gs를 클립보드에 복사했어요 — Apps Script 편집기에 붙여넣으세요.' : '복사가 막혀 있어요 — 아래 코드 칸을 길게 눌러 전체 선택해 복사하세요.', ok ? 'ok' : 'warn');
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function () { doneCopy(true); }).catch(function () { doneCopy(legacyCopyCode(code)); });
+        return;
+      }
+    } catch (e) {}
+    doneCopy(legacyCopyCode(code));
+  }
+
+  function fillCode() {
+    var pre = el('v45HookCode');
+    if (pre && CODE_GS) { pre.textContent = CODE_GS; pre.setAttribute('data-filled', '1'); }
+  }
+  function adminOn() {
+    try { if (localStorage.getItem('gw.admin.v1') === '1') return true; } catch (e) {}
+    return /[?&](admin|dev)=(1|true)(&|$)/.test(location.search || '');
+  }
+  function syncAdminPanel() {
+    var p = el('v45WebhookPanel'); if (!p) return;
+    var sp = el('v40SheetPanel');
+    var show = sp ? !sp.hidden : adminOn();
+    if (p.hidden === !show) return;
+    p.hidden = !show;
+    if (show) { fillCode(); applyMode(); renderHookMsg(); }
+  }
+
+  function relabel() {
+    var l = curLang();
+    qsa('[data-v45t]').forEach(function (e) {
+      var k = e.getAttribute('data-v45t');
+      if (!k) return;
+      var v = T(k, l);
+      if (e.textContent !== v) e.textContent = v;
+    });
+    qsa('[data-v45ph]').forEach(function (e) { var k = e.getAttribute('data-v45ph'); if (k) e.setAttribute('placeholder', T(k, l)); });
+    qsa('[data-v45aria]').forEach(function (e) { var k = e.getAttribute('data-v45aria'); if (k) e.setAttribute('aria-label', T(k, l)); });
+    applyMode(l);
+    renderHookMsg(l);
+    renderDone(l);
+  }
+
+  function hookLang() {
+    try {
+      if (window.__GW23 && window.__GW23.setLang && !window.__GW23.__gw45wrap) {
+        var orig = window.__GW23.setLang;
+        window.__GW23.setLang = function () {
+          var r = orig.apply(this, arguments);
+          setTimeout(relabel, 90); setTimeout(relabel, 650);
+          return r;
+        };
+        window.__GW23.__gw45wrap = 1;
+      }
+    } catch (e) {}
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest('[data-gw23lang]')) { setTimeout(relabel, 120); setTimeout(relabel, 650); }
+    }, true);
+    try {
+      new MutationObserver(function () { setTimeout(relabel, 80); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    } catch (e2) {}
+  }
+
+  function init() {
+    fillCode();
+    relabel();
+    var save = el('v45HookSave'), test = el('v45HookTest'), copy = el('v45HookCopy'), inp = el('v45HookUrl');
+    if (save) save.addEventListener('click', saveHook);
+    if (test) test.addEventListener('click', testConnection);
+    if (copy) copy.addEventListener('click', copyCode);
+    if (inp) inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); saveHook(); } });
+    syncAdminPanel();
+    try {
+      var sp = el('v40SheetPanel');
+      if (sp && window.MutationObserver) {
+        new MutationObserver(function () { syncAdminPanel(); }).observe(sp, { attributes: true, attributeFilter: ['hidden'] });
+      }
+    } catch (e1) {}
+    document.addEventListener('click', function (ev) {
+      var t = ev.target; if (!t || !t.closest) return;
+      if (t.closest('#gwAdminOk') || t.closest('#gwAdminLock') || t.closest('#gwAdminBtn')) {
+        setTimeout(syncAdminPanel, 150); setTimeout(syncAdminPanel, 650);
+      }
+    }, true);
+    hookLang();
+    setTimeout(relabel, 500);
+    setTimeout(relabel, 1500);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  window.__GW45 = {
+    version: 'v45',
+    T: T,
+    K_HOOK: K_HOOK,
+    SHEET_ID: SHEET_ID,
+    CODE_GS: CODE_GS,
+    hookUrl: hookUrl,
+    setHookUrl: setHookUrl,
+    applyMode: applyMode,
+    genNo: genNo,
+    submitReq: submitReq,
+    sendWebhook: sendWebhook,
+    payloadOf: payloadOf,
+    saveHook: saveHook,
+    testConnection: testConnection,
+    copyCode: copyCode,
+    relabel: relabel,
+    syncAdminPanel: syncAdminPanel,
+    last: function () { return lastR; }
+  };
+})();
+
+/* v45:built */

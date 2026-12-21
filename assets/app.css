@@ -10070,3 +10070,63 @@ html:not([lang="ko"]) .v43-cat-t, html:not([lang="ko"]) .v43-cat-s { word-break:
 .v28-rel .v28-rel-contact b { color: var(--ink); font-weight: 700; }
 .v28-rel .v28-rel-csep { color: var(--muted); }
 /* v44:css */
+
+/* ══ 강원도착 v45 — 업체 입점·제휴 실시간 접수 (Google 시트 웹훅) ══ */
+.v45-mode {
+  margin: 0 0 8px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--line-2); background: var(--paper-2);
+  font-size: 11.5px; line-height: 1.55; color: var(--ink-2);
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.v45-mode[data-mode="webhook"] {
+  border-color: rgba(0, 196, 180, .55);
+  background: color-mix(in srgb, #00C4B4 10%, var(--card));
+  color: var(--ink);
+}
+.v45-done-h { margin-bottom: 3px; font-size: 13px; color: var(--ink); }
+.v45-no {
+  display: inline-block; padding: 1px 7px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--paper-2);
+  font-family: var(--round); font-size: 12.5px; letter-spacing: .2px; color: var(--ink);
+}
+.v45-done-p { margin: 4px 0 5px; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.v45-done-st {
+  display: inline-block; margin: 0 0 5px; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--line-2); font-size: 11px; color: var(--ink-2);
+}
+.v45-hook .v45-hook-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 6px; }
+.v45-hook .v45-hook-row label { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--ink); }
+.v45-hook #v45HookUrl {
+  flex: 1 1 220px; min-width: 0; min-height: 40px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--line-2); background: var(--paper-2); color: var(--ink);
+  font-size: 12.5px; box-sizing: border-box;
+}
+.v45-hook #v45HookUrl:focus-visible { outline: 2px solid #00C4B4; outline-offset: 1px; }
+.v45-hook .v45-btn {
+  min-height: 40px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink);
+  font-family: var(--round); font-size: 12.5px; cursor: pointer;
+}
+.v45-hook .v45-btn.pri { border-color: #00C4B4; background: #00C4B4; color: #05231F; font-weight: 700; }
+.v45-hook .v45-btn:hover { border-color: #00C4B4; }
+.v45-hook .v45-btn:focus-visible { outline: 2px solid #00C4B4; outline-offset: 1px; }
+.v45-hook .v45-hook-msg { margin: 4px 0 2px; min-height: 1.2em; font-size: 12px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.v45-hook .v45-hook-msg[data-kind="ok"] { color: #0f766e; }
+.v45-hook .v45-hook-msg[data-kind="err"] { color: #b91c1c; }
+.v45-hook .v45-hook-msg[data-kind="warn"] { color: #a16207; }
+.v45-hook .v45-hook-st { margin: 0 0 4px; font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.v45-hook .v45-hook-code { margin: 8px 0; border: 1px solid var(--line-2); border-radius: 10px; background: var(--paper-2); overflow: hidden; }
+.v45-hook .v45-hook-codeh {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 7px 10px; border-bottom: 1px solid var(--line-2); font-size: 12px; color: var(--ink);
+}
+.v45-hook #v45HookCode {
+  margin: 0; padding: 10px; max-height: 220px; overflow: auto;
+  font-size: 11px; line-height: 1.45; white-space: pre; color: var(--ink-2); background: transparent;
+}
+.v45-hook .v45-hook-steps { margin: 6px 0 4px; padding-left: 18px; font-size: 12px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.v45-hook .v45-hook-steps li { margin: 2px 0; }
+.v45-hook .v45-hook-foot { margin: 6px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.v45-hook .v45-hook-steps-h { margin: 8px 0 2px; font-family: var(--round); font-weight: 400; font-size: 12.5px; color: var(--ink); }
+@media (max-width: 420px) { .v45-hook .v45-btn { flex: 1 1 auto; } }
+/* v45:css */
