@@ -289,25 +289,18 @@
 
 
 <div class="v30-hero-search" id="v30HeroSearch">
-<p class="v21-step v21-step-dark v39-hero-step" id="v39Step1"><b aria-hidden="true">①</b> 통합 검색 &amp; 빠른 탐색</p>
+<p class="v21-step v21-step-dark v39-hero-step" id="v39Step1"><b aria-hidden="true">①</b> 통합 검색 &amp; 여행 시작</p>
 <div class="gw19-searchwrap"><div class="gw19-search" id="gw19Search"><div class="gw19-box"><span class="gw19-ic" aria-hidden="true">🔍</span><input class="gw19-q" id="gw19Q" type="search" autocomplete="off" enterkeyhint="search" placeholder="지역, 관광지, 맛집, 숙소 검색" aria-label="지역·관광지·맛집·숙소 통합 검색" aria-controls="gw19Sres" aria-expanded="false" role="combobox" aria-autocomplete="list"><button class="gw19-clr" type="button" id="gw19Clear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button><!--v20:go--><button class="gw20-go" type="button" id="gw19Go" aria-label="검색 실행"><span aria-hidden="true">🔍</span> 검색</button><!--/v20:go--></div><div class="gw19-res" id="gw19Sres" role="listbox" aria-label="검색 결과" hidden></div></div></div>
+<!--v41:start-->
+<div class="v41-start" id="v41Start" role="group" aria-label="여행 시작하기">
+  <p class="v41-start-h"><span aria-hidden="true">🧭</span> <span>여행 시작하기</span></p>
+  <div class="v41-start-btns">
+    <button type="button" class="v41-start-btn v41-start-map" id="v41StartMap" aria-label="지도에서 코스 그리기"><span aria-hidden="true">🗺️</span> <b>지도에서 코스 그리기</b></button>
+    <button type="button" class="v41-start-btn v41-start-ai" id="v41StartAi" aria-label="AI 맞춤 일정 만들기"><span aria-hidden="true">✨</span> <b>AI 맞춤 일정 만들기</b></button>
+  </div>
 </div>
-
-
-    
-    <button type="button" class="v27-morebtn" id="v27MoreBtn" aria-expanded="false" aria-controls="v27MorePanel" data-v23-notr>🔍 검색 · 빠른 메뉴 · 테마 더 보기 <span aria-hidden="true">▾</span></button>
-    <div class="v27-more" id="v27MorePanel" hidden>
-<!--v19:search-->
-    
-    <!--/v19:search-->
-<!--v22:hero-->
-    <button type="button" class="v22-ai" id="v22AiBtn">
-      <span class="v22-ai-ic" aria-hidden="true">🧭</span>
-      <span class="v22-ai-tx"><b>맞춤 코스 자동 추천</b><span>조건만 고르면 최단 코스를 바로 짭니다</span></span>
-      <span class="v22-ai-go" aria-hidden="true">→</span>
-    </button>
-    <!--/v22:hero-->
-    </div><!--/v27MorePanel-->
+<!--/v41:start-->
+</div>
 
     
     
@@ -321,9 +314,71 @@
 
 <main class="wrap shell">
 <aside class="v25-foreign" id="v25Foreign" hidden data-v23-notr aria-live="polite"></aside>
-<div class="cols v21-core v21c-core" data-v30step="2">
+<!--v22:recs-->
+<section class="v22-recs v41-top6" id="v22Recs" data-v30step="2" aria-labelledby="v22RecsT">
+  <div class="v22-sec-h">
+    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">②</span> <span aria-hidden="true">🔥</span> 강원도 인기 여행지 TOP 6</p>
+    <h2 id="v22RecsT">지금 떠나기 좋은 강원도 TOP 6</h2>
+    <p class="v22-sub">12월 겨울, 계절과 인기로 고른 대표 명소 6곳 — 카드를 누르면 그 명소 카드가 열립니다.</p>
+  </div>
+  <div class="v22-rec-grid" id="v41Top6Grid">
+    <button type="button" class="v22-rec" data-v22rec="sokcho-seorak" data-region="sokcho" aria-label="설악산 소공원 — 속초시 명소 카드 열기">
+      <span class="v22-rec-ph"><img data-v41img="sokcho-seorak" alt="설악산 소공원 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">속초</span></span>
+      <span class="v22-rec-tx"><b>설악산 소공원</b><span>케이블카로 권금성까지 5분</span></span>
+    </button>
+    <button type="button" class="v22-rec" data-v22rec="gangneung-gyeongpo" data-region="gangneung" aria-label="경포해변 — 강릉시 명소 카드 열기">
+      <span class="v22-rec-ph"><img data-v41img="gangneung-gyeongpo" alt="경포해변 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">강릉</span></span>
+      <span class="v22-rec-tx"><b>경포해변</b><span>겨울 동해 바다와 경포호</span></span>
+    </button>
+    <button type="button" class="v22-rec" data-v22rec="pyeongchang-woljeongsa" data-region="pyeongchang" aria-label="월정사 전나무숲길 — 평창군 명소 카드 열기">
+      <span class="v22-rec-ph"><img data-v41img="pyeongchang-woljeongsa" alt="월정사 전나무숲길 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">평창</span></span>
+      <span class="v22-rec-tx"><b>월정사 전나무숲길</b><span>눈 쌓인 1km 전나무 터널</span></span>
+    </button>
+    <button type="button" class="v22-rec" data-v22rec="yangyang-naksan" data-region="yangyang" aria-label="낙산사 — 양양군 명소 카드 열기">
+      <span class="v22-rec-ph"><img data-v41img="yangyang-naksan" alt="낙산사 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">양양</span></span>
+      <span class="v22-rec-tx"><b>낙산사</b><span>동해 일출 명소 · 입장 무료</span></span>
+    </button>
+    <button type="button" class="v22-rec" data-v22rec="inje-birch" data-region="inje" aria-label="원대리 자작나무숲 — 인제군 명소 카드 열기">
+      <span class="v22-rec-ph"><img data-v41img="inje-birch" alt="원대리 자작나무숲 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">인제</span></span>
+      <span class="v22-rec-tx"><b>원대리 자작나무숲</b><span>자작나무 1코스 0.9km 산책</span></span>
+    </button>
+    <button type="button" class="v22-rec" data-v22rec="chuncheon-skywalk" data-region="chuncheon" aria-label="소양강스카이워크 — 춘천시 명소 카드 열기">
+      <span class="v22-rec-ph"><img data-v41img="chuncheon-skywalk" alt="소양강스카이워크 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">춘천</span></span>
+      <span class="v22-rec-tx"><b>소양강스카이워크</b><span>호수 위 유리 전망대 · 입장 무료</span></span>
+    </button>
+  </div>
+  <div class="v22-rec-grid v41-top6-extra" id="v41Top6Extra" hidden>
+    <button type="button" class="v22-rec" data-v22rec="pyeongchang-sheep" data-region="pyeongchang" aria-label="대관령 양떼목장 — 평창군 명소 카드 열기">
+      <span class="v22-rec-ph"><img data-v41img="pyeongchang-sheep" alt="대관령 양떼목장 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">평창</span></span>
+      <span class="v22-rec-tx"><b>대관령 양떼목장</b><span>겨울엔 실내 축사에서 양 먹이주기</span></span>
+    </button>
+    <button type="button" class="v22-rec" data-v22rec="gangneung-anmok" data-region="gangneung" aria-label="안목해변 커피거리 — 강릉시 명소 카드 열기">
+      <span class="v22-rec-ph"><img data-v41img="gangneung-anmok" alt="안목해변 커피거리 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">강릉</span></span>
+      <span class="v22-rec-tx"><b>안목해변 커피거리</b><span>바다를 보며 마시는 커피 한 잔</span></span>
+    </button>
+    <button type="button" class="v22-rec" data-v22rec="taebaek-danggol" data-region="taebaek" aria-label="태백산 당골광장 — 태백시 명소 카드 열기">
+      <span class="v22-rec-ph"><img data-v41img="taebaek-danggol" alt="태백산 당골광장 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">태백</span></span>
+      <span class="v22-rec-tx"><b>태백산 당골광장</b><span>눈꽃 산행의 출발점</span></span>
+    </button>
+    <button type="button" class="v22-rec" data-v22rec="samcheok-jangho" data-region="samcheok" aria-label="장호항 — 삼척시 명소 카드 열기">
+      <span class="v22-rec-ph"><img data-v41img="samcheok-jangho" alt="장호항 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">삼척</span></span>
+      <span class="v22-rec-tx"><b>장호항</b><span>유리보트 체험 · 겨울 바다</span></span>
+    </button>
+    <button type="button" class="v22-rec" data-v22rec="cheorwon-goseokjeong" data-region="cheorwon" aria-label="고석정 — 철원군 명소 카드 열기">
+      <span class="v22-rec-ph"><img data-v41img="cheorwon-goseokjeong" alt="고석정 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">철원</span></span>
+      <span class="v22-rec-tx"><b>고석정</b><span>현무암 절벽과 강물 · 입장 무료</span></span>
+    </button>
+    <button type="button" class="v22-rec" data-v22rec="hwacheon-festival" data-region="hwacheon" aria-label="화천 산천어축제장 — 화천군 명소 카드 열기">
+      <span class="v22-rec-ph"><img data-v41img="hwacheon-festival" alt="화천 산천어축제장 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">화천</span></span>
+      <span class="v22-rec-tx"><b>화천 산천어축제장</b><span>2027.1.9~1.31 얼음낚시</span></span>
+    </button>
+  </div>
+  <button type="button" class="v41-top6-more" id="v41Top6More" aria-expanded="false" aria-controls="v41Top6Extra" aria-label="인기 여행지 6곳 더 보기"><span class="v41-mo-open">전체 보기 (6곳 더) ▾</span><span class="v41-mo-close" hidden>접기 ▴</span></button>
+</section>
+<!--/v22:recs-->
+<div class="cols v21-core v21c-core" data-v30step="3">
 <aside class="map-col">
-      <p class="v21-step v21c-step-map" id="v21cStepMap"><b>②</b> 지도 기반 여행 코스 — 지도에서 동선을 그리고 번호 핀·이동시간을 봐요</p>
+      <p class="v21-step v21c-step-map" id="v21cStepMap"><b>③</b> 지도 기반 여행 코스 — 지도에서 동선을 그리고 번호 핀·이동시간을 봐요</p>
       
       
 
@@ -466,7 +521,7 @@
     <p class="route-winter" id="v27RouteNote">🌅 일몰 계산 중…</p>
     <div class="v37-jumpwrap" id="v37BudgetJump">
       <button type="button" class="v37-jump pri" data-v37jump="budget">🧮 여행 경비 계산기 & 엔빵 보기 ↓</button>
-      <p class="v37-jump-note">경비 계산기는 아래 ⑧ 여행 경비 계산기 · 내 계정에서 이어집니다.</p>
+      <p class="v37-jump-note">경비 계산기는 아래 ⑨ 여행 경비 계산기 · 내 계정에서 이어집니다.</p>
     </div>
     <div class="route-foot">
       <a class="btn-primary" href="prompt:강원도착에 담아둔 동선으로 강원도 여행 계획 짜줘">이 동선으로 계획 짜기</a>
@@ -483,9 +538,9 @@
 </section>
 </div>
 <!--v39:hub-->
-<section class="v39-hub" id="v39PlanHub" data-v30step="3" aria-labelledby="v39HubT">
+<section class="v39-hub" id="v39PlanHub" data-v30step="4" aria-labelledby="v39HubT">
   <div class="v39-hub-head">
-    <p class="v22-kicker v39-kicker"><span class="v30-stepn" aria-hidden="true">③</span> <span aria-hidden="true">✨</span> AI·조건 추천 통합 허브</p>
+    <p class="v22-kicker v39-kicker"><span class="v30-stepn" aria-hidden="true">④</span> <span aria-hidden="true">✨</span> AI·조건 추천 통합 허브</p>
     <h2 class="v39-hub-t" id="v39HubT">맞춤 여행 일정 만들기</h2>
     <p class="v39-hub-sub">간편 입력과 상세 조건(01~09)을 한곳에 모았습니다 — 원하는 방식만 골라 바로 일정을 짜 보세요.</p>
     <div class="v39-tabs" role="tablist" aria-label="맞춤 여행 일정 입력 방식">
@@ -710,33 +765,10 @@
   </div>
 </section>
 <!--/v39:hub-->
-<!--v22:recs-->
-<section class="v22-recs" id="v22Recs" data-v30step="4" aria-labelledby="v22RecsT">
-  <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">④</span> 🔥 강원도 인기 여행지 — 지금 떠나기 좋은 강원도</p>
-    <h2 id="v22RecsT">🔥 지금 떠나기 좋은 강원도</h2>
-    <p class="v22-sub">12월 겨울, 지금 가기 좋은 실사진 명소 3곳</p>
-  </div>
-  <div class="v22-rec-grid">
-    <button type="button" class="v22-rec" data-v22rec="sokcho-seorak" data-region="sokcho" aria-label="설악산 소공원 — 속초시 명소 카드 열기">
-      <span class="v22-rec-ph"><img src="img/sokcho-seorak.webp" alt="설악산 소공원 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">속초</span></span>
-      <span class="v22-rec-tx"><b>설악산 소공원</b><span>케이블카로 권금성까지 5분</span></span>
-    </button>
-    <button type="button" class="v22-rec" data-v22rec="gangneung-gyeongpo" data-region="gangneung" aria-label="경포해변 — 강릉시 명소 카드 열기">
-      <span class="v22-rec-ph"><img src="img/gangneung-gyeongpo.webp" alt="경포해변 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">강릉</span></span>
-      <span class="v22-rec-tx"><b>경포해변</b><span>겨울 동해 바다와 경포호</span></span>
-    </button>
-    <button type="button" class="v22-rec" data-v22rec="pyeongchang-woljeongsa" data-region="pyeongchang" aria-label="월정사 전나무숲길 — 평창군 명소 카드 열기">
-      <span class="v22-rec-ph"><img src="img/pyeongchang-woljeongsa.webp" alt="월정사 전나무숲길 실사진" width="600" height="338" loading="lazy" decoding="async"><span class="v22-rec-city">평창</span></span>
-      <span class="v22-rec-tx"><b>월정사 전나무숲길</b><span>눈 쌓인 1km 전나무 터널</span></span>
-    </button>
-  </div>
-</section>
-<!--/v22:recs-->
 <!--v22:theme-->
-<section class="v22-sec v22-theme gwp" id="v22Theme" aria-labelledby="v22ThemeT">
+<section class="v22-sec v22-theme gwp" id="v22Theme" data-v30step="5" aria-labelledby="v22ThemeT">
   <div class="v22-sec-h">
-    <p class="v22-kicker">테마별 여행 · 반려견 추천</p>
+    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑤</span> <span aria-hidden="true">🎯</span> 테마별 여행 &amp; 🐶 반려견 여행 전문관</p>
     <h2 id="v22ThemeT">🎯 테마별 여행</h2>
     <p class="v22-sub">반려견·가족·커플·혼자·캠핑 — 취향을 고르면 테마 카드가 열리고 지도 핀이 켜집니다.</p>
   </div>
@@ -766,10 +798,31 @@
   </div>
 </section>
 <!--/v22:theme-->
+<!--v31:pethub-->
+<section class="v22-sec v31-pethub" id="v31PetHub" aria-labelledby="v31PetHubT">
+  <div class="v22-sec-h">
+    <p class="v22-kicker"><span aria-hidden="true">🐶</span> 반려견 여행 전문관 <span class="v31-new">NEW</span></p>
+    <h2 id="v31PetHubT">🐶 반려견 여행 전문관 — 명소 · 식당/카페 · 숙소 · 산책 코스</h2>
+    <p class="v22-sub">반려견과 함께 갈 수 있는 곳만 모았습니다. 확인된 반려견 동반 명소 13곳 · 애견동반 숙소 25곳 · <b>반려견 동반 확인 식당·카페 36곳</b>(현장 확인 후보와 구분) · 산책 코스. 출입 가능 여부는 꼭 현장에서 한 번 더 확인하세요.</p>
+  </div>
+  <div class="v31-pet-cta">
+    <button type="button" class="v31-pet-plan" id="v31PetPlanBtn">🐶 반려견 맞춤 1박 2일 바로 짜기</button>
+    <span class="v31-pet-cta-n">서울 출발 · 강릉·양양 · 1박 2일 · 애견동반 숙소 우선 — AI 맞춤 여행 코스가 바로 짜집니다</span>
+  </div>
+  <div class="v31-pet-tabs" role="tablist" aria-label="반려견 전문관 4탭">
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="spot" aria-selected="true">🐾 명소 <b data-v31petn="spot">0</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="eat" aria-selected="false">🍽️ 식당/카페 <b data-v31petn="eat">0</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="stay" aria-selected="false">🏨 숙소 <b data-v31petn="stay">0</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="walk" aria-selected="false">🚶 산책 코스 <b data-v31petn="walk">0</b></button>
+  </div>
+  <div class="v31-pet-body" id="v31PetBody" aria-live="polite"></div>
+  <p class="v31-pet-note">ℹ️ 반려견 동반 정보는 지도·공공데이터·매장 안내·방문 후기 기준(2026.12.20 확인 기준)입니다. ✅ 확인된 동반 매장과 ⚠️ 현장 확인 필요 후보를 구분해 보여 드리며, 동반 범위·목줄·이동장·체급 기준은 방문 전 전화로 꼭 다시 확인하세요.</p>
+</section>
+<!--/v31:pethub-->
 <!--v21:cities-->
-<section class="v21-cities" id="v21Cities" data-v30step="5" aria-labelledby="v21CitiesT">
+<section class="v21-cities" id="v21Cities" data-v30step="6" aria-labelledby="v21CitiesT">
   <div class="v21-ch">
-    <p class="v21-ch-kicker"><span class="v30-stepn" aria-hidden="true">⑤</span> <span aria-hidden="true">🗺️</span> 18개 시·군 관광 안내</p>
+    <p class="v21-ch-kicker"><span class="v30-stepn" aria-hidden="true">⑥</span> <span aria-hidden="true">🗺️</span> 18개 시·군 관광 안내</p>
     <h2 id="v21CitiesT">강원도 어디로 떠나볼까요?</h2>
     <p class="v21-ch-sub">시·군 카드를 고르면 바로 아래에 관광정보가 열립니다.</p>
     <div class="v22-badges" aria-label="강원도착 정보 범위"><span>18개 시·군</span><span>362곳</span><span>정보 검증 2026.12.15~17</span><button type="button" class="v27-info" data-v27info="data" aria-label="데이터 출처·검증 안내">ⓘ</button></div>
@@ -4596,31 +4649,10 @@
 
 <!--/gwp:sections-->
     </div>
-<!--v31:pethub-->
-<section class="v22-sec v31-pethub" id="v31PetHub" aria-labelledby="v31PetHubT">
-  <div class="v22-sec-h">
-    <p class="v22-kicker"><span aria-hidden="true">🐶</span> 반려견 여행 전문관 <span class="v31-new">NEW</span></p>
-    <h2 id="v31PetHubT">🐶 반려견 여행 전문관 — 명소 · 식당/카페 · 숙소 · 산책 코스</h2>
-    <p class="v22-sub">반려견과 함께 갈 수 있는 곳만 모았습니다. 확인된 반려견 동반 명소 13곳 · 애견동반 숙소 25곳 · <b>반려견 동반 확인 식당·카페 36곳</b>(현장 확인 후보와 구분) · 산책 코스. 출입 가능 여부는 꼭 현장에서 한 번 더 확인하세요.</p>
-  </div>
-  <div class="v31-pet-cta">
-    <button type="button" class="v31-pet-plan" id="v31PetPlanBtn">🐶 반려견 맞춤 1박 2일 바로 짜기</button>
-    <span class="v31-pet-cta-n">서울 출발 · 강릉·양양 · 1박 2일 · 애견동반 숙소 우선 — AI 맞춤 여행 코스가 바로 짜집니다</span>
-  </div>
-  <div class="v31-pet-tabs" role="tablist" aria-label="반려견 전문관 4탭">
-    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="spot" aria-selected="true">🐾 명소 <b data-v31petn="spot">0</b></button>
-    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="eat" aria-selected="false">🍽️ 식당/카페 <b data-v31petn="eat">0</b></button>
-    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="stay" aria-selected="false">🏨 숙소 <b data-v31petn="stay">0</b></button>
-    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="walk" aria-selected="false">🚶 산책 코스 <b data-v31petn="walk">0</b></button>
-  </div>
-  <div class="v31-pet-body" id="v31PetBody" aria-live="polite"></div>
-  <p class="v31-pet-note">ℹ️ 반려견 동반 정보는 지도·공공데이터·매장 안내·방문 후기 기준(2026.12.20 확인 기준)입니다. ✅ 확인된 동반 매장과 ⚠️ 현장 확인 필요 후보를 구분해 보여 드리며, 동반 범위·목줄·이동장·체급 기준은 방문 전 전화로 꼭 다시 확인하세요.</p>
-</section>
-<!--/v31:pethub-->
 <!--v22:eat-->
-<section class="v22-sec v22-eat" id="v22Eat" data-v30step="6" aria-labelledby="v22EatT">
+<section class="v22-sec v22-eat" id="v22Eat" data-v30step="7" aria-labelledby="v22EatT">
   <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑥</span> 숙박·맛집·체험 예약</p>
+    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑦</span> 맛집·카페 · 숙소 · 액티비티 · 렌터카</p>
     <h2 id="v22EatT">🍽️ 맛집·카페·숙소</h2>
     <p class="v22-sub">편의 카테고리로 거르고, 내 주변 기준 가격·리뷰·가성비로 정렬합니다. 아래 24개 편의 허브도 바로 열립니다.</p>
   </div>
@@ -4709,9 +4741,9 @@
 </section>
 <!--/v30:rentcar-->
 <!--v22:fest-->
-<section class="v22-sec v22-fest gwp" id="v22Fest" data-v30step="7" aria-labelledby="v22FestT">
+<section class="v22-sec v22-fest gwp" id="v22Fest" data-v30step="8" aria-labelledby="v22FestT">
   <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑦</span> 🎉 이달·다음 달 축제 · 지역화폐 &amp; 여행자 혜택</p>
+    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑧</span> 🎉 이달·다음 달 축제 · 지역화폐 &amp; 여행자 혜택</p>
     <h2 id="v22FestT">🎉 축제·체험·지역 이벤트</h2>
     <p class="v22-sub">이달·다음 달 축제 9곳, 계절 명소, 겨울 추천, 주말 혼잡 경향을 한곳에. 🪙 지역화폐·쿠폰은 바로 아래 지역화폐·리워드에서 이어집니다.</p>
   </div>
@@ -4830,8 +4862,8 @@
   </div>
 </section>
 <!--v37:budget-->
-<section class="region gwp v37-budget" id="v23Budget" data-v30step="8" data-v21-sec="budget" aria-labelledby="v23BudgetT">
-  <div class="v21-secbar"><h2 id="v23BudgetT"><span class="v30-stepn" aria-hidden="true">⑧</span> 🧮 여행 경비 계산기 &amp; 엔빵 · 👤 내 계정·일정 코드</h2><span class="v21-secbar-sub">AI 코스·내 동선 기준 교통비·식비·숙박비·입장료 자동 추산 · 엔빵 1~20명 · 📋 정산 내역 복사</span></div>
+<section class="region gwp v37-budget" id="v23Budget" data-v30step="9" data-v21-sec="budget" aria-labelledby="v23BudgetT">
+  <div class="v21-secbar"><h2 id="v23BudgetT"><span class="v30-stepn" aria-hidden="true">⑨</span> 🧮 여행 경비 계산기 &amp; 엔빵 · 👤 내 계정·일정 코드 · 🎮 참여형 놀이 · 🏢 입점·제휴</h2><span class="v21-secbar-sub">AI 코스·내 동선 기준 교통비·식비·숙박비·입장료 자동 추산 · 엔빵 1~20명 · 📋 정산 내역 복사</span></div>
   <div class="v37-budget-lead"><button type="button" class="v37-jump" data-v37jump="route">🧳 내 저장된 여행 동선 보기 ↑</button><span class="v37-budget-live" id="v37BudgetLive"></span></div>
   <h3 class="v37-budget-sub" data-v37budsub="planner">🧭 AI 코스 기준</h3>
     <div class="v23-cost" id="gwpCost" data-v23cost="planner" hidden></div>
@@ -4847,8 +4879,8 @@
 </aside>
 <!--/v23c:ad-mid-->
 <!--v21:play-->
-<section class="v21-play" id="v21Play" data-v30step="9" aria-labelledby="v21PlayT">
-  <div class="v21-secbar v22-playbar"><h2 id="v21PlayT"><span class="v30-stepn" aria-hidden="true">⑨</span> 🎮 참여형 놀이 — 보물찾기 · 동행 랠리 · 인생사진 챌린지</h2><button type="button" class="gw20d-cp" id="gw20dCoupon" aria-label="🎁 쿠폰 게임 — 강원도 보물찾기·제휴 쿠폰으로 바로 이동"><span class="gw20d-g" aria-hidden="true">🎁</span><span class="gw20d-t">쿠폰 게임</span><span class="gw20d-f" aria-hidden="true">👈</span></button><div class="mast-rally v22-play-rally"><button class="mast-rally-btn" type="button" id="mastRally">
+<section class="v21-play" id="v21Play" aria-labelledby="v21PlayT">
+  <div class="v21-secbar v22-playbar"><h2 id="v21PlayT">🎮 참여형 놀이 — 보물찾기 · 동행 랠리 · 인생사진 챌린지</h2><button type="button" class="gw20d-cp" id="gw20dCoupon" aria-label="🎁 쿠폰 게임 — 강원도 보물찾기·제휴 쿠폰으로 바로 이동"><span class="gw20d-g" aria-hidden="true">🎁</span><span class="gw20d-t">쿠폰 게임</span><span class="gw20d-f" aria-hidden="true">👈</span></button><div class="mast-rally v22-play-rally"><button class="mast-rally-btn" type="button" id="mastRally">
         <span class="mr-ico" aria-hidden="true">🎟️</span>
         <span class="mr-txt">동행 랠리 — 혼자도 1분</span>
         <span class="mr-arw" aria-hidden="true">→</span>
@@ -5193,6 +5225,7 @@
 </section>
 <!--/v30:partner-->
 
+
 <!--v23c:ad-bottom-->
 <aside class="gw23c-ad" id="gw23cAdBottom" data-ad-slot="1" aria-label="광고">
   <span class="gw23c-ad-badge" aria-hidden="true">AD</span>
@@ -5492,6 +5525,7 @@
 <!--v38:built-->
 <!--v39:built-->
 <!--v40:built-->
+<!--v41:built-->
 <!--v34:built-->
 
 <script>

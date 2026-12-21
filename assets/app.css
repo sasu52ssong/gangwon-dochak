@@ -9405,3 +9405,125 @@ html:not([lang="ko"]) .v39-drgroup .gw20-tool, html:not([lang="ko"]) .v39-dr-mor
 .v40-sheet-dl dt { min-width: 68px; color: var(--muted); }
 .v40-sheet-dl dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
 .v40-sheet-err { margin: 6px 0 0; font-size: 11px; color: #B23A2E; }
+
+/* v41:css */
+/* ══ v41 — ① 첫 화면 🧭 여행 시작하기 2버튼 · ② 인기 여행지 TOP 6 · 🛒 이 일정에 맞춰 바로 예약하기 패널 ══ */
+
+/* ① 여행 시작하기 — 히어로 통합 검색 바로 아래 컴팩트 2버튼 */
+.v41-start { max-width: 620px; margin: 10px 0 0; }
+.v41-start-h {
+  display: flex; align-items: center; gap: 5px; margin: 0 0 6px;
+  font-family: var(--round); font-weight: 400; font-size: 12.5px; line-height: 1.3;
+  letter-spacing: .01em; color: rgba(245,240,227,.9);
+}
+.v41-start-h > span[aria-hidden] { font-size: 14px; line-height: 1; }
+.v41-start-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.v41-start-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 0; min-height: 46px; padding: 9px 10px; margin: 0;
+  border-radius: 13px; border: 1px solid rgba(245,240,227,.36);
+  background: rgba(245,240,227,.10); color: #F7F2E6;
+  font-family: var(--round); font-size: clamp(12.5px, 3.3vw, 15px); line-height: 1.25;
+  text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, border-color .15s ease, background .15s ease;
+}
+.v41-start-btn b { font-weight: 400; min-width: 0; overflow-wrap: anywhere; }
+.v41-start-btn > span[aria-hidden] { flex: none; font-size: 17px; line-height: 1; }
+.v41-start-btn:hover, .v41-start-btn:focus-visible { border-color: var(--gold); background: rgba(245,240,227,.17); }
+.v41-start-btn:active { transform: scale(.985); }
+.v41-start-ai { border-color: rgba(224,166,59,.92); background: linear-gradient(135deg, #E0A63B 0%, #F2C96D 100%); color: #14230F; }
+.v41-start-ai:hover, .v41-start-ai:focus-visible { background: linear-gradient(135deg, #E8B24A 0%, #F7D27E 100%); border-color: #F2C96D; }
+@media (max-width: 330px) { .v41-start-btns { grid-template-columns: minmax(0, 1fr); } }
+
+/* ② 강원도 인기 여행지 TOP 6 — 2열 컴팩트 카드 + 전체 보기 접기/펼치기 */
+.v41-top6 { margin-top: clamp(10px, 2.4vw, 18px); scroll-margin-top: 96px; }
+.v41-top6 .v22-sec-h { margin-bottom: 8px; }
+.v41-top6 .v22-sec-h h2 { font-size: clamp(20px, 5vw, 28px); }
+.v41-top6 .v22-rec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .v41-top6 .v22-rec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+.v41-top6 .v22-rec-grid[hidden], .v41-top6 .v41-mo-close[hidden], .v41-top6 .v41-mo-open[hidden] { display: none !important; }
+.v41-top6 .v41-top6-extra { margin-top: 8px; }
+.v41-top6 .v22-rec { border-radius: 13px; }
+.v41-top6 .v22-rec-ph { aspect-ratio: 16 / 10; }
+.v41-top6 .v22-rec-city { left: 5px; top: 5px; padding: 1px 6px; font-size: 10px; }
+.v41-top6 .v22-rec-tx { padding: 6px 7px 7px; gap: 0; }
+.v41-top6 .v22-rec-tx b { font-size: clamp(12px, 3.2vw, 15px); line-height: 1.25; }
+.v41-top6 .v22-rec-tx span {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: clamp(9.5px, 2.6vw, 11.5px); line-height: 1.35;
+}
+.v41-top6-more {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  min-height: 44px; margin: 8px 0 0; padding: 8px 12px; border-radius: 12px;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink);
+  font-family: var(--round); font-size: 13px; line-height: 1.2; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.v41-top6-more:hover, .v41-top6-more:focus-visible { border-color: var(--gold); }
+
+/* 🛒 이 일정에 맞춰 바로 예약하기 패널 (#v30AiOut · #gwpOut 공통) */
+.v41-book {
+  margin-top: 12px; padding: 11px 11px 10px; border-radius: 15px;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink);
+  text-align: left; box-shadow: var(--shadow-sm);
+}
+.v41-book-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.v41-book-h > b {
+  font-family: var(--round); font-weight: 400; font-size: clamp(14px, 3.8vw, 16.5px);
+  line-height: 1.3; color: var(--ink); word-break: keep-all;
+}
+.v41-book-cond {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 4px;
+  font-size: 11.5px; line-height: 1.4; color: var(--muted);
+}
+.v41-book-cities { word-break: keep-all; }
+.v41-book-dog {
+  display: inline-block; margin-left: 3px; padding: 1px 7px; border-radius: 999px;
+  border: 1px solid rgba(0,196,180,.55); background: rgba(0,196,180,.12);
+  color: var(--ink); font-size: 10.5px; line-height: 1.5; white-space: nowrap;
+}
+.v41-book-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 9px; }
+@media (min-width: 620px) { .v41-book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.v41-bk { min-width: 0; padding: 8px 9px 9px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); }
+.v41-bk-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 6px; margin-bottom: 5px; }
+.v41-bk-k { font-family: var(--round); font-size: 13px; line-height: 1.25; color: var(--ink); white-space: nowrap; }
+.v41-bk-badge {
+  flex: none; padding: 1px 7px; border-radius: 999px; font-size: 10px; line-height: 1.5;
+  border: 1px solid var(--line-2); color: var(--ink-2); background: var(--card); white-space: nowrap;
+}
+.v41-bk-badge.is-partner { border-color: rgba(224,166,59,.62); color: var(--ink); background: rgba(224,166,59,.14); }
+.v41-bk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.v41-bk-item {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 4px 6px; padding-top: 6px; border-top: 1px dashed var(--line); min-width: 0;
+}
+.v41-bk-item:first-child { padding-top: 0; border-top: 0; }
+.v41-bk-tx { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 5px; min-width: 0; flex: 1 1 140px; }
+.v41-bk-nm {
+  font-family: var(--round); font-weight: 400; font-size: 13px; line-height: 1.3;
+  color: var(--ink); word-break: keep-all; overflow-wrap: anywhere;
+}
+.v41-bk-pet {
+  padding: 0 6px; border-radius: 999px; border: 1px solid rgba(0,196,180,.5);
+  background: rgba(0,196,180,.12); font-size: 10px; line-height: 1.6; color: var(--ink); white-space: nowrap;
+}
+.v41-bk-meta { flex: 1 1 100%; font-size: 11px; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+.v41-bk-rentline { margin: 0 0 7px; font-family: var(--round); font-weight: 400; font-size: 13px; line-height: 1.3; color: var(--ink); }
+.v41-bk-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.v41-bk-go, .v41-bk-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 6px 10px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink);
+  font-family: var(--round); font-size: 11.5px; line-height: 1.25; text-decoration: none;
+  white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.v41-bk-go:hover, .v41-bk-go:focus-visible, .v41-bk-btn:hover, .v41-bk-btn:focus-visible { border-color: var(--gold); }
+.v41-bk-btn.is-partner { border-color: rgba(224,166,59,.62); background: rgba(224,166,59,.14); }
+.v41-bk-empty { margin: 2px 0 6px; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+.v41-book-note { margin: 8px 1px 0; font-size: 10.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+html:not([lang="ko"]) .v41-book-note,
+html:not([lang="ko"]) .v41-bk-nm,
+html:not([lang="ko"]) .v41-book-h > b,
+html:not([lang="ko"]) .v41-bk-k,
+html:not([lang="ko"]) .v41-bk-go,
+html:not([lang="ko"]) .v41-bk-btn { word-break: normal; }

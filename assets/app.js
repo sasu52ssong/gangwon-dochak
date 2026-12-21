@@ -4480,6 +4480,11 @@
       '<p class="gwp-src">이동·체류 시간은 직선거리에 도로 계수와 겨울 감속(15% 여유)을 넣은 <b>추정치</b>입니다. ' +
       '<b id="gw26PlanSrc" class="gw26-src" data-src="fallback">출처: 직선거리×도로계수 1.3 추정 (오프라인/폴백)</b> · ' +
       '운영시간·결빙·주차 상황은 현장과 지도 앱에서 확인하세요. 확인 ' + D.verified + '</p>';
+    try { if (window.__GW41 && window.__GW41.planBook) {
+      var __c41 = []; allSpots.forEach(function (id) { var s41 = G.SPOT[id]; if (s41 && s41.r && __c41.indexOf(s41.r) < 0) __c41.push(s41.r); });
+      if (!__c41.length && meta && meta.ids) meta.ids.forEach(function (id) { if (__c41.indexOf(id) < 0) __c41.push(id); });
+      html += window.__GW41.planBook({ cities: __c41, dog: (S.themes || []).indexOf('dog') >= 0, src: 'plan' });
+    } } catch (e41p) {}
     out.innerHTML = html;
     out.hidden = false;
     out.setAttribute('data-ids', allSpots.join(','));
@@ -10961,7 +10966,7 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
       if (window.__GW21 && window.__GW21.revealSpot) { try { window.__GW21.revealSpot(region, sid); } catch (e) {} }
       var card = document.querySelector('[data-spot="' + sid + '"]');
       if (card) {
-        setTimeout(function () { scrollToNode(card, 'center'); flash(card); }, 120);
+        setTimeout(function () { scrollToNode(card, 'start'); flash(card); }, 120);
         toast(openedSpot(rec));
       }
       return;
@@ -10969,7 +10974,7 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
   });
 
   window.__GW22 = {
-    ai: function () { var b = el('v22AiBtn'); if (b) b.click(); },
+    ai: function () { var b = el('v41StartAi') || el('v22AiBtn'); if (b) b.click(); },
     quick: function (k) { var b = document.querySelector('[data-v22q="' + k + '"]'); if (b) b.click(); },
     rec: function (sid) { var b = document.querySelector('[data-v22rec="' + sid + '"]'); if (b) b.click(); }
   };
@@ -21572,6 +21577,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     html += '<p class="v30-ai-foot">⚠️ 규칙 기반(베타) 추천 — 이동·경비는 추정치, 영업시간·요금·날씨는 현장 확인 필수. <button type="button" class="v33-info-btn" data-v33info="beta">ⓘ 자세히</button> <button type="button" class="v30-mini" data-v30goplan="1">조건 상세 조정 →</button></p>';
     if (v37mb) html += '<div class="v37-ai-bot" data-v37bot="1">' + v37mb + '</div>';
 
+    try { if (window.__GW41 && window.__GW41.planBook) html += window.__GW41.planBook({ cities: cities, dog: dog, src: 'ai' }); } catch (e41a) {}
     out.innerHTML = html;
     out.hidden = false;
     last9 = {
@@ -24314,6 +24320,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     html += '<p class="v30-ai-foot">' + esc(t.foot) + ' <button type="button" class="v33-info-btn" data-v33info="beta">' + esc(t.infoBtn) + '</button> <button type="button" class="v30-mini" data-v30goplan="1">' + esc(t.btnPlan) + ' →</button></p>';
     try { if (window.__gw37 && window.__gw37.mapBtn) html += '<div class="v37-ai-bot" data-v37bot="1">' + window.__gw37.mapBtn(l) + '</div>'; } catch (e37b3) {}
     html += '<p class="v31-basis" data-v31basis="1">' + t.basis + '</p>';
+    try { if (window.__GW41 && window.__GW41.planBook) html += window.__GW41.planBook({ cities: cities, dog: dog, src: 'ai' }, l); } catch (e41b) {}
     return html;
   }
   function resRow35(n, title, bodyHtml) {
@@ -24711,6 +24718,17 @@ window.__GW40_PH = {"📊 구글 시트 연동 — 강원도착_장소관리_892
   window.__GW36_PH = A; })();
 window.__GW40_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && window.__GW23.lang) l = window.__GW23.lang() || 'ko'; } catch (e) {}
   if (l === 'ko') return ko; var P = window.__GW40_PH || {}, v = P[ko], I = { en: 0, ja: 1, zh: 2 }; return (v && v[I[l]]) || ko; };
+
+;
+/* ══ 강원도착 v41 — 새 UI 문구 사전(EN/日/中) — v36 사전에 병합 (강제 덮어쓰기) ══ */
+window.__GW41_FORCE = ["12월 겨울, 계절과 인기로 고른 대표 명소 6곳 — 카드를 누르면 그 명소 카드가 열립니다.","2027.1.9~1.31 얼음낚시","AI 맞춤 일정 만들기","강원도 인기 여행지 TOP 6","겨울 동해 바다와 경포호","겨울엔 실내 축사에서 양 먹이주기","경비 계산기는 아래 ⑨ 여행 경비 계산기 · 내 계정에서 이어집니다.","경포해변 — 강릉시 명소 카드 열기","경포해변 실사진","고석정 — 철원군 명소 카드 열기","고석정 실사진","낙산·하조대 주차는 오전이 여유롭고 해돋이 무렵 만차가 빠릅니다.","낙산사 — 양양군 명소 카드 열기","낙산사 실사진","눈 쌓인 1km 전나무 터널","눈꽃 산행의 출발점","대관령 양떼목장 — 평창군 명소 카드 열기","대관령 양떼목장 실사진","동해 일출 명소 · 입장 무료","두타연은 출입 절차가 있어 오전 일찍 출발해야 합니다.","렌터카","렌터카 섹션 보기 ↓","맛집·카페 · 숙소 · 액티비티 · 렌터카","묵호항·추암 주차는 점심 무렵 붐빕니다. 도째비골은 대기 줄이 있습니다.","민통선 안쪽은 신분증을 챙기고, 겨울엔 15시 전 마무리를 권합니다.","바다를 보며 마시는 커피 한 잔","병방치 스카이워크는 주말 12~16시가 가장 붐빕니다.","비발디파크는 성수기 진입로가 결빙·혼잡합니다.","설악산 소공원 — 속초시 명소 카드 열기","설악산 소공원 실사진","설악산 소공원 주차는 주말 오전 만차가 잦고, 시내는 중앙시장 공영주차(수복로 191·534면)가 편합니다.","소금산 출렁다리·뮤지엄산은 주말 오전 대기가 깁니다.","소양강스카이워크 — 춘천시 명소 카드 열기","소양강스카이워크 실사진","소양강스카이워크 주차는 오전이 편하고, 닭갈비골목은 점심 직전이 덜 붐빕니다.","수록된 장소 정보가 없어요","안목 커피거리는 주말 오후 공영주차 대기가 깁니다.","안목해변 커피거리 — 강릉시 명소 카드 열기","안목해변 커피거리 실사진","양떼목장·월정사는 오전 일찍, 발왕산 케이블카는 바람이 세면 멈춥니다.","여행 시작하기","예약·요금 확인 ↗","예약·요금 확인 링크는 외부 검색·예약처로 연결되며 수수료를 받지 않는 일반 정보입니다. 제휴·입점 문의는 입점·제휴 창구로 이어집니다.","요금·예약처 검색 ↗","원대리 자작나무숲 — 인제군 명소 카드 열기","원대리 자작나무숲 실사진","월정사 전나무숲길 — 평창군 명소 카드 열기","월정사 전나무숲길 실사진","웰리힐리 진입로는 눈길에 느려집니다.","유리보트 체험 · 겨울 바다","이 권역에 수록된 축제 일정이 없어요 — 전체 축제 보기","인기 여행지 6곳 더 보기","일반 정보 · 외부 연결","입점·제휴 문의 →","자작나무 1코스 0.9km 산책","자작나무숲 주차장은 오전 일찍이 유리하고, 눈이 오면 진입로가 미끄럽습니다.","장호항 — 삼척시 명소 카드 열기","장호항 실사진","전체 보기 (6곳 더) ▾","전화·예약 확인 ↗","접기 ▴","제휴·입점 문의","지금 떠나기 좋은 강원도 TOP 6","지도에서 코스 그리기","청령포는 배 시간이 정해져 있어 도착 즉시 표를 확인하세요.","체험 예약 확인 ↗","축제 기간 주말 오전 임시주차장이 만차가 됩니다.","축제·계절 명소 보기 ↓","케이블카로 권금성까지 5분","태백산 당골 주차장은 주말 오전 만차가 됩니다.","태백산 당골광장 — 태백시 명소 카드 열기","태백산 당골광장 실사진","테마별 여행 & 🐶 반려견 여행 전문관","통일전망대는 동절기 09:00~15:50 단축 운영 — 늦으면 입장이 막힙니다.","통합 검색 & 여행 시작","현무암 절벽과 강물 · 입장 무료","호수 위 유리 전망대 · 입장 무료","화천 산천어축제장 — 화천군 명소 카드 열기","화천 산천어축제장 실사진","환선굴·장호항은 주말 오전 주차 경쟁이 있고, 동굴은 눈·비에 강합니다.","🍽️ 맛집","🎪 축제·입점","🏨 숙박","🐶 반려견 동반","🐶 반려견 동반 우선","🚗 렌터카","🛒 이 일정에 맞춰 바로 예약하기","🧮 여행 경비 계산기 & 엔빵 · 👤 내 계정·일정 코드 · 🎮 참여형 놀이 · 🏢 입점·제휴","🪂 액티비티·체험"];
+window.__GW41_PH = {"통합 검색 & 여행 시작":["Integrated search & trip start","統合検索＆旅のスタート","综合搜索 & 旅行开始"],"여행 시작하기":["Start your trip","旅をはじめる","开始旅行"],"지도에서 코스 그리기":["Draw a course on the map","地図でコースを描く","在地图上画路线"],"AI 맞춤 일정 만들기":["Create an AI custom itinerary","AIおまかせ日程を作る","用AI定制行程"],"강원도 인기 여행지 TOP 6":["Gangwon's top 6 popular destinations","江原道 人気旅行地 TOP 6","江原道热门旅行地 TOP 6"],"지금 떠나기 좋은 강원도 TOP 6":["Top 6 Gangwon spots to visit now","今行きたい江原 TOP 6","现在值得去的江原 TOP 6"],"12월 겨울, 계절과 인기로 고른 대표 명소 6곳 — 카드를 누르면 그 명소 카드가 열립니다.":["Six representative spots chosen for the season and popularity this December winter — tap a card to open its spot card.","12月の冬、季節と人気で選んだ代表名所6か所 — カードを押すとその名所カードが開きます。","12月冬季，按季节与人气选出的6处代表景点 — 点击卡片即可打开该景点卡片。"],"전체 보기 (6곳 더) ▾":["View all (6 more) ▾","すべて見る（あと6か所）▾","查看全部（还有6处）▾"],"접기 ▴":["Collapse ▴","閉じる ▴","收起 ▴"],"인기 여행지 6곳 더 보기":["Show 6 more popular destinations","人気旅行地をあと6か所見る","查看更多6处热门旅行地"],"케이블카로 권금성까지 5분":["5 min by cable car to Gwongeumseong","ケーブルカーで権金城まで5分","乘缆车到权金城仅需5分钟"],"설악산 소공원 실사진":["Seoraksan Sogongwon photo","雪岳山小公園の写真","雪岳山小公园 实拍照片"],"설악산 소공원 — 속초시 명소 카드 열기":["Seoraksan Sogongwon — Open Sokcho attractions card","雪岳山小公園 — 束草の名所カードを開く","雪岳山小公园 — 打开束草景点卡"],"겨울 동해 바다와 경포호":["Winter East Sea and Gyeongpo Lake","冬の東海と鏡浦湖","冬季的东海与镜浦湖"],"경포해변 실사진":["Gyeongpo Beach photo","鏡浦海辺の写真","镜浦海边 实拍照片"],"경포해변 — 강릉시 명소 카드 열기":["Gyeongpo Beach — Open Gangneung attractions card","鏡浦海辺 — 江陵の名所カードを開く","镜浦海边 — 打开江陵景点卡"],"눈 쌓인 1km 전나무 터널":["Snow-covered 1 km fir tunnel","雪の積もった1kmのモミ林のトンネル","积雪1公里的冷杉隧道"],"월정사 전나무숲길 실사진":["Woljeongsa Fir Forest Trail photo","月精寺モミ林道の写真","月精寺冷杉林道 实拍照片"],"월정사 전나무숲길 — 평창군 명소 카드 열기":["Woljeongsa Fir Forest Trail — Open Pyeongchang attractions card","月精寺モミ林道 — 平昌の名所カードを開く","月精寺冷杉林道 — 打开平昌景点卡"],"동해 일출 명소 · 입장 무료":["East Sea sunrise spot · Free admission","東海の日の出スポット・入場無料","东海日出名胜 · 免费入场"],"낙산사 실사진":["Naksansa Temple photo","洛山寺の写真","洛山寺 实拍照片"],"낙산사 — 양양군 명소 카드 열기":["Naksansa Temple — Open Yangyang attractions card","洛山寺 — 襄陽の名所カードを開く","洛山寺 — 打开襄阳景点卡"],"자작나무 1코스 0.9km 산책":["Birch trail course 1: 0.9 km walk","白樺1コース0.9kmの散策","白桦1号路线 0.9km 散步"],"원대리 자작나무숲 실사진":["Wondae-ri Birch Forest photo","院垈里白樺林の写真","院垈里白桦林 实拍照片"],"원대리 자작나무숲 — 인제군 명소 카드 열기":["Wondae-ri Birch Forest — Open Inje attractions card","院垈里白樺林 — 麟蹄の名所カードを開く","院垈里白桦林 — 打开麟蹄景点卡"],"호수 위 유리 전망대 · 입장 무료":["Glass observatory over the lake · Free admission","湖の上のガラス展望台・入場無料","湖上玻璃观景台 · 免费入场"],"소양강스카이워크 실사진":["Soyanggang Skywalk photo","昭陽江スカイウォークの写真","昭阳江天空步道 实拍照片"],"소양강스카이워크 — 춘천시 명소 카드 열기":["Soyanggang Skywalk — Open Chuncheon attractions card","昭陽江スカイウォーク — 春川の名所カードを開く","昭阳江天空步道 — 打开春川景点卡"],"겨울엔 실내 축사에서 양 먹이주기":["Feed the sheep in the indoor barn in winter","冬は屋内の畜舎で羊にえさやり","冬季在室内羊舍喂羊"],"대관령 양떼목장 실사진":["Daegwallyeong Sheep Farm photo","大関嶺羊牧場の写真","大关岭羊群牧场 实拍照片"],"대관령 양떼목장 — 평창군 명소 카드 열기":["Daegwallyeong Sheep Farm — Open Pyeongchang attractions card","大関嶺羊牧場 — 平昌の名所カードを開く","大关岭羊群牧场 — 打开平昌景点卡"],"바다를 보며 마시는 커피 한 잔":["A cup of coffee with an ocean view","海を見ながら飲む一杯のコーヒー","面朝大海喝一杯咖啡"],"안목해변 커피거리 실사진":["Anmok Beach Coffee Street photo","安木海辺コーヒー通りの写真","安木海边咖啡街 实拍照片"],"안목해변 커피거리 — 강릉시 명소 카드 열기":["Anmok Beach Coffee Street — Open Gangneung attractions card","安木海辺コーヒー通り — 江陵の名所カードを開く","安木海边咖啡街 — 打开江陵景点卡"],"눈꽃 산행의 출발점":["Starting point for snowy mountain hikes","雪景色の山歩きの出発点","雪景登山的起点"],"태백산 당골광장 실사진":["Taebaeksan Danggol Square photo","太白山タンゴル広場の写真","太白山堂谷广场 实拍照片"],"태백산 당골광장 — 태백시 명소 카드 열기":["Taebaeksan Danggol Square — Open Taebaek attractions card","太白山タンゴル広場 — 太白の名所カードを開く","太白山堂谷广场 — 打开太白景点卡"],"유리보트 체험 · 겨울 바다":["Glass-bottom boat ride · Winter sea","ガラスボート体験・冬の海","玻璃船体验 · 冬季大海"],"장호항 실사진":["Jangho Port photo","長湖港の写真","长湖港 实拍照片"],"장호항 — 삼척시 명소 카드 열기":["Jangho Port — Open Samcheok attractions card","長湖港 — 三陟の名所カードを開く","长湖港 — 打开三陟景点卡"],"현무암 절벽과 강물 · 입장 무료":["Basalt cliffs and river · Free admission","玄武岩の断崖と川・入場無料","玄武岩峭壁与江水 · 免费入场"],"고석정 실사진":["Goseokjeong Pavilion photo","孤石亭の写真","孤石亭 实拍照片"],"고석정 — 철원군 명소 카드 열기":["Goseokjeong Pavilion — Open Cheorwon attractions card","孤石亭 — 鉄原の名所カードを開く","孤石亭 — 打开铁原景点卡"],"2027.1.9~1.31 얼음낚시":["Ice fishing, Jan 9–31, 2027","2027.1.9〜1.31 氷上釣り","2027.1.9–1.31 冰钓"],"화천 산천어축제장 실사진":["Hwacheon Sancheoneo Ice Festival Grounds photo","華川ヤマメ祭り会場の写真","华川山鳟鱼庆典场地 实拍照片"],"화천 산천어축제장 — 화천군 명소 카드 열기":["Hwacheon Sancheoneo Ice Festival Grounds — Open Hwacheon attractions card","華川ヤマメ祭り会場 — 華川の名所カードを開く","华川山鳟鱼庆典场地 — 打开华川景点卡"],"테마별 여행 & 🐶 반려견 여행 전문관":["Theme trips & 🐶 Dog-friendly travel hub","テーマ別旅行＆🐶 犬同伴旅行専門館","主题旅行 & 🐶 携宠旅行专区"],"맛집·카페 · 숙소 · 액티비티 · 렌터카":["Food & cafés · Stays · Activities · Rental cars","グルメ・カフェ・宿泊・アクティビティ・レンタカー","美食·咖啡 · 住宿 · 体验 · 租车"],"경비 계산기는 아래 ⑨ 여행 경비 계산기 · 내 계정에서 이어집니다.":["The cost calculator continues below at ⑨ Trip Cost Calculator · My account.","費用計算は下の⑨旅行費用計算・マイアカウントに続きます。","费用计算器在下方的⑨旅行费用计算器·我的账户中继续。"],"🧮 여행 경비 계산기 & 엔빵 · 👤 내 계정·일정 코드 · 🎮 참여형 놀이 · 🏢 입점·제휴":["🧮 Trip Cost Calculator & Split · 👤 My account & trip code · 🎮 Participatory fun · 🏢 Business & partnerships","🧮 旅行費用計算＆割り勘 · 👤 マイアカウント・日程コード · 🎮 参加型あそび · 🏢 出店・提携","🧮 旅行费用计算器 & 分摊 · 👤 我的账户·行程代码 · 🎮 参与式玩乐 · 🏢 入驻·合作"],"🛒 이 일정에 맞춰 바로 예약하기":["🛒 Book it right away for this itinerary","🛒 この日程に合わせて今すぐ予約","🛒 按这趟行程立即预订"],"🐶 반려견 동반 우선":["🐶 Pet-friendly first","🐶 ペット同伴優先","🐶 优先可携带宠物"],"🏨 숙박":["🏨 Stays","🏨 宿泊","🏨 住宿"],"🍽️ 맛집":["🍽️ Food","🍽️ グルメ","🍽️ 美食"],"🚗 렌터카":["🚗 Rental car","🚗 レンタカー","🚗 租车"],"렌터카":["Rental car","レンタカー","租车"],"🪂 액티비티·체험":["🪂 Activities & experiences","🪂 アクティビティ・体験","🪂 体验活动"],"🎪 축제·입점":["🎪 Festivals & listing","🎪 祭り・出店","🎪 庆典·入驻"],"일반 정보 · 외부 연결":["General info · External link","一般情報・外部リンク","一般信息 · 外部链接"],"제휴·입점 문의":["Partnership · Listing inquiry","提携・出店の問い合わせ","合作·入驻咨询"],"예약·요금 확인 ↗":["Check booking · rates ↗","予約・料金確認 ↗","查看预订·房价 ↗"],"전화·예약 확인 ↗":["Check phone · booking ↗","電話・予約確認 ↗","查看电话·预订 ↗"],"체험 예약 확인 ↗":["Check activity booking ↗","体験予約確認 ↗","查看体验预订 ↗"],"요금·예약처 검색 ↗":["Search rates & booking offices ↗","料金・予約先を検索 ↗","搜索价格·预订处 ↗"],"렌터카 섹션 보기 ↓":["View rental car section ↓","レンタカー欄を見る ↓","查看租车栏目 ↓"],"축제·계절 명소 보기 ↓":["View festivals & seasonal spots ↓","祭り・季節名所を見る ↓","查看庆典·季节景点 ↓"],"입점·제휴 문의 →":["Partnership · listing inquiry →","提携・出店の問い合わせ →","合作·入驻咨询 →"],"이 권역에 수록된 축제 일정이 없어요 — 전체 축제 보기":["No festival listed for this region yet — view all festivals","この地域に掲載された祭りの予定はありません — すべての祭りを見る","该地区暂无收录的庆典日程 — 查看全部庆典"],"예약·요금 확인 링크는 외부 검색·예약처로 연결되며 수수료를 받지 않는 일반 정보입니다. 제휴·입점 문의는 입점·제휴 창구로 이어집니다.":["Booking and rate links go to external search and booking providers as general information, not paid partnerships. Partnership and listing inquiries go to the listing & partnership desk.","予約・料金確認のリンクは外部の検索・予約先へつながる一般情報で、手数料を受け取る提携ではありません。提携・出店の問い合わせは出店・提携窓口へつながります。","预订·房价链接连接到外部搜索·预订处，属不收取手续费的一般信息。合作·入驻咨询连接到入驻·合作窗口。"],"수록된 장소 정보가 없어요":["No place data listed yet","掲載された場所情報がありません","暂无收录的地点信息"],"🐶 반려견 동반":["🐶 Pet-friendly","🐶 ペット同伴","🐶 可携带宠物"],"설악산 소공원 주차는 주말 오전 만차가 잦고, 시내는 중앙시장 공영주차(수복로 191·534면)가 편합니다.":["Seoraksan Sogongwon parking often fills up on weekend mornings; in town, the Jungang Market public parking (191 Bokji-ro, 534 spaces) is convenient.","雪岳山小公園の駐車場は週末の午前に満車になりがちで、市内は中央市場の公営駐車場（水福路191・534台）が便利です。","雪岳山小公园停车场周末上午常满，市内推荐使用中央市场公营停车场（水福路191·534车位）。"],"자작나무숲 주차장은 오전 일찍이 유리하고, 눈이 오면 진입로가 미끄럽습니다.":["The Birch Forest parking lot is best early in the morning; when it snows, the access road is slippery.","白樺林の駐車場は午前早めが有利で、雪が降ると進入路が滑りやすくなります。","白桦林停车场上午早些去更有利，下雪时进出道路容易打滑。"],"통일전망대는 동절기 09:00~15:50 단축 운영 — 늦으면 입장이 막힙니다.":["Unification Observatory runs shorter winter hours (09:00–15:50) — late arrivals may be refused entry.","統一展望台は冬季09:00〜15:50の短縮営業 — 遅れると入場できません。","统一展望台冬季缩短为09:00~15:50运营 — 去晚了可能无法入场。"],"낙산·하조대 주차는 오전이 여유롭고 해돋이 무렵 만차가 빠릅니다.":["Naksansa and Hajodae parking is easier in the morning and fills quickly around sunrise.","洛山・河趙台の駐車場は午前が余裕で、日の出前後は満車が早いです。","洛山·河赵台停车场上午较空，日出前后很快停满。"],"묵호항·추암 주차는 점심 무렵 붐빕니다. 도째비골은 대기 줄이 있습니다.":["Mukho Port and Chuam parking gets busy around lunchtime. Dojebigol Sky Valley has a queue.","墨湖港・湫岩の駐車場は昼ごろ混みます。トヂェビゴルは待ち列があります。","墨湖港·湫岩停车场中午前后较拥挤。Dojebigol 天空谷有排队。"],"병방치 스카이워크는 주말 12~16시가 가장 붐빕니다.":["Byeongbangchi Skywalk is most crowded on weekends from 12:00 to 16:00.","兵防峙スカイウォークは週末12〜16時が最も混みます。","兵防峙天空步道周末12~16时最为拥挤。"],"환선굴·장호항은 주말 오전 주차 경쟁이 있고, 동굴은 눈·비에 강합니다.":["Hwanseon Cave and Jangho Port see parking competition on weekend mornings; the cave is a good snow or rain option.","幻仙窟・長湖港は週末の午前に駐車場の争奪があり、洞窟は雪・雨に強いです。","幻仙窟·长湖港周末上午停车较难，溶洞在雨雪天也适合游览。"],"소금산 출렁다리·뮤지엄산은 주말 오전 대기가 깁니다.":["Sogeumsan Suspension Bridge and Museum SAN have long waits on weekend mornings.","小金山つり橋・ミュージアムSANは週末の午前は待ち時間が長めです。","小金山吊桥·Museum SAN 周末上午排队时间较长。"],"안목 커피거리는 주말 오후 공영주차 대기가 깁니다.":["Anmok Coffee Street has long waits for public parking on weekend afternoons.","安木コーヒー通りは週末の午後に公営駐車場の待ちが長くなります。","安木咖啡街周末下午公营停车场排队较长。"],"소양강스카이워크 주차는 오전이 편하고, 닭갈비골목은 점심 직전이 덜 붐빕니다.":["Soyanggang Skywalk parking is easier in the morning, and Dakgalbi Alley is less crowded just before lunch.","昭陽江スカイウォークの駐車場は午前が便利で、タッカルビ通りは昼食直前が比較的空いています。","昭阳江天空步道上午停车方便，辣炒鸡排巷在午饭前相对不挤。"],"양떼목장·월정사는 오전 일찍, 발왕산 케이블카는 바람이 세면 멈춥니다.":["Visit the Sheep Farm and Woljeongsa early in the morning; the Balwangsan cable car stops when the wind is strong.","羊牧場・月精寺は午前早めに、発旺山ケーブルカーは風が強いと止まります。","羊群牧场·月精寺建议上午早些去，发旺山缆车风大时会停运。"],"태백산 당골 주차장은 주말 오전 만차가 됩니다.":["Taebaeksan Danggol parking fills up on weekend mornings.","太白山タンゴル駐車場は週末の午前は満車になります。","太白山堂谷停车场周末上午会停满。"],"비발디파크는 성수기 진입로가 결빙·혼잡합니다.":["Vivaldi Park's access road is icy and congested during peak season.","ビバルディパークは繁忙期に進入路が凍結・混雑します。","维瓦尔第公园旺季时进出道路结冰、拥堵。"],"웰리힐리 진입로는 눈길에 느려집니다.":["The access road to Welli Hilli slows down in snowy conditions.","ウェリヒルリの進入路は雪道で速度が落ちます。","Welli Hilli 的进出道路在雪天会变慢。"],"청령포는 배 시간이 정해져 있어 도착 즉시 표를 확인하세요.":["Cheongnyeongpo boat times are fixed — check the timetable as soon as you arrive.","清泠浦は船の時間が決まっているので、到着後すぐにチケットを確認してください。","清泠浦船班时间固定，到达后请立即确认船票。"],"민통선 안쪽은 신분증을 챙기고, 겨울엔 15시 전 마무리를 권합니다.":["Bring ID for the civilian control line area; in winter, finishing before 15:00 is advised.","民間人統制線の内側は身分証を持参し、冬は15時前の終了をおすすめします。","进入民统线以内请携带身份证，冬季建议15点前结束行程。"],"축제 기간 주말 오전 임시주차장이 만차가 됩니다.":["Temporary parking lots fill up on weekend mornings during the festival.","祭りの期間中、週末の午前は臨時駐車場が満車になります。","庆典期间的周末上午，临时停车场会停满。"],"두타연은 출입 절차가 있어 오전 일찍 출발해야 합니다.":["Dutayeon requires an entry process — depart early in the morning.","頭陀淵は出入りの手続きがあるため、午前早めの出発が必要です。","头陀渊需要办理出入手续，建议上午早点出发。"]};
+;(function () { var A = window.__GW36_PH || {}, B = window.__GW41_PH || {}, F = window.__GW41_FORCE || {}, k;
+  for (var i = 0; i < F.length; i++) F[F[i]] = 1;
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k) && (F[k] || !Object.prototype.hasOwnProperty.call(A, k))) A[k] = B[k];
+  window.__GW36_PH = A; })();
+window.__GW41_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && window.__GW23.lang) l = window.__GW23.lang() || 'ko'; } catch (e) {}
+  if (l === 'ko') return ko; var P = window.__GW41_PH || {}, v = P[ko], I = { en: 0, ja: 1, zh: 2 }; return (v && v[I[l]]) || ko; };
 
 ;
 /* ══ 강원도착 v36 — ① 전수 다국어(892곳 tr) UI 번역 레이어 ② window.__gwTranslateApi ③ 관리자 번역 API 설정 ══
@@ -27904,3 +27922,290 @@ window.__GW40_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
 })();
 
 /* v40:built */
+
+;
+/* ══ 강원도착 v41 추가분 (첫 화면 여행 시작하기 · 인기 여행지 TOP 6 · 이 일정에 맞춰 바로 예약하기 패널) ══ */
+/* ══ 강원도착 v41 — ① 첫 화면 단순화(🧭 여행 시작하기 2버튼 · ② 인기 여행지 TOP 6) ② 일정 결과 🛒 이 일정에 맞춰 바로 예약하기 패널 ══
+   - 첫 화면: ⓐ #v41StartMap → 하단 🗺️ 지도 탭과 같은 동작(지도 카드로 스크롤 + 동선 그리기 토글)
+              ⓑ #v41StartAi  → ④ 일정 허브 간편 입력 탭으로 스크롤 + 강조
+              ⓒ #v41Top6More → ② TOP 6 나머지 6곳 접기/펼치기
+   - 예약 패널: window.__GW41.planBook({cities:[...], dog:bool, src:'ai'|'plan'}, lang?)
+       · window.__gwPL(892곳 · v40 Google 시트 반영 데이터)에서 해당 시·군 숙소/맛집/액티비티/축제를 매칭
+       · 숙박 2곳(반려견 동반 시 애견동반 숙소 우선) · 맛집 2곳 · 렌터카 섹션/검색 연결 · 체험 2곳 · 축제·입점 안내
+       · 카드마다 `일반 정보 · 외부 연결` vs `제휴·입점 문의` 배지 구분 — 과장 없는 상업 연결 구조
+       · ko 는 한국어 원문으로 렌더(기존 v36/38 번역 엔진이 언어 전환 시 번역) · buildAi9Html(l) 는 목표 언어로 직접 렌더 */
+(function () {
+  'use strict';
+  var PH = window.__GW41_PH || {};
+  var LI = { en: 0, ja: 1, zh: 2 };
+  var HANG = /[\uac00-\ud7a3]/;
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function enc(s) { return encodeURIComponent(String(s == null ? '' : s)); }
+  function curLang() {
+    try { if (window.__GW23 && window.__GW23.lang) { var l = window.__GW23.lang(); if (l && l !== 'ko') return l; } } catch (e) {}
+    try { var s = localStorage.getItem('gw.lang.v23'); if (s === 'en' || s === 'ja' || s === 'zh') return s; } catch (e2) {}
+    return 'ko';
+  }
+  function T(ko, l) {
+    l = l || curLang();
+    if (l === 'ko') return ko;
+    var v = PH[ko];
+    if (v && v[LI[l] || 0]) return v[LI[l] || 0];
+    try { var d = window.__gwTranslateApi && window.__gwTranslateApi.dictLookup ? window.__gwTranslateApi.dictLookup(ko, l) : null; if (d && !HANG.test(d)) return d; } catch (e) {}
+    return ko;
+  }
+  function PL() { return window.__gwPL || window.PL || []; }
+  function GD() { return window.__GWP_DATA || {}; }
+  function cityName(id) { var cs = GD().cities || []; for (var i = 0; i < cs.length; i++) if (cs[i].i === id) return cs[i].n || ''; return ''; }
+  var CITYT = {
+    '속초': ['Sokcho', '束草', '束草'], '강릉': ['Gangneung', '江陵', '江陵'], '춘천': ['Chuncheon', '春川', '春川'],
+    '원주': ['Wonju', '原州', '原州'], '동해': ['Donghae', '東海', '东海'], '태백': ['Taebaek', '太白', '太白'],
+    '삼척': ['Samcheok', '三陟', '三陟'], '홍천': ['Hongcheon', '洪川', '洪川'], '횡성': ['Hoengseong', '横城', '横城'],
+    '영월': ['Yeongwol', '寧越', '宁越'], '평창': ['Pyeongchang', '平昌', '平昌'], '정선': ['Jeongseon', '旌善', '旌善'],
+    '철원': ['Cheorwon', '鉄原', '铁原'], '화천': ['Hwacheon', '華川', '华川'], '양구': ['Yanggu', '楊口', '杨口'],
+    '인제': ['Inje', '麟蹄', '麟蹄'], '고성': ['Goseong', '高城', '高城'], '양양': ['Yangyang', '襄陽', '襄阳']
+  };
+  function cityTr(id, l) {
+    var ko = cityName(id); if (!ko) return '';
+    if (l === 'ko') return ko;
+    var v = CITYT[ko]; return (v && v[LI[l] || 0]) || '';
+  }
+  /* 시·군 → 권역 (영동 북부·영동 남부·영서 북부·영서 남부) — 액티비티·축제가 부족할 때 같은 권역으로 보완 */
+  var RG = {
+    sokcho: 'yd-n', goseong: 'yd-n', yangyang: 'yd-n',
+    gangneung: 'yd-s', donghae: 'yd-s', taebaek: 'yd-s', samcheok: 'yd-s',
+    chuncheon: 'yw-n', inje: 'yw-n', cheorwon: 'yw-n', hwacheon: 'yw-n', yanggu: 'yw-n', hongcheon: 'yw-n',
+    wonju: 'yw-s', hoengseong: 'yw-s', yeongwol: 'yw-s', pyeongchang: 'yw-s', jeongseon: 'yw-s'
+  };
+
+  function trName(p, l) { if (!p) return ''; var tr = p.tr && p.tr[l]; return (tr && tr.n) || (l === 'ko' ? (p.n || '') : ''); }
+  function trKind(p, l) { if (!p) return ''; var tr = p.tr && p.tr[l]; return (tr && tr.k) || (l === 'ko' ? (p.k || '') : ''); }
+  /* 가격대·메뉴·일정 문구: ko 는 원문 그대로, 다른 언어는 v36 사전(UI.xt)에서 정확 일치만 사용(없으면 생략 → 한국어 누출 방지) */
+  function trAny(s, l) {
+    if (!s) return '';
+    if (l === 'ko') return s;
+    try {
+      var d = window.__gwTranslateApi && window.__gwTranslateApi.dictLookup ? window.__gwTranslateApi.dictLookup(s, l) : null;
+      if (d && !HANG.test(d)) return d;
+    } catch (e) {}
+    return '';
+  }
+  function naver(q) { return 'https://search.naver.com/search.naver?query=' + enc(q); }
+  function stayHref(x) { return naver(x.n + ' 숙박 예약'); }
+  function eatHref(x) { return naver(x.n + ' 예약 문의'); }
+  function actHref(x) { return naver(x.n + ' 예약 문의'); }
+  function rentHref(city) { return naver((cityName(city) || '강원') + ' 렌터카 예약'); }
+
+  function sortCat(arr, cat, dog) {
+    return arr.slice().sort(function (a, b) {
+      if (cat === 'stay' && dog) {
+        var pa = a.pet === true ? 1 : 0, pb = b.pet === true ? 1 : 0;
+        if (pb !== pa) return pb - pa;
+      }
+      var rc = (Number(b.rc) || 0) - (Number(a.rc) || 0);
+      if (rc) return rc;
+      return String(a.n || '').localeCompare(String(b.n || ''));
+    });
+  }
+  function pickCat(cat, cities, dog, limit) {
+    var all = PL().filter(function (x) { return x && x.c === cat && x.r; });
+    var inC = all.filter(function (x) { return cities.indexOf(x.r) >= 0; });
+    var out = sortCat(inC, cat, dog).slice(0, limit);
+    if (out.length < limit) {
+      var rg = {};
+      cities.forEach(function (c) { if (RG[c]) rg[RG[c]] = 1; });
+      var near = all.filter(function (x) { return cities.indexOf(x.r) < 0 && rg[RG[x.r]] && out.indexOf(x) < 0; });
+      out = out.concat(sortCat(near, cat, dog).slice(0, limit - out.length));
+    }
+    return out.slice(0, limit);
+  }
+  function pickFests(cities) {
+    var all = PL().filter(function (x) { return x && x.c === 'festival' && x.r; });
+    var inC = all.filter(function (x) { return cities.indexOf(x.r) >= 0; });
+    if (inC.length) return inC.slice(0, 2);
+    var rg = {};
+    cities.forEach(function (c) { if (RG[c]) rg[RG[c]] = 1; });
+    return all.filter(function (x) { return rg[RG[x.r]]; }).slice(0, 2);
+  }
+
+  function metaHtml(x, cities, l, cat) {
+    var parts = [];
+    if (cities.indexOf(x.r) < 0) {
+      var cn = cityTr(x.r, l);
+      if (cn) parts.push('<span class="v41-bk-city">' + esc(cn) + '</span>');
+    }
+    var kind = trKind(x, l);
+    if (kind) parts.push('<span class="v41-bk-kind">' + esc(kind) + '</span>');
+    if (cat === 'eat') {
+      var menu = trAny(x.x, l);
+      if (menu && menu !== kind) parts.push('<span class="v41-bk-menu">' + esc(menu) + '</span>');
+    }
+    var price = trAny(x.pt, l);
+    if (price) parts.push('<span class="v41-bk-price">' + esc(price) + '</span>');
+    if (!parts.length) return '';
+    return '<span class="v41-bk-meta">' + parts.join(' · ') + '</span>';
+  }
+
+  function itemsHtml(arr, cat, cities, l) {
+    if (!arr.length) return '<p class="v41-bk-empty">' + esc(T('수록된 장소 정보가 없어요', l)) + '</p>';
+    var label = T(cat === 'stay' ? '예약·요금 확인 ↗' : (cat === 'eat' ? '전화·예약 확인 ↗' : '체험 예약 확인 ↗'), l);
+    return '<ul class="v41-bk-list">' + arr.map(function (x) {
+      var nm = trName(x, l);
+      var pet = (cat === 'stay' && x.pet === true) ? '<span class="v41-bk-pet">' + esc(T('🐶 반려견 동반', l)) + '</span>' : '';
+      var href = cat === 'stay' ? stayHref(x) : (cat === 'eat' ? eatHref(x) : actHref(x));
+      var meta = metaHtml(x, cities, l, cat);
+      return '<li class="v41-bk-item" data-v41place="' + esc(x.i) + '" data-v41city="' + esc(x.r) + '">' +
+        '<div class="v41-bk-tx"><b class="v41-bk-nm">' + esc(nm) + '</b>' + pet + meta + '</div>' +
+        '<a class="v41-bk-go" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + '</a></li>';
+    }).join('') + '</ul>';
+  }
+
+  function cardHtml(cat, label, body, l) {
+    return '<article class="v41-bk" data-v41cat="' + cat + '">' +
+      '<div class="v41-bk-h"><span class="v41-bk-k">' + esc(T(label, l)) + '</span>' +
+      '<span class="v41-bk-badge is-info">' + esc(T('일반 정보 · 외부 연결', l)) + '</span></div>' +
+      body + '</article>';
+  }
+  function rentCardHtml(cities, l) {
+    var r = cities[0];
+    var cn = cityTr(r, l);
+    var href = rentHref(r);
+    return '<article class="v41-bk" data-v41cat="rentcar">' +
+      '<div class="v41-bk-h"><span class="v41-bk-k">' + esc(T('🚗 렌터카', l)) + '</span>' +
+      '<span class="v41-bk-badge is-info">' + esc(T('일반 정보 · 외부 연결', l)) + '</span></div>' +
+      '<p class="v41-bk-rentline"><b><span class="v41-bk-city">' + esc(cn) + '</span> <span class="v41-bk-kind">' + esc(T('렌터카', l)) + '</span></b></p>' +
+      '<div class="v41-bk-acts">' +
+      '<a class="v41-bk-go" href="' + esc(href) + '" target="_blank" rel="noopener" data-v41link="rent">' + esc(T('요금·예약처 검색 ↗', l)) + '</a>' +
+      '<button type="button" class="v41-bk-btn" data-v30go="rentcar">' + esc(T('렌터카 섹션 보기 ↓', l)) + '</button>' +
+      '</div></article>';
+  }
+  function festCardHtml(cities, l) {
+    var fs = pickFests(cities);
+    var body;
+    if (fs.length) {
+      body = '<ul class="v41-bk-list">' + fs.map(function (x) {
+        var nm = trName(x, l), when = trAny(x.x || x.tg, l);
+        return '<li class="v41-bk-item" data-v41place="' + esc(x.i) + '" data-v41city="' + esc(x.r) + '">' +
+          '<div class="v41-bk-tx"><b class="v41-bk-nm">' + esc(nm) + '</b>' +
+          (when ? '<span class="v41-bk-meta"><span class="v41-bk-when">' + esc(when) + '</span></span>' : '') +
+          '</div></li>';
+      }).join('') + '</ul>';
+    } else {
+      body = '<p class="v41-bk-empty">' + esc(T('이 권역에 수록된 축제 일정이 없어요 — 전체 축제 보기', l)) + '</p>';
+    }
+    return '<article class="v41-bk" data-v41cat="fest">' +
+      '<div class="v41-bk-h"><span class="v41-bk-k">' + esc(T('🎪 축제·입점', l)) + '</span>' +
+      '<span class="v41-bk-badge is-partner">' + esc(T('제휴·입점 문의', l)) + '</span></div>' +
+      body +
+      '<div class="v41-bk-acts">' +
+      '<button type="button" class="v41-bk-btn" data-v41go="fest">' + esc(T('축제·계절 명소 보기 ↓', l)) + '</button>' +
+      '<button type="button" class="v41-bk-btn is-partner" data-v30go="partner">' + esc(T('입점·제휴 문의 →', l)) + '</button>' +
+      '</div></article>';
+  }
+
+  /* 🛒 이 일정에 맞춰 바로 예약하기 — lang 생략 시 'ko' 원문 렌더(번역 엔진이 처리), buildAi9Html(l) 는 목표 언어 직접 렌더 */
+  function planBook(info, lang) {
+    info = info || {};
+    var l = lang || 'ko';
+    var raw = info.cities || [];
+    var cities = raw.filter(function (c, i, a) { return c && a.indexOf(c) === i && cityTr(c, l); });
+    if (!cities.length) return '';
+    var dog = !!info.dog;
+    var src = info.src === 'plan' ? 'plan' : 'ai';
+    var id = src === 'plan' ? 'v41PlanBookDetail' : 'v41PlanBook';
+    var stays = pickCat('stay', cities, dog, 2);
+    var eats = pickCat('eat', cities, dog, 2);
+    var acts = pickCat('act', cities, dog, 2);
+    var cityHtml = cities.map(function (c) { return '<span class="v41-bk-city">' + esc(cityTr(c, l)) + '</span>'; }).join(' · ');
+    var dogHtml = dog ? ' <span class="v41-book-dog">' + esc(T('🐶 반려견 동반 우선', l)) + '</span>' : '';
+    var head = T('🛒 이 일정에 맞춰 바로 예약하기', l);
+    return '<section class="v41-book" id="' + id + '" data-v41book="' + src + '" data-v41cond="' + esc(cities.join(',')) + '" aria-label="' + esc(head) + '">' +
+      '<div class="v41-book-h"><b>' + esc(head) + '</b>' +
+      '<span class="v41-book-cond"><span class="v41-book-cities">' + cityHtml + '</span>' + dogHtml + '</span></div>' +
+      '<div class="v41-book-grid">' +
+      cardHtml('stay', '🏨 숙박', itemsHtml(stays, 'stay', cities, l), l) +
+      cardHtml('eat', '🍽️ 맛집', itemsHtml(eats, 'eat', cities, l), l) +
+      rentCardHtml(cities, l) +
+      cardHtml('act', '🪂 액티비티·체험', itemsHtml(acts, 'act', cities, l), l) +
+      festCardHtml(cities, l) +
+      '</div>' +
+      '<p class="v41-book-note">' + esc(T('예약·요금 확인 링크는 외부 검색·예약처로 연결되며 수수료를 받지 않는 일반 정보입니다. 제휴·입점 문의는 입점·제휴 창구로 이어집니다.', l)) + '</p>' +
+      '</section>';
+  }
+
+  /* ── 첫 화면 여행 시작하기 2버튼 ── */
+  function startMap() {
+    var mb = document.querySelector('#gw19Bnav [data-gw19nav="map"]');
+    if (mb) { try { mb.click(); return true; } catch (e) {} }
+    var mc = document.querySelector('.map-card') || el('mapInner');
+    if (mc) { mc.style.scrollMarginTop = '60px'; try { mc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) { try { mc.scrollIntoView(); } catch (e3) {} } }
+    var tg = el('gw17Toggle');
+    if (tg && tg.getAttribute('aria-pressed') !== 'true') setTimeout(function () { try { tg.click(); } catch (e4) {} }, 240);
+    return true;
+  }
+  function startAi() {
+    try { if (window.__gw39 && window.__gw39.showSimple) window.__gw39.showSimple(false); } catch (e1) {}
+    var hub = el('v39PlanHub') || el('r-planner');
+    if (hub) {
+      hub.style.scrollMarginTop = '84px';
+      try { hub.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) { try { hub.scrollIntoView(); } catch (e3) {} }
+      try { hub.classList.remove('v22-flash'); void hub.offsetWidth; hub.classList.add('v22-flash'); } catch (e4) {}
+    }
+    return true;
+  }
+  function toggleTop6(btn) {
+    var box = el('v41Top6Extra'); if (!box) return;
+    var open = box.hidden;
+    box.hidden = !open;
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var o = btn && btn.querySelector('.v41-mo-open'), c = btn && btn.querySelector('.v41-mo-close');
+    if (o) o.hidden = open;
+    if (c) c.hidden = !open;
+    if (!open) { var sec = el('v22Recs'); if (sec) { try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} } }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!t || !t.closest) return;
+    if (t.closest('#v41StartMap')) { ev.preventDefault(); startMap(); return; }
+    if (t.closest('#v41StartAi')) { ev.preventDefault(); startAi(); return; }
+    var more = t.closest('#v41Top6More');
+    if (more) { ev.preventDefault(); toggleTop6(more); return; }
+    if (t.closest('[data-v41go="fest"]')) {
+      ev.preventDefault();
+      var fs = el('v22Fest');
+      if (fs) {
+        fs.style.scrollMarginTop = '104px';
+        try { fs.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { fs.scrollIntoView(); } catch (e2) {} }
+        try { fs.classList.remove('v22-flash'); void fs.offsetWidth; fs.classList.add('v22-flash'); } catch (e3) {}
+      }
+      return;
+    }
+  }, false);
+
+  /* ② TOP 6 카드 사진 — 플랫폼 데이터(GWP_DATA.spots.img)에서 채운다(웹: img/... · 미니앱: data URI 1벌만 유지) */
+  function hydrateTop6() {
+    var spots = (GD().spots || []), by = {}, i;
+    for (i = 0; i < spots.length; i++) if (spots[i] && spots[i].i) by[spots[i].i] = spots[i];
+    var imgs = document.querySelectorAll('#v22Recs img[data-v41img]');
+    for (i = 0; i < imgs.length; i++) {
+      var im = imgs[i], sid = im.getAttribute('data-v41img'), sp = by[sid] || null;
+      if (sp && sp.img) { if (!im.getAttribute('src')) im.setAttribute('src', sp.img); }
+      else { im.style.display = 'none'; }
+    }
+  }
+  hydrateTop6();
+
+  window.__GW41 = {
+    version: 'v41',
+    planBook: planBook,
+    startMap: startMap,
+    startAi: startAi,
+    toggleTop6: function () { toggleTop6(el('v41Top6More')); },
+    picks: function (cities, dog) {
+      return { stay: pickCat('stay', cities || [], !!dog, 2), eat: pickCat('eat', cities || [], !!dog, 2), act: pickCat('act', cities || [], !!dog, 2), fest: pickFests(cities || []) };
+    }
+  };
+})();
+
+/* v41:built */
