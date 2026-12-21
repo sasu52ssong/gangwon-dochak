@@ -27129,6 +27129,13 @@ window.__GW39_PH = {"통합 검색 & 빠른 탐색":["Integrated search & quick 
   function el(id) { return document.getElementById(id); }
   function closeDrawer() {
     try { if (window.__GW20 && window.__GW20.drawerClose) window.__GW20.drawerClose(); } catch (e) {}
+    /* 닫힘 지연(210ms 뒤 hidden)을 기다리지 않고 바로 숨긴다 — 곧바로 이어지는 스크롤 도착이
+       hidden 전환과 겹치면 브라우저가 스크롤을 되돌리는 일이 있어(실측) 결과 도착을 보장한다 */
+    try {
+      var d = el('gw20Drawer');
+      if (d && !d.hidden) { d.classList.remove('on'); d.hidden = true; }
+      document.documentElement.classList.remove('gw20-lock');
+    } catch (e2) {}
   }
 
   /* ── ③ 허브 모드 전환 ── */
