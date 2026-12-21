@@ -6468,7 +6468,7 @@
       var pk = nearestParkIn(near.i);
       box.innerHTML =
         '<div class="v14c-top"><span class="v14c-k">선택한 거점</span>' +
-        '<b class="v14c-b">' + esc(near.b || near.n) + '</b>' +
+        '<b class="v14c-b">' + esc((near.n && near.b) ? (near.n + ' · ' + near.b) : (near.b || near.n)) + '</b>' +
         '<span class="v14c-time">도착 <b>~' + hhmm(arr) + '</b></span></div>' +
         '<p class="v14c-l">' + (enter ? '이제 곧 ' : '') + '<b>\'' + esc(near.b || near.n) + '\' 구역</b>' +
         (enter ? ' 진입' : '까지') + ' · 약 ' + Math.round(near.k) + 'km · ' + dur(min) + ' (추정)</p>' +
@@ -6481,7 +6481,7 @@
       var q = near.n + ' 화장실';
       box.innerHTML =
         '<div class="v14c-top"><span class="v14c-k">선택한 거점</span>' +
-        '<b class="v14c-b">' + esc(near.b || near.n) + '</b>' +
+        '<b class="v14c-b">' + esc((near.n && near.b) ? (near.n + ' · ' + near.b) : (near.b || near.n)) + '</b>' +
         '<span class="v14c-time">약 ' + dur(min) + '</span></div>' +
         '<ul class="v14c-list">' +
         '<li><span>🍽️ 다음 핀 먹거리</span><b>' + (eat ? esc(eat.e.n) : '—') + '</b>' +
@@ -18209,7 +18209,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     /* 3) 지도 핀 라벨 — 공식 지명(짧은 이름) */
     qsa('#mapInner [data-pin]').forEach(function (p) {
       var id = p.getAttribute('data-pin'); var o = S.CITY_NAMES[id]; if (!o) return;
-      var b = p.querySelector('b'); if (b) b.textContent = S.officialShort(id, lg);
+      var b = p.querySelector('b'); if (b) b.textContent = (window.__GW46 && window.__GW46.pinLabel) ? (window.__GW46.pinLabel(id, lg) || S.officialShort(id, lg)) : S.officialShort(id, lg);
       p.setAttribute('aria-label', S.officialFirst(id, lg) + ' 보기');
       p.setAttribute('title', S.officialFirst(id, lg));
     });
@@ -29948,3 +29948,242 @@ window.__GW45B_FORCE = ["유튜브","인스타그램"];
 })();
 
 /* v45b:built */
+
+; 
+/* ══ 강원도착 v46 추가분 (18개 시·군 '겉바속초' 네이밍 첫 화면 칩 바 · TOP 6 배지 · 지도 핀 라벨) ══ */
+window.__GW46_PH = {"속초 · 겉바속초":["Sokcho · Geotba-Sokcho","束草 · Geotba-Sokcho","束草 · Geotba-Sokcho"],"인제 · 인제가자":["Inje · Inje-gaja","麟蹄 · Inje-gaja","麟蹄 · Inje-gaja"],"고성 · 고성방가":["Goseong · Goseong-bangga","高城 · Goseong-bangga","高城 · Goseong-bangga"],"양양 · 의기양양":["Yangyang · Uigi-yangyang","襄陽 · Uigi-yangyang","襄阳 · Uigi-yangyang"],"동해 · 동해번쩍":["Donghae · Donghae-beonjjeok","東海 · Donghae-beonjjeok","东海 · Donghae-beonjjeok"],"정선 · 정선넘네":["Jeongseon · Jeongseon-neomne","旌善 · Jeongseon-neomne","旌善 · Jeongseon-neomne"],"삼척 · 삼척동자":["Samcheok · Samcheok-dongja","三陟 · Samcheok-dongja","三陟 · Samcheok-dongja"],"원주 · 원주율":["Wonju · Wonju-yul","原州 · Wonju-yul","原州 · Wonju-yul"],"강릉 · 강릉해":["Gangneung · Gangneung-hae","江陵 · Gangneung-hae","江陵 · Gangneung-hae"],"춘천 · 춘천천히":["Chuncheon · Chuncheon-cheonhi","春川 · Chuncheon-cheonhi","春川 · Chuncheon-cheonhi"],"평창 · 앞날평창":["Pyeongchang · Apnal-pyeongchang","平昌 · Apnal-pyeongchang","平昌 · Apnal-pyeongchang"],"태백 · 태백점":["Taebaek · Taebaek-jeom","太白 · Taebaek-jeom","太白 · Taebaek-jeom"],"홍천 · 홍천만별":["Hongcheon · Hongcheon-manbyeol","洪川 · Hongcheon-manbyeol","洪川 · Hongcheon-manbyeol"],"횡성 · 횡성수설":["Hoengseong · Hoengseong-suseol","橫城 · Hoengseong-suseol","横城 · Hoengseong-suseol"],"영월 · 세월영월":["Yeongwol · Sewol-yeongwol","寧越 · Sewol-yeongwol","宁越 · Sewol-yeongwol"],"철원 · 철두철원":["Cheorwon · Cheoldu-cheorwon","鐵原 · Cheoldu-cheorwon","铁原 · Cheoldu-cheorwon"],"화천 · 화천만개":["Hwacheon · Hwacheon-mangae","華川 · Hwacheon-mangae","华川 · Hwacheon-mangae"],"양구 · 양구만족":["Yanggu · Yanggu-manjok","楊口 · Yanggu-manjok","杨口 · Yanggu-manjok"],"속초 · 겉바속초 — 여행 열기":["Sokcho · Geotba-Sokcho — Open trip","束草 · Geotba-Sokcho — 旅を開く","束草 · Geotba-Sokcho — 打开旅行"],"인제 · 인제가자 — 여행 열기":["Inje · Inje-gaja — Open trip","麟蹄 · Inje-gaja — 旅を開く","麟蹄 · Inje-gaja — 打开旅行"],"고성 · 고성방가 — 여행 열기":["Goseong · Goseong-bangga — Open trip","高城 · Goseong-bangga — 旅を開く","高城 · Goseong-bangga — 打开旅行"],"양양 · 의기양양 — 여행 열기":["Yangyang · Uigi-yangyang — Open trip","襄陽 · Uigi-yangyang — 旅を開く","襄阳 · Uigi-yangyang — 打开旅行"],"동해 · 동해번쩍 — 여행 열기":["Donghae · Donghae-beonjjeok — Open trip","東海 · Donghae-beonjjeok — 旅を開く","东海 · Donghae-beonjjeok — 打开旅行"],"정선 · 정선넘네 — 여행 열기":["Jeongseon · Jeongseon-neomne — Open trip","旌善 · Jeongseon-neomne — 旅を開く","旌善 · Jeongseon-neomne — 打开旅行"],"삼척 · 삼척동자 — 여행 열기":["Samcheok · Samcheok-dongja — Open trip","三陟 · Samcheok-dongja — 旅を開く","三陟 · Samcheok-dongja — 打开旅行"],"원주 · 원주율 — 여행 열기":["Wonju · Wonju-yul — Open trip","原州 · Wonju-yul — 旅を開く","原州 · Wonju-yul — 打开旅行"],"강릉 · 강릉해 — 여행 열기":["Gangneung · Gangneung-hae — Open trip","江陵 · Gangneung-hae — 旅を開く","江陵 · Gangneung-hae — 打开旅行"],"춘천 · 춘천천히 — 여행 열기":["Chuncheon · Chuncheon-cheonhi — Open trip","春川 · Chuncheon-cheonhi — 旅を開く","春川 · Chuncheon-cheonhi — 打开旅行"],"평창 · 앞날평창 — 여행 열기":["Pyeongchang · Apnal-pyeongchang — Open trip","平昌 · Apnal-pyeongchang — 旅を開く","平昌 · Apnal-pyeongchang — 打开旅行"],"태백 · 태백점 — 여행 열기":["Taebaek · Taebaek-jeom — Open trip","太白 · Taebaek-jeom — 旅を開く","太白 · Taebaek-jeom — 打开旅行"],"홍천 · 홍천만별 — 여행 열기":["Hongcheon · Hongcheon-manbyeol — Open trip","洪川 · Hongcheon-manbyeol — 旅を開く","洪川 · Hongcheon-manbyeol — 打开旅行"],"횡성 · 횡성수설 — 여행 열기":["Hoengseong · Hoengseong-suseol — Open trip","橫城 · Hoengseong-suseol — 旅を開く","横城 · Hoengseong-suseol — 打开旅行"],"영월 · 세월영월 — 여행 열기":["Yeongwol · Sewol-yeongwol — Open trip","寧越 · Sewol-yeongwol — 旅を開く","宁越 · Sewol-yeongwol — 打开旅行"],"철원 · 철두철원 — 여행 열기":["Cheorwon · Cheoldu-cheorwon — Open trip","鐵原 · Cheoldu-cheorwon — 旅を開く","铁原 · Cheoldu-cheorwon — 打开旅行"],"화천 · 화천만개 — 여행 열기":["Hwacheon · Hwacheon-mangae — Open trip","華川 · Hwacheon-mangae — 旅を開く","华川 · Hwacheon-mangae — 打开旅行"],"양구 · 양구만족 — 여행 열기":["Yanggu · Yanggu-manjok — Open trip","楊口 · Yanggu-manjok — 旅を開く","杨口 · Yanggu-manjok — 打开旅行"],"18개 시·군 겉바속초 네이밍":["18 cities & counties — Geotba-Sokcho naming","18市・郡「Geotba-Sokcho」ネーミング","18个市郡 Geotba-Sokcho 别称"],"누르면 그 시·군으로 이동":["Tap to jump to that city","押すとその市・郡へ移動","点击即可前往该市·郡"],"18개 시·군 겉바속초 네이밍 바로가기":["Jump to the 18 cities & counties Geotba-Sokcho naming","18市・郡 Geotba-Sokcho ネーミングへジャンプ","18个市郡 Geotba-Sokcho 别称快捷跳转"],"18개 시·군 네이밍 칩 — 누르면 해당 시·군으로 이동":["Naming chips for the 18 cities & counties — tap to go to that city","18市・郡のネーミングチップ — 押すとその市・郡へ移動","18个市郡别称标签 — 点击前往该市·郡"],"설악산 소공원 — 속초시 · 겉바속초 명소 카드 열기":["Seoraksan Sogongwon — Open Sokcho · Geotba-Sokcho attractions card","雪岳山小公園 — 束草 · Geotba-Sokchoの名所カードを開く","雪岳山小公园 — 打开束草 · Geotba-Sokcho景点卡"],"경포해변 — 강릉시 · 강릉해 명소 카드 열기":["Gyeongpo Beach — Open Gangneung · Gangneung-hae attractions card","鏡浦海辺 — 江陵 · Gangneung-haeの名所カードを開く","镜浦海边 — 打开江陵 · Gangneung-hae景点卡"],"월정사 전나무숲길 — 평창군 · 앞날평창 명소 카드 열기":["Woljeongsa Fir Forest Trail — Open Pyeongchang · Apnal-pyeongchang attractions card","月精寺モミ林道 — 平昌 · Apnal-pyeongchangの名所カードを開く","月精寺冷杉林道 — 打开平昌 · Apnal-pyeongchang景点卡"],"낙산사 — 양양군 · 의기양양 명소 카드 열기":["Naksansa Temple — Open Yangyang · Uigi-yangyang attractions card","洛山寺 — 襄陽 · Uigi-yangyangの名所カードを開く","洛山寺 — 打开襄阳 · Uigi-yangyang景点卡"],"원대리 자작나무숲 — 인제군 · 인제가자 명소 카드 열기":["Wondae-ri Birch Forest — Open Inje · Inje-gaja attractions card","院垈里白樺林 — 麟蹄 · Inje-gajaの名所カードを開く","院垈里白桦林 — 打开麟蹄 · Inje-gaja景点卡"],"소양강스카이워크 — 춘천시 · 춘천천히 명소 카드 열기":["Soyanggang Skywalk — Open Chuncheon · Chuncheon-cheonhi attractions card","昭陽江スカイウォーク — 春川 · Chuncheon-cheonhiの名所カードを開く","昭阳江天空步道 — 打开春川 · Chuncheon-cheonhi景点卡"],"대관령 양떼목장 — 평창군 · 앞날평창 명소 카드 열기":["Daegwallyeong Sheep Farm — Open Pyeongchang · Apnal-pyeongchang attractions card","大関嶺羊牧場 — 平昌 · Apnal-pyeongchangの名所カードを開く","大关岭羊群牧场 — 打开平昌 · Apnal-pyeongchang景点卡"],"안목해변 커피거리 — 강릉시 · 강릉해 명소 카드 열기":["Anmok Beach Coffee Street — Open Gangneung · Gangneung-hae attractions card","安木海辺コーヒー通り — 江陵 · Gangneung-haeの名所カードを開く","安木海边咖啡街 — 打开江陵 · Gangneung-hae景点卡"],"태백산 당골광장 — 태백시 · 태백점 명소 카드 열기":["Taebaeksan Danggol Square — Open Taebaek · Taebaek-jeom attractions card","太白山タンゴル広場 — 太白 · Taebaek-jeomの名所カードを開く","太白山堂谷广场 — 打开太白 · Taebaek-jeom景点卡"],"장호항 — 삼척시 · 삼척동자 명소 카드 열기":["Jangho Port — Open Samcheok · Samcheok-dongja attractions card","長湖港 — 三陟 · Samcheok-dongjaの名所カードを開く","长湖港 — 打开三陟 · Samcheok-dongja景点卡"],"고석정 — 철원군 · 철두철원 명소 카드 열기":["Goseokjeong Pavilion — Open Cheorwon · Cheoldu-cheorwon attractions card","孤石亭 — 鉄原 · Cheoldu-cheorwonの名所カードを開く","孤石亭 — 打开铁原 · Cheoldu-cheorwon景点卡"],"화천 산천어축제장 — 화천군 · 화천만개 명소 카드 열기":["Hwacheon Sancheoneo Ice Festival Grounds — Open Hwacheon · Hwacheon-mangae attractions card","華川ヤマメ祭り会場 — 華川 · Hwacheon-mangaeの名所カードを開く","华川山鳟鱼庆典场地 — 打开华川 · Hwacheon-mangae景点卡"]};
+window.__GW46_FORCE = ["속초 · 겉바속초","인제 · 인제가자","고성 · 고성방가","양양 · 의기양양","동해 · 동해번쩍","정선 · 정선넘네","삼척 · 삼척동자","원주 · 원주율","강릉 · 강릉해","춘천 · 춘천천히","평창 · 앞날평창","태백 · 태백점","홍천 · 홍천만별","횡성 · 횡성수설","영월 · 세월영월","철원 · 철두철원","화천 · 화천만개","양구 · 양구만족","속초 · 겉바속초 — 여행 열기","인제 · 인제가자 — 여행 열기","고성 · 고성방가 — 여행 열기","양양 · 의기양양 — 여행 열기","동해 · 동해번쩍 — 여행 열기","정선 · 정선넘네 — 여행 열기","삼척 · 삼척동자 — 여행 열기","원주 · 원주율 — 여행 열기","강릉 · 강릉해 — 여행 열기","춘천 · 춘천천히 — 여행 열기","평창 · 앞날평창 — 여행 열기","태백 · 태백점 — 여행 열기","홍천 · 홍천만별 — 여행 열기","횡성 · 횡성수설 — 여행 열기","영월 · 세월영월 — 여행 열기","철원 · 철두철원 — 여행 열기","화천 · 화천만개 — 여행 열기","양구 · 양구만족 — 여행 열기","18개 시·군 겉바속초 네이밍","누르면 그 시·군으로 이동","18개 시·군 겉바속초 네이밍 바로가기","18개 시·군 네이밍 칩 — 누르면 해당 시·군으로 이동","설악산 소공원 — 속초시 · 겉바속초 명소 카드 열기","경포해변 — 강릉시 · 강릉해 명소 카드 열기","월정사 전나무숲길 — 평창군 · 앞날평창 명소 카드 열기","낙산사 — 양양군 · 의기양양 명소 카드 열기","원대리 자작나무숲 — 인제군 · 인제가자 명소 카드 열기","소양강스카이워크 — 춘천시 · 춘천천히 명소 카드 열기","대관령 양떼목장 — 평창군 · 앞날평창 명소 카드 열기","안목해변 커피거리 — 강릉시 · 강릉해 명소 카드 열기","태백산 당골광장 — 태백시 · 태백점 명소 카드 열기","장호항 — 삼척시 · 삼척동자 명소 카드 열기","고석정 — 철원군 · 철두철원 명소 카드 열기","화천 산천어축제장 — 화천군 · 화천만개 명소 카드 열기"];
+; (function () { var A = window.__GW36_PH || {}, B = window.__GW46_PH || {}, F = window.__GW46_FORCE || [], i, k;
+  for (i = 0; i < F.length; i++) if (Object.prototype.hasOwnProperty.call(B, F[i])) A[F[i]] = B[F[i]];
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k)) A[k] = B[k];
+  window.__GW36_PH = A;
+  try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e46) {}
+})();
+/* ══ 강원도착 v46 — 18개 시·군 '겉바속초' 네이밍 첫 화면 복원 ══
+   ① 첫 화면(#v46Naming · 🧭 여행 시작하기 바로 아래) 가로 스크롤 18개 시·군 네이밍 칩 바
+      · 칩 = 이모지 + "공식지명 · 별칭" (예: 🦑 속초 · 겉바속초)
+      · 누르면 openSectionFor(#r-시군) 로 ⑥ 접힌 섹션을 먼저 펼치고 __gwSelect(id, {scroll:true, tab:true})
+        → 해당 시·군 상세(#r-<id>)로 즉시 이동
+   ② 지도 핀 라벨(.pin b)도 "속초 · 겉바속초" — v27 applyOfficialOrder 가 __GW46.pinLabel(id, lang) 를 쓰도록 패치됨
+      (혹시 다른 경로가 덮어써도 여기서 다시 맞춘다)
+   ③ EN/日/中: 칩 바·aria 는 data-v23-notr/data-v36-notr 로 번역 엔진을 건너뛰고 이 모듈이 __GW46_PH 로 직접 맞춘다
+      (v45b 유튜브·인스타그램 라벨과 같은 방식 — 언어 전환·html lang 변경·클릭을 모두 감지) */
+(function () {
+  'use strict';
+  var PH = window.__GW46_PH || {};
+  var LANG_I = { en: 0, ja: 1, zh: 2 };
+  var HANG = /[\uac00-\ud7a3]/;
+  var ann = false;
+
+  function el(id) { return document.getElementById(id); }
+  function qsa(s, r) { try { return Array.prototype.slice.call((r || document).querySelectorAll(s)); } catch (e) { return []; } }
+  function curLang() {
+    try { if (window.__GW23 && window.__GW23.lang) { var l = window.__GW23.lang(); if (l) return l; } } catch (e) {}
+    try { var s = localStorage.getItem('gw.lang.v23'); if (s === 'en' || s === 'ja' || s === 'zh') return s; } catch (e2) {}
+    return 'ko';
+  }
+  function T(ko, lang) {
+    var l = lang || curLang();
+    if (!l || l === 'ko') return ko;
+    var v = PH[ko];
+    if (v && v[LANG_I[l]] != null) return v[LANG_I[l]];
+    try { var v2 = (window.__GW36_PH || {})[ko]; if (v2 && v2[LANG_I[l]] != null) return v2[LANG_I[l]]; } catch (e) {}
+    return ko;
+  }
+  function combos() {
+    var cs = (window.__GWP_DATA && window.__GWP_DATA.cities) || [];
+    var out = [], i, c;
+    for (i = 0; i < cs.length; i++) { c = cs[i]; if (c && c.i && c.n && c.b) out.push({ i: c.i, key: c.n + ' · ' + c.b }); }
+    return out;
+  }
+  /* 시·군 id → 현재 언어의 "공식지명 · 별칭" */
+  function chipKey(id) {
+    var cs = (window.__GWP_DATA && window.__GWP_DATA.cities) || [], i;
+    for (i = 0; i < cs.length; i++) if (cs[i] && cs[i].i === id) return cs[i].n + ' · ' + cs[i].b;
+    return '';
+  }
+  function pinLabel(id, lang) {
+    var k = chipKey(id);
+    if (!k) return '';
+    return T(k, lang || curLang());
+  }
+
+  /* ── 칩 바 라벨(텍스트·aria) 언어별 적용 ── */
+  function applyLabels(lang) {
+    var l = lang || curLang();
+    var sec = el('v46Naming'); if (!sec) return 0;
+    sec.setAttribute('aria-label', T('18개 시·군 겉바속초 네이밍 바로가기', l));
+    var bar = el('v46NamingBar');
+    if (bar) bar.setAttribute('aria-label', T('18개 시·군 네이밍 칩 — 누르면 해당 시·군으로 이동', l));
+    var nodes = qsa('[data-v46t]', sec), i;
+    for (i = 0; i < nodes.length; i++) {
+      var t = T(nodes[i].getAttribute('data-v46t'), l);
+      if (nodes[i].textContent !== t) nodes[i].textContent = t;
+    }
+    var chips = qsa('.v46-chip', sec), n = 0;
+    for (i = 0; i < chips.length; i++) {
+      var k = chips[i].getAttribute('data-v46key') || chipKey(chips[i].getAttribute('data-v46city'));
+      var tx = chips[i].querySelector('.v46-tx');
+      var lab = T(k, l);
+      if (tx && tx.textContent !== lab) tx.textContent = lab;
+      var ar = T(k + ' — 여행 열기', l);
+      if (chips[i].getAttribute('aria-label') !== ar) chips[i].setAttribute('aria-label', ar);
+      n++;
+    }
+    return n;
+  }
+
+  /* ── 지도 핀 라벨: "속초 · 겉바속초" ── */
+  function applyPinLabels(lang) {
+    var l = lang || curLang();
+    var pins = qsa('#mapInner [data-pin]'), i, n = 0;
+    for (i = 0; i < pins.length; i++) {
+      var id = pins[i].getAttribute('data-pin');
+      var b = pins[i].querySelector('b'); if (!b) continue;
+      var t = pinLabel(id, l);
+      if (t && b.textContent !== t) { b.textContent = t; n++; }
+    }
+    return n;
+  }
+
+  /* ── 현재 선택된 시·군 칩 강조 ── */
+  function setCurrent(id) {
+    var chips = qsa('.v46-chip'), i;
+    for (i = 0; i < chips.length; i++) {
+      if (id && chips[i].getAttribute('data-v46city') === id) chips[i].setAttribute('aria-current', 'true');
+      else chips[i].removeAttribute('aria-current');
+    }
+  }
+  function syncCurrent() {
+    var p = document.querySelector('#regions [data-region-panel]:not([hidden])');
+    if (p) setCurrent(p.getAttribute('data-region-panel'));
+  }
+
+  /* ── 칩 탭 → 해당 시·군 상세로 즉시 이동 ── */
+  function scrollBeh() {
+    try { return (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth'; } catch (e) { return 'smooth'; }
+  }
+  function openCity(id, chip) {
+    if (!id) return false;
+    var panel = el('r-' + id); if (!panel) return false;
+    try { if (typeof window.openSectionFor === 'function') window.openSectionFor(panel); } catch (e) {}
+    var done = false;
+    try {
+      if (window.__gwSelect) done = window.__gwSelect(id, { scroll: true, tab: true }) !== false;
+    } catch (e2) {}
+    if (!done) {
+      /* 폴백: 직접 패널 열기 */
+      qsa('#regions [data-region-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-region-panel') !== id; });
+      qsa('.tabs [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === id ? 'true' : 'false'); });
+      qsa('[data-pin]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pin') === id ? 'true' : 'false'); });
+      try { sessionStorage.setItem('gw.region', id); } catch (e3) {}
+    }
+    setCurrent(id);
+    /* 접힌 ⑥ 를 펼친 직후 레이아웃이 바뀌므로 한 번 더 위치 보정 */
+    setTimeout(function () {
+      try {
+        if (typeof window.openSectionFor === 'function') window.openSectionFor(panel);
+        panel.style.scrollMarginTop = '104px';
+        panel.scrollIntoView({ behavior: scrollBeh(), block: 'start' });
+      } catch (e4) {}
+    }, 80);
+    setTimeout(function () {
+      try {
+        var r = panel.getBoundingClientRect();
+        if (r.top < -40 || r.top > Math.max(240, innerHeight * 0.6)) {
+          panel.style.scrollMarginTop = '104px';
+          panel.scrollIntoView({ behavior: scrollBeh(), block: 'start' });
+        }
+      } catch (e5) {}
+      setCurrent(id);
+    }, 620);
+    return true;
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!t || !t.closest) return;
+    var chip = t.closest('.v46-chip');
+    if (chip) {
+      ev.preventDefault();
+      openCity(chip.getAttribute('data-v46city'), chip);
+      return;
+    }
+    if (t.closest('[data-pin], .tab[data-tab], .v21-card[data-v21city], .v27-ccard[data-v21city], #v46Naming')) {
+      setTimeout(syncCurrent, 70);
+    }
+  }, false);
+
+  function relabel() {
+    try { applyLabels(); } catch (e1) {}
+    try { applyPinLabels(); } catch (e2) {}
+    try { syncCurrent(); } catch (e3) {}
+  }
+
+  function hookLang() {
+    try {
+      if (window.__GW23 && window.__GW23.setLang && !window.__GW23.__gw46hook) {
+        var orig = window.__GW23.setLang;
+        window.__GW23.setLang = function () {
+          var r = orig.apply(this, arguments);
+          setTimeout(relabel, 60); setTimeout(relabel, 240); setTimeout(relabel, 700);
+          return r;
+        };
+        window.__GW23.__gw46hook = 1;
+      }
+    } catch (e) {}
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest('[data-gw23lang]')) {
+        setTimeout(relabel, 120); setTimeout(relabel, 420); setTimeout(relabel, 900);
+      }
+    }, true);
+    try {
+      if (window.MutationObserver) {
+        new MutationObserver(function () {
+          if (ann) return; ann = true;
+          setTimeout(function () { ann = false; relabel(); }, 60);
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      }
+    } catch (e2) {}
+    /* v27 applyOfficialOrder 등이 핀 라벨을 다시 쓴 직후 보정 */
+    try {
+      if (window.MutationObserver && document.body) {
+        var tm = 0;
+        new MutationObserver(function (muts) {
+          if (tm) return;
+          for (var i = 0; i < muts.length; i++) {
+            if (muts[i].type === 'childList' && muts[i].target && muts[i].target.nodeName === 'B'
+                && muts[i].target.closest && muts[i].target.closest('#mapInner [data-pin]')) {
+              tm = setTimeout(function () { tm = 0; try { applyPinLabels(); } catch (e) {} }, 40);
+              break;
+            }
+          }
+        }).observe(document.body, { childList: true, subtree: true });
+      }
+    } catch (e3) {}
+  }
+
+  function init() {
+    relabel();
+    hookLang();
+    setTimeout(relabel, 400);
+    setTimeout(relabel, 1400);
+    setTimeout(relabel, 2800);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  window.__GW46 = {
+    version: 'v46',
+    T: T,
+    chipKey: chipKey,
+    pinLabel: pinLabel,
+    applyLabels: applyLabels,
+    applyPinLabels: applyPinLabels,
+    openCity: openCity,
+    syncCurrent: syncCurrent,
+    relabel: relabel
+  };
+})();
+
+/* v46:built */
