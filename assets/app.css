@@ -10130,3 +10130,29 @@ html:not([lang="ko"]) .v43-cat-t, html:not([lang="ko"]) .v43-cat-s { word-break:
 .v45-hook .v45-hook-steps-h { margin: 8px 0 2px; font-family: var(--round); font-weight: 400; font-size: 12.5px; color: var(--ink); }
 @media (max-width: 420px) { .v45-hook .v45-btn { flex: 1 1 auto; } }
 /* v45:css */
+
+/* ══ 강원도착 v45b — 유튜브·인스타그램 실제 브랜드 로고 인라인 SVG 아이콘 + 짧은 항목 라벨 한 줄 유지 ══ */
+
+/* ── 유튜브·인스타그램 버튼: 아이콘(로고) + 라벨 정렬 ── */
+.sns-b { gap: 4px; }
+.sns-b .v45b-ic { flex: 0 0 auto; pointer-events: none; }
+.sns-b svg.v45b-ic-yt { display: block; width: 15px; height: 11px; }
+.sns-b .v45b-lbl { display: inline-block; pointer-events: none; }
+/* 인스타그램: 시그니처 그라데이션(#f09433 → #e6683c → #dc2743 → #cc2366 → #bc1888) 둥근 사각형 박스 +
+   흰색 카메라 외곽선·렌즈 원·점 SVG. <linearGradient id> 대신 CSS 배경이라 카드마다 반복돼도 gradient id 충돌이 없다. */
+.sns-b .v45b-ic-ig {
+  display: inline-block; width: 14px; height: 14px; line-height: 0; border-radius: 4.2px;
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  pointer-events: none;
+}
+.sns-b .v45b-ic-ig svg.v45b-cam { display: block; width: 14px; height: 14px; }
+.xspot .xs-badges .sns-b .v45b-ic-ig { border-radius: 3.8px; }
+
+/* ── 캡처(25404) 보정: '💰 가격·요금' 등 짧은 항목 라벨이 좁은 64px 칸에서 '가격·요 / 금'으로 줄바꿈되던 문제 ──
+   .xspot .v23-facts .sf-k 의 white-space: normal 을 nowrap 으로 되돌리고, 첫 열 폭을 라벨 한 줄(최대 ~81px, Jua ~65px)이
+   들어가는 86px 로 넓힌다(.spot 카드의 86px 첫 열과 동일). 세 라벨(가격·요금 · 주차 · 영업시간) 모두 한 줄에 들어오므로
+   86px 열을 공유해 값 열이 나란히 정렬된다. */
+.xspot .v23-facts .sf { grid-template-columns: 86px minmax(0, 1fr); }
+.xspot .v23-facts .sf-k { white-space: nowrap; }
+.v23-facts .sf-k { white-space: nowrap; }
+/* v45b:css */
