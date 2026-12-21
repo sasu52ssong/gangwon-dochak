@@ -9344,3 +9344,35 @@ html[lang="ja"] .top-in .brand-name, html[lang="zh"] .top-in .brand-name { font-
   html[lang="en"] .top-in .top-btn { padding-left: 5px; padding-right: 5px; font-size: 11px; }
 }
 
+/* v39:css */
+/* ══ v39 — 1단계 화면 정돈: ①~⑨ 단일 번호 · ③ 일정 허브 탭 · ☰ 메뉴 4그룹 ══ */
+.v39-hero-step { margin: 0 0 8px; font-size: 11.5px; max-width: 100%; }
+.v39-hub { margin-top: clamp(28px, 5vw, 48px); scroll-margin-top: 96px; }
+.v39-hub-head { padding: 12px 13px 12px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow-sm); }
+.v39-kicker { margin: 0; }
+.v39-hub-t { margin: 4px 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(22px, 5.6vw, 30px); line-height: 1.16; color: var(--ink); word-break: keep-all; }
+.v39-hub-sub { margin: 4px 0 0; font-size: 12px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+.v39-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.v39-tab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 1 1 auto;
+  min-height: 42px; padding: 8px 12px; border-radius: 999px;
+  border: 1.5px solid var(--line-2); background: var(--paper-2); color: var(--ink-2);
+  font-family: var(--round); font-weight: 400; font-size: 12.5px; line-height: 1.2;
+  cursor: pointer; word-break: keep-all; letter-spacing: -.01em;
+}
+.v39-tab:hover, .v39-tab:focus-visible { border-color: var(--gold); color: var(--ink); }
+.v39-tab[aria-selected="true"] { background: #00C4B4; border-color: #009589; color: #04231F; font-weight: 700; box-shadow: 0 0 0 2px color-mix(in srgb, #00C4B4 30%, transparent); }
+.v39-pane { margin-top: 12px; }
+.v39-pane[hidden] { display: none !important; }
+.v39-pane > .v30-ai { margin-top: 0; }
+.v39-pane > .v21-planner { margin-top: 0; }
+/* ☰ 서랍 4그룹 */
+.v39-drgroup { padding: 10px 10px 11px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.v39-drgroup > h3 { font-size: 13.5px; }
+.v39-drgroup .gw20-sec-n { margin: 3px 0 8px; }
+.v39-dr-more { margin-top: 8px; padding-top: 4px; border-top: 1px dashed var(--line); }
+.v39-dr-more > summary { list-style: none; display: flex; align-items: center; gap: 5px; min-height: 34px; cursor: pointer; font-family: var(--round); font-weight: 400; font-size: 12px; line-height: 1.3; color: var(--ink); word-break: keep-all; }
+.v39-dr-more > summary::-webkit-details-marker { display: none; }
+.v39-dr-more > summary::after { content: "▾"; margin-left: auto; flex: none; color: var(--muted); font-size: 11px; }
+.v39-dr-more[open] > summary::after { content: "▴"; }
+.v39-dr-more > *:not(summary) { margin-top: 6px; }

@@ -10446,7 +10446,7 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
   function select(region, opts) {
     opts = opts || {};
     if (PLAY[region]) { applyPlay(region, opts); return true; }
-    if (region === 'planner') { if (opts.scroll) scrollTo(el('r-planner')); return true; }
+    if (region === 'planner') { try { if (window.__gw39 && window.__gw39.showDetail) window.__gw39.showDetail(false); } catch (e39) {} if (opts.scroll) scrollTo(el('r-planner')); return true; }
     if (region === 'reward') { if (opts.scroll) scrollTo(el('r-reward')); return true; }
     if (CITIES.indexOf(region) >= 0) {
       qsa('.tabs [data-tab]').forEach(function (b) {
@@ -18816,6 +18816,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
   function jumpToPlan() {
     var out = el('gwpOut');
     if (out && qs('.gwp-tl', out)) { scrollFocus(out, 60); setMsPressed('plan'); return { target: 'plan', ok: true }; }
+    try { if (window.__gw39 && window.__gw39.showDetail) window.__gw39.showDetail(false); } catch (e39b) {}
     var rp = el('r-planner');
     scrollFocus(rp, 60); setMsPressed('plan');
     toast('아직 일정표가 없어요 — 조건을 고르고 [🧭 코스 만들기]를 누르면 여기에 열려요');
@@ -24679,6 +24680,15 @@ window.__GW38_PH = {"\" 검색어를 복사했어요 — 지도 앱에 붙여넣
   window.__GW36_PH = A; })();
 
 ;
+/* ══ 강원도착 v39 — 새 UI 문구 사전(EN/日/中) — v36 사전에 병합 (강제 덮어쓰기) ══ */
+window.__GW39_FORCE = ["AI·조건 추천 통합 허브","⚙️ 상세 조건 (01~09)","✨ 간편 입력 (문장·3버튼)","간편 입력과 상세 조건(01~09)을 한곳에 모았습니다 — 원하는 방식만 골라 바로 일정을 짜 보세요.","경비 계산기는 아래 ⑧ 여행 경비 계산기 · 내 계정에서 이어집니다.","맛집·카페 — 현지 인기 장소","맞춤 여행 일정 만들기","맞춤 여행 일정 입력 방식","숙박·예약 — 여행 숙소 찾기","액티비티 · 스포츠 — 빠지·스키·카트·서핑","업체 입점·제휴, 축제 공식 홍보관, 대중교통·렌터카 안내를 모았습니다.","여행 경비 계산·엔빵, 내 계정·일정 코드, 쿠폰·지역화폐·참여형 놀이를 모았습니다.","예시 1 · 서울→강릉·양양 1박2일 🐶","예시 2 · 서울→속초·고성 1박2일 🐶","예시 3 · 서울→춘천·홍천 당일 가족","이달·다음 달 축제 9곳, 계절 명소, 겨울 추천, 주말 혼잡 경향을 한곳에. 🪙 지역화폐·쿠폰은 바로 아래 지역화폐·리워드에서 이어집니다.","입점·안내","장소 탐색","지도·코스","지도에 동선을 그리고, 조건을 고르면 최단 코스를 자동으로 짜 줍니다.","지역·시·군·맛집 메뉴별로 장소를 빠르게 찾아봅니다.","지역별 여행 — 18개 시·군 둘러보기","테마 여행 — 반려견·가족·커플","통합 검색 & 빠른 탐색","혜택·경비","🍽️ 맛집·카페 메뉴별","🎉 이달·다음 달 축제 · 지역화폐 & 여행자 혜택","🎮 참여형 놀이 — 보물찾기 · 동행 랠리 · 인생사진 챌린지","🏂 액티비티 · 스포츠","🏞️ 시·군 바로 가기 (18개 시·군)","🗺️ 지도에서 보기 — 카테고리별","🧮 여행 경비 계산기 & 엔빵 · 👤 내 계정·일정 코드"];
+window.__GW39_PH = {"통합 검색 & 빠른 탐색":["Integrated search & quick explore","統合検索＆クイック探索","综合搜索 & 快捷探索"],"AI·조건 추천 통합 허브":["AI & condition recommendation hub","AI・条件おすすめ統合ハブ","AI·条件推荐综合中心"],"맞춤 여행 일정 만들기":["Build your custom trip itinerary","カスタム旅行プランを作る","定制旅行行程"],"간편 입력과 상세 조건(01~09)을 한곳에 모았습니다 — 원하는 방식만 골라 바로 일정을 짜 보세요.":["Quick input and detailed conditions (01~09) are together in one place — pick a mode and build your itinerary right away.","かんたん入力と詳細条件（01〜09）を一か所にまとめました — 好きな方法を選んで、すぐに日程を組みましょう。","把简易输入和详细条件（01~09）集中在一处 — 选择想要的方式，马上生成行程。"],"맞춤 여행 일정 입력 방식":["Itinerary input mode","日程入力の方法","行程输入方式"],"✨ 간편 입력 (문장·3버튼)":["✨ Quick input (sentence · 3 buttons)","✨ かんたん入力（文章・3ボタン）","✨ 简易输入（一句话·3按钮）"],"⚙️ 상세 조건 (01~09)":["⚙️ Detailed conditions (01~09)","⚙️ 詳細条件（01〜09）","⚙️ 详细条件（01~09）"],"🎉 이달·다음 달 축제 · 지역화폐 & 여행자 혜택":["🎉 This month & next month's festivals · Local currency & traveler benefits","🎉 今月・来月の祭り · 地域通貨＆旅行者特典","🎉 本月·下月庆典 · 地方货币 & 游客优惠"],"이달·다음 달 축제 9곳, 계절 명소, 겨울 추천, 주말 혼잡 경향을 한곳에. 🪙 지역화폐·쿠폰은 바로 아래 지역화폐·리워드에서 이어집니다.":["9 festivals this month and next, seasonal attractions, winter picks and weekend congestion trends in one place. 🪙 Local currency and coupons continue just below in Local Currency & Rewards.","今月・来月の祭り9か所、季節の名所、冬のおすすめ、週末の混雑傾向を一か所に。🪙 地域通貨・クーポンはすぐ下の地域通貨・リワードに続きます。","本月·下月9个庆典、季节景点、冬季推荐、周末拥挤趋势一览。🪙 地方货币·优惠券紧接下方的‘地方货币·奖励’。"],"🧮 여행 경비 계산기 & 엔빵 · 👤 내 계정·일정 코드":["🧮 Trip Cost Calculator & Split · 👤 My account & trip code","🧮 旅行費用計算＆割り勘 · 👤 マイアカウント・日程コード","🧮 旅行费用计算器 & 分摊 · 👤 我的账户·行程代码"],"경비 계산기는 아래 ⑧ 여행 경비 계산기 · 내 계정에서 이어집니다.":["The cost calculator continues below at ⑧ Trip Cost Calculator · My account.","費用計算は下の⑧旅行費用計算・マイアカウントに続きます。","费用计算器在下方的⑧旅行费用计算器·我的账户中继续。"],"🎮 참여형 놀이 — 보물찾기 · 동행 랠리 · 인생사진 챌린지":["🎮 Participatory fun — Treasure Hunt · Companion Rally · Photo Challenge","🎮 参加型あそび — 宝探し・同行ラリー・人生写真チャレンジ","🎮 参与式玩乐 — 寻宝·同行拉力·人生照片挑战"],"지도·코스":["Map & courses","地図・コース","地图·路线"],"장소 탐색":["Explore places","スポット探索","地点探索"],"혜택·경비":["Benefits & costs","特典・費用","优惠·费用"],"입점·안내":["Business & info","出店・案内","入驻·指南"],"지도에 동선을 그리고, 조건을 고르면 최단 코스를 자동으로 짜 줍니다.":["Draw your route on the map; pick conditions and the shortest course is built automatically.","地図に動線を描き、条件を選ぶと最短コースを自動で組みます。","在地图上绘制动线，选择条件后自动生成最短路线。"],"지역·시·군·맛집 메뉴별로 장소를 빠르게 찾아봅니다.":["Find places fast by region, city/county, or restaurant menu.","地域・市・郡・グルメのメニュー別にスポットをすばやく探せます。","按地区、市郡、美食菜单快速查找地点。"],"여행 경비 계산·엔빵, 내 계정·일정 코드, 쿠폰·지역화폐·참여형 놀이를 모았습니다.":["Trip cost & split, my account & trip code, coupons · local currency · participatory fun.","旅行費用の計算・割り勘、マイアカウント・日程コード、クーポン・地域通貨・参加型あそびをまとめました。","集中了旅行费用计算·分摊、我的账户·行程代码、优惠券·地方货币·参与式玩乐。"],"업체 입점·제휴, 축제 공식 홍보관, 대중교통·렌터카 안내를 모았습니다.":["Business listings & partnerships, official festival booths, public transport & rental car guides.","事業者出店・提携、祭り公式PR館、公共交通・レンタカー案内をまとめました。","集中了商家入驻·合作、庆典官方宣传馆、公共交通·租车指南。"],"🏞️ 시·군 바로 가기 (18개 시·군)":["🏞️ Jump to a city/county (18 cities & counties)","🏞️ 市・郡へすぐ移動（18市・郡）","🏞️ 直达市·郡（18个市郡）"],"🗺️ 지도에서 보기 — 카테고리별":["🗺️ View on the map — by category","🗺️ 地図で見る — カテゴリー別","🗺️ 在地图上查看 — 按类别"],"🍽️ 맛집·카페 메뉴별":["🍽️ Restaurants & cafés by menu","🍽️ グルメ・カフェ メニュー別","🍽️ 按菜单看美食·咖啡厅"],"🏂 액티비티 · 스포츠":["🏂 Activities & sports","🏂 アクティビティ・スポーツ","🏂 体验活动 · 运动"],"지역별 여행 — 18개 시·군 둘러보기":["By region — browse 18 cities & counties","地域別旅行 — 18市・郡を見る","按地区旅行 — 浏览18个市郡"],"맛집·카페 — 현지 인기 장소":["Restaurants & cafés — local favorites","グルメ・カフェ — 現地の人気スポット","美食·咖啡厅 — 当地人气地点"],"숙박·예약 — 여행 숙소 찾기":["Stays — find a place to stay","宿泊・予約 — 旅の宿を探す","住宿·预订 — 查找旅行住宿"],"테마 여행 — 반려견·가족·커플":["Theme trips — dogs · family · couples","テーマ旅行 — 犬・家族・カップル","主题旅行 — 狗狗·家庭·情侣"],"액티비티 · 스포츠 — 빠지·스키·카트·서핑":["Activities & sports — water parks · ski · kart · surfing","アクティビティ・スポーツ — 水上レジャー・スキー・カート・サーフィン","体验活动·运动 — 水上乐园·滑雪·卡丁车·冲浪"],"예시 1 · 서울→강릉·양양 1박2일 🐶":["Example 1 · Seoul → Gangneung · Yangyang, 1 night 2 days 🐶","例1 · ソウル→江陵・襄陽 1泊2日 🐶","例1 · 首尔→江陵·襄阳 2天1夜 🐶"],"예시 2 · 서울→속초·고성 1박2일 🐶":["Example 2 · Seoul → Sokcho · Goseong, 1 night 2 days 🐶","例2 · ソウル→束草・高城 1泊2日 🐶","例2 · 首尔→束草·高城 2天1夜 🐶"],"예시 3 · 서울→춘천·홍천 당일 가족":["Example 3 · Seoul → Chuncheon · Hongcheon, day trip with family","例3 · ソウル→春川・洪川 日帰り家族","例3 · 首尔→春川·洪川 当日家庭游"]};
+;(function () { var A = window.__GW36_PH || {}, B = window.__GW39_PH || {}, F = window.__GW39_FORCE || {}, k;
+  for (var i = 0; i < F.length; i++) F[F[i]] = 1;
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k) && (F[k] || !Object.prototype.hasOwnProperty.call(A, k))) A[k] = B[k];
+  window.__GW36_PH = A; })();
+
+;
 /* ══ 강원도착 v36 — ① 전수 다국어(892곳 tr) UI 번역 레이어 ② window.__gwTranslateApi ③ 관리자 번역 API 설정 ══
    - 사전(892곳 tr · pt/x 배지 · 영업시간 · 주차장 이름 · 주소 로마자 · 고정 문구) + 패턴(리뷰·거리·예상시간·가격대·아코디언 등)
    - 언어 전환 시 v23 엔진 뒤를 이어 DOM 후처리(원문 WeakMap 보관 → 언어 바꿔도 원복·재번역)
@@ -26537,7 +26547,7 @@ window.__GW38_PH = {"\" 검색어를 복사했어요 — 지도 앱에 붙여넣
   };
   var WX = {
     '맑음': ['Clear', '晴れ', '晴'], '흐림': ['Cloudy', '曇り', '阴'], '구름 많음': ['Mostly cloudy', '曇りがち', '多云'],
-    '구름조금': ['Partly cloudy', '晴れ時々曇り', '少云'], '비': ['Rain', '雨', '雨'], '눈': ['Snow', '雪', '雪'],
+    '구름조금': ['Partly cloudy', '晴れ時々曇り', '少云'], '구름 조금': ['Partly cloudy', '晴れ時々曇り', '少云'], '비': ['Rain', '雨', '雨'], '눈': ['Snow', '雪', '雪'],
     '진눈깨비': ['Sleet', 'みぞれ', '雨夹雪'], '소나기': ['Shower', '通り雨', '阵雨'], '안개': ['Fog', '霧', '雾'],
     '황사': ['Yellow dust', '黄砂', '沙尘'], '한파': ['Cold snap', '寒波', '寒潮'], '폭염': ['Heat wave', '猛暑', '热浪']
   };
@@ -26582,7 +26592,7 @@ window.__GW38_PH = {"\" 검색어를 복사했어요 — 지도 앱에 붙여넣
   function pat(s, li, lang) {
     var m, ln = LN[li];
     /* 날씨: "☀️ 맑음 -5°C" 등 */
-    if ((m = /^(\S+)\s+(맑음|흐림|구름 많음|구름조금|비|눈|진눈깨비|소나기|안개|황사|한파|폭염)\s+(-?\d+(?:\.\d+)?°C)$/.exec(s))) {
+    if ((m = /^(\S+)\s+(맑음|흐림|구름 많음|구름 조금|구름조금|비|눈|진눈깨비|소나기|안개|황사|한파|폭염)\s+(-?\d+(?:\.\d+)?°C)$/.exec(s))) {
       var w = WX[m[2]][li];
       if (li === 0) return m[1] + ' ' + w + ' ' + m[3];
       if (li === 1) return m[1] + ' ' + w + ' ' + m[3];
@@ -27107,3 +27117,148 @@ window.__GW38_PH = {"\" 검색어를 복사했어요 — 지도 앱에 붙여넣
 })();
 
 /* v38:built */
+
+;
+/* ══ 강원도착 v39 추가분 (①~⑨ 번호 정돈 · ③ 일정 허브 탭 · ☰ 서랍 4그룹) ══ */
+/* ══ 강원도착 v39 — 1단계 화면 정돈: ①~⑨ 단일 번호 · ③ 일정 허브 탭 · ☰ 메뉴 4그룹 ══
+   - ③ 맞춤 여행 일정 만들기 허브: ✨ 간편 입력(#v30Ai) ↔ ⚙️ 상세 조건(#r-planner) 탭 전환
+   - 지도·추천·조건 버튼을 누르면 상세 조건 탭을 먼저 켜서 기존 스크립트의 스크롤이 그대로 동작
+   - ☰ 서랍: 4개 그룹(지도·코스 / 장소 탐색 / 혜택·경비 / 입점·안내) · 버튼 클릭 시 먼저 닫아 스크롤 잠금 해제 */
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+  function closeDrawer() {
+    try { if (window.__GW20 && window.__GW20.drawerClose) window.__GW20.drawerClose(); } catch (e) {}
+  }
+
+  /* ── ③ 허브 모드 전환 ── */
+  function setMode(mode) {
+    var isDetail = (mode === 'detail');
+    var paneS = el('v39PaneSimple'), paneD = el('v39PaneDetail');
+    var tabS = el('v39TabSimple'), tabD = el('v39TabDetail');
+    if (!paneS || !paneD) return false;
+    paneS.hidden = isDetail;
+    paneD.hidden = !isDetail;
+    if (tabS) { tabS.setAttribute('aria-selected', isDetail ? 'false' : 'true'); tabS.tabIndex = isDetail ? -1 : 0; }
+    if (tabD) { tabD.setAttribute('aria-selected', isDetail ? 'true' : 'false'); tabD.tabIndex = isDetail ? 0 : -1; }
+    try { document.dispatchEvent(new CustomEvent('gw39:mode', { detail: { mode: isDetail ? 'detail' : 'simple' } })); } catch (e) {}
+    return true;
+  }
+  function mode() { var p = el('v39PaneDetail'); return (p && !p.hidden) ? 'detail' : 'simple'; }
+  function scrollHub() {
+    var hub = el('v39PlanHub') || el('r-planner');
+    if (!hub) return;
+    hub.style.scrollMarginTop = '84px';
+    try { hub.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  function showDetail(scroll) { var ok = setMode('detail'); if (scroll) scrollHub(); return ok; }
+  function showSimple(scroll) { var ok = setMode('simple'); if (scroll) scrollHub(); return ok; }
+
+  /* ── 경비 계산기로 이동 (☰ 서랍) ── */
+  function goBudget(to) {
+    var tgt = (to === 'route') ? el('route') : el('v23Budget');
+    if (!tgt) return;
+    tgt.style.scrollMarginTop = '84px';
+    try { tgt.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { tgt.scrollIntoView(); } catch (e2) {} }
+    try {
+      tgt.classList.remove('v37-flash'); void tgt.offsetWidth; tgt.classList.add('v37-flash');
+      setTimeout(function () { tgt.classList.remove('v37-flash'); }, 1700);
+    } catch (e3) {}
+  }
+
+  /* ── 클릭 위임 (capture: 기존 핸들러의 스크롤보다 먼저 탭을 켠다) ── */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    /* ③ 허브 탭 */
+    if (t.closest('#v39TabDetail')) { ev.preventDefault(); showDetail(false); return; }
+    if (t.closest('#v39TabSimple')) { ev.preventDefault(); showSimple(false); return; }
+
+    /* ☰ 서랍: 버튼 클릭 → 먼저 닫고(스크롤 잠금 해제) 해당 동작 실행 */
+    if (t.closest('#gw20Drawer')) {
+      var dbtn = t.closest('button');
+      if (dbtn) {
+        var bg = dbtn.closest('[data-v39go]');
+        if (bg) {
+          ev.preventDefault();
+          var to = bg.getAttribute('data-v39go');
+          closeDrawer();
+          setTimeout(function () { goBudget(to); }, 60);
+          return;
+        }
+        if (dbtn.closest('[data-v30go], [data-v30open], [data-v22q], [data-v25act], [data-v31go], [data-v29open], [data-gw20tool], [data-gw20cat], [data-gw20menu]')) {
+          closeDrawer();
+        }
+      }
+    }
+
+    /* ③ 상세 조건 탭 자동 활성: 지도 '이 동선으로 조건 골라 코스 짜기', AI 결과 '조건 상세 조정', ☰ '바로 코스 추천받기' 등 */
+    if (t.closest('#v21cBridgeGo, #v22AiBtn, [data-v30goplan], [data-v31go="planner"], [data-v25act="ai"]')) {
+      setMode('detail');
+    }
+  }, true);
+
+  /* ── 서랍이 열리면 동적 aria-label 등도 다시 번역 (EN/日/中) ── */
+  function localizeDrawer() {
+    try {
+      var d = el('gw20Drawer');
+      if (d && !d.hidden && window.__gwTranslateApi && window.__gwTranslateApi.localize) window.__gwTranslateApi.localize(d);
+    } catch (e) {}
+  }
+  var dr = el('gw20Drawer');
+  if (dr && window.MutationObserver) {
+    try {
+      new MutationObserver(function () { if (!dr.hidden) setTimeout(localizeDrawer, 70); }).observe(dr, { attributes: true, attributeFilter: ['hidden'] });
+    } catch (e) {}
+  }
+
+  /* 고른 코스의 "방금 만든 코스 · HH:MM:SS" 배지 — 언어 전환 시 함께 바꿔 준다 */
+  var FRESH = { ko: '✨ 방금 만든 코스 · {t}', en: '✨ Just built · {t}', ja: '✨ たった今作成 · {t}', zh: '✨ 刚刚生成 · {t}' };
+  function curLang() {
+    try { if (window.__GW23 && window.__GW23.lang) return window.__GW23.lang() || 'ko'; } catch (e) {}
+    return 'ko';
+  }
+  function fixFresh() {
+    var b = el('gwpFreshBadge');
+    if (!b) return;
+    var at = b.getAttribute('data-at') || '';
+    var m = /(\d{1,2}:\d{2}(?::\d{2})?)\s*$/.exec(b.textContent || '');
+    var t = at || (m ? m[1] : '');
+    if (!t) return;
+    var lang = curLang(); var tpl = FRESH[lang] || FRESH.ko;
+    var want = tpl.replace('{t}', t);
+    if (b.textContent !== want) b.textContent = want;
+  }
+
+  /* 언어 전환 직후(v23 핸들러 뒤) 정적 명소 카드·배지 번역을 바로 맞춘다 — 타이머 지연·경합 방지 */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest || !t.closest('[data-gw23lang]')) return;
+    try { if (window.__gw35 && window.__gw35.applyStatic) window.__gw35.applyStatic(); } catch (e) {}
+    try { fixFresh(); } catch (e2) {}
+  }, false);
+
+  /* 키보드: 탭 좌우 화살표 */
+  document.addEventListener('keydown', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest || !t.closest('.v39-tabs')) return;
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+    ev.preventDefault();
+    var next = mode() === 'detail' ? 'simple' : 'detail';
+    setMode(next);
+    var tb = el(next === 'detail' ? 'v39TabDetail' : 'v39TabSimple');
+    if (tb) { try { tb.focus(); } catch (e) {} }
+  });
+
+  window.__gw39 = {
+    version: 'v39',
+    mode: mode,
+    showDetail: showDetail,
+    showSimple: showSimple,
+    setMode: setMode,
+    goBudget: goBudget
+  };
+})();
+
+/* v39:built */

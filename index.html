@@ -288,7 +288,8 @@
   </figure>
 
 
-<div class="v30-hero-search" id="v30HeroSearch" data-v30step="1">
+<div class="v30-hero-search" id="v30HeroSearch">
+<p class="v21-step v21-step-dark v39-hero-step" id="v39Step1"><b aria-hidden="true">①</b> 통합 검색 &amp; 빠른 탐색</p>
 <div class="gw19-searchwrap"><div class="gw19-search" id="gw19Search"><div class="gw19-box"><span class="gw19-ic" aria-hidden="true">🔍</span><input class="gw19-q" id="gw19Q" type="search" autocomplete="off" enterkeyhint="search" placeholder="지역, 관광지, 맛집, 숙소 검색" aria-label="지역·관광지·맛집·숙소 통합 검색" aria-controls="gw19Sres" aria-expanded="false" role="combobox" aria-autocomplete="list"><button class="gw19-clr" type="button" id="gw19Clear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button><!--v20:go--><button class="gw20-go" type="button" id="gw19Go" aria-label="검색 실행"><span aria-hidden="true">🔍</span> 검색</button><!--/v20:go--></div><div class="gw19-res" id="gw19Sres" role="listbox" aria-label="검색 결과" hidden></div></div></div>
 </div>
 
@@ -320,9 +321,182 @@
 
 <main class="wrap shell">
 <aside class="v25-foreign" id="v25Foreign" hidden data-v23-notr aria-live="polite"></aside>
-<section class="v30-ai" id="v30Ai" data-v30step="2" aria-labelledby="v30AiT">
+<div class="cols v21-core v21c-core" data-v30step="2">
+<aside class="map-col">
+      <p class="v21-step v21c-step-map" id="v21cStepMap"><b>②</b> 지도 기반 여행 코스 — 지도에서 동선을 그리고 번호 핀·이동시간을 봐요</p>
+      
+      
+
+      <div class="map-card">
+<div class="eta-ctl" id="etaCtl">
+  <div class="eta-head">
+  <button class="eta-btn" type="button" id="etaBtn" aria-pressed="false" aria-controls="etaBar">📍 내 위치 도착시간</button>
+  <span class="eta-addr" id="etaAddr" hidden><span class="ea-ic" aria-hidden="true">📍</span><span class="ea-tx" id="etaAddrTx">위치 확인 중</span></span>
+  </div>
+  <div class="eta-bar" id="etaBar" hidden>
+    <span class="eb-1"><span id="etaOrg">내 위치</span> 기준 · <b class="eta-dep" id="etaDep">--:--</b> 출발 가정 <em class="eta-est">(추정)</em></span>
+    <button class="eb-re" type="button" id="etaRe" aria-label="도착시간 다시 계산">↻</button>
+    <label class="eb-sel"><span>출발지</span><select class="eta-sel" id="etaSel" aria-label="출발지 고르기"></select></label>
+    <span class="eta-note" id="etaNote">도착 시각은 도로 기준 추정 · 실시간 정체는 길찾기에서 확인 <button type="button" class="v27-info" data-v27info="route" aria-label="도착 시각 계산 기준 안내">ⓘ</button></span>
+  </div>
+</div>
+
+        <!--v14:maptools--><div class="v14-map-tools" id="v14Modes" role="group" aria-label="운전자·동승자 모드">
+  <button type="button" data-v14mode="car" aria-pressed="true">🚗 운전자 모드</button>
+  <button type="button" data-v14mode="pass" aria-pressed="false">🧑‍🤝‍🧑 동승자 모드</button>
+  <span class="v14-mk">도착시각·주차 ↔ 먹거리·화장실</span>
+</div>
+<div class="v14-count" id="v14Count" data-mode="car" aria-live="polite"></div><!--/v14:maptools-->
+        <!--v17:ctl--><div class="gw17-ctl" id="gw17Ctl"><span class="gw17-btns"><button type="button" class="gw17-tg" id="gw17Toggle" aria-pressed="false" aria-controls="gw17Nav"><span aria-hidden="true">🗺️</span> 지도 동선 그리기</button><button type="button" class="gw17-rs" id="gw17Reset" aria-controls="gw17Nav" hidden disabled><span aria-hidden="true">↺</span> 동선 초기화</button></span><!--v19b:tap--><button type="button" class="gw19b-tap" id="gw19bTap" aria-controls="gw17Nav" aria-label="지도 동선 그리기 켜기 — 핀을 순서대로 누르면 동선이 그려집니다"><span class="f" aria-hidden="true">👈</span> 눌러서 동선 그리기</button><!--/v19b:tap--><span class="gw17-hint" id="gw17Hint">핀을 순서대로 누르면 동선·시간·거리가 그려집니다</span><!--v23g:row--><div class="gw23g-row" id="gw23gRow"><span class="gw23g-mapleft" id="gw23gMapLeft"><button type="button" class="gw23g-pick" id="gw23gPickBtn" aria-haspopup="dialog" aria-controls="gw23gModal" aria-label="전국 위치 지정하기 — 일행 출발지를 전국 주요 거점에서 고릅니다"><span aria-hidden="true">🗺️</span> 전국 위치 지정하기</button></span><!--v23d:mapright--><span class="gw23d-mapright" id="gw23dMapRight"><button type="button" class="gw23c-kr gw23d-kr" id="gw23cKoreaBtn" aria-haspopup="dialog" aria-controls="gw23cKoreaModal"><span aria-hidden="true">📍</span> 내위치 결과보기</button><!--v20c:refresh--><button type="button" class="gw20c-rs" id="gw20cRefresh" data-busy="0" title="지금 위치로 도착시간·날씨·일출일몰·지도를 다시 계산합니다" aria-label="새로고침 — 지금 위치로 도착시간·날씨·지도를 다시 계산"><span class="ic" aria-hidden="true">↻</span> <span id="gw20cRefreshTx">새로고침</span></button><!--/v20c:refresh--></span><!--/v23d:mapright--></div><!--/v23g:row--></div><!--/v17:ctl-->
+        <div class="map-inner" id="mapInner">
+          <svg class="map-svg" viewBox="0 -64 928.0 952.0" role="img" aria-label="강원특별자치도 지도, 18개 시·군 핀">
+  <defs>
+    <linearGradient id="landFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DCE8D2"/><stop offset="1" stop-color="#C9DCC6"/>
+    </linearGradient>
+    <linearGradient id="landFillD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20362A"/><stop offset="1" stop-color="#182A20"/>
+    </linearGradient>
+  </defs>
+  <text class="map-sea-label" x="840" y="353" text-anchor="middle" transform="rotate(90 840 353)">동 해</text>
+  <text class="map-title-label" x="510" y="437" text-anchor="middle">강원특별자치도</text>
+  <path class="land" d="M864.0 723.1 L855.4 723.5 L842.7 731.1 L839.3 737.4 L831.3 736.2 L829.2 742.8 L823.4 745.7 L814.9 755.8 L817.4 768.8 L804.0 770.5 L784.7 752.1 L768.8 743.7 L761.9 747.0 L757.8 758.4 L728.8 750.9 L720.7 754.0 L715.2 746.1 L707.3 747.4 L698.0 768.6 L690.7 768.6 L680.4 765.4 L673.4 753.7 L666.9 754.0 L658.6 749.4 L651.4 760.0 L646.8 762.9 L650.3 773.0 L646.8 776.0 L640.7 770.8 L628.5 770.3 L624.4 764.9 L611.4 759.4 L602.9 755.0 L589.9 753.7 L579.5 748.2 L570.9 748.3 L562.7 742.4 L561.8 737.7 L552.7 734.8 L547.3 739.4 L530.3 738.3 L520.7 731.1 L522.3 722.8 L499.6 717.9 L497.3 721.3 L484.1 726.8 L477.0 722.6 L473.9 716.7 L478.0 711.5 L495.6 700.3 L498.3 692.0 L491.9 688.4 L475.5 695.3 L469.7 686.4 L461.1 686.4 L458.3 680.9 L451.2 677.1 L441.8 684.3 L441.4 690.5 L435.0 692.0 L424.5 689.4 L419.6 695.4 L408.0 701.6 L394.0 704.0 L390.6 698.0 L393.9 692.0 L387.0 683.9 L386.8 679.0 L374.7 672.8 L361.5 677.9 L352.1 687.4 L357.6 704.1 L352.2 714.6 L345.2 720.5 L334.8 715.0 L331.0 718.4 L314.3 723.0 L305.2 723.9 L297.7 718.1 L292.7 709.7 L289.1 694.3 L290.6 691.5 L290.9 677.6 L294.3 672.9 L293.0 655.0 L297.9 650.5 L294.8 640.5 L294.7 623.9 L301.0 622.0 L301.3 614.1 L307.1 598.2 L310.5 596.0 L307.7 580.7 L300.0 568.0 L299.8 561.5 L311.3 548.5 L324.1 546.7 L326.6 540.3 L313.6 535.2 L306.5 525.9 L297.1 526.9 L292.7 522.8 L276.5 525.4 L272.4 519.1 L257.0 509.3 L247.9 500.2 L238.9 496.2 L230.8 504.4 L223.6 506.5 L215.8 500.0 L221.4 491.7 L220.4 480.9 L224.8 464.9 L217.1 465.8 L205.3 460.6 L218.4 447.3 L210.3 433.4 L215.3 425.4 L211.7 419.0 L214.2 410.7 L224.8 404.5 L232.6 395.5 L238.5 395.9 L244.4 381.6 L243.0 366.9 L239.2 359.8 L218.4 354.0 L219.6 349.3 L216.7 339.4 L203.1 339.8 L192.7 336.9 L187.7 332.3 L182.7 313.1 L183.8 307.7 L181.7 291.1 L178.1 287.9 L171.7 293.8 L168.4 289.0 L161.3 288.3 L139.2 296.9 L135.7 287.5 L125.7 287.3 L123.1 278.0 L127.1 271.2 L127.9 260.2 L121.4 258.0 L116.0 266.3 L104.4 273.7 L92.6 267.5 L88.9 256.7 L84.3 250.0 L85.4 243.6 L82.9 235.3 L77.9 230.7 L71.5 235.2 L64.3 230.9 L65.7 220.5 L64.0 208.5 L74.0 200.5 L76.1 191.8 L81.7 189.5 L89.8 197.2 L95.0 196.4 L111.7 187.5 L117.1 190.6 L129.5 192.6 L135.4 197.3 L145.3 190.5 L148.7 191.9 L162.9 186.9 L175.9 189.5 L184.6 197.2 L193.9 196.8 L197.9 203.2 L205.6 203.2 L217.4 193.6 L233.9 186.9 L240.6 186.6 L251.7 191.8 L270.1 190.0 L273.6 185.4 L284.3 187.9 L290.2 183.3 L301.1 180.7 L309.9 193.5 L324.6 191.5 L339.0 185.3 L353.6 188.2 L372.0 195.7 L402.5 198.8 L433.5 181.8 L456.5 167.9 L466.3 158.8 L468.4 154.3 L480.2 144.1 L487.0 127.6 L491.9 86.1 L490.3 73.7 L494.0 65.8 L504.6 64.0 L520.9 84.9 L524.1 96.4 L530.2 104.9 L530.2 112.3 L536.2 125.2 L546.1 136.9 L541.8 139.0 L542.6 146.5 L547.4 155.3 L563.0 172.7 L566.8 187.7 L575.5 198.5 L581.8 218.9 L589.3 230.8 L588.1 236.2 L591.9 250.5 L596.2 257.1 L596.3 271.8 L605.6 287.4 L616.7 298.3 L620.5 310.1 L629.3 321.2 L637.7 328.8 L641.2 337.3 L654.3 359.8 L660.5 364.3 L660.5 369.0 L676.2 385.4 L674.6 391.4 L691.4 411.8 L692.0 416.1 L730.4 456.5 L739.7 470.5 L754.9 485.3 L755.1 492.0 L750.5 499.9 L754.1 509.7 L776.4 529.9 L778.1 538.5 L774.9 546.5 L778.2 554.9 L791.6 574.7 L801.4 584.0 L805.0 602.0 L813.3 610.5 L823.7 617.7 L824.0 625.5 L829.7 634.6 L830.6 643.9 L842.1 652.3 L841.6 657.1 L851.6 662.9 L850.9 669.4 L861.4 683.0 L855.9 687.4 L858.3 693.5 L855.5 701.4 L856.0 708.9 L864.0 723.1 Z" fill="url(#landFill)" stroke="#3F6B52" stroke-width="2.6" stroke-linejoin="round"/>
+  <g class="ridge" fill="none" stroke="#6E9278" stroke-width="1.6" opacity=".35" stroke-linecap="round">
+    <path d="M250 300 q70 -60 150 -30 t150 22"/>
+    <path d="M280 420 q90 -54 180 -24 t180 10"/>
+    <path d="M420 240 q60 -40 130 -18"/>
+    <path d="M330 560 q80 -40 160 -10 t140 4"/>
+  </g>
+  <g stroke="#3F6B52" stroke-width="2" opacity=".5" stroke-linecap="round">
+    <path d="M748 806 h40"/>
+    <path d="M748 800 V812"/><path d="M788 800 V812"/>
+  </g>
+  <text x="752" y="794" font-family="Barlow Condensed, sans-serif" font-size="16" fill="#4E6B58" opacity=".7">10 km</text>
+  <g transform="translate(870 66)" opacity=".5">
+    <circle r="19" fill="none" stroke="#4E6B58" stroke-width="1.4"/>
+    <path d="M0 -15 L4 2 L0 -1 L-4 2 Z" fill="#4E6B58"/>
+    <text x="0" y="-23" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="12" fill="#4E6B58">N</text>
+  </g>
+</svg>
+          <button class="pin" type="button" data-pin="sokcho" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:63.502%;top:32.511%;--c:#0A2239;--dx:-2px;--dy:0px" aria-label="속초 — 겉바속초 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/sokcho.webp" alt="" width="224" height="224" decoding="async"></span><b>겉바속초</b></button>
+  <button class="pin" type="button" data-pin="inje" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:47.381%;top:38.992%;--c:#1F4E3D;--dx:-1px;--dy:9px" aria-label="인제 — 인제가자 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/inje.webp" alt="" width="224" height="224" decoding="async"></span><b>인제가자</b></button>
+  <button class="pin" type="button" data-pin="goseong" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:58.761%;top:24.317%;--c:#0E5A6F;--dx:0px;--dy:1px" aria-label="고성 — 고성방가 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/goseong.webp" alt="" width="224" height="224" decoding="async"></span><b>고성방가</b></button>
+  <button class="pin" type="button" data-pin="yangyang" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:64.537%;top:38.708%;--c:#C4452C;--dx:0px;--dy:1px" aria-label="양양 — 의기양양 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/yangyang.webp" alt="" width="224" height="224" decoding="async"></span><b>의기양양</b></button>
+  <button class="pin" type="button" data-pin="donghae" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:83.470%;top:64.674%;--c:#0C2D57;--dx:-7px;--dy:-5px" aria-label="동해 — 동해번쩍 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/donghae.webp" alt="" width="224" height="224" decoding="async"></span><b>동해번쩍</b></button>
+  <button class="pin" type="button" data-pin="jeongseon" data-rgrp="yw-s" data-side="u" aria-pressed="false" style="left:66.185%;top:71.712%;--c:#3D315B;--dx:13px;--dy:4px" aria-label="정선 — 정선넘네 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/jeongseon.webp" alt="" width="224" height="224" decoding="async"></span><b>정선넘네</b></button>
+  <button class="pin" type="button" data-pin="samcheok" data-rgrp="yd-s" data-side="d" aria-pressed="false" style="left:85.420%;top:68.214%;--c:#00706F;--dx:0px;--dy:7px" aria-label="삼척 — 삼척동자 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/samcheok.webp" alt="" width="224" height="224" decoding="async"></span><b>삼척동자</b></button>
+  <button class="pin" type="button" data-pin="wonju" data-rgrp="yw-s" data-side="l" aria-pressed="false" style="left:37.802%;top:73.309%;--c:#2B2D42;--dx:0px;--dy:0px" aria-label="원주 — 원주율 3.14 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/wonju.webp" alt="" width="224" height="224" decoding="async"></span><b>원주율</b></button>
+  <button class="pin" type="button" data-pin="gangneung" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:74.353%;top:53.971%;--c:#3B2820;--dx:0px;--dy:2px" aria-label="강릉 — 강릉해(江陵海) 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/gangneung.webp" alt="" width="224" height="224" decoding="async"></span><b>강릉해</b></button>
+  <button class="pin" type="button" data-pin="chuncheon" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:30.550%;top:47.868%;--c:#0F4A52;--dx:-2px;--dy:-3px" aria-label="춘천 — 춘천천히 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/chuncheon.webp" alt="" width="224" height="224" decoding="async"></span><b>춘천천히</b></button>
+  <button class="pin" type="button" data-pin="pyeongchang" data-rgrp="yw-s" data-side="d" aria-pressed="false" style="left:55.797%;top:71.954%;--c:#2A3D5C;--dx:-3px;--dy:-10px" aria-label="평창 — 앞날평창 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/pyeongchang.webp" alt="" width="224" height="224" decoding="async"></span><b>앞날평창</b></button>
+  <button class="pin" type="button" data-pin="taebaek" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:78.545%;top:81.702%;--c:#1E3A5F;--dx:-1px;--dy:2px" aria-label="태백 — 태백점 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/taebaek.webp" alt="" width="224" height="224" decoding="async"></span><b>태백점</b></button>
+  <button class="pin" type="button" data-pin="hongcheon" data-rgrp="yw-n" data-side="r" aria-pressed="false" style="left:36.616%;top:56.565%;--c:#151B3D;--dx:1px;--dy:8px" aria-label="홍천 — 홍천만별 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/hongcheon.webp" alt="" width="224" height="224" decoding="async"></span><b>홍천만별</b></button>
+  <button class="pin" type="button" data-pin="hoengseong" data-rgrp="yw-s" data-side="l" aria-pressed="false" style="left:40.291%;top:66.239%;--c:#4A3A22;--dx:2px;--dy:2px" aria-label="횡성 — 횡성수설 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/hoengseong.webp" alt="" width="224" height="224" decoding="async"></span><b>횡성수설</b></button>
+  <button class="pin" type="button" data-pin="yeongwol" data-rgrp="yw-s" data-side="d" aria-pressed="false" style="left:58.524%;top:80.788%;--c:#2E3A3E;--dx:0px;--dy:1px" aria-label="영월 — 세월영월 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/yeongwol.webp" alt="" width="224" height="224" decoding="async"></span><b>세월영월</b></button>
+  <button class="pin" type="button" data-pin="cheorwon" data-rgrp="yw-n" data-side="u" aria-pressed="false" style="left:14.591%;top:35.357%;--c:#3E3A20;--dx:0px;--dy:4px" aria-label="철원 — 철두철원 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/cheorwon.webp" alt="" width="224" height="224" decoding="async"></span><b>철두철원</b></button>
+  <button class="pin" type="button" data-pin="hwacheon" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:29.709%;top:37.258%;--c:#12455C;--dx:0px;--dy:-10px" aria-label="화천 — 화천만개 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/hwacheon.webp" alt="" width="224" height="224" decoding="async"></span><b>화천만개</b></button>
+  <button class="pin" type="button" data-pin="yanggu" data-rgrp="yw-n" data-side="r" aria-pressed="false" style="left:40.496%;top:37.080%;--c:#2A4038;--dx:-1px;--dy:-9px" aria-label="양구 — 양구만족 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/yanggu.webp" alt="" width="224" height="224" decoding="async"></span><b>양구만족</b></button>
+        </div>
+        <p class="map-hint">이름을 누르면 그 동네가 열립니다</p>
+<!--v17:nav--><div class="gw17-nav" id="gw17Nav" hidden aria-label="내 동선 내비게이션"></div><!--/v17:nav-->
+<!--v21c:bridge--><div class="v21c-bridge" id="v21cBridge" hidden aria-live="polite"><p class="v21c-bridge-tx"><span aria-hidden="true">🗺️</span> 그린 동선<b id="v21cBridgeTx"></b></p><button type="button" class="v21c-bridge-go" id="v21cBridgeGo">🧭 이 동선으로 조건 골라 코스 짜기 ↓</button></div><!--/v21c:bridge-->
+<!--v20:share--><div class="gw20-share" id="gw20Share" hidden aria-label="내 동선 공유"><div class="gw20-sh-h"><b>🔗 이 동선 공유</b><span>카톡·문자로 보내면 순서 그대로 열립니다</span></div><div class="gw20-sh-b"><button type="button" data-gw20sh="link">🔗 공유 링크 복사</button><button type="button" data-gw20sh="check">☑️ 체크리스트 복사</button><button type="button" data-gw20sh="png">🖼️ 동선 이미지 저장</button><button type="button" data-gw20sh="kakao" data-v30sh="kakao">💬 카톡 공유</button><button type="button" data-gw20sh="card" data-v30sh="card">📋 요약 카드 복사</button></div><p class="gw20-sh-note" id="gw20ShNote">링크를 받은 사람은 같은 경유지 순서로 지도·내비를 바로 봅니다. 체크리스트는 이동시간·거리·휴게소를 카톡에 붙여넣기 좋게 만듭니다.</p><div class="gw20-sh-out" id="gw20ShOut" hidden><div class="gw20-sh-out-h"><b id="gw20ShOutLb">복사할 내용</b><span>길게 눌러 복사해 주세요</span></div><pre class="gw20-sh-pre" id="gw20ShPre" tabindex="0"></pre><button type="button" class="gw20-sh-copy" id="gw20ShCopy">다시 복사</button></div></div><!--/v20:share-->
+
+<!--v37:maptl--><section class="v37-maptl" id="v37MapTl" hidden aria-live="polite" aria-label="AI 일정 번호 핀 타임라인"></section><!--/v37:maptl-->
+<div class="eta-pop" id="etaPop" hidden></div>
+      </div>
+      
+      
+    </aside>
+<section class="route v21-route" id="route">
+  <div class="route-in">
+    <div class="route-head">
+      <div>
+                <h2>내 강원 여행 동선</h2>
+      </div>
+      <p>담은 곳 <b id="routeCount">0</b>곳 · 지역 <b id="routeRegions">0</b>곳</p>
+    </div>
+    <div class="route-sum" id="routeSum" aria-live="polite"></div>
+    <!--v14:routeb--><div class="v14-routeb"><button type="button" id="v14PlanB">🔄 플랜 B (눈·비·일몰·결항 시)</button><span>담은 동선 지역을 기준으로 액티비티를 빼고 실내·시장·마을 코스로 다시 짭니다</span></div><!--/v14:routeb-->
+    <button type="button" class="v21-more v21-omroute-more" id="v21OmRouteMore" data-v21-more="omroute" aria-expanded="false">🌙 강원도 1박 더 보기 ▾</button>
+    <div id="gwpOmRoute" class="v21-omblock"></div>
+    <p class="route-demo"><b>임시 저장됨</b> 이 기기에만 저장 <button type="button" class="v27-info" data-v27info="route" aria-label="이동시간·저장 방식 기준 안내">ⓘ</button></p>
+
+    <div class="planner v21-rplanner" id="planner">
+      <span class="pl-kicker">⚡ 내 동선 자동 일정</span>
+      <button type="button" class="v21-more v21-rplanner-more" id="v21RPlannerMore" data-v21-more="rplanner" aria-expanded="false">⚡ 내 동선 자동 일정 — 일정표 뽑기 ▾</button>
+      <h3>담은 곳을 지리 순서로 줄 세워 일정표를 뽑습니다</h3>
+      <p class="pl-sub">담아 둔 스팟을 북→남·근접 순서로 다시 정렬하고, 구간마다 <b>자가용·대중교통 이동시간</b>과 체류시간을 계산해 오전·점심·오후·저녁 타임라인으로 만듭니다. 담은 곳이 없으면 지금 보고 있는 시·군 추천 4곳으로 만듭니다.</p>
+      <div class="pl-ctrl">
+        <div class="pl-group">
+          <span class="pl-lbl">이동수단</span>
+          <div class="mode pl-mode" role="group" aria-label="일정 이동수단">
+            <button type="button" data-plmode="car" aria-pressed="true">🚗 자가용</button>
+            <button type="button" data-plmode="walk" aria-pressed="false">🚌 뚜벅이</button>
+          </div>
+        </div>
+        <div class="pl-group">
+          <span class="pl-lbl">일정</span>
+          <div class="mode pl-mode" role="group" aria-label="일정 길이">
+            <button type="button" data-plday="1" aria-pressed="true">당일치기</button>
+            <button type="button" data-plday="2" aria-pressed="false">1박 2일</button>
+          </div>
+        </div>
+        <button class="pl-go" type="button" id="plGo">⚡ 자동 일정 만들기</button>
+      </div>
+      <p class="pl-demo">임시 저장됨 · 이 기기에서만 저장 <button type="button" class="v27-info" data-v27info="route" aria-label="저장 방식 안내">ⓘ</button></p>
+      <div class="pl-out" id="plOut" aria-live="polite" hidden></div>
+    </div>
+
+    <div class="route-list" id="routeList"></div>
+    <p class="route-empty" id="routeEmpty">아직 비어 있어요. 지역을 고르고 <b>+</b>를 눌러 담아보세요.</p>
+    <div class="route-copy" id="routeCopyWrap" hidden>
+      <div class="ch"><b>일정을 평문으로</b><span class="copy-hint">일정을 길게 눌러 복사 → 카카오톡에 붙여넣기</span></div>
+      <pre class="copybox" id="routeCopy" tabindex="0" aria-label="내 동선 평문"></pre>
+    </div>
+    <div class="v30-share-row" id="v30ShareRow" role="group" aria-label="일정 공유 — 카톡 공유 · 요약 카드 복사">
+      <button type="button" class="v30-sh-btn kakao" id="v30KakaoShare">💬 카톡 공유</button>
+      <button type="button" class="v30-sh-btn" id="v30KakaoCopy">📋 요약 카드 복사</button>
+    </div>
+    <div class="v30-sh-card" id="v30ShareCard" hidden>
+      <h4>💬 카카오톡 공유용 요약 카드</h4>
+      <pre id="v30ShareText"></pre>
+      <p class="v30-sh-note">💬 카톡 공유 = 휴대폰 공유 시트(카카오톡·문자). 공유 시트가 없는 기기에서는 요약 카드를 복사해 붙여넣습니다.</p>
+    </div>
+    <p class="route-winter" id="v27RouteNote">🌅 일몰 계산 중…</p>
+    <div class="v37-jumpwrap" id="v37BudgetJump">
+      <button type="button" class="v37-jump pri" data-v37jump="budget">🧮 여행 경비 계산기 & 엔빵 보기 ↓</button>
+      <p class="v37-jump-note">경비 계산기는 아래 ⑧ 여행 경비 계산기 · 내 계정에서 이어집니다.</p>
+    </div>
+    <div class="route-foot">
+      <a class="btn-primary" href="prompt:강원도착에 담아둔 동선으로 강원도 여행 계획 짜줘">이 동선으로 계획 짜기</a>
+      <button class="btn-ghost" type="button" id="routeClear">동선 비우기</button>
+    </div>
+
+    
+    
+    <!--v18:legal--><!--/v18:legal-->
+    
+    <!--v18:news--><!--/v18:news-->
+    
+  </div>
+</section>
+</div>
+<!--v39:hub-->
+<section class="v39-hub" id="v39PlanHub" data-v30step="3" aria-labelledby="v39HubT">
+  <div class="v39-hub-head">
+    <p class="v22-kicker v39-kicker"><span class="v30-stepn" aria-hidden="true">③</span> <span aria-hidden="true">✨</span> AI·조건 추천 통합 허브</p>
+    <h2 class="v39-hub-t" id="v39HubT">맞춤 여행 일정 만들기</h2>
+    <p class="v39-hub-sub">간편 입력과 상세 조건(01~09)을 한곳에 모았습니다 — 원하는 방식만 골라 바로 일정을 짜 보세요.</p>
+    <div class="v39-tabs" role="tablist" aria-label="맞춤 여행 일정 입력 방식">
+      <button type="button" class="v39-tab" id="v39TabSimple" role="tab" aria-selected="true" aria-controls="v39PaneSimple" tabindex="0">✨ 간편 입력 (문장·3버튼)</button>
+      <button type="button" class="v39-tab" id="v39TabDetail" role="tab" aria-selected="false" aria-controls="v39PaneDetail" tabindex="-1">⚙️ 상세 조건 (01~09)</button>
+    </div>
+  </div>
+  <div class="v39-pane" id="v39PaneSimple" role="tabpanel" aria-labelledby="v39TabSimple">
+<section class="v30-ai" id="v30Ai" aria-labelledby="v30AiT">
   <div class="v30-ai-h">
-    <p class="v30-ai-kick"><b aria-hidden="true">②</b> <span aria-hidden="true">✨</span> AI 맞춤 여행 만들기</p>
+    <p class="v30-ai-kick"><span aria-hidden="true">✨</span> AI 맞춤 여행 만들기</p>
     <span class="v30-ai-badge" title="실제 LLM 연동 전 규칙 기반 추천">규칙 기반 · 베타</span>
   </div>
   <h2 class="v30-ai-t" id="v30AiT">문장 한 줄로 AI 맞춤 여행 코스</h2>
@@ -331,9 +505,9 @@
   <div class="v33-inrow"><textarea class="v30-ai-in" id="v30AiInput" rows="2" maxlength="300" aria-label="여행 문장 입력 — AI 맞춤 여행 코스 9단계" placeholder="예: 서울에서 출발해서 강릉과 양양을 여행하고 싶어. 반려견과 함께하는 1박 2일 여행이고 맛집도 포함해 줘."></textarea><button type="button" class="v33-mic" id="v33Mic" aria-pressed="false" aria-label="말로 입력 — 음성으로 여행 문장 채우기"><span class="v33-mic-ic" aria-hidden="true">🎙️</span><span class="v33-mic-tx" id="v33MicTx">말로 입력</span></button></div>
   <p class="v33-mic-note" id="v33MicNote" role="status" aria-live="polite" hidden></p>
   <div class="v30-ai-ex" role="group" aria-label="예시 문장">
-    <button type="button" class="v30-ex" data-v30ex="0">① 서울→강릉·양양 1박2일 🐶</button>
-    <button type="button" class="v30-ex" data-v30ex="1">② 서울→속초·고성 1박2일 🐶</button>
-    <button type="button" class="v30-ex" data-v30ex="2">③ 서울→춘천·홍천 당일 가족</button>
+    <button type="button" class="v30-ex" data-v30ex="0">예시 1 · 서울→강릉·양양 1박2일 🐶</button>
+    <button type="button" class="v30-ex" data-v30ex="1">예시 2 · 서울→속초·고성 1박2일 🐶</button>
+    <button type="button" class="v30-ex" data-v30ex="2">예시 3 · 서울→춘천·홍천 당일 가족</button>
   </div>
   <div class="v30-ai-row">
     <button type="button" class="v30-ai-go" id="v30AiGo">✨ AI 맞춤 여행 코스 만들기</button>
@@ -394,16 +568,16 @@
 </div>
   <p class="v30-ai-note">⚠️ 규칙 기반(베타) 추천 · 시간·요금은 현장 확인 필수 <button type="button" class="v33-info-btn" data-v33info="beta" aria-label="규칙 기반·현장 확인 안내 자세히">ⓘ 자세히</button></p>
   <div class="v30-ai-out" id="v30AiOut" aria-live="polite" hidden></div>
-</section>
-<button type="button" class="v30-transitbar" id="v30TransitBtn" data-v30open="transit" aria-haspopup="dialog">
+</section><button type="button" class="v30-transitbar" id="v30TransitBtn" data-v30open="transit" aria-haspopup="dialog">
   <span><span aria-hidden="true">🚌</span> 대중교통 환승 안내 — 18개 시·군</span>
   <small>KTX-이음 강릉선·중앙선·동해선 · ITX-청춘 · 고속/시외버스 거점 + 네이버·카카오 대중교통 길찾기. 실시간 배차·환승 조회는 정식 서버 연동 예정입니다.</small>
   <span class="go" aria-hidden="true">보기 →</span>
-</button>
+</button>  </div>
+  <div class="v39-pane" id="v39PaneDetail" role="tabpanel" aria-labelledby="v39TabDetail" hidden>
 <!--v21:top-->
-<section class="region gwp v21-planner" id="r-planner" data-v30step="2" role="region" aria-label="맞춤 코스 자동 추천 — 오늘 어디 가지?" data-v21-sec="planner" style="--d:#12362B;--l:#E0A63B">
+<section class="region gwp v21-planner" id="r-planner" role="region" aria-label="맞춤 코스 자동 추천 — 오늘 어디 가지?" data-v21-sec="planner" style="--d:#12362B;--l:#E0A63B">
   <div class="gwp-hero">
-    <p class="v21-step v21-step-dark"><b>②</b> AI 맞춤 여행 만들기 — 출발지·날짜·출발시각·교통수단·여행 유형·연령대</p>
+    <p class="v21-step v21-step-dark">AI 맞춤 여행 만들기 — 출발지·날짜·출발시각·교통수단·여행 유형·연령대</p>
     <p class="gwp-kicker"><b aria-hidden="true">🧭</b> · GANGWON PLANNER · 맞춤 코스 자동 추천</p>
     <h2 class="gwp-title" data-v23h="planTitle">오늘 <em>어디</em> 가지?</h2>
     <p class="gwp-tag">지도에 그린 동선이 있으면 그 순서대로, 없으면 출발지에서 가까운 순서로 — 조건만 고르면 최단 코스를 바로 짭니다.</p>
@@ -533,168 +707,9 @@
   </div>
 </section>
 <!--/v21:top-->
-<div class="cols v21-core v21c-core" data-v30step="3">
-<aside class="map-col">
-      <p class="v21-step v21c-step-map" id="v21cStepMap"><b>③</b> 지도 기반 여행 코스 — 지도에서 동선을 그리고 번호 핀·이동시간을 봐요</p>
-      
-      
-
-      <div class="map-card">
-<div class="eta-ctl" id="etaCtl">
-  <div class="eta-head">
-  <button class="eta-btn" type="button" id="etaBtn" aria-pressed="false" aria-controls="etaBar">📍 내 위치 도착시간</button>
-  <span class="eta-addr" id="etaAddr" hidden><span class="ea-ic" aria-hidden="true">📍</span><span class="ea-tx" id="etaAddrTx">위치 확인 중</span></span>
-  </div>
-  <div class="eta-bar" id="etaBar" hidden>
-    <span class="eb-1"><span id="etaOrg">내 위치</span> 기준 · <b class="eta-dep" id="etaDep">--:--</b> 출발 가정 <em class="eta-est">(추정)</em></span>
-    <button class="eb-re" type="button" id="etaRe" aria-label="도착시간 다시 계산">↻</button>
-    <label class="eb-sel"><span>출발지</span><select class="eta-sel" id="etaSel" aria-label="출발지 고르기"></select></label>
-    <span class="eta-note" id="etaNote">도착 시각은 도로 기준 추정 · 실시간 정체는 길찾기에서 확인 <button type="button" class="v27-info" data-v27info="route" aria-label="도착 시각 계산 기준 안내">ⓘ</button></span>
-  </div>
-</div>
-
-        <!--v14:maptools--><div class="v14-map-tools" id="v14Modes" role="group" aria-label="운전자·동승자 모드">
-  <button type="button" data-v14mode="car" aria-pressed="true">🚗 운전자 모드</button>
-  <button type="button" data-v14mode="pass" aria-pressed="false">🧑‍🤝‍🧑 동승자 모드</button>
-  <span class="v14-mk">도착시각·주차 ↔ 먹거리·화장실</span>
-</div>
-<div class="v14-count" id="v14Count" data-mode="car" aria-live="polite"></div><!--/v14:maptools-->
-        <!--v17:ctl--><div class="gw17-ctl" id="gw17Ctl"><span class="gw17-btns"><button type="button" class="gw17-tg" id="gw17Toggle" aria-pressed="false" aria-controls="gw17Nav"><span aria-hidden="true">🗺️</span> 지도 동선 그리기</button><button type="button" class="gw17-rs" id="gw17Reset" aria-controls="gw17Nav" hidden disabled><span aria-hidden="true">↺</span> 동선 초기화</button></span><!--v19b:tap--><button type="button" class="gw19b-tap" id="gw19bTap" aria-controls="gw17Nav" aria-label="지도 동선 그리기 켜기 — 핀을 순서대로 누르면 동선이 그려집니다"><span class="f" aria-hidden="true">👈</span> 눌러서 동선 그리기</button><!--/v19b:tap--><span class="gw17-hint" id="gw17Hint">핀을 순서대로 누르면 동선·시간·거리가 그려집니다</span><!--v23g:row--><div class="gw23g-row" id="gw23gRow"><span class="gw23g-mapleft" id="gw23gMapLeft"><button type="button" class="gw23g-pick" id="gw23gPickBtn" aria-haspopup="dialog" aria-controls="gw23gModal" aria-label="전국 위치 지정하기 — 일행 출발지를 전국 주요 거점에서 고릅니다"><span aria-hidden="true">🗺️</span> 전국 위치 지정하기</button></span><!--v23d:mapright--><span class="gw23d-mapright" id="gw23dMapRight"><button type="button" class="gw23c-kr gw23d-kr" id="gw23cKoreaBtn" aria-haspopup="dialog" aria-controls="gw23cKoreaModal"><span aria-hidden="true">📍</span> 내위치 결과보기</button><!--v20c:refresh--><button type="button" class="gw20c-rs" id="gw20cRefresh" data-busy="0" title="지금 위치로 도착시간·날씨·일출일몰·지도를 다시 계산합니다" aria-label="새로고침 — 지금 위치로 도착시간·날씨·지도를 다시 계산"><span class="ic" aria-hidden="true">↻</span> <span id="gw20cRefreshTx">새로고침</span></button><!--/v20c:refresh--></span><!--/v23d:mapright--></div><!--/v23g:row--></div><!--/v17:ctl-->
-        <div class="map-inner" id="mapInner">
-          <svg class="map-svg" viewBox="0 -64 928.0 952.0" role="img" aria-label="강원특별자치도 지도, 18개 시·군 핀">
-  <defs>
-    <linearGradient id="landFill" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#DCE8D2"/><stop offset="1" stop-color="#C9DCC6"/>
-    </linearGradient>
-    <linearGradient id="landFillD" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#20362A"/><stop offset="1" stop-color="#182A20"/>
-    </linearGradient>
-  </defs>
-  <text class="map-sea-label" x="840" y="353" text-anchor="middle" transform="rotate(90 840 353)">동 해</text>
-  <text class="map-title-label" x="510" y="437" text-anchor="middle">강원특별자치도</text>
-  <path class="land" d="M864.0 723.1 L855.4 723.5 L842.7 731.1 L839.3 737.4 L831.3 736.2 L829.2 742.8 L823.4 745.7 L814.9 755.8 L817.4 768.8 L804.0 770.5 L784.7 752.1 L768.8 743.7 L761.9 747.0 L757.8 758.4 L728.8 750.9 L720.7 754.0 L715.2 746.1 L707.3 747.4 L698.0 768.6 L690.7 768.6 L680.4 765.4 L673.4 753.7 L666.9 754.0 L658.6 749.4 L651.4 760.0 L646.8 762.9 L650.3 773.0 L646.8 776.0 L640.7 770.8 L628.5 770.3 L624.4 764.9 L611.4 759.4 L602.9 755.0 L589.9 753.7 L579.5 748.2 L570.9 748.3 L562.7 742.4 L561.8 737.7 L552.7 734.8 L547.3 739.4 L530.3 738.3 L520.7 731.1 L522.3 722.8 L499.6 717.9 L497.3 721.3 L484.1 726.8 L477.0 722.6 L473.9 716.7 L478.0 711.5 L495.6 700.3 L498.3 692.0 L491.9 688.4 L475.5 695.3 L469.7 686.4 L461.1 686.4 L458.3 680.9 L451.2 677.1 L441.8 684.3 L441.4 690.5 L435.0 692.0 L424.5 689.4 L419.6 695.4 L408.0 701.6 L394.0 704.0 L390.6 698.0 L393.9 692.0 L387.0 683.9 L386.8 679.0 L374.7 672.8 L361.5 677.9 L352.1 687.4 L357.6 704.1 L352.2 714.6 L345.2 720.5 L334.8 715.0 L331.0 718.4 L314.3 723.0 L305.2 723.9 L297.7 718.1 L292.7 709.7 L289.1 694.3 L290.6 691.5 L290.9 677.6 L294.3 672.9 L293.0 655.0 L297.9 650.5 L294.8 640.5 L294.7 623.9 L301.0 622.0 L301.3 614.1 L307.1 598.2 L310.5 596.0 L307.7 580.7 L300.0 568.0 L299.8 561.5 L311.3 548.5 L324.1 546.7 L326.6 540.3 L313.6 535.2 L306.5 525.9 L297.1 526.9 L292.7 522.8 L276.5 525.4 L272.4 519.1 L257.0 509.3 L247.9 500.2 L238.9 496.2 L230.8 504.4 L223.6 506.5 L215.8 500.0 L221.4 491.7 L220.4 480.9 L224.8 464.9 L217.1 465.8 L205.3 460.6 L218.4 447.3 L210.3 433.4 L215.3 425.4 L211.7 419.0 L214.2 410.7 L224.8 404.5 L232.6 395.5 L238.5 395.9 L244.4 381.6 L243.0 366.9 L239.2 359.8 L218.4 354.0 L219.6 349.3 L216.7 339.4 L203.1 339.8 L192.7 336.9 L187.7 332.3 L182.7 313.1 L183.8 307.7 L181.7 291.1 L178.1 287.9 L171.7 293.8 L168.4 289.0 L161.3 288.3 L139.2 296.9 L135.7 287.5 L125.7 287.3 L123.1 278.0 L127.1 271.2 L127.9 260.2 L121.4 258.0 L116.0 266.3 L104.4 273.7 L92.6 267.5 L88.9 256.7 L84.3 250.0 L85.4 243.6 L82.9 235.3 L77.9 230.7 L71.5 235.2 L64.3 230.9 L65.7 220.5 L64.0 208.5 L74.0 200.5 L76.1 191.8 L81.7 189.5 L89.8 197.2 L95.0 196.4 L111.7 187.5 L117.1 190.6 L129.5 192.6 L135.4 197.3 L145.3 190.5 L148.7 191.9 L162.9 186.9 L175.9 189.5 L184.6 197.2 L193.9 196.8 L197.9 203.2 L205.6 203.2 L217.4 193.6 L233.9 186.9 L240.6 186.6 L251.7 191.8 L270.1 190.0 L273.6 185.4 L284.3 187.9 L290.2 183.3 L301.1 180.7 L309.9 193.5 L324.6 191.5 L339.0 185.3 L353.6 188.2 L372.0 195.7 L402.5 198.8 L433.5 181.8 L456.5 167.9 L466.3 158.8 L468.4 154.3 L480.2 144.1 L487.0 127.6 L491.9 86.1 L490.3 73.7 L494.0 65.8 L504.6 64.0 L520.9 84.9 L524.1 96.4 L530.2 104.9 L530.2 112.3 L536.2 125.2 L546.1 136.9 L541.8 139.0 L542.6 146.5 L547.4 155.3 L563.0 172.7 L566.8 187.7 L575.5 198.5 L581.8 218.9 L589.3 230.8 L588.1 236.2 L591.9 250.5 L596.2 257.1 L596.3 271.8 L605.6 287.4 L616.7 298.3 L620.5 310.1 L629.3 321.2 L637.7 328.8 L641.2 337.3 L654.3 359.8 L660.5 364.3 L660.5 369.0 L676.2 385.4 L674.6 391.4 L691.4 411.8 L692.0 416.1 L730.4 456.5 L739.7 470.5 L754.9 485.3 L755.1 492.0 L750.5 499.9 L754.1 509.7 L776.4 529.9 L778.1 538.5 L774.9 546.5 L778.2 554.9 L791.6 574.7 L801.4 584.0 L805.0 602.0 L813.3 610.5 L823.7 617.7 L824.0 625.5 L829.7 634.6 L830.6 643.9 L842.1 652.3 L841.6 657.1 L851.6 662.9 L850.9 669.4 L861.4 683.0 L855.9 687.4 L858.3 693.5 L855.5 701.4 L856.0 708.9 L864.0 723.1 Z" fill="url(#landFill)" stroke="#3F6B52" stroke-width="2.6" stroke-linejoin="round"/>
-  <g class="ridge" fill="none" stroke="#6E9278" stroke-width="1.6" opacity=".35" stroke-linecap="round">
-    <path d="M250 300 q70 -60 150 -30 t150 22"/>
-    <path d="M280 420 q90 -54 180 -24 t180 10"/>
-    <path d="M420 240 q60 -40 130 -18"/>
-    <path d="M330 560 q80 -40 160 -10 t140 4"/>
-  </g>
-  <g stroke="#3F6B52" stroke-width="2" opacity=".5" stroke-linecap="round">
-    <path d="M748 806 h40"/>
-    <path d="M748 800 V812"/><path d="M788 800 V812"/>
-  </g>
-  <text x="752" y="794" font-family="Barlow Condensed, sans-serif" font-size="16" fill="#4E6B58" opacity=".7">10 km</text>
-  <g transform="translate(870 66)" opacity=".5">
-    <circle r="19" fill="none" stroke="#4E6B58" stroke-width="1.4"/>
-    <path d="M0 -15 L4 2 L0 -1 L-4 2 Z" fill="#4E6B58"/>
-    <text x="0" y="-23" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="12" fill="#4E6B58">N</text>
-  </g>
-</svg>
-          <button class="pin" type="button" data-pin="sokcho" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:63.502%;top:32.511%;--c:#0A2239;--dx:-2px;--dy:0px" aria-label="속초 — 겉바속초 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/sokcho.webp" alt="" width="224" height="224" decoding="async"></span><b>겉바속초</b></button>
-  <button class="pin" type="button" data-pin="inje" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:47.381%;top:38.992%;--c:#1F4E3D;--dx:-1px;--dy:9px" aria-label="인제 — 인제가자 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/inje.webp" alt="" width="224" height="224" decoding="async"></span><b>인제가자</b></button>
-  <button class="pin" type="button" data-pin="goseong" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:58.761%;top:24.317%;--c:#0E5A6F;--dx:0px;--dy:1px" aria-label="고성 — 고성방가 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/goseong.webp" alt="" width="224" height="224" decoding="async"></span><b>고성방가</b></button>
-  <button class="pin" type="button" data-pin="yangyang" data-rgrp="yd-n" data-side="r" aria-pressed="false" style="left:64.537%;top:38.708%;--c:#C4452C;--dx:0px;--dy:1px" aria-label="양양 — 의기양양 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/yangyang.webp" alt="" width="224" height="224" decoding="async"></span><b>의기양양</b></button>
-  <button class="pin" type="button" data-pin="donghae" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:83.470%;top:64.674%;--c:#0C2D57;--dx:-7px;--dy:-5px" aria-label="동해 — 동해번쩍 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/donghae.webp" alt="" width="224" height="224" decoding="async"></span><b>동해번쩍</b></button>
-  <button class="pin" type="button" data-pin="jeongseon" data-rgrp="yw-s" data-side="u" aria-pressed="false" style="left:66.185%;top:71.712%;--c:#3D315B;--dx:13px;--dy:4px" aria-label="정선 — 정선넘네 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/jeongseon.webp" alt="" width="224" height="224" decoding="async"></span><b>정선넘네</b></button>
-  <button class="pin" type="button" data-pin="samcheok" data-rgrp="yd-s" data-side="d" aria-pressed="false" style="left:85.420%;top:68.214%;--c:#00706F;--dx:0px;--dy:7px" aria-label="삼척 — 삼척동자 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/samcheok.webp" alt="" width="224" height="224" decoding="async"></span><b>삼척동자</b></button>
-  <button class="pin" type="button" data-pin="wonju" data-rgrp="yw-s" data-side="l" aria-pressed="false" style="left:37.802%;top:73.309%;--c:#2B2D42;--dx:0px;--dy:0px" aria-label="원주 — 원주율 3.14 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/wonju.webp" alt="" width="224" height="224" decoding="async"></span><b>원주율</b></button>
-  <button class="pin" type="button" data-pin="gangneung" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:74.353%;top:53.971%;--c:#3B2820;--dx:0px;--dy:2px" aria-label="강릉 — 강릉해(江陵海) 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/gangneung.webp" alt="" width="224" height="224" decoding="async"></span><b>강릉해</b></button>
-  <button class="pin" type="button" data-pin="chuncheon" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:30.550%;top:47.868%;--c:#0F4A52;--dx:-2px;--dy:-3px" aria-label="춘천 — 춘천천히 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/chuncheon.webp" alt="" width="224" height="224" decoding="async"></span><b>춘천천히</b></button>
-  <button class="pin" type="button" data-pin="pyeongchang" data-rgrp="yw-s" data-side="d" aria-pressed="false" style="left:55.797%;top:71.954%;--c:#2A3D5C;--dx:-3px;--dy:-10px" aria-label="평창 — 앞날평창 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/pyeongchang.webp" alt="" width="224" height="224" decoding="async"></span><b>앞날평창</b></button>
-  <button class="pin" type="button" data-pin="taebaek" data-rgrp="yd-s" data-side="r" aria-pressed="false" style="left:78.545%;top:81.702%;--c:#1E3A5F;--dx:-1px;--dy:2px" aria-label="태백 — 태백점 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/taebaek.webp" alt="" width="224" height="224" decoding="async"></span><b>태백점</b></button>
-  <button class="pin" type="button" data-pin="hongcheon" data-rgrp="yw-n" data-side="r" aria-pressed="false" style="left:36.616%;top:56.565%;--c:#151B3D;--dx:1px;--dy:8px" aria-label="홍천 — 홍천만별 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/hongcheon.webp" alt="" width="224" height="224" decoding="async"></span><b>홍천만별</b></button>
-  <button class="pin" type="button" data-pin="hoengseong" data-rgrp="yw-s" data-side="l" aria-pressed="false" style="left:40.291%;top:66.239%;--c:#4A3A22;--dx:2px;--dy:2px" aria-label="횡성 — 횡성수설 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/hoengseong.webp" alt="" width="224" height="224" decoding="async"></span><b>횡성수설</b></button>
-  <button class="pin" type="button" data-pin="yeongwol" data-rgrp="yw-s" data-side="d" aria-pressed="false" style="left:58.524%;top:80.788%;--c:#2E3A3E;--dx:0px;--dy:1px" aria-label="영월 — 세월영월 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/yeongwol.webp" alt="" width="224" height="224" decoding="async"></span><b>세월영월</b></button>
-  <button class="pin" type="button" data-pin="cheorwon" data-rgrp="yw-n" data-side="u" aria-pressed="false" style="left:14.591%;top:35.357%;--c:#3E3A20;--dx:0px;--dy:4px" aria-label="철원 — 철두철원 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/cheorwon.webp" alt="" width="224" height="224" decoding="async"></span><b>철두철원</b></button>
-  <button class="pin" type="button" data-pin="hwacheon" data-rgrp="yw-n" data-side="d" aria-pressed="false" style="left:29.709%;top:37.258%;--c:#12455C;--dx:0px;--dy:-10px" aria-label="화천 — 화천만개 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/hwacheon.webp" alt="" width="224" height="224" decoding="async"></span><b>화천만개</b></button>
-  <button class="pin" type="button" data-pin="yanggu" data-rgrp="yw-n" data-side="r" aria-pressed="false" style="left:40.496%;top:37.080%;--c:#2A4038;--dx:-1px;--dy:-9px" aria-label="양구 — 양구만족 시안 보기"><span class="pin-av" aria-hidden="true"><img src="chars/yanggu.webp" alt="" width="224" height="224" decoding="async"></span><b>양구만족</b></button>
-        </div>
-        <p class="map-hint">이름을 누르면 그 동네가 열립니다</p>
-<!--v17:nav--><div class="gw17-nav" id="gw17Nav" hidden aria-label="내 동선 내비게이션"></div><!--/v17:nav-->
-<!--v21c:bridge--><div class="v21c-bridge" id="v21cBridge" hidden aria-live="polite"><p class="v21c-bridge-tx"><span aria-hidden="true">🗺️</span> 그린 동선<b id="v21cBridgeTx"></b></p><button type="button" class="v21c-bridge-go" id="v21cBridgeGo">🧭 이 동선으로 조건 골라 코스 짜기 ↓</button></div><!--/v21c:bridge-->
-<!--v20:share--><div class="gw20-share" id="gw20Share" hidden aria-label="내 동선 공유"><div class="gw20-sh-h"><b>🔗 이 동선 공유</b><span>카톡·문자로 보내면 순서 그대로 열립니다</span></div><div class="gw20-sh-b"><button type="button" data-gw20sh="link">🔗 공유 링크 복사</button><button type="button" data-gw20sh="check">☑️ 체크리스트 복사</button><button type="button" data-gw20sh="png">🖼️ 동선 이미지 저장</button><button type="button" data-gw20sh="kakao" data-v30sh="kakao">💬 카톡 공유</button><button type="button" data-gw20sh="card" data-v30sh="card">📋 요약 카드 복사</button></div><p class="gw20-sh-note" id="gw20ShNote">링크를 받은 사람은 같은 경유지 순서로 지도·내비를 바로 봅니다. 체크리스트는 이동시간·거리·휴게소를 카톡에 붙여넣기 좋게 만듭니다.</p><div class="gw20-sh-out" id="gw20ShOut" hidden><div class="gw20-sh-out-h"><b id="gw20ShOutLb">복사할 내용</b><span>길게 눌러 복사해 주세요</span></div><pre class="gw20-sh-pre" id="gw20ShPre" tabindex="0"></pre><button type="button" class="gw20-sh-copy" id="gw20ShCopy">다시 복사</button></div></div><!--/v20:share-->
-
-<!--v37:maptl--><section class="v37-maptl" id="v37MapTl" hidden aria-live="polite" aria-label="AI 일정 번호 핀 타임라인"></section><!--/v37:maptl-->
-<div class="eta-pop" id="etaPop" hidden></div>
-      </div>
-      
-      
-    </aside>
-<section class="route v21-route" id="route">
-  <div class="route-in">
-    <div class="route-head">
-      <div>
-                <h2>내 강원 여행 동선</h2>
-      </div>
-      <p>담은 곳 <b id="routeCount">0</b>곳 · 지역 <b id="routeRegions">0</b>곳</p>
-    </div>
-    <div class="route-sum" id="routeSum" aria-live="polite"></div>
-    <div class="v29-routebox" id="v29RouteBox" role="group" aria-label="간편 로그인 · 여행 일정 코드"><p class="v29-rb-tx"><b>👤 내 계정 · 🗂 일정 코드</b> — 로그인하면 일정을 계정에 보관하고, 일정 코드로 다른 기기에 그대로 옮길 수 있어요. 클라우드 자동 동기화는 정식 서버 오픈 시 연동됩니다.</p><button type="button" class="v29-rbtn pri" data-v29open="auth"><span data-v29usertx data-v29anon="👤 로그인·회원가입">👤 로그인·회원가입</span></button><button type="button" class="v29-rbtn" data-v29open="code">🗂 일정 코드 백업·불러오기</button></div>
-    <!--v14:routeb--><div class="v14-routeb"><button type="button" id="v14PlanB">🔄 플랜 B (눈·비·일몰·결항 시)</button><span>담은 동선 지역을 기준으로 액티비티를 빼고 실내·시장·마을 코스로 다시 짭니다</span></div><!--/v14:routeb-->
-    <button type="button" class="v21-more v21-omroute-more" id="v21OmRouteMore" data-v21-more="omroute" aria-expanded="false">🌙 강원도 1박 더 보기 ▾</button>
-    <div id="gwpOmRoute" class="v21-omblock"></div>
-    <p class="route-demo"><b>임시 저장됨</b> 이 기기에만 저장 <button type="button" class="v27-info" data-v27info="route" aria-label="이동시간·저장 방식 기준 안내">ⓘ</button></p>
-
-    <div class="planner v21-rplanner" id="planner">
-      <span class="pl-kicker">⚡ 내 동선 자동 일정</span>
-      <button type="button" class="v21-more v21-rplanner-more" id="v21RPlannerMore" data-v21-more="rplanner" aria-expanded="false">⚡ 내 동선 자동 일정 — 일정표 뽑기 ▾</button>
-      <h3>담은 곳을 지리 순서로 줄 세워 일정표를 뽑습니다</h3>
-      <p class="pl-sub">담아 둔 스팟을 북→남·근접 순서로 다시 정렬하고, 구간마다 <b>자가용·대중교통 이동시간</b>과 체류시간을 계산해 오전·점심·오후·저녁 타임라인으로 만듭니다. 담은 곳이 없으면 지금 보고 있는 시·군 추천 4곳으로 만듭니다.</p>
-      <div class="pl-ctrl">
-        <div class="pl-group">
-          <span class="pl-lbl">이동수단</span>
-          <div class="mode pl-mode" role="group" aria-label="일정 이동수단">
-            <button type="button" data-plmode="car" aria-pressed="true">🚗 자가용</button>
-            <button type="button" data-plmode="walk" aria-pressed="false">🚌 뚜벅이</button>
-          </div>
-        </div>
-        <div class="pl-group">
-          <span class="pl-lbl">일정</span>
-          <div class="mode pl-mode" role="group" aria-label="일정 길이">
-            <button type="button" data-plday="1" aria-pressed="true">당일치기</button>
-            <button type="button" data-plday="2" aria-pressed="false">1박 2일</button>
-          </div>
-        </div>
-        <button class="pl-go" type="button" id="plGo">⚡ 자동 일정 만들기</button>
-      </div>
-      <p class="pl-demo">임시 저장됨 · 이 기기에서만 저장 <button type="button" class="v27-info" data-v27info="route" aria-label="저장 방식 안내">ⓘ</button></p>
-      <div class="pl-out" id="plOut" aria-live="polite" hidden></div>
-    </div>
-
-    <div class="route-list" id="routeList"></div>
-    <p class="route-empty" id="routeEmpty">아직 비어 있어요. 지역을 고르고 <b>+</b>를 눌러 담아보세요.</p>
-    <div class="route-copy" id="routeCopyWrap" hidden>
-      <div class="ch"><b>일정을 평문으로</b><span class="copy-hint">일정을 길게 눌러 복사 → 카카오톡에 붙여넣기</span></div>
-      <pre class="copybox" id="routeCopy" tabindex="0" aria-label="내 동선 평문"></pre>
-    </div>
-    <div class="v30-share-row" id="v30ShareRow" role="group" aria-label="일정 공유 — 카톡 공유 · 요약 카드 복사">
-      <button type="button" class="v30-sh-btn kakao" id="v30KakaoShare">💬 카톡 공유</button>
-      <button type="button" class="v30-sh-btn" id="v30KakaoCopy">📋 요약 카드 복사</button>
-    </div>
-    <div class="v30-sh-card" id="v30ShareCard" hidden>
-      <h4>💬 카카오톡 공유용 요약 카드</h4>
-      <pre id="v30ShareText"></pre>
-      <p class="v30-sh-note">💬 카톡 공유 = 휴대폰 공유 시트(카카오톡·문자). 공유 시트가 없는 기기에서는 요약 카드를 복사해 붙여넣습니다.</p>
-    </div>
-    <p class="route-winter" id="v27RouteNote">🌅 일몰 계산 중…</p>
-    <div class="v37-jumpwrap" id="v37BudgetJump">
-      <button type="button" class="v37-jump pri" data-v37jump="budget">🧮 여행 경비 계산기 & 엔빵 보기 ↓</button>
-      <p class="v37-jump-note">경비 계산기는 아래 ⑧ 여행자 혜택 아래로 옮겼어요.</p>
-    </div>
-    <div class="route-foot">
-      <a class="btn-primary" href="prompt:강원도착에 담아둔 동선으로 강원도 여행 계획 짜줘">이 동선으로 계획 짜기</a>
-      <button class="btn-ghost" type="button" id="routeClear">동선 비우기</button>
-    </div>
-
-    
-    
-    <!--v18:legal--><!--/v18:legal-->
-    
-    <!--v18:news--><!--/v18:news-->
-    
   </div>
 </section>
-</div>
+<!--/v39:hub-->
 <!--v22:recs-->
 <section class="v22-recs" id="v22Recs" data-v30step="4" aria-labelledby="v22RecsT">
   <div class="v22-sec-h">
@@ -719,9 +734,9 @@
 </section>
 <!--/v22:recs-->
 <!--v22:theme-->
-<section class="v22-sec v22-theme gwp" id="v22Theme" data-v30step="4" aria-labelledby="v22ThemeT">
+<section class="v22-sec v22-theme gwp" id="v22Theme" aria-labelledby="v22ThemeT">
   <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">④</span> 테마별 여행 · 반려견 추천</p>
+    <p class="v22-kicker">테마별 여행 · 반려견 추천</p>
     <h2 id="v22ThemeT">🎯 테마별 여행</h2>
     <p class="v22-sub">반려견·가족·커플·혼자·캠핑 — 취향을 고르면 테마 카드가 열리고 지도 핀이 켜집니다.</p>
   </div>
@@ -751,27 +766,6 @@
   </div>
 </section>
 <!--/v22:theme-->
-<!--v31:pethub-->
-<section class="v22-sec v31-pethub" id="v31PetHub" data-v30step="4" aria-labelledby="v31PetHubT">
-  <div class="v22-sec-h">
-    <p class="v22-kicker"><span aria-hidden="true">🐶</span> 반려견 여행 전문관 <span class="v31-new">NEW</span></p>
-    <h2 id="v31PetHubT">🐶 반려견 여행 전문관 — 명소 · 식당/카페 · 숙소 · 산책 코스</h2>
-    <p class="v22-sub">반려견과 함께 갈 수 있는 곳만 모았습니다. 확인된 반려견 동반 명소 13곳 · 애견동반 숙소 25곳 · <b>반려견 동반 확인 식당·카페 36곳</b>(현장 확인 후보와 구분) · 산책 코스. 출입 가능 여부는 꼭 현장에서 한 번 더 확인하세요.</p>
-  </div>
-  <div class="v31-pet-cta">
-    <button type="button" class="v31-pet-plan" id="v31PetPlanBtn">🐶 반려견 맞춤 1박 2일 바로 짜기</button>
-    <span class="v31-pet-cta-n">서울 출발 · 강릉·양양 · 1박 2일 · 애견동반 숙소 우선 — AI 맞춤 여행 코스가 바로 짜집니다</span>
-  </div>
-  <div class="v31-pet-tabs" role="tablist" aria-label="반려견 전문관 4탭">
-    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="spot" aria-selected="true">🐾 명소 <b data-v31petn="spot">0</b></button>
-    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="eat" aria-selected="false">🍽️ 식당/카페 <b data-v31petn="eat">0</b></button>
-    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="stay" aria-selected="false">🏨 숙소 <b data-v31petn="stay">0</b></button>
-    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="walk" aria-selected="false">🚶 산책 코스 <b data-v31petn="walk">0</b></button>
-  </div>
-  <div class="v31-pet-body" id="v31PetBody" aria-live="polite"></div>
-  <p class="v31-pet-note">ℹ️ 반려견 동반 정보는 지도·공공데이터·매장 안내·방문 후기 기준(2026.12.20 확인 기준)입니다. ✅ 확인된 동반 매장과 ⚠️ 현장 확인 필요 후보를 구분해 보여 드리며, 동반 범위·목줄·이동장·체급 기준은 방문 전 전화로 꼭 다시 확인하세요.</p>
-</section>
-<!--/v31:pethub-->
 <!--v21:cities-->
 <section class="v21-cities" id="v21Cities" data-v30step="5" aria-labelledby="v21CitiesT">
   <div class="v21-ch">
@@ -4602,6 +4596,27 @@
 
 <!--/gwp:sections-->
     </div>
+<!--v31:pethub-->
+<section class="v22-sec v31-pethub" id="v31PetHub" aria-labelledby="v31PetHubT">
+  <div class="v22-sec-h">
+    <p class="v22-kicker"><span aria-hidden="true">🐶</span> 반려견 여행 전문관 <span class="v31-new">NEW</span></p>
+    <h2 id="v31PetHubT">🐶 반려견 여행 전문관 — 명소 · 식당/카페 · 숙소 · 산책 코스</h2>
+    <p class="v22-sub">반려견과 함께 갈 수 있는 곳만 모았습니다. 확인된 반려견 동반 명소 13곳 · 애견동반 숙소 25곳 · <b>반려견 동반 확인 식당·카페 36곳</b>(현장 확인 후보와 구분) · 산책 코스. 출입 가능 여부는 꼭 현장에서 한 번 더 확인하세요.</p>
+  </div>
+  <div class="v31-pet-cta">
+    <button type="button" class="v31-pet-plan" id="v31PetPlanBtn">🐶 반려견 맞춤 1박 2일 바로 짜기</button>
+    <span class="v31-pet-cta-n">서울 출발 · 강릉·양양 · 1박 2일 · 애견동반 숙소 우선 — AI 맞춤 여행 코스가 바로 짜집니다</span>
+  </div>
+  <div class="v31-pet-tabs" role="tablist" aria-label="반려견 전문관 4탭">
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="spot" aria-selected="true">🐾 명소 <b data-v31petn="spot">0</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="eat" aria-selected="false">🍽️ 식당/카페 <b data-v31petn="eat">0</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="stay" aria-selected="false">🏨 숙소 <b data-v31petn="stay">0</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="walk" aria-selected="false">🚶 산책 코스 <b data-v31petn="walk">0</b></button>
+  </div>
+  <div class="v31-pet-body" id="v31PetBody" aria-live="polite"></div>
+  <p class="v31-pet-note">ℹ️ 반려견 동반 정보는 지도·공공데이터·매장 안내·방문 후기 기준(2026.12.20 확인 기준)입니다. ✅ 확인된 동반 매장과 ⚠️ 현장 확인 필요 후보를 구분해 보여 드리며, 동반 범위·목줄·이동장·체급 기준은 방문 전 전화로 꼭 다시 확인하세요.</p>
+</section>
+<!--/v31:pethub-->
 <!--v22:eat-->
 <section class="v22-sec v22-eat" id="v22Eat" data-v30step="6" aria-labelledby="v22EatT">
   <div class="v22-sec-h">
@@ -4662,9 +4677,9 @@
 </section>
 <!--/v22:eat-->
 <!--v23c:act-->
-<section class="v22-sec gw23c-act gwp" id="v23cAct" data-v30step="6" aria-labelledby="v23cActT">
+<section class="v22-sec gw23c-act gwp" id="v23cAct" aria-labelledby="v23cActT">
   <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑥</span> 체험·액티비티 예약</p>
+    <p class="v22-kicker">체험·액티비티 예약</p>
     <h2 id="v23cActT">🏂 액티비티 · 스포츠</h2>
     <p class="v22-sub">빠지·수상레저, 스키장, 카트·루지, 서핑, 케이블카·레일바이크, 패러글라이딩 — 강원에서 해볼 수 있는 대표 레저 거점을 모았습니다.</p>
   </div>
@@ -4674,9 +4689,9 @@
 </section>
 <!--/v23c:act-->
 <!--v30:rentcar-->
-<section class="v22-sec v30-rentcar" id="v30Rentcar" data-v30step="6" aria-labelledby="v30RentcarT">
+<section class="v22-sec v30-rentcar" id="v30Rentcar" aria-labelledby="v30RentcarT">
   <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑥</span> 🤝 렌터카 예약 제휴</p>
+    <p class="v22-kicker">🤝 렌터카 예약 제휴</p>
     <h2 id="v30RentcarT">🚗 렌터카 — 시·군별 예약처 연결</h2>
     <p class="v22-sub">기차·버스로 와서 강원을 돌려면 차가 필요할 때가 많습니다. 시·군을 고르면 그 지역 렌터카 검색과 도착역 주변 렌터카로 바로 이어집니다.</p>
   </div>
@@ -4696,9 +4711,9 @@
 <!--v22:fest-->
 <section class="v22-sec v22-fest gwp" id="v22Fest" data-v30step="7" aria-labelledby="v22FestT">
   <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑦</span> 🎉 축제·행사·지역화폐</p>
+    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑦</span> 🎉 이달·다음 달 축제 · 지역화폐 &amp; 여행자 혜택</p>
     <h2 id="v22FestT">🎉 축제·체험·지역 이벤트</h2>
-    <p class="v22-sub">이달·다음 달 축제 9곳, 계절 명소, 겨울 추천, 주말 혼잡 경향을 한곳에. 🪙 지역화폐·쿠폰은 바로 아래 ⑦ 지역화폐·리워드에서 이어집니다.</p>
+    <p class="v22-sub">이달·다음 달 축제 9곳, 계절 명소, 겨울 추천, 주말 혼잡 경향을 한곳에. 🪙 지역화폐·쿠폰은 바로 아래 지역화폐·리워드에서 이어집니다.</p>
   </div>
   <button type="button" class="v30-transitbar" id="v30FestHallBtn" data-v30open="fest" aria-haspopup="dialog">
     <span><span aria-hidden="true">🎪</span> 지역 축제 공식 홍보관 — 축제 9곳</span>
@@ -4728,8 +4743,8 @@
 
 </section>
 <!--/v22:fest-->
-<section class="region gwp v21-reward" id="r-reward" data-v30step="7" role="region" aria-label="리워드 — 지역화폐 · 보물찾기 적립 · 완주 쿠폰" data-v21-sec="reward" style="--d:#2B2D42;--l:#E0A63B">
-  <div class="v21-secbar"><h2><span class="v30-stepn" aria-hidden="true">⑦</span> 🪙 지역화폐 · 지역 소비 활성화 — 리워드</h2><span class="v21-secbar-sub">지역화폐 18개 시·군 + 강원상품권 · 보물찾기 적립·완주 쿠폰</span></div>
+<section class="region gwp v21-reward" id="r-reward" role="region" aria-label="리워드 — 지역화폐 · 보물찾기 적립 · 완주 쿠폰" data-v21-sec="reward" style="--d:#2B2D42;--l:#E0A63B">
+  <div class="v21-secbar"><h2>🪙 지역화폐 · 지역 소비 활성화 — 리워드</h2><span class="v21-secbar-sub">지역화폐 18개 시·군 + 강원상품권 · 보물찾기 적립·완주 쿠폰</span></div>
   <div class="gwp-hero">
     <p class="gwp-kicker"><b aria-hidden="true">🪙</b> · GANGWON LOCAL MONEY</p>
     <h2 class="gwp-title">강원도착 <em>지역화폐</em> 리워드</h2>
@@ -4814,9 +4829,26 @@
     </div>
   </div>
 </section>
+<!--v37:budget-->
+<section class="region gwp v37-budget" id="v23Budget" data-v30step="8" data-v21-sec="budget" aria-labelledby="v23BudgetT">
+  <div class="v21-secbar"><h2 id="v23BudgetT"><span class="v30-stepn" aria-hidden="true">⑧</span> 🧮 여행 경비 계산기 &amp; 엔빵 · 👤 내 계정·일정 코드</h2><span class="v21-secbar-sub">AI 코스·내 동선 기준 교통비·식비·숙박비·입장료 자동 추산 · 엔빵 1~20명 · 📋 정산 내역 복사</span></div>
+  <div class="v37-budget-lead"><button type="button" class="v37-jump" data-v37jump="route">🧳 내 저장된 여행 동선 보기 ↑</button><span class="v37-budget-live" id="v37BudgetLive"></span></div>
+  <h3 class="v37-budget-sub" data-v37budsub="planner">🧭 AI 코스 기준</h3>
+    <div class="v23-cost" id="gwpCost" data-v23cost="planner" hidden></div>
+  <h3 class="v37-budget-sub" data-v37budsub="route">🗺️ 내 동선 기준</h3>
+    <div class="v23-cost" id="routeCost" data-v23cost="route"></div>
+  <div class="v29-routebox" id="v29RouteBox" role="group" aria-label="간편 로그인 · 여행 일정 코드"><p class="v29-rb-tx"><b>👤 내 계정 · 🗂 일정 코드</b> — 로그인하면 일정을 계정에 보관하고, 일정 코드로 다른 기기에 그대로 옮길 수 있어요. 클라우드 자동 동기화는 정식 서버 오픈 시 연동됩니다.</p><button type="button" class="v29-rbtn pri" data-v29open="auth"><span data-v29usertx data-v29anon="👤 로그인·회원가입">👤 로그인·회원가입</span></button><button type="button" class="v29-rbtn" data-v29open="code">🗂 일정 코드 백업·불러오기</button></div>
+</section>
+<!--/v37:budget-->
+<!--v23c:ad-mid-->
+<aside class="gw23c-ad" id="gw23cAdMid" data-ad-slot="0" data-v30step="extra" aria-label="광고">
+  <span class="gw23c-ad-badge" aria-hidden="true">AD</span>
+  <div class="gw23c-ad-body"><b>Google AdSense 연동 자리</b><span>승인 후 ca-pub ID 연결 · 지자체 데모 시 숨김 가능</span></div>
+</aside>
+<!--/v23c:ad-mid-->
 <!--v21:play-->
-<section class="v21-play" id="v21Play" data-v30step="8" aria-labelledby="v21PlayT">
-  <div class="v21-secbar v22-playbar"><h2 id="v21PlayT"><span class="v30-stepn" aria-hidden="true">⑧</span> 🎁 여행자 혜택 — 쿠폰·스탬프·여행 기록·보물찾기 게임</h2><button type="button" class="gw20d-cp" id="gw20dCoupon" aria-label="🎁 쿠폰 게임 — 강원도 보물찾기·제휴 쿠폰으로 바로 이동"><span class="gw20d-g" aria-hidden="true">🎁</span><span class="gw20d-t">쿠폰 게임</span><span class="gw20d-f" aria-hidden="true">👈</span></button><div class="mast-rally v22-play-rally"><button class="mast-rally-btn" type="button" id="mastRally">
+<section class="v21-play" id="v21Play" data-v30step="9" aria-labelledby="v21PlayT">
+  <div class="v21-secbar v22-playbar"><h2 id="v21PlayT"><span class="v30-stepn" aria-hidden="true">⑨</span> 🎮 참여형 놀이 — 보물찾기 · 동행 랠리 · 인생사진 챌린지</h2><button type="button" class="gw20d-cp" id="gw20dCoupon" aria-label="🎁 쿠폰 게임 — 강원도 보물찾기·제휴 쿠폰으로 바로 이동"><span class="gw20d-g" aria-hidden="true">🎁</span><span class="gw20d-t">쿠폰 게임</span><span class="gw20d-f" aria-hidden="true">👈</span></button><div class="mast-rally v22-play-rally"><button class="mast-rally-btn" type="button" id="mastRally">
         <span class="mr-ico" aria-hidden="true">🎟️</span>
         <span class="mr-txt">동행 랠리 — 혼자도 1분</span>
         <span class="mr-arw" aria-hidden="true">→</span>
@@ -5091,26 +5123,10 @@
 </section>
 </section>
 <!--/v21:play-->
-<!--v37:budget-->
-<section class="region gwp v37-budget" id="v23Budget" data-v30step="8" data-v21-sec="budget" aria-labelledby="v23BudgetT">
-  <div class="v21-secbar"><h2 id="v23BudgetT"><span class="v30-stepn" aria-hidden="true">⑧</span> 🧮 여행 경비 계산기 & 엔빵</h2><span class="v21-secbar-sub">AI 코스·내 동선 기준 교통비·식비·숙박비·입장료 자동 추산 · 엔빵 1~20명 · 📋 정산 내역 복사</span></div>
-  <div class="v37-budget-lead"><button type="button" class="v37-jump" data-v37jump="route">🧳 내 저장된 여행 동선 보기 ↑</button><span class="v37-budget-live" id="v37BudgetLive"></span></div>
-  <h3 class="v37-budget-sub" data-v37budsub="planner">🧭 AI 코스 기준</h3>
-    <div class="v23-cost" id="gwpCost" data-v23cost="planner" hidden></div>
-  <h3 class="v37-budget-sub" data-v37budsub="route">🗺️ 내 동선 기준</h3>
-    <div class="v23-cost" id="routeCost" data-v23cost="route"></div>
-</section>
-<!--/v37:budget-->
-<!--v23c:ad-mid-->
-<aside class="gw23c-ad" id="gw23cAdMid" data-ad-slot="0" data-v30step="extra" aria-label="광고">
-  <span class="gw23c-ad-badge" aria-hidden="true">AD</span>
-  <div class="gw23c-ad-body"><b>Google AdSense 연동 자리</b><span>승인 후 ca-pub ID 연결 · 지자체 데모 시 숨김 가능</span></div>
-</aside>
-<!--/v23c:ad-mid-->
 <!--v30:partner-->
-<section class="v22-sec v30-partner" id="v30Partner" data-v30step="9" aria-labelledby="v30PartnerT">
+<section class="v22-sec v30-partner" id="v30Partner" aria-labelledby="v30PartnerT">
   <div class="v22-sec-h">
-    <p class="v22-kicker"><span class="v30-stepn" aria-hidden="true">⑨</span> 업체 입점·제휴 — 광고·입점·홍보 신청</p>
+    <p class="v22-kicker">업체 입점·제휴 — 광고·입점·홍보 신청</p>
     <h2 id="v30PartnerT">🏢 업체 입점 · 제휴 — 6대 수익 구조</h2>
     <p class="v22-sub">숙박 · 맛집·카페 · 관광 체험 · 렌터카 · 지자체 · 지역 축제 — 강원도착의 6대 수익 모델입니다. 지금은 예비창업 시안(데모) 단계라 입점·제휴 접수함과 메일 초안으로 받습니다. 광고·제휴 업체는 <b>제휴·광고(예정)</b> 배지로 일반 관광정보(<b>일반 정보</b>)와 엄격히 구분합니다.</p>
   </div>
@@ -5176,6 +5192,7 @@
   </div>
 </section>
 <!--/v30:partner-->
+
 <!--v23c:ad-bottom-->
 <aside class="gw23c-ad" id="gw23cAdBottom" data-ad-slot="1" aria-label="광고">
   <span class="gw23c-ad-badge" aria-hidden="true">AD</span>
@@ -5344,13 +5361,13 @@
 <!--v19:lb--><div class="gw19-lb" id="gw19Lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden><div class="gw19-lb-in"><div class="gw19-lb-top"><b class="gw19-lb-nm"></b><span class="gw19-lb-role"></span><button type="button" class="gw19-lb-x" data-gw19-lbclose aria-label="사진 크게 보기 닫기">✕</button></div><div class="gw19-lb-stage"><img class="gw19-lb-img" alt=""><button type="button" class="gw19-lb-nav" data-gw19-lbstep="-1" aria-label="이전 사진">‹</button><button type="button" class="gw19-lb-nav" data-gw19-lbstep="1" aria-label="다음 사진">›</button></div><p class="gw19-lb-foot"><b class="gw19-lb-idx"></b><span class="gw19-lb-note"></span><span class="gw19-lb-swipe">← 옆으로 밀어 넘기기</span></p></div></div><!--/v19:lb-->
 
 
-<!--v20:chrome--><div class="gw20-sbar" id="gw20Sbar" aria-hidden="true"><i class="gw20-sb-thumb" id="gw20Sthumb"></i></div><button class="gw20-top" type="button" id="gw20Top" hidden><span aria-hidden="true">⬆️</span> 맨 위로</button><div class="gw20-png" id="gw20Png" role="dialog" aria-modal="true" aria-labelledby="gw20PngT" hidden><div class="gw20-png-in"><div class="gw20-png-h"><b id="gw20PngT">🖼️ 강원도착 내 동선</b><button type="button" data-gw20-pngclose aria-label="동선 이미지 닫기">✕</button></div><div class="gw20-png-box"><img id="gw20PngImg" alt="강원도착 내 동선 요약 카드"></div><div class="gw20-png-acts"><button type="button" class="pri" id="gw20PngSave">⬇️ 이미지 저장</button><button type="button" data-gw20-pngclose>닫기</button></div><p class="gw20-png-note">이미지를 길게 눌러 ‘이미지 저장’해도 됩니다. 카톡·인스타에 그대로 붙여넣을 수 있어요.</p></div></div></div><!--/v20:chrome--><!--v20:drawer--><div class="gw20-drawer" id="gw20Drawer" role="dialog" aria-modal="true" aria-labelledby="gw20DrawerT" hidden><div class="gw20-dr-bd" data-gw20-drclose></div><div class="gw20-dr-panel" role="document"><div class="gw20-dr-h"><b id="gw20DrawerT">☰ 전체 메뉴</b><button type="button" class="gw20-dr-x" data-gw20-drclose aria-label="메뉴 닫기">✕</button></div><div class="gw20-dr-body"><section class="gw20-sec v31-drsec" id="v31DrSec"><h3><span aria-hidden="true">⚡</span> 바로가기 — 첫 화면에서 옮긴 메뉴</h3><p class="gw20-sec-n">첫 화면을 간결하게 하려고 로그인·쿠폰, 코스 버튼 2개, 빠른 메뉴 5칩을 여기로 모았습니다. 눌러도 그대로 동작합니다.</p><div class="v29-mastrow" role="group" aria-label="간편 로그인 · 쿠폰함"><button type="button" class="v29-chipbtn" id="v29LoginBtn" data-v29open="auth" aria-label="간편 로그인·회원가입 (데모)"><span data-v29usertx data-v29anon="👤 로그인">👤 로그인</span></button><button type="button" class="v29-chipbtn" id="v29CouponBtn" data-v29open="coupons" aria-label="내 쿠폰함 열기">🎁 쿠폰함 <b data-v29cpn>0</b></button></div><div class="v31-dr-acts"><div class="v27-acts" id="v25Acts" role="group" aria-label="핵심 행동 2가지 — 바로 코스 추천받기 · 지도에서 동선 찍기" data-v23-notr><button type="button" class="v27-act v27-act-course" data-v25act="ai" id="v25ActAi"><span class="v27-act-n" aria-hidden="true">①</span><span class="v27-act-ic" aria-hidden="true">🧭</span><span class="v27-act-tx"><b>바로 코스 추천받기</b><span>출발지·취향만 고르면 최단 코스를 자동 편성</span></span><span class="v27-act-go" aria-hidden="true">→</span></button><button type="button" class="v27-act v27-act-map" data-v25act="map" id="v25ActMap"><span class="v27-act-n" aria-hidden="true">②</span><span class="v27-act-ic" aria-hidden="true">🗺️</span><span class="v27-act-tx"><b>지도에서 동선 찍기</b><span>시·군 핀을 눌러 순서대로 경유지 담기</span></span><span class="v27-act-go" aria-hidden="true">→</span></button></div></div><div class="v31-dr-quick"><div class="v22-quick" role="group" aria-label="빠른 메뉴 5가지">
+<!--v20:chrome--><div class="gw20-sbar" id="gw20Sbar" aria-hidden="true"><i class="gw20-sb-thumb" id="gw20Sthumb"></i></div><button class="gw20-top" type="button" id="gw20Top" hidden><span aria-hidden="true">⬆️</span> 맨 위로</button><div class="gw20-png" id="gw20Png" role="dialog" aria-modal="true" aria-labelledby="gw20PngT" hidden><div class="gw20-png-in"><div class="gw20-png-h"><b id="gw20PngT">🖼️ 강원도착 내 동선</b><button type="button" data-gw20-pngclose aria-label="동선 이미지 닫기">✕</button></div><div class="gw20-png-box"><img id="gw20PngImg" alt="강원도착 내 동선 요약 카드"></div><div class="gw20-png-acts"><button type="button" class="pri" id="gw20PngSave">⬇️ 이미지 저장</button><button type="button" data-gw20-pngclose>닫기</button></div><p class="gw20-png-note">이미지를 길게 눌러 ‘이미지 저장’해도 됩니다. 카톡·인스타에 그대로 붙여넣을 수 있어요.</p></div></div></div><!--/v20:chrome--><!--v20:drawer--><div class="gw20-drawer" id="gw20Drawer" role="dialog" aria-modal="true" aria-labelledby="gw20DrawerT" hidden><div class="gw20-dr-bd" data-gw20-drclose></div><div class="gw20-dr-panel" role="document"><div class="gw20-dr-h"><b id="gw20DrawerT">☰ 전체 메뉴</b><button type="button" class="gw20-dr-x" data-gw20-drclose aria-label="메뉴 닫기">✕</button></div><div class="gw20-dr-body"><section class="gw20-sec v39-drgroup" id="v39DrMap"><h3><span aria-hidden="true">🗺️</span> 지도·코스</h3><p class="gw20-sec-n">지도에 동선을 그리고, 조건을 고르면 최단 코스를 자동으로 짜 줍니다.</p><div class="v27-acts" id="v25Acts" role="group" aria-label="핵심 행동 2가지 — 바로 코스 추천받기 · 지도에서 동선 찍기" data-v23-notr><button type="button" class="v27-act v27-act-course" data-v25act="ai" id="v25ActAi"><span class="v27-act-ic" aria-hidden="true">🧭</span><span class="v27-act-tx"><b>바로 코스 추천받기</b><span>출발지·취향만 고르면 최단 코스를 자동 편성</span></span><span class="v27-act-go" aria-hidden="true">→</span></button><button type="button" class="v27-act v27-act-map" data-v25act="map" id="v25ActMap"><span class="v27-act-ic" aria-hidden="true">🗺️</span><span class="v27-act-tx"><b>지도에서 동선 찍기</b><span>시·군 핀을 눌러 순서대로 경유지 담기</span></span><span class="v27-act-go" aria-hidden="true">→</span></button></div><div class="gw20-tools"><button type="button" class="gw20-tool" data-v31go="planner">🎨 조건으로 코스 맞춤 설정</button><button type="button" class="gw20-tool" data-gw20tool="routeMap">🗺️ 지도에서 동선 그리기</button><button type="button" class="gw20-tool" data-v31go="pethub">🐶 반려견 여행 전문관</button></div></section><section class="gw20-sec v39-drgroup" id="v39DrExplore"><h3><span aria-hidden="true">🧭</span> 장소 탐색</h3><p class="gw20-sec-n">지역·시·군·맛집 메뉴별로 장소를 빠르게 찾아봅니다.</p><div class="v22-quick" role="group" aria-label="빠른 메뉴 5가지">
       <button type="button" class="v22-q" data-v22q="cities"><span class="v22-q-ic" aria-hidden="true">🗺️</span><b>지역별 여행</b><span class="v22-q-sub">18개 시·군 둘러보기</span></button>
       <button type="button" class="v22-q" data-v22q="eat"><span class="v22-q-ic" aria-hidden="true">🍽️</span><b>맛집·카페</b><span class="v22-q-sub">현지 인기 장소</span></button>
       <button type="button" class="v22-q" data-v22q="stay"><span class="v22-q-ic" aria-hidden="true">🏨</span><b>숙박·예약</b><span class="v22-q-sub">여행 숙소 찾기</span></button>
       <button type="button" class="v22-q" data-v22q="theme"><span class="v22-q-ic" aria-hidden="true">🐶</span><b>테마 여행</b><span class="v22-q-sub">반려견·가족·커플</span></button>
       <button type="button" class="v22-q v22-q--act" data-v22q="activity"><span class="v22-q-ic" aria-hidden="true">🏂</span><b>액티비티 · 스포츠</b><span class="v22-q-sub">빠지·스키·카트·서핑</span></button>
-    </div></div><div class="gw20-tools"><button type="button" class="gw20-tool" data-v31go="planner">🎨 조건으로 코스 맞춤 설정</button><button type="button" class="gw20-tool" data-v31go="pethub">🐶 반려견 여행 전문관</button></div></section><section class="gw20-sec"><h3><span aria-hidden="true">🏞️</span> 시·군 바로 가기</h3><p class="gw20-sec-n">누르면 그 시·군 1곳의 상세가 바로 아래에 열립니다 — 18개 시·군</p><div class="gw20-tools" id="gw20Cities"></div></section><section class="gw20-sec"><h3><span aria-hidden="true">🗺️</span> 지도에서 보기</h3><p class="gw20-sec-n">누르면 그 카테고리의 목록이 바로 열립니다</p><div class="gw20-cats" id="gw20Cats"></div></section><section class="gw20-sec"><h3><span aria-hidden="true">🍽️</span> 맛집·카페 메뉴별</h3><p class="gw20-sec-n">상호·대표 메뉴로 나눴습니다 — 누르면 그 메뉴 음식점만 보입니다</p><div class="gw20-ms" id="gw20Menus"></div></section><section class="gw20-sec"><h3><span aria-hidden="true">🧭</span> 여행 도구</h3><div class="gw20-tools" id="gw20Tools"></div></section><section class="gw20-sec v29-drsec"><h3><span aria-hidden="true">🆕</span> 계정 · 쿠폰 · 업체 관리</h3><p class="gw20-sec-n">간편 로그인, 방문 인증 쿠폰함, 여행 일정 코드, 업체 전용 관리 대시보드</p><div class="gw20-tools"><button type="button" class="gw20-tool" data-v29open="auth"><span data-v29usertx data-v29anon="👤 로그인·회원가입 (데모)">👤 로그인·회원가입 (데모)</span></button><button type="button" class="gw20-tool" data-v29open="coupons">🎁 내 쿠폰함 <b data-v29cpn>0</b></button><button type="button" class="gw20-tool" data-v29open="code">🗂 여행 일정 코드 백업·불러오기</button><button type="button" class="gw20-tool" data-v29open="biz">🏢 업체 관리 대시보드 (데모)</button></div></section><section class="gw20-sec v30-drsec"><h3><span aria-hidden="true">✨</span> v30 새 기능</h3><p class="gw20-sec-n">대중교통 환승 안내 · 렌터카 · 축제 공식 홍보관 · 입점·제휴 접수</p><div class="gw20-tools"><button type="button" class="gw20-tool" data-v30open="transit">🚌 대중교통 환승 안내</button><button type="button" class="gw20-tool" data-v30go="rentcar">🚗 렌터카 예약 제휴</button><button type="button" class="gw20-tool" data-v30open="fest">🎪 축제 공식 홍보관</button><button type="button" class="gw20-tool" data-v30go="partner">📥 업체 입점·제휴 접수</button></div></section><p class="gw20-dr-note" id="gw20DrNote">분류는 상호·태그·대표 메뉴 기준입니다. 장소 정보는 2026.12.15~17 확인 · 요금·영업시간은 현장 확인이 필요합니다.</p></div></div></div><!--/v20:drawer-->
+    </div><details class="v39-dr-more"><summary>🏞️ 시·군 바로 가기 (18개 시·군)</summary><div class="gw20-tools" id="gw20Cities"></div></details><details class="v39-dr-more"><summary>🗺️ 지도에서 보기 — 카테고리별</summary><div class="gw20-cats" id="gw20Cats"></div></details><details class="v39-dr-more"><summary>🍽️ 맛집·카페 메뉴별</summary><div class="gw20-ms" id="gw20Menus"></div></details></section><section class="gw20-sec v39-drgroup" id="v39DrBenefits"><h3><span aria-hidden="true">🎁</span> 혜택·경비</h3><p class="gw20-sec-n">여행 경비 계산·엔빵, 내 계정·일정 코드, 쿠폰·지역화폐·참여형 놀이를 모았습니다.</p><div class="gw20-tools"><button type="button" class="gw20-tool" data-v39go="budget">🧮 여행 경비 계산기 & 엔빵</button><button type="button" class="gw20-tool" data-v29open="coupons">🎁 내 쿠폰함 <b data-v29cpn>0</b></button><button type="button" class="gw20-tool" data-v29open="auth"><span data-v29usertx data-v29anon="👤 로그인·회원가입 (데모)">👤 로그인·회원가입 (데모)</span></button><button type="button" class="gw20-tool" data-v29open="code">🗂 여행 일정 코드 백업·불러오기</button><button type="button" class="gw20-tool" data-gw20tool="reward">🪙 리워드 — 지역화폐·완주 쿠폰 <b>18</b></button><button type="button" class="gw20-tool" data-gw20tool="treasure">🏴‍☠️ 즐길 거리 — 보물찾기 <b>56</b></button><button type="button" class="gw20-tool" data-gw20tool="rally">🎟️ 즐길 거리 — 동행 랠리</button><button type="button" class="gw20-tool" data-gw20tool="photo">📷 즐길 거리 — 인생사진 <b>56</b></button><button type="button" class="gw20-tool" data-gw20tool="festival">🎉 지금 강원도 — 축제·계절 명소 <b>9</b></button></div></section><section class="gw20-sec v39-drgroup" id="v39DrBiz"><h3><span aria-hidden="true">🏢</span> 입점·안내</h3><p class="gw20-sec-n">업체 입점·제휴, 축제 공식 홍보관, 대중교통·렌터카 안내를 모았습니다.</p><div class="gw20-tools"><button type="button" class="gw20-tool" data-v30go="partner">📥 업체 입점·제휴 접수</button><button type="button" class="gw20-tool" data-v29open="biz">🏢 업체 관리 대시보드 (데모)</button><button type="button" class="gw20-tool" data-v30open="fest">🎪 축제 공식 홍보관</button><button type="button" class="gw20-tool" data-v30open="transit">🚌 대중교통 환승 안내</button><button type="button" class="gw20-tool" data-v30go="rentcar">🚗 렌터카 예약 제휴</button></div></section><p class="gw20-dr-note" id="gw20DrNote">분류는 상호·태그·대표 메뉴 기준입니다. 장소 정보는 2026.12.15~17 확인 · 요금·영업시간은 현장 확인이 필요합니다.</p></div></div></div><!--/v20:drawer-->
 
 
 
@@ -5458,6 +5475,7 @@
 <!--v36:built-->
 <!--v37:built-->
 <!--v38:built-->
+<!--v39:built-->
 <!--v34:built-->
 
 <script>
