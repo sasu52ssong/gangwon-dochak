@@ -5245,6 +5245,21 @@
   <div class="v30-admreq-list" id="v30AdminReqList"></div>
   <div class="v30-admreq-foot"><button type="button" class="v30-mini" data-v30go="partner">📝 입점·제휴 접수 열기</button><button type="button" class="v30-mini" data-v30reqsee="1">🔓 관리자 비밀번호 입력</button></div>
 </section>
+<!--v40:sheet-->
+<section class="v31-adm v40-sheet" id="v40SheetPanel" hidden aria-label="구글 시트 연동 (관리자)">
+  <div class="v40-sheet-h"><b id="v40SheetT">📊 구글 시트 연동 — 강원도착_장소관리_892곳</b><small id="v40SheetSub">관리자 잠금 해제 시 표시 · 공개 시트 CSV를 읽어 장소 정보를 실시간 반영합니다</small></div>
+  <p class="v40-sheet-lead" id="v40SheetLead">구글 시트에서 장소명·주소·영업시간·휴무일·입장료·요금·주차장·반려견동반·한줄설명·확인링크·최종확인일·상태·좌표를 고치면 이 사이트가 3분 안에(또는 아래 버튼으로 즉시) 불러와 반영합니다. 행을 추가하면 새 장소도 생기고, 상태를 숨김이나 폐업으로 바꾸면 목록에서 빠집니다.</p>
+  <div class="v40-sheet-row">
+    <a class="v40-sheet-open" id="v40SheetLink" href="https://docs.google.com/spreadsheets/d/1nifleD0EE23xw8NBgmpCXLYIVgZCizeMdlaUPoNk6Kg/edit" target="_blank" rel="noopener">📄 Google 시트 바로 열기 ↗</a>
+    <button type="button" class="v40-sheet-btn" id="v40SheetReload">🔄 시트 지금 다시 불러오기</button>
+  </div>
+  <dl class="v40-sheet-dl">
+    <div><dt id="v40DtAt">마지막 동기화</dt><dd id="v40SheetAt">아직 불러오지 않음</dd></div>
+    <div><dt id="v40DtStat">반영 결과</dt><dd id="v40SheetStat">아직 불러오지 않음</dd></div>
+  </dl>
+  <p class="v40-sheet-err" id="v40SheetErr" role="status" aria-live="polite" hidden></p>
+</section>
+<!--/v40:sheet-->
 
 <div class="v29-footrow" role="group" aria-label="내 계정 · 쿠폰함 · 업체 관리 대시보드"><button type="button" class="gw18-pill" data-v29open="auth"><span data-v29usertx data-v29anon="👤 로그인·회원가입">👤 로그인·회원가입</span></button><button type="button" class="gw18-pill" data-v29open="coupons">🎁 내 쿠폰함 <b data-v29cpn>0</b></button><button type="button" class="gw18-pill" data-v29open="code">🗂 일정 코드</button><button type="button" class="gw18-pill" data-v29open="biz">🏢 업체 관리 대시보드</button></div>
 </footer>
@@ -5476,6 +5491,7 @@
 <!--v37:built-->
 <!--v38:built-->
 <!--v39:built-->
+<!--v40:built-->
 <!--v34:built-->
 
 <script>

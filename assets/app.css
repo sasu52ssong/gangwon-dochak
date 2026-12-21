@@ -9380,3 +9380,28 @@ html:not([lang="ko"]) .v39-drgroup .gw20-tool, html:not([lang="ko"]) .v39-dr-mor
 .v39-dr-more > summary::after { content: "▾"; margin-left: auto; flex: none; color: var(--muted); font-size: 11px; }
 .v39-dr-more[open] > summary::after { content: "▴"; }
 .v39-dr-more > *:not(summary) { margin-top: 6px; }
+
+/* v40:css */
+
+/* ══ 강원도착 v40 — 📊 구글 시트 연동(관리자) 패널 ══ */
+.v40-sheet { border-color: color-mix(in srgb, #D4A017 55%, var(--line)); }
+.v40-sheet[hidden] { display: none !important; }
+.v40-sheet-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 6px; }
+.v40-sheet-h b { font-family: var(--round); font-weight: 400; font-size: 14px; color: var(--ink); }
+.v40-sheet-h small { margin-left: auto; font-size: 10.5px; color: var(--muted); }
+.v40-sheet-lead { margin: 0 0 9px; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.v40-sheet-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.v40-sheet-open, .v40-sheet-btn {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 7px 11px; border-radius: 10px;
+  border: 1px solid var(--line); background: transparent; text-decoration: none;
+  font-family: var(--round); font-weight: 400; font-size: 12px; color: var(--ink); cursor: pointer;
+  max-width: 100%; box-sizing: border-box;
+}
+.v40-sheet-open { border-color: #00A99C; }
+.v40-sheet-btn { background: #00C4B4; border-color: #00C4B4; color: #05231F; }
+.v40-sheet-btn:disabled { opacity: .6; cursor: default; }
+.v40-sheet-dl { display: grid; gap: 4px; margin: 0; }
+.v40-sheet-dl > div { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 11.5px; }
+.v40-sheet-dl dt { min-width: 68px; color: var(--muted); }
+.v40-sheet-dl dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.v40-sheet-err { margin: 6px 0 0; font-size: 11px; color: #B23A2E; }
