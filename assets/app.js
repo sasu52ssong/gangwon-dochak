@@ -24735,6 +24735,16 @@ window.__GW41_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
   if (l === 'ko') return ko; var P = window.__GW41_PH || {}, v = P[ko], I = { en: 0, ja: 1, zh: 2 }; return (v && v[I[l]]) || ko; };
 
 ;
+;
+/* ══ 강원도착 v43 — 새 UI 문구 사전(EN/日/中) — v36 사전에 병합 (강제 덮어쓰기) ══ */
+window.__GW43_FORCE = ["18개 시·군","18개 시·군 열기","경비 계산기 · 내 계정 · 입점","경비·내 여행·입점","경비·내 여행·입점 열기","맛집 271 · 숙소 65 · 체험 53","맛집·숙소·렌터카","맛집·숙소·렌터카 열기","명소 362곳 · 시·군별 안내","여행 카테고리 바로가기","일반 정보 · 외부 예약처로 연결 · 수수료 없음","축제 9곳 · 지역화폐 18곳","축제·지역화폐","축제·지역화폐 열기","테마 5종 · 반려견 전문관 4탭","테마·반려견","테마·반려견 열기"];
+window.__GW43_PH = {"여행 카테고리 바로가기":["Browse trip categories","旅行カテゴリへ","旅行分类快捷入口"],"테마·반려견":["Themes · Pets","テーマ・ペット","主题·携宠"],"테마 5종 · 반려견 전문관 4탭":["5 themes · Pet hub with 4 tabs","5テーマ・ペット専門館4タブ","5种主题 · 携宠专区4栏"],"테마·반려견 열기":["Open Themes · Pets","テーマ・ペットを開く","打开主题·携宠"],"18개 시·군":["18 cities & counties","18の市・郡","18个市·郡"],"명소 362곳 · 시·군별 안내":["362 attractions · City guides","名所362か所・市郡ガイド","362处景点 · 各市郡指南"],"18개 시·군 열기":["Open 18 cities & counties","18の市・郡を開く","打开18个市·郡"],"맛집·숙소·렌터카":["Food · Stays · Rentals","グルメ・宿泊・レンタカー","美食·住宿·租车"],"맛집 271 · 숙소 65 · 체험 53":["271 food · 65 stays · 53 activities","グルメ271・宿泊65・体験53","美食271 · 住宿65 · 体验53"],"맛집·숙소·렌터카 열기":["Open Food · Stays · Rentals","グルメ・宿泊・レンタカーを開く","打开美食·住宿·租车"],"축제·지역화폐":["Festivals · Local currency","祭り・地域通貨","庆典·地方货币"],"축제 9곳 · 지역화폐 18곳":["9 festivals · 18 local currencies","祭り9か所・地域通貨18","9处庆典 · 18种地方货币"],"축제·지역화폐 열기":["Open Festivals · Local currency","祭り・地域通貨を開く","打开庆典·地方货币"],"경비·내 여행·입점":["Costs · My trips · Listings","費用・マイ旅行・出店","费用·我的旅行·入驻"],"경비 계산기 · 내 계정 · 입점":["Cost calculator · My account · Listings","費用計算・マイアカウント・出店","费用计算 · 我的账户 · 入驻"],"경비·내 여행·입점 열기":["Open Costs · My trips · Listings","費用・マイ旅行・出店を開く","打开费用·我的旅行·入驻"],"일반 정보 · 외부 예약처로 연결 · 수수료 없음":["General info · Links to external booking sites · No fees","一般情報・外部予約先へリンク・手数料なし","一般信息 · 跳转外部预订处 · 无手续费"]};
+;(function () { var A = window.__GW36_PH || {}, B = window.__GW43_PH || {}, F = window.__GW43_FORCE || {}, k;
+  for (var i = 0; i < F.length; i++) F[F[i]] = 1;
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k) && (F[k] || !Object.prototype.hasOwnProperty.call(A, k))) A[k] = B[k];
+  window.__GW36_PH = A; })();
+window.__GW43_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && window.__GW23.lang) l = window.__GW23.lang() || 'ko'; } catch (e) {}
+  if (l === 'ko') return ko; var P = window.__GW43_PH || {}, v = P[ko], I = { en: 0, ja: 1, zh: 2 }; return (v && v[I[l]]) || ko; };
 /* ══ 강원도착 v42 — 새 UI 문구 사전(EN/日/中) — v36 사전에 병합 (강제 덮어쓰기) ══ */
 window.__GW42_FORCE = ["18개 시·군 관광 안내","18개 시·군 관광 안내 접기","18개 시·군 관광 안내 펼치기","18개 시·군 명소 362곳 — 시·군 카드를 누르면 상세가 열립니다","경비 계산기·내 계정·참여형 놀이·입점·제휴","경비 계산기·내 계정·참여형 놀이·입점·제휴 접기","경비 계산기·내 계정·참여형 놀이·입점·제휴 펼치기","네이버 ↗","네이버 지도에서 보기","맛집·카페 · 숙소 · 액티비티 · 렌터카와 편의 메뉴 24개","맛집·카페·숙소·액티비티·렌터카","맛집·카페·숙소·액티비티·렌터카 접기","맛집·카페·숙소·액티비티·렌터카 펼치기","바로 길찾기","반려견·가족·커플·혼자·캠핑 테마와 반려견 전문관 4탭","여행 경비 계산기 & 엔빵 · 내 계정·일정 코드 · 참여형 놀이 · 입점·제휴","이달·다음 달 축제 9곳 · 지역화폐 18개 시·군 · 쿠폰·리워드","접기 ▴","축제·지역화폐 & 여행자 혜택","축제·지역화폐 & 여행자 혜택 접기","축제·지역화폐 & 여행자 혜택 펼치기","카카오 ↗","카카오 지도에서 보기","테마별 여행 & 🐶 반려견 여행 전문관","테마별 여행 & 🐶 반려견 여행 전문관 접기","테마별 여행 & 🐶 반려견 여행 전문관 펼치기","펼치기 ▾"];
 window.__GW42_PH = {"테마별 여행 & 🐶 반려견 여행 전문관":["Theme trips & 🐶 Dog-friendly travel hub","テーマ別旅行＆🐶 犬同伴旅行専門館","主题旅行 & 🐶 携宠旅行专区"],"18개 시·군 관광 안내":["Tourist guide to 18 cities & counties","18市郡 観光ガイド","18个市郡旅游指南"],"맛집·카페·숙소·액티비티·렌터카":["Food & cafés · Stays · Activities · Rental cars","グルメ・カフェ・宿泊・アクティビティ・レンタカー","美食·咖啡·住宿·体验·租车"],"축제·지역화폐 & 여행자 혜택":["Festivals · Local currency & traveler perks","祭り・地域通貨＆旅行者特典","庆典·地方货币 & 旅行者优惠"],"경비 계산기·내 계정·참여형 놀이·입점·제휴":["Budget calculator · My account · Games · Listing & partnership","費用計算・マイアカウント・参加型あそび・出店・提携","费用计算器·我的账户·参与型游戏·入驻·合作"],"반려견·가족·커플·혼자·캠핑 테마와 반려견 전문관 4탭":["Dog, family, couple, solo & camping themes plus the 4-tab pet travel hub","犬同伴・家族・カップル・ひとり・キャンプのテーマと犬同伴専門館4タブ","携宠·家庭·情侣·独行·露营主题与携宠旅行专区4个标签"],"18개 시·군 명소 362곳 — 시·군 카드를 누르면 상세가 열립니다":["362 sights across 18 cities & counties — tap a city card to open its guide","18市郡の見どころ362カ所 — 市郡カードを押すと詳細が開きます","18个市郡362处景点 — 点击市郡卡片即可打开详情"],"맛집·카페 · 숙소 · 액티비티 · 렌터카와 편의 메뉴 24개":["Food & cafés, stays, activities, rental cars and 24 handy menus","グルメ・カフェ・宿泊・アクティビティ・レンタカーと便利メニュー24個","美食·咖啡·住宿·体验·租车与24个便民菜单"],"이달·다음 달 축제 9곳 · 지역화폐 18개 시·군 · 쿠폰·리워드":["9 festivals this & next month · local currency for 18 cities & counties · coupons & rewards","今月・来月の祭り9カ所・地域通貨18市郡・クーポン＆リワード","本月·下月9个庆典 · 18个市郡地方货币 · 优惠券·奖励"],"여행 경비 계산기 & 엔빵 · 내 계정·일정 코드 · 참여형 놀이 · 입점·제휴":["Trip budget calculator & split · my account & itinerary code · interactive games · listing & partnership","旅行費用計算＆割り勘・マイアカウント・日程コード・参加型あそび・出店・提携","旅行费用计算器 & AA制 · 我的账户·行程代码 · 参与型游戏 · 入驻·合作"],"펼치기 ▾":["Expand ▾","展開 ▾","展开 ▾"],"접기 ▴":["Collapse ▴","閉じる ▴","收起 ▴"],"테마별 여행 & 🐶 반려견 여행 전문관 펼치기":["Expand Theme trips & 🐶 Dog-friendly travel hub","テーマ別旅行＆🐶 犬同伴旅行専門館を開く","展开主题旅行 & 🐶 携宠旅行专区"],"테마별 여행 & 🐶 반려견 여행 전문관 접기":["Collapse Theme trips & 🐶 Dog-friendly travel hub","テーマ別旅行＆🐶 犬同伴旅行専門館を閉じる","收起主题旅行 & 🐶 携宠旅行专区"],"18개 시·군 관광 안내 펼치기":["Expand Tourist guide to 18 cities & counties","18市郡 観光ガイドを開く","展开18个市郡旅游指南"],"18개 시·군 관광 안내 접기":["Collapse Tourist guide to 18 cities & counties","18市郡 観光ガイドを閉じる","收起18个市郡旅游指南"],"맛집·카페·숙소·액티비티·렌터카 펼치기":["Expand Food & cafés · Stays · Activities · Rental cars","グルメ・カフェ・宿泊・アクティビティ・レンタカーを開く","展开美食·咖啡·住宿·体验·租车"],"맛집·카페·숙소·액티비티·렌터카 접기":["Collapse Food & cafés · Stays · Activities · Rental cars","グルメ・カフェ・宿泊・アクティビティ・レンタカーを閉じる","收起美食·咖啡·住宿·体验·租车"],"축제·지역화폐 & 여행자 혜택 펼치기":["Expand Festivals · Local currency & traveler perks","祭り・地域通貨＆旅行者特典を開く","展开庆典·地方货币 & 旅行者优惠"],"축제·지역화폐 & 여행자 혜택 접기":["Collapse Festivals · Local currency & traveler perks","祭り・地域通貨＆旅行者特典を閉じる","收起庆典·地方货币 & 旅行者优惠"],"경비 계산기·내 계정·참여형 놀이·입점·제휴 펼치기":["Expand Budget calculator · My account · Games · Listing & partnership","費用計算・マイアカウント・参加型あそび・出店・提携を開く","展开费用计算器·我的账户·参与型游戏·入驻·合作"],"경비 계산기·내 계정·참여형 놀이·입점·제휴 접기":["Collapse Budget calculator · My account · Games · Listing & partnership","費用計算・マイアカウント・参加型あそび・出店・提携を閉じる","收起费用计算器·我的账户·参与型游戏·入驻·合作"],"네이버 ↗":["Naver ↗","Naver ↗","Naver ↗"],"카카오 ↗":["Kakao ↗","カカオ ↗","Kakao ↗"],"네이버 지도에서 보기":["Open in Naver Map","Naver地図で見る","在Naver地图中查看"],"카카오 지도에서 보기":["Open in Kakao Map","Kakao地図で見る","在Kakao地图中查看"],"바로 길찾기":["Directions","経路案内","路线导航"]};
@@ -28610,3 +28620,267 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
 })();
 
 /* v42:built */
+
+; 
+/* ══ 강원도착 v43 추가분 (카테고리 타일 런처 · 상세 일정 길찾기 중복 제거 · 예약 패널 캡션 · EN/日/中) ══ */
+/* ══ 강원도착 v43 — 상용 앱 수준 디자인·UI 대정돈 (동작 호환 100%) ══
+   ① ⑤~⑨ 회색 펼치기 박스 5개 → #v43CatGrid 2열(PC 5열) 카테고리 타일 런처
+      · 타일 클릭 = 해당 fold 열기(+스크롤). 이미 열려 있으면 그 자리로 스크롤.
+      · data-v42-open / hidden / aria-expanded · window.openSectionFor(el|id) · ☰ 서랍 · 하단 5탭 ·
+        예약 패널 점프 · ② TOP 6 카드 · URL 해시 자동 펼침은 v42 그대로 동작하며 타일 활성 표시만 동기화.
+   ② 상세 일정 카드(.gwp-stop) 중복 길찾기 정리 — 카드당 길찾기 1세트(.v42-nav)만 남긴다.
+      · 하단 .gwp-lnk 의 네이버지도/카카오 길찾기 링크 제거(복사 버튼만 유지)
+      · .v28-stopnav 의 대표/입구 줄 제거, 🅿️ 주차장 줄만 유지(주차장 좌표가 있을 때만)
+   ③ 바로 예약 패널 — 반복되는 `일반 정보 · 외부 연결` 알약 배지 4개 제거 → 회색 1줄 캡션(.v43-book-cap)
+   ④ EN/日/中 — 타일 제목·요약·aria, 예약 캡션을 ph43 사전으로 즉시 교체(relabel).
+   - 빌드 훅: renderAi9 / renderPlan / afterAiMutation 뒤 __GW42.decorate() 를 감싸 __GW43.decorate() 실행 + body MutationObserver.
+*/
+(function () {
+  'use strict';
+  var PH = window.__GW43_PH || {};
+  var LI = { en: 0, ja: 1, zh: 2 };
+  var HANG = /[\uac00-\ud7a3]/;
+  function el(id) { return document.getElementById(id); }
+  function qs(sel, root) { try { return (root || document).querySelector(sel); } catch (e) { return null; } }
+  function qsa(sel, root) { try { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); } catch (e) { return []; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function curLang() {
+    try { if (window.__GW23 && window.__GW23.lang) { var l = window.__GW23.lang(); if (l && l !== 'ko') return l; } } catch (e) {}
+    try { var s = localStorage.getItem('gw.lang.v23'); if (s === 'en' || s === 'ja' || s === 'zh') return s; } catch (e2) {}
+    return 'ko';
+  }
+  function T(ko, lang) {
+    var l = lang || curLang();
+    if (l === 'ko') return ko;
+    var v = PH[ko];
+    if (v && v[LI[l] || 0]) return v[LI[l] || 0];
+    try { var d = window.__gwTranslateApi && window.__gwTranslateApi.dictLookup ? window.__gwTranslateApi.dictLookup(ko, l) : null; if (d && !HANG.test(d)) return d; } catch (e) {}
+    return ko;
+  }
+
+  /* ── ① 카테고리 타일 런처 ── */
+  var TILES = [
+    { n: '5', icon: '🎯', title: '테마·반려견', stat: '테마 5종 · 반려견 전문관 4탭', aria: '테마·반려견 열기' },
+    { n: '6', icon: '🗺️', title: '18개 시·군', stat: '명소 362곳 · 시·군별 안내', aria: '18개 시·군 열기' },
+    { n: '7', icon: '🍽️', title: '맛집·숙소·렌터카', stat: '맛집 271 · 숙소 65 · 체험 53', aria: '맛집·숙소·렌터카 열기' },
+    { n: '8', icon: '🎉', title: '축제·지역화폐', stat: '축제 9곳 · 지역화폐 18곳', aria: '축제·지역화폐 열기' },
+    { n: '9', icon: '🧮', title: '경비·내 여행·입점', stat: '경비 계산기 · 내 계정 · 입점', aria: '경비·내 여행·입점 열기' }
+  ];
+  var BOOK_CAP = '일반 정보 · 외부 예약처로 연결 · 수수료 없음';
+  function foldEl(n) { return el('v42Fold' + n); }
+  function isOpen(n) { var f = foldEl(n); return !!f && f.getAttribute('data-v42-open') === 'true'; }
+
+  function buildGrid() {
+    var grid = el('v43CatGrid');
+    if (!grid) {
+      var f5 = foldEl('5');
+      if (!f5 || !f5.parentNode) return null;
+      grid = document.createElement('nav');
+      grid.id = 'v43CatGrid';
+      grid.className = 'v43-cat-grid';
+      f5.parentNode.insertBefore(grid, f5);
+    }
+    if (!grid.getAttribute('data-v43built') || grid.querySelectorAll('.v43-cat').length !== TILES.length) {
+      var html = '';
+      for (var i = 0; i < TILES.length; i++) {
+        var t = TILES[i];
+        html += '<button type="button" class="v43-cat" id="v43Cat' + t.n + '" data-v43cat="' + t.n + '" aria-controls="v42Fold' + t.n + '" aria-expanded="false">' +
+          '<span class="v43-cat-h"><span class="v43-cat-ic" aria-hidden="true">' + t.icon + '</span><span class="v43-cat-t">' + esc(t.title) + '</span></span>' +
+          '<span class="v43-cat-s">' + esc(t.stat) + '</span></button>';
+      }
+      grid.innerHTML = html;
+      grid.setAttribute('data-v43built', '1');
+    }
+    return grid;
+  }
+
+  function applyGridText() {
+    var grid = el('v43CatGrid');
+    if (!grid) return;
+    grid.setAttribute('aria-label', T('여행 카테고리 바로가기'));
+    for (var i = 0; i < TILES.length; i++) {
+      var t = TILES[i], b = el('v43Cat' + t.n);
+      if (!b) continue;
+      var tt = qs('.v43-cat-t', b), ss = qs('.v43-cat-s', b);
+      if (tt) tt.textContent = T(t.title);
+      if (ss) ss.textContent = T(t.stat);
+      b.setAttribute('aria-label', T(t.aria));
+    }
+  }
+
+  function syncGrid() {
+    for (var i = 0; i < TILES.length; i++) {
+      var n = TILES[i].n, b = el('v43Cat' + n);
+      if (!b) continue;
+      var open = isOpen(n);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.setAttribute('aria-controls', 'v42Fold' + n);
+      if (open) b.setAttribute('data-v43-active', 'true'); else b.removeAttribute('data-v43-active');
+    }
+  }
+
+  /* ── ② 상세 일정 카드 중복 길찾기 정리 ── */
+  function decorateStops() {
+    var out = el('gwpOut');
+    if (!out) return 0;
+    var stops = qsa('.gwp-stop', out), changed = 0;
+    for (var i = 0; i < stops.length; i++) {
+      var li = stops[i];
+      /* 하단 .gwp-lnk — 네이버지도 · 카카오 길찾기 링크 제거(복사 버튼만 남김) */
+      var links = qsa('.gwp-lnk a', li);
+      for (var a = 0; a < links.length; a++) {
+        if (links[a].parentNode) { links[a].parentNode.removeChild(links[a]); changed++; }
+      }
+      var lnk = qs('.gwp-lnk', li);
+      if (lnk && !lnk.children.length && lnk.parentNode) lnk.parentNode.removeChild(lnk);
+      /* .v28-stopnav — 대표/입구 줄 제거, 주차장 줄만 남김(주차장 좌표가 있을 때만) */
+      var sn = qs('.v28-stopnav', li);
+      if (sn) {
+        var rows = qsa('.v28-sn', sn);
+        for (var r = 0; r < rows.length; r++) {
+          if (rows[r].getAttribute('data-v28coord') !== 'parking') {
+            if (rows[r].parentNode) { rows[r].parentNode.removeChild(rows[r]); changed++; }
+          }
+        }
+        if (!qs('.v28-sn', sn) && sn.parentNode) sn.parentNode.removeChild(sn);
+        else sn.setAttribute('data-v43nav', '1');
+      }
+      /* .v42-nav 가 두 개 이상이면 첫 세트만 남김 */
+      var navs = qsa('.v42-nav', li);
+      for (var k = 1; k < navs.length; k++) {
+        if (navs[k].parentNode) { navs[k].parentNode.removeChild(navs[k]); changed++; }
+      }
+      /* .gwp-lnk 안에 남은 건 복사 버튼 뿐 — 읽기 좋게 정리 */
+      if (lnk && lnk.parentNode) lnk.setAttribute('data-v43copy', '1');
+    }
+    return changed;
+  }
+
+  /* ── ③ 바로 예약 패널 — 반복 알약 배지 → 회색 1줄 캡션 ── */
+  function decorateBook() {
+    var books = qsa('.v41-book');
+    for (var i = 0; i < books.length; i++) {
+      var bk = books[i];
+      var info = qsa('.v41-bk-badge.is-info', bk);
+      for (var k = 0; k < info.length; k++) if (info[k].parentNode) info[k].parentNode.removeChild(info[k]);
+      var cap = qs('.v43-book-cap', bk);
+      if (!cap) {
+        cap = document.createElement('p');
+        cap.className = 'v43-book-cap';
+        cap.setAttribute('data-v43cap', '1');
+        cap.textContent = T(BOOK_CAP);
+        var grid = qs('.v41-book-grid', bk);
+        if (grid && grid.parentNode === bk) bk.insertBefore(cap, grid);
+        else bk.appendChild(cap);
+      }
+    }
+  }
+
+  function decorate() {
+    try { decorateStops(); } catch (e1) {}
+    try { decorateBook(); } catch (e2) {}
+    try { syncGrid(); } catch (e3) {}
+  }
+
+  /* ── 언어 전환 시 타일·캡션 라벨 다시 적용 ── */
+  function relabel() {
+    try { applyGridText(); } catch (e1) {}
+    try {
+      var caps = qsa('.v43-book-cap');
+      for (var i = 0; i < caps.length; i++) caps[i].textContent = T(BOOK_CAP);
+    } catch (e2) {}
+  }
+  function hookLang() {
+    try {
+      if (window.__GW23 && window.__GW23.setLang && !window.__GW23.__gw43hook) {
+        var orig = window.__GW23.setLang;
+        window.__GW23.setLang = function () {
+          var r = orig.apply(this, arguments);
+          setTimeout(relabel, 100); setTimeout(relabel, 620);
+          return r;
+        };
+        window.__GW23.__gw43hook = 1;
+      }
+    } catch (e) {}
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest('[data-gw23lang]')) { setTimeout(relabel, 160); setTimeout(relabel, 620); }
+    });
+  }
+  function hookDecorate() {
+    try {
+      if (window.__GW42 && window.__GW42.decorate && !window.__GW42.__gw43wrap) {
+        var o = window.__GW42.decorate;
+        window.__GW42.decorate = function () {
+          var r = o.apply(this, arguments);
+          try { decorate(); } catch (e) {}
+          return r;
+        };
+        window.__GW42.__gw43wrap = 1;
+      }
+    } catch (e) {}
+  }
+
+  /* ── 타일 클릭: 접혀 있으면 펼치고(openFold/openSectionFor 경유) 그 패널로 스크롤 ── */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('[data-v43cat]');
+    if (!b) return;
+    ev.preventDefault();
+    var n = b.getAttribute('data-v43cat');
+    var f = foldEl(n);
+    if (!f) return;
+    if (!isOpen(n)) {
+      try {
+        if (window.__GW42 && window.__GW42.openFold) window.__GW42.openFold(n);
+        else if (window.openSectionFor) window.openSectionFor(f);
+        else { var tb = el('v42Toggle' + n); if (tb) tb.click(); }
+      } catch (e1) {
+        try { var tb2 = el('v42Toggle' + n); if (tb2) tb2.click(); } catch (e2) {}
+      }
+    }
+    syncGrid();
+    setTimeout(function () {
+      try {
+        f.style.scrollMarginTop = '92px';
+        f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (e3) { try { f.scrollIntoView(); } catch (e4) {} }
+    }, 30);
+  }, false);
+
+  document.addEventListener('gw42:fold', function () { syncGrid(); }, false);
+
+  function init() {
+    buildGrid();
+    applyGridText();
+    syncGrid();
+    hookDecorate();
+    hookLang();
+    decorate();
+    try {
+      if (window.MutationObserver) {
+        var tm = 0;
+        new MutationObserver(function () {
+          if (tm) return;
+          tm = setTimeout(function () { tm = 0; try { decorate(); } catch (e) {} }, 140);
+        }).observe(document.body, { childList: true, subtree: true });
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  window.__GW43 = {
+    version: 'v43',
+    TILES: TILES,
+    BOOK_CAP: BOOK_CAP,
+    decorate: decorate,
+    syncGrid: syncGrid,
+    applyGridText: applyGridText,
+    relabel: relabel,
+    T: T
+  };
+})();
+
+/* v43:built */
