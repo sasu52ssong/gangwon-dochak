@@ -4488,6 +4488,7 @@
     out.innerHTML = html;
     out.hidden = false;
     out.setAttribute('data-ids', allSpots.join(','));
+    try { if (window.__GW42 && window.__GW42.decorate) window.__GW42.decorate(); } catch (e42b) {}
     try { if (window.__GW23 && window.__GW23.onPlan) window.__GW23.onPlan({ km: totalKm, spots: allSpots.length, days: res.days.length }); } catch (e) {}
 
     var optTg = document.getElementById('gwpOptToggle');
@@ -21580,6 +21581,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     try { if (window.__GW41 && window.__GW41.planBook) html += window.__GW41.planBook({ cities: cities, dog: dog, src: 'ai' }); } catch (e41a) {}
     out.innerHTML = html;
     out.hidden = false;
+    try { if (window.__GW42 && window.__GW42.decorate) window.__GW42.decorate(); } catch (e42a) {}
     last9 = {
       text: txt, parsed: p,
       start: (window.__gw37 && window.__gw37.startMin) ? window.__gw37.startMin() : null,
@@ -24369,6 +24371,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
           o.innerHTML = o.__gw35koHtml;
           o.setAttribute('data-v35ai', 'ko');
           try { if (window.__gw31 && window.__gw31.decorateAi) window.__gw31.decorateAi(); } catch (e0) {}
+          try { if (window.__GW42 && window.__GW42.decorate) window.__GW42.decorate(); } catch (e42d) {}
         } else {
           try { var L9k = window.__gw30.last9(); if (L9k && L9k.text && window.__gw30.runAi) window.__gw30.runAi(L9k.text); } catch (e1) {}
         }
@@ -24382,6 +24385,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     o.innerHTML = html;
     o.setAttribute('data-v35ai', l);
     fixSmall(o, l);
+    try { if (window.__GW42 && window.__GW42.decorate) window.__GW42.decorate(); } catch (e42c) {}
   }
 
   /* ─────────────── C. 언어 전환 훅 + 관찰자 ─────────────── */
@@ -24729,6 +24733,17 @@ window.__GW41_PH = {"통합 검색 & 여행 시작":["Integrated search & trip s
   window.__GW36_PH = A; })();
 window.__GW41_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && window.__GW23.lang) l = window.__GW23.lang() || 'ko'; } catch (e) {}
   if (l === 'ko') return ko; var P = window.__GW41_PH || {}, v = P[ko], I = { en: 0, ja: 1, zh: 2 }; return (v && v[I[l]]) || ko; };
+
+;
+/* ══ 강원도착 v42 — 새 UI 문구 사전(EN/日/中) — v36 사전에 병합 (강제 덮어쓰기) ══ */
+window.__GW42_FORCE = ["18개 시·군 관광 안내","18개 시·군 관광 안내 접기","18개 시·군 관광 안내 펼치기","18개 시·군 명소 362곳 — 시·군 카드를 누르면 상세가 열립니다","경비 계산기·내 계정·참여형 놀이·입점·제휴","경비 계산기·내 계정·참여형 놀이·입점·제휴 접기","경비 계산기·내 계정·참여형 놀이·입점·제휴 펼치기","네이버 ↗","네이버 지도에서 보기","맛집·카페 · 숙소 · 액티비티 · 렌터카와 편의 메뉴 24개","맛집·카페·숙소·액티비티·렌터카","맛집·카페·숙소·액티비티·렌터카 접기","맛집·카페·숙소·액티비티·렌터카 펼치기","바로 길찾기","반려견·가족·커플·혼자·캠핑 테마와 반려견 전문관 4탭","여행 경비 계산기 & 엔빵 · 내 계정·일정 코드 · 참여형 놀이 · 입점·제휴","이달·다음 달 축제 9곳 · 지역화폐 18개 시·군 · 쿠폰·리워드","접기 ▴","축제·지역화폐 & 여행자 혜택","축제·지역화폐 & 여행자 혜택 접기","축제·지역화폐 & 여행자 혜택 펼치기","카카오 ↗","카카오 지도에서 보기","테마별 여행 & 🐶 반려견 여행 전문관","테마별 여행 & 🐶 반려견 여행 전문관 접기","테마별 여행 & 🐶 반려견 여행 전문관 펼치기","펼치기 ▾"];
+window.__GW42_PH = {"테마별 여행 & 🐶 반려견 여행 전문관":["Theme trips & 🐶 Dog-friendly travel hub","テーマ別旅行＆🐶 犬同伴旅行専門館","主题旅行 & 🐶 携宠旅行专区"],"18개 시·군 관광 안내":["Tourist guide to 18 cities & counties","18市郡 観光ガイド","18个市郡旅游指南"],"맛집·카페·숙소·액티비티·렌터카":["Food & cafés · Stays · Activities · Rental cars","グルメ・カフェ・宿泊・アクティビティ・レンタカー","美食·咖啡·住宿·体验·租车"],"축제·지역화폐 & 여행자 혜택":["Festivals · Local currency & traveler perks","祭り・地域通貨＆旅行者特典","庆典·地方货币 & 旅行者优惠"],"경비 계산기·내 계정·참여형 놀이·입점·제휴":["Budget calculator · My account · Games · Listing & partnership","費用計算・マイアカウント・参加型あそび・出店・提携","费用计算器·我的账户·参与型游戏·入驻·合作"],"반려견·가족·커플·혼자·캠핑 테마와 반려견 전문관 4탭":["Dog, family, couple, solo & camping themes plus the 4-tab pet travel hub","犬同伴・家族・カップル・ひとり・キャンプのテーマと犬同伴専門館4タブ","携宠·家庭·情侣·独行·露营主题与携宠旅行专区4个标签"],"18개 시·군 명소 362곳 — 시·군 카드를 누르면 상세가 열립니다":["362 sights across 18 cities & counties — tap a city card to open its guide","18市郡の見どころ362カ所 — 市郡カードを押すと詳細が開きます","18个市郡362处景点 — 点击市郡卡片即可打开详情"],"맛집·카페 · 숙소 · 액티비티 · 렌터카와 편의 메뉴 24개":["Food & cafés, stays, activities, rental cars and 24 handy menus","グルメ・カフェ・宿泊・アクティビティ・レンタカーと便利メニュー24個","美食·咖啡·住宿·体验·租车与24个便民菜单"],"이달·다음 달 축제 9곳 · 지역화폐 18개 시·군 · 쿠폰·리워드":["9 festivals this & next month · local currency for 18 cities & counties · coupons & rewards","今月・来月の祭り9カ所・地域通貨18市郡・クーポン＆リワード","本月·下月9个庆典 · 18个市郡地方货币 · 优惠券·奖励"],"여행 경비 계산기 & 엔빵 · 내 계정·일정 코드 · 참여형 놀이 · 입점·제휴":["Trip budget calculator & split · my account & itinerary code · interactive games · listing & partnership","旅行費用計算＆割り勘・マイアカウント・日程コード・参加型あそび・出店・提携","旅行费用计算器 & AA制 · 我的账户·行程代码 · 参与型游戏 · 入驻·合作"],"펼치기 ▾":["Expand ▾","展開 ▾","展开 ▾"],"접기 ▴":["Collapse ▴","閉じる ▴","收起 ▴"],"테마별 여행 & 🐶 반려견 여행 전문관 펼치기":["Expand Theme trips & 🐶 Dog-friendly travel hub","テーマ別旅行＆🐶 犬同伴旅行専門館を開く","展开主题旅行 & 🐶 携宠旅行专区"],"테마별 여행 & 🐶 반려견 여행 전문관 접기":["Collapse Theme trips & 🐶 Dog-friendly travel hub","テーマ別旅行＆🐶 犬同伴旅行専門館を閉じる","收起主题旅行 & 🐶 携宠旅行专区"],"18개 시·군 관광 안내 펼치기":["Expand Tourist guide to 18 cities & counties","18市郡 観光ガイドを開く","展开18个市郡旅游指南"],"18개 시·군 관광 안내 접기":["Collapse Tourist guide to 18 cities & counties","18市郡 観光ガイドを閉じる","收起18个市郡旅游指南"],"맛집·카페·숙소·액티비티·렌터카 펼치기":["Expand Food & cafés · Stays · Activities · Rental cars","グルメ・カフェ・宿泊・アクティビティ・レンタカーを開く","展开美食·咖啡·住宿·体验·租车"],"맛집·카페·숙소·액티비티·렌터카 접기":["Collapse Food & cafés · Stays · Activities · Rental cars","グルメ・カフェ・宿泊・アクティビティ・レンタカーを閉じる","收起美食·咖啡·住宿·体验·租车"],"축제·지역화폐 & 여행자 혜택 펼치기":["Expand Festivals · Local currency & traveler perks","祭り・地域通貨＆旅行者特典を開く","展开庆典·地方货币 & 旅行者优惠"],"축제·지역화폐 & 여행자 혜택 접기":["Collapse Festivals · Local currency & traveler perks","祭り・地域通貨＆旅行者特典を閉じる","收起庆典·地方货币 & 旅行者优惠"],"경비 계산기·내 계정·참여형 놀이·입점·제휴 펼치기":["Expand Budget calculator · My account · Games · Listing & partnership","費用計算・マイアカウント・参加型あそび・出店・提携を開く","展开费用计算器·我的账户·参与型游戏·入驻·合作"],"경비 계산기·내 계정·참여형 놀이·입점·제휴 접기":["Collapse Budget calculator · My account · Games · Listing & partnership","費用計算・マイアカウント・参加型あそび・出店・提携を閉じる","收起费用计算器·我的账户·参与型游戏·入驻·合作"],"네이버 ↗":["Naver ↗","Naver ↗","Naver ↗"],"카카오 ↗":["Kakao ↗","カカオ ↗","Kakao ↗"],"네이버 지도에서 보기":["Open in Naver Map","Naver地図で見る","在Naver地图中查看"],"카카오 지도에서 보기":["Open in Kakao Map","Kakao地図で見る","在Kakao地图中查看"],"바로 길찾기":["Directions","経路案内","路线导航"]};
+;(function () { var A = window.__GW36_PH || {}, B = window.__GW42_PH || {}, F = window.__GW42_FORCE || {}, k;
+  for (var i = 0; i < F.length; i++) F[F[i]] = 1;
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k) && (F[k] || !Object.prototype.hasOwnProperty.call(A, k))) A[k] = B[k];
+  window.__GW36_PH = A; })();
+window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && window.__GW23.lang) l = window.__GW23.lang() || 'ko'; } catch (e) {}
+  if (l === 'ko') return ko; var P = window.__GW42_PH || {}, v = P[ko], I = { en: 0, ja: 1, zh: 2 }; return (v && v[I[l]]) || ko; };
 
 ;
 /* ══ 강원도착 v36 — ① 전수 다국어(892곳 tr) UI 번역 레이어 ② window.__gwTranslateApi ③ 관리자 번역 API 설정 ══
@@ -28209,3 +28224,389 @@ window.__GW41_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
 })();
 
 /* v41:built */
+
+; 
+/* ══ 강원도착 v42 추가분 (⑤~⑨ 기본 접기 · openSectionFor 자동 펼침 · 일정표 직통 길찾기 버튼) ══ */
+/* ══ 강원도착 v42 — ① ⑤~⑨ 섹션 기본 접기(컴팩트 헤더 + 펼치기 ▾ / 접기 ▴) + 자동 펼침 전역 훅 openSectionFor(el)
+                          ② 완성된 일정표(#v30AiOut · #gwpOut) 각 장소 줄마다 컴팩트 직통 길찾기 버튼 `네이버 ↗` · `카카오 ↗`
+   - ⑤~⑨ 는 첫 화면에서 접힌 상태(본문 hidden)로 두어 페이지 세로 길이를 크게 줄인다.
+   - ☰ 서랍 · 하단 5탭(내 여행→⑨ 경비) · 본문 점프 버튼(렌터카 섹션 보기 ↓ · 축제·계절 명소 보기 ↓ · 입점·제휴 문의 → · 반려견 전문관 등)
+     · URL 해시(#v23Budget · #v31PetHub · #v30Rentcar · #v30Partner …) · ② TOP 6 카드 클릭(⑥ 지역 상세 카드로 이동) 시
+     대상 섹션이 접혀 있으면 openSectionFor(el) 로 먼저 펼친 뒤 스크롤한다.
+     (Element.prototype.scrollIntoView 를 감싸 모든 scrollIntoView 경로 + 해시 로드/변경을 자동 처리)
+   - 길찾기 버튼: window.__gwPL(시트 반영 892곳)에서 장소명(한/EN/日/中)으로 공식 장소명·lat·lng 매칭
+       · 네이버 → https://map.naver.com/p/search/{공식 장소명}
+       · 카카오 → 좌표 있으면 https://map.kakao.com/link/to/{공식 장소명},{lat},{lng} · 없으면 /link/search/{장소명}
+     target="_blank" rel="noopener" */
+(function () {
+  'use strict';
+  var PH = window.__GW42_PH || {};
+  var LI = { en: 0, ja: 1, zh: 2 };
+  var HANG = /[\uac00-\ud7a3]/;
+  function el(id) { return document.getElementById(id); }
+  function qs(sel, root) { try { return (root || document).querySelector(sel); } catch (e) { return null; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function enc(s) { return encodeURIComponent(String(s == null ? '' : s)); }
+  function curLang() {
+    try { if (window.__GW23 && window.__GW23.lang) { var l = window.__GW23.lang(); if (l) return l; } } catch (e) {}
+    try { var s = localStorage.getItem('gw.lang.v23'); if (s === 'en' || s === 'ja' || s === 'zh') return s; } catch (e2) {}
+    return 'ko';
+  }
+  function T(ko, lang) {
+    var l = lang || curLang();
+    if (l === 'ko') return ko;
+    var v = PH[ko];
+    if (v && v[LI[l] || 0]) return v[LI[l] || 0];
+    try { var d = window.__gwTranslateApi && window.__gwTranslateApi.dictLookup ? window.__gwTranslateApi.dictLookup(ko, l) : null; if (d && !HANG.test(d)) return d; } catch (e) {}
+    return ko;
+  }
+  function PL() { return window.__gwPL || window.PL || []; }
+  function normName(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function cleanName(s) {
+    return normName(s).replace(/\s*🐾\s*$/, '').replace(/^(?:🍽️|🏨|🏂|🚗)\s*/, '').trim();
+  }
+
+  /* ── ⑤~⑨ 접기 정의 ── */
+  var FOLDS = ['5', '6', '7', '8', '9'];
+  var TITLES = {
+    '5': '테마별 여행 & 🐶 반려견 여행 전문관',
+    '6': '18개 시·군 관광 안내',
+    '7': '맛집·카페·숙소·액티비티·렌터카',
+    '8': '축제·지역화폐 & 여행자 혜택',
+    '9': '경비 계산기·내 계정·참여형 놀이·입점·제휴'
+  };
+  /* ⑧·⑨ 안쪽의 v26b 접기(#v22Fest · #v21Play)도 바깥 접기를 열 때 함께 펼쳐 한 번에 보이게 한다 */
+  var INNER_FOLD = { '8': ['v22Fest'], '9': ['v21Play'] };
+  function foldEl(n) { return el('v42Fold' + n); }
+  function isOpen(f) { return !!f && f.getAttribute('data-v42-open') === 'true'; }
+
+  function setFoldOpen(f, open) {
+    if (!f) return false;
+    var n = f.getAttribute('data-v42fold');
+    var body = el('v42Body' + n);
+    var btn = el('v42Toggle' + n);
+    var was = isOpen(f);
+    f.setAttribute('data-v42-open', open ? 'true' : 'false');
+    if (body) body.hidden = !open;
+    if (btn) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var tx = btn.querySelector('.v42-btn-tx') || btn;
+      tx.textContent = T(open ? '접기 ▴' : '펼치기 ▾');
+      btn.setAttribute('aria-label', T((TITLES[n] || '') + (open ? ' 접기' : ' 펼치기')));
+    }
+    if (open) {
+      (INNER_FOLD[n] || []).forEach(function (id) {
+        var sec = el(id);
+        if (!sec || !sec.classList.contains('gw26-fold')) return;
+        if (!sec.classList.contains('gw26-open')) {
+          var fb = sec.querySelector('.gw26-foldbtn');
+          if (fb) { try { fb.click(); } catch (e) {} }
+          else sec.classList.add('gw26-open');
+        }
+      });
+    }
+    if (was !== open) {
+      try { f.dispatchEvent(new CustomEvent('gw42:fold', { bubbles: true, detail: { fold: n, open: !!open } })); } catch (e2) {}
+    }
+    return true;
+  }
+  function toggleFold(n) {
+    var f = (typeof n === 'object' && n) ? n : foldEl(n);
+    if (!f) return false;
+    return setFoldOpen(f, !isOpen(f));
+  }
+
+  /* ── 전역 훅: openSectionFor(el) — el(또는 id)이 접힌 ⑤~⑨ 안에 있으면 먼저 펼친다 ── */
+  function foldOf(node) {
+    if (!node) return null;
+    var e = null;
+    if (typeof node === 'string') e = document.getElementById(node.replace(/^#/, ''));
+    else if (node.nodeType === 1) e = node;
+    else if (node.target && node.target.nodeType === 1) e = node.target;
+    if (!e || !e.closest) return null;
+    return e.closest('.v42-fold');
+  }
+  function openSectionFor(node) {
+    var f = foldOf(node);
+    if (!f) return false;
+    if (!isOpen(f)) setFoldOpen(f, true);
+    return true;
+  }
+  window.openSectionFor = openSectionFor;
+
+  /* 모든 scrollIntoView 경로(jumpTo · scrollToNode · focusTop · scrollTo · goBudget · goActivity · v37jump · v41go · v22rec 카드 …)를
+     감싸 대상이 접힌 섹션 안이면 먼저 펼친 뒤 원래 스크롤을 실행한다. */
+  function hookScroll() {
+    try {
+      var orig = Element.prototype.scrollIntoView;
+      if (orig && !orig.__gw42) {
+        var wrapped = function () {
+          try { openSectionFor(this); } catch (e) {}
+          return orig.apply(this, arguments);
+        };
+        wrapped.__gw42 = 1;
+        Element.prototype.scrollIntoView = wrapped;
+      }
+    } catch (e) {}
+  }
+
+  /* URL 해시(#v23Budget · #v31PetHub · #v30Rentcar · #v30Partner …)로 들어오거나 해시가 바뀔 때 */
+  function onHash() {
+    var h = String(location.hash || '').replace(/^#/, '');
+    if (!h) return;
+    var id = h; try { id = decodeURIComponent(h); } catch (e) {}
+    var e = document.getElementById(id);
+    if (!e) return;
+    if (!foldOf(e)) return;
+    openSectionFor(e);
+    setTimeout(function () {
+      try {
+        e.style.scrollMarginTop = '104px';
+        var y = e.getBoundingClientRect().top + (window.pageYOffset || 0) - 104;
+        window.scrollTo(0, Math.max(0, y));
+      } catch (e2) {}
+    }, 30);
+  }
+
+  /* ── 일정표 장소 줄 직통 길찾기 버튼 ── */
+  var BY = null, BYFLAT = null, BYSRC = null;
+  function flatName(s) { return normName(s).replace(/\s+/g, '').replace(/·/g, '').toLowerCase(); }
+  function buildNameIndex() {
+    BY = {}; BYFLAT = {};
+    var arr = PL() || [], i, k, p, tr, l, keys;
+    BYSRC = arr;
+    for (i = 0; i < arr.length; i++) {
+      p = arr[i]; if (!p || !p.n) continue;
+      keys = [normName(p.n)];
+      tr = p.tr || {};
+      for (l in tr) { if (Object.prototype.hasOwnProperty.call(tr, l) && tr[l] && tr[l].n) keys.push(normName(tr[l].n)); }
+      for (k = 0; k < keys.length; k++) {
+        var kk = keys[k]; if (!kk) continue;
+        if (!BY[kk]) BY[kk] = p;
+        var fk = flatName(kk);
+        if (fk && !BYFLAT[fk]) BYFLAT[fk] = p;
+      }
+    }
+  }
+  function findPlace(name) {
+    var k = cleanName(name);
+    if (!k) return null;
+    var arr = PL();
+    if (!BY || BYSRC !== arr) buildNameIndex();
+    if (BY[k]) return BY[k];
+    var fk = flatName(k);
+    if (fk && BYFLAT[fk]) return BYFLAT[fk];
+    var best = null, bestLen = 0, names = Object.keys(BY), q = fk;
+    if (q.length >= 3) {
+      for (var i = 0; i < names.length; i++) {
+        var fn = flatName(names[i]);
+        if (fn.length < 3) continue;
+        if (q.indexOf(fn) >= 0 || fn.indexOf(q) >= 0) {
+          if (fn.length > bestLen) { bestLen = fn.length; best = BY[names[i]]; }
+        }
+      }
+    }
+    return best;
+  }
+  function navHrefs(p, rawName) {
+    var nm = p ? p.n : cleanName(rawName);
+    if (!nm) return null;
+    var na = 'https://map.naver.com/p/search/' + enc(nm);
+    var ka;
+    if (p) {
+      var la = Number(p.la), ln = Number(p.ln);
+      if (isFinite(la) && isFinite(ln) && la !== 0 && ln !== 0) ka = 'https://map.kakao.com/link/to/' + enc(nm) + ',' + p.la + ',' + p.ln;
+      else ka = 'https://map.kakao.com/link/search/' + enc(nm);
+    } else ka = 'https://map.kakao.com/link/search/' + enc(nm);
+    return { na: na, ka: ka, nm: nm };
+  }
+  function navHtml(rawName) {
+    var p = findPlace(rawName);
+    var h = navHrefs(p, rawName);
+    if (!h) return '';
+    return '<span class="v42-nav" data-v42nav="1" data-v42place="' + esc(p ? p.i : '') + '" data-v42nm="' + esc(h.nm) + '" role="group" aria-label="' + esc(T('바로 길찾기')) + '">' +
+      '<a class="v42-nav-a v42-na" data-v42navkind="na" href="' + esc(h.na) + '" target="_blank" rel="noopener" aria-label="' + esc(T('네이버 지도에서 보기')) + '">' + esc(T('네이버 ↗')) + '</a>' +
+      '<a class="v42-nav-a v42-ka" data-v42navkind="ka" href="' + esc(h.ka) + '" target="_blank" rel="noopener" aria-label="' + esc(T('카카오 지도에서 보기')) + '">' + esc(T('카카오 ↗')) + '</a>' +
+      '</span>';
+  }
+
+  /* #gwpOut — 상세 조건 일정(#gwpOut .gwp-tl .gwp-stop, 복귀 줄 제외) */
+  function decorateGwp() {
+    var out = el('gwpOut'); if (!out) return 0;
+    var list = out.querySelectorAll('.gwp-tl .gwp-stop');
+    var added = 0;
+    for (var i = 0; i < list.length; i++) {
+      var li = list[i];
+      if (li.classList.contains('gwp-return')) continue;
+      if (li.getAttribute('data-v42d') === '1') continue;
+      var body = li.querySelector('.gwp-body'); if (!body) continue;
+      var nb = body.querySelector('b'); if (!nb) continue;
+      var nm = normName(nb.textContent);
+      if (!nm) { li.setAttribute('data-v42d', '1'); continue; }
+      if (!body.querySelector('.v42-nav')) {
+        var html = navHtml(nm);
+        if (html) { nb.insertAdjacentHTML('afterend', html); added++; }
+      }
+      li.setAttribute('data-v42d', '1');
+    }
+    return added;
+  }
+
+  /* #v30AiOut — 간편·문장·3버튼 일정(9단계: 관광지 2 · 맛집 3 · 숙박 5 · 시간대별 일정 9) */
+  var AI_STEPS = ['2', '3', '5', '9'];
+  function aiRowName(li, step) {
+    if (step === '9') {
+      var sp = null, kids = li.children;
+      for (var i = 0; i < kids.length; i++) {
+        var k = kids[i];
+        if (k.tagName === 'SPAN' && !k.classList.contains('tt') && !k.classList.contains('v42-nav')) { sp = k; break; }
+      }
+      if (!sp) return '';
+      var t = '';
+      for (var c = sp.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) { t += c.nodeValue; break; }
+        if (c.nodeType === 1) break;
+      }
+      if (!t) t = sp.textContent || '';
+      return cleanName(String(t).split(' · ')[0]);
+    }
+    var b = li.querySelector('b');
+    if (!b) return '';
+    return cleanName(b.textContent || '');
+  }
+  function decorateAi() {
+    var out = el('v30AiOut'); if (!out) return 0;
+    var added = 0;
+    for (var s = 0; s < AI_STEPS.length; s++) {
+      var st = AI_STEPS[s];
+      var rows = out.querySelectorAll('[data-v30st="' + st + '"] .v30-res-list > li');
+      for (var i = 0; i < rows.length; i++) {
+        var li = rows[i];
+        if (li.getAttribute('data-v42d') === '1') continue;
+        if (!li.querySelector('.v42-nav')) {
+          var nm = aiRowName(li, st);
+          if (nm) {
+            var html = navHtml(nm);
+            if (html) { li.insertAdjacentHTML('beforeend', html); li.classList.add('v42-hasnav'); li.classList.add(st === '9' ? 'v42-hasnav-3' : 'v42-hasnav-2'); added++; }
+          }
+        }
+        li.setAttribute('data-v42d', '1');
+      }
+    }
+    return added;
+  }
+  function needDeco() {
+    if (qs('#gwpOut .gwp-tl .gwp-stop:not(.gwp-return):not([data-v42d])')) return true;
+    var out = el('v30AiOut');
+    if (out) {
+      if (out.querySelector('[data-v30st="2"] .v30-res-list > li:not([data-v42d])') ||
+          out.querySelector('[data-v30st="3"] .v30-res-list > li:not([data-v42d])') ||
+          out.querySelector('[data-v30st="5"] .v30-res-list > li:not([data-v42d])') ||
+          out.querySelector('[data-v30st="9"] .v30-res-list > li:not([data-v42d])')) return true;
+    }
+    return false;
+  }
+  function decorate() {
+    var n = 0;
+    try { n += decorateGwp(); } catch (e1) {}
+    try { n += decorateAi(); } catch (e2) {}
+    return n;
+  }
+
+  /* ── 언어 전환 시 버튼 라벨·aria-label 다시 적용 ── */
+  function relabel() {
+    for (var i = 0; i < FOLDS.length; i++) {
+      var n = FOLDS[i], f = foldEl(n), btn = el('v42Toggle' + n);
+      if (!btn) continue;
+      var open = isOpen(f);
+      var tx = btn.querySelector('.v42-btn-tx') || btn;
+      tx.textContent = T(open ? '접기 ▴' : '펼치기 ▾');
+      btn.setAttribute('aria-label', T((TITLES[n] || '') + (open ? ' 접기' : ' 펼치기')));
+    }
+    var navs = document.querySelectorAll('.v42-nav');
+    for (var j = 0; j < navs.length; j++) {
+      var nv = navs[j];
+      nv.setAttribute('aria-label', T('바로 길찾기'));
+      var as = nv.querySelectorAll('a[data-v42navkind]');
+      for (var k = 0; k < as.length; k++) {
+        var a = as[k], kind = a.getAttribute('data-v42navkind');
+        if (kind === 'na') { a.textContent = T('네이버 ↗'); a.setAttribute('aria-label', T('네이버 지도에서 보기')); }
+        else { a.textContent = T('카카오 ↗'); a.setAttribute('aria-label', T('카카오 지도에서 보기')); }
+      }
+    }
+  }
+  function hookLang() {
+    try {
+      if (window.__GW23 && window.__GW23.setLang && !window.__GW23.__gw42hook) {
+        var orig = window.__GW23.setLang;
+        window.__GW23.setLang = function () {
+          var r = orig.apply(this, arguments);
+          setTimeout(relabel, 90); setTimeout(relabel, 560);
+          return r;
+        };
+        window.__GW23.__gw42hook = 1;
+      }
+    } catch (e) {}
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest('[data-gw23lang]')) { setTimeout(relabel, 150); setTimeout(relabel, 560); }
+    });
+  }
+
+  /* ── 클릭 위임: 펼치기/접기 버튼 · 헤더(빈 곳) 클릭 ── */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!t || !t.closest) return;
+    var tg = t.closest('[data-v42toggle]');
+    if (tg) {
+      ev.preventDefault();
+      var f = tg.closest('.v42-fold') || foldEl(tg.getAttribute('data-v42toggle'));
+      if (f) toggleFold(f);
+      return;
+    }
+    var head = t.closest('.v42-fold-head');
+    if (head && !t.closest('a, button, input, select, textarea')) {
+      ev.preventDefault();
+      var f2 = head.closest('.v42-fold');
+      if (f2) toggleFold(f2);
+    }
+  }, false);
+
+  function init() {
+    hookScroll();
+    hookLang();
+    if (location.hash) setTimeout(onHash, 260);
+    window.addEventListener('hashchange', function () { setTimeout(onHash, 30); });
+    try {
+      if (window.MutationObserver) {
+        var tm = 0;
+        new MutationObserver(function () {
+          if (tm) return;
+          tm = setTimeout(function () {
+            tm = 0;
+            try { if (needDeco()) decorate(); } catch (e) {}
+          }, 120);
+        }).observe(document.body, { childList: true, subtree: true });
+      }
+    } catch (e) {}
+    try { decorate(); } catch (e2) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  window.__GW42 = {
+    version: 'v42',
+    openSectionFor: openSectionFor,
+    openFold: function (n) { var f = foldEl(String(n)); return f ? setFoldOpen(f, true) : false; },
+    closeFold: function (n) { var f = foldEl(String(n)); return f ? setFoldOpen(f, false) : false; },
+    toggleFold: function (n) { return toggleFold(String(n)); },
+    isOpen: function (n) { return isOpen(foldEl(String(n))); },
+    foldOf: foldOf,
+    decorate: decorate,
+    relabel: relabel,
+    navHtml: navHtml,
+    findPlace: findPlace,
+    navFor: function (name, lang) { var p = findPlace(name); var h = navHrefs(p, name); return h ? { place: p ? p.i : '', name: h.nm, naver: h.na, kakao: h.ka, matched: !!p } : null; }
+  };
+})();
+
+/* v42:built */
