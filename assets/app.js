@@ -2433,17 +2433,65 @@
        주소는 내장 좌표표로 바로 계산한 근사 이름을 먼저 띄운 뒤
        네트워크가 열려 있으면 역지오코딩 결과로 바꿔 단다(미니앱은 근사 이름 그대로). */
   var LASTKEY = 'gw.lastLoc.v1';
+  /* ═══ v47: 언어별 주소 — 역지오코딩 localityLanguage·주소 캐시·근사 이름을 앱 언어(ko/en/ja/zh)에 맞춘다 ═══ */
+  var V47_LI = { en: 0, ja: 1, zh: 2 };
+  var V47_NEAR_SUF = { ko: ' 부근', en: ' area', ja: ' 付近', zh: ' 附近' };
+  function v47Lang() {
+    var l = '';
+    try { l = (window.__GW23 && window.__GW23.lang) ? String(window.__GW23.lang() || '') : ''; } catch (e) {}
+    if (!l) { try { l = String(document.documentElement.lang || 'ko'); } catch (e2) { l = 'ko'; } }
+    l = String(l || 'ko');
+    if (l.indexOf('zh') === 0) return 'zh';
+    return (l === 'en' || l === 'ja') ? l : 'ko';
+  }
+  function v47T(ko) {
+    var lg = v47Lang();
+    if (lg === 'ko') return ko;
+    try { var d = window.__GW36_PH || window.__GW38_PH || {}; var v = d[ko]; if (v && v[V47_LI[lg]]) return v[V47_LI[lg]]; } catch (e) {}
+    return ko;
+  }
+  function v47Tpl(key, a, b) {
+    var rep = (b == null ? a : b);
+    return v47T(key).replace(/\{o\}/g, a == null ? '' : a).replace(/\{a\}/g, rep == null ? '' : rep);
+  }
+  function v47AddrOf(o) {
+    if (!o) return '';
+    var lg = v47Lang();
+    if (o.addrs && typeof o.addrs[lg] === 'string' && o.addrs[lg]) return o.addrs[lg];
+    var al = o.alang || 'ko';
+    if (o.addr && al === lg) return (lg === 'ko') ? o.addr : v47T(o.addr);
+    return '';
+  }
+  function v47NearTxt(near) {
+    var lg = v47Lang();
+    if (!near || !near.n) return v47T('내 위치');
+    var nm = v47T(near.n);
+    return near.d <= 8 ? nm : (nm + (V47_NEAR_SUF[lg] || V47_NEAR_SUF.ko));
+  }
+  try { window.__gw47I18N = { lang: v47Lang, t: v47T, tpl: v47Tpl, addrOf: v47AddrOf, nearTxt: v47NearTxt, suf: V47_NEAR_SUF }; } catch (eW) {}
   function lastLoc() {
     try {
       var o = JSON.parse(localStorage.getItem(LASTKEY) || 'null');
-      if (o && o.la && (o.ln || o.lo)) return { la: o.la, ln: o.ln || o.lo, addr: o.addr || '', k: o.k || '' };
+      if (o && o.la && (o.ln || o.lo)) return { la: o.la, ln: o.ln || o.lo, addr: v47AddrOf(o), k: o.k || '' };
     } catch (e) {}
     return null;
   }
   function saveLastLoc(loc, addr, kind) {
     try {
+      var lg = v47Lang(), old = null;
+      try { old = JSON.parse(localStorage.getItem(LASTKEY) || 'null'); } catch (eo) {}
+      var addrs = {};
+      if (old && old.addrs) { for (var ak in old.addrs) addrs[ak] = old.addrs[ak]; }
+      if (old && old.addr && old.addrs == null) addrs[old.alang || 'ko'] = old.addr;
+      if (old && old.la != null && (Math.abs(old.la - loc.la) > 0.005 || Math.abs((old.ln != null ? old.ln : old.lo) - loc.ln) > 0.005)) { addrs = {}; old = null; }
+      var a = String(addr || '');
+      var kl = kind || '';
+      var hang = /[\uac00-\ud7a3]/;
+      if (a && kl === 'guess' && lg !== 'ko') a = v47T(a);
+      if (a && !(hang.test(a) && lg !== 'ko')) addrs[lg] = a;   /* 다른 언어 화면에 한국어 주소는 저장하지 않는다 */
+      var cur = addrs[lg] || '';
       localStorage.setItem(LASTKEY, JSON.stringify({
-        v: 1, la: loc.la, ln: loc.ln, addr: addr || '', k: kind || '', at: new Date().toISOString()
+        v: 1, la: loc.la, ln: loc.ln, addr: cur, alang: lg, addrs: addrs, k: kl, at: new Date().toISOString()
       }));
       /* 날짜·날씨 줄(v14)이 저장된 주소로 다시 그릴 수 있게 알린다 */
       try { document.dispatchEvent(new CustomEvent('gw:lastloc')); } catch (e2) {}
@@ -2477,29 +2525,39 @@
     el.textContent = txt || '';
     box.setAttribute('data-kind', kind || '');
     box.hidden = !txt;
-    box.setAttribute('title', kind === 'guess' ? '저장된 좌표로 가장 가까운 지역 — 네트워크가 되면 동·면까지 표시' : txt);
+    box.setAttribute('title', kind === 'guess' ? v47T('저장된 좌표로 가장 가까운 지역 — 네트워크가 되면 동·면까지 표시') : txt);
   }
   function resolveAddr(loc, cb) {
+    var lg = v47Lang();
     var near = nearestArea(loc.la, loc.ln);
-    var guess = near ? (near.d <= 8 ? near.n : near.n + ' 부근') : '';
-    var key = loc.la.toFixed(3) + ',' + loc.ln.toFixed(3);
-    var done = false, timer = null;
+    var guess = near ? v47NearTxt(near) : '';
+    var key = loc.la.toFixed(3) + ',' + loc.ln.toFixed(3) + '|' + lg;
+    var got = false;
     function finish(txt, kind) {
       if (!cb) return;
       cb(txt, kind);
     }
+    var hit = lastLoc();
+    if (hit && hit.k === 'gps' && hit.addr && Math.abs(hit.la - loc.la) < 0.002 && Math.abs(hit.ln - loc.ln) < 0.002) {
+      /* v47: 이 언어로 이미 받아 둔 정확한 주소가 있으면 네트워크를 다시 부르지 않는다 */
+      ADDRQ = key + '|ok';
+      finish(hit.addr, 'gps');
+      return;
+    }
     if (ADDRQ === key + '|ok') { return; }
     ADDRQ = key;
     if (guess) finish(guess, 'guess');
-    function fallback() { if (!done) { done = true; if (timer) clearTimeout(timer); finish(guess, 'guess'); } }
-    if (!window.fetch || !/^https?:/.test(location.protocol)) { fallback(); return; }
-    timer = setTimeout(fallback, 4200);
+    if (!window.fetch || !/^https?:/.test(location.protocol)) { return; }
+    /* v47: 응답이 늦게 도착해도(번역 처리로 메인 스레드가 바쁠 때) 그 언어가 그대로면 늦게라도 정확한 주소로 올린다 */
     var url = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' +
-      encodeURIComponent(loc.la) + '&longitude=' + encodeURIComponent(loc.ln) + '&localityLanguage=ko';
+      encodeURIComponent(loc.la) + '&longitude=' + encodeURIComponent(loc.ln) +
+      '&localityLanguage=' + encodeURIComponent(lg);
     try {
-      fetch(url, { mode: 'cors', cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (j) {
-        if (done) return;
-        done = true; if (timer) clearTimeout(timer);
+      fetch(url, { mode: 'cors', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        if (got) return;
+        got = true;
+        /* v47: 이미 다른 언어로 바뀌었으면 버린다(그 언어 조회가 따로 돈다) */
+        if (lg !== v47Lang()) return;
         var prov = shortProv(j.principalSubdivision || '');
         var city = String(j.city || '').trim();
         var loc2 = String(j.locality || '').trim();
@@ -2508,10 +2566,11 @@
         if (city && city !== prov && parts.indexOf(city) < 0) parts.push(city);
         if (loc2 && loc2 !== city && parts.indexOf(loc2) < 0 && loc2 !== prov) parts.push(loc2);
         var txt = parts.join(' ') || guess;
+        if (lg !== 'ko' && /[\uac00-\ud7a3]/.test(txt)) return;
         ADDRQ = key + '|ok';
         finish(txt, 'gps');
-      }).catch(fallback);
-    } catch (e) { fallback(); }
+      }).catch(function () {});
+    } catch (e) {}
   }
   function paintAddr() {
     var box = document.getElementById('etaAddr');
@@ -2519,10 +2578,10 @@
     if (!st.on) { box.hidden = true; return; }
     if (st.org !== 'my') {
       var o = orgSpec(st.org);
-      setAddr((o ? o[1] : '대표 출발지') + ' 출발', 'org');
+      setAddr(o ? v47Tpl('{o} 출발', v47T(o[1])) : v47T('대표 출발지 출발'), 'org');
       return;
     }
-    if (!st.loc) { setAddr('위치 미확인 — 📍 버튼으로 잡기', 'none'); return; }
+    if (!st.loc) { setAddr(v47T('위치 미확인 — 📍 버튼으로 잡기'), 'none'); return; }
     var cached = lastLoc();
     if (cached && cached.addr && Math.abs(cached.la - st.loc.la) < 0.002 && Math.abs(cached.ln - st.loc.ln) < 0.002) {
       /* 저장된 주소가 '가장 가까운 지역명'(근사)이면 근사 배지를 같이 단다 */
@@ -2530,11 +2589,32 @@
       return;
     }
     var near = nearestArea(st.loc.la, st.loc.ln);
-    setAddr(near ? (near.d <= 8 ? near.n : near.n + ' 부근') : '내 위치', 'guess');
+    setAddr(near ? v47NearTxt(near) : v47T('내 위치'), 'guess');
     resolveAddr(st.loc, function (txt, kind) {
       setAddr(txt, kind);
       if (kind === 'gps') saveLastLoc(st.loc, txt, 'gps');
     });
+  }
+  /* v47: 언어를 바꾸면 표시 중인 위치 주소를 그 언어로 다시 조회·갱신한다 */
+  function v47RefreshAddr() {
+    ADDRQ = '';
+    try { if (st.on) paintAddr(); } catch (e) {}
+    try {
+      var c = lastLoc();
+      if (c && c.la != null && (!st.on || !st.loc || Math.abs(c.la - st.loc.la) > 0.002 || Math.abs(c.ln - st.loc.ln) > 0.002)) {
+        resolveAddr({ la: c.la, ln: c.ln }, function (txt, kind) {
+          if (kind === 'gps') saveLastLoc({ la: c.la, ln: c.ln }, txt, 'gps');
+        });
+      }
+    } catch (e2) {}
+  }
+  if (window.MutationObserver && document.documentElement) {
+    try {
+      new MutationObserver(function () { setTimeout(v47RefreshAddr, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      new MutationObserver(function () {
+        setTimeout(function () { try { document.dispatchEvent(new CustomEvent('gw:lastloc')); } catch (e) {} }, 40);
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    } catch (e3) {}
   }
   function silentLocate() {
     if (!navigator.geolocation) return;
@@ -5266,7 +5346,7 @@
       var group = list.filter(function (s) { return s.r === c; });
       if (!group.length) return;
       if (cityFilter === 'all') {
-        html += '<p class="gwp-src" style="margin:12px 2px 4px;font-weight:700;color:var(--p-ink-2)">' +
+        html += '<p class="gwp-src" style="margin:12px 2px 4px;font-weight:400;color:var(--p-ink-2)">' +
           esc(G.cityName(c)) + ' · ' + esc(G.cityBrand(c)) + '</p>';
       }
       group.forEach(function (s) {
@@ -5471,7 +5551,7 @@
   function fitText(ctx, text, maxW, startPx, family, weight) {
     var px = startPx;
     do {
-      ctx.font = (weight || '700') + ' ' + px + 'px ' + family;
+      ctx.font = (weight || '400') + ' ' + px + 'px ' + family;
       if (ctx.measureText(text).width <= maxW) break;
       px -= 4;
     } while (px > 22);
@@ -5506,13 +5586,13 @@
 
     /* 헤더 */
     ctx.fillStyle = 'rgba(245,240,227,.66)';
-    ctx.font = '500 24px "Barlow Condensed", Pretendard, sans-serif';
+    ctx.font = '400 24px "Jua", "Noto Sans CJK KR", sans-serif';
     ctx.fillText('GANGWON-DOCHAK · TRAVEL POSTER', 72, 92);
     ctx.fillStyle = '#F7F2E6';
-    fitText(ctx, title, W - 144, 78, '"Do Hyeon", Pretendard, sans-serif', '400');
+    fitText(ctx, title, W - 144, 78, '"Jua", "Noto Sans CJK KR", sans-serif', '400');
     ctx.fillText(title, 72, 186);
     ctx.fillStyle = '#F2C96D';
-    ctx.font = '400 30px "Jua", Pretendard, sans-serif';
+    ctx.font = '400 30px "Jua", "Noto Sans CJK KR", sans-serif';
     var d = new Date();
     ctx.fillText(d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2) +
       ' · ' + items.length + ' PHOTOS', 72, 232);
@@ -5540,7 +5620,7 @@
       /* 사진 이름 */
       var nm = items[c].name || '';
       if (nm) {
-        ctx.font = '500 20px Pretendard, sans-serif';
+        ctx.font = '400 20px "Jua", "Noto Sans CJK KR", sans-serif';
         var tw = ctx.measureText(nm).width;
         ctx.fillStyle = 'rgba(8,20,16,.62)';
         roundRect(ctx, cell[0] + 12, cell[1] + cell[3] - 44, tw + 22, 32, 9); ctx.fill();
@@ -5557,13 +5637,13 @@
     });
     var by = 1128;
     ctx.fillStyle = 'rgba(245,240,227,.5)';
-    ctx.font = '500 22px "Barlow Condensed", Pretendard, sans-serif';
+    ctx.font = '400 22px "Jua", "Noto Sans CJK KR", sans-serif';
     ctx.fillText('VISITED', 72, by - 34);
     var x = 72;
     cities.slice(0, 6).forEach(function (c) {
       var info = G.CITY[c] || { n: c, e: '📍', d: '#12362B' };
       var label = info.e + ' ' + info.n;
-      ctx.font = '400 26px "Jua", Pretendard, sans-serif';
+      ctx.font = '400 26px "Jua", "Noto Sans CJK KR", sans-serif';
       var w = ctx.measureText(label).width + 34;
       if (x + w > W - 72) return;
       ctx.fillStyle = 'rgba(245,240,227,.12)';
@@ -5577,16 +5657,16 @@
 
     /* 푸터 브랜드 */
     ctx.fillStyle = '#F7F2E6';
-    ctx.font = '400 54px "Do Hyeon", Pretendard, sans-serif';
+    ctx.font = '400 54px "Jua", "Noto Sans CJK KR", sans-serif';
     ctx.fillText('강원도착', 72, 1258);
     ctx.fillStyle = '#F2C96D';
     ctx.fillText('착', 72 + ctx.measureText('강원도').width, 1258);
     ctx.fillStyle = 'rgba(245,240,227,.6)';
-    ctx.font = '400 24px "Jua", Pretendard, sans-serif';
+    ctx.font = '400 24px "Jua", "Noto Sans CJK KR", sans-serif';
     ctx.fillText('일단 강원도착만 하면 여행 끝', 72, 1300);
     ctx.textAlign = 'right';
     ctx.fillStyle = 'rgba(245,240,227,.38)';
-    ctx.font = '500 20px "Barlow Condensed", Pretendard, sans-serif';
+    ctx.font = '400 20px "Jua", "Noto Sans CJK KR", sans-serif';
     ctx.fillText('sasu52ssong.github.io/gangwon-dochak', W - 72, 1300);
     ctx.textAlign = 'left';
 
@@ -6227,7 +6307,12 @@
   function lastLoc() {
     try {
       var o = JSON.parse(localStorage.getItem('gw.lastLoc.v1') || 'null');
-      if (o && o.la && (o.ln || o.lo)) return { la: o.la, lo: o.ln || o.lo, addr: o.addr || '', k: o.k || '' };
+      if (o && o.la && (o.ln || o.lo)) {
+        var la14 = o.la, ln14 = o.ln || o.lo, I14 = window.__gw47I18N;
+        var a14 = I14 ? I14.addrOf(o) : (o.addr || '');
+        if (!a14 && I14) { try { var n14 = window.__gwEta && window.__gwEta.nearest ? window.__gwEta.nearest(la14, ln14) : null; if (n14) a14 = I14.nearTxt(n14); } catch (e1) {} }
+        return { la: la14, lo: ln14, addr: a14 || '', k: o.k || '' };
+      }
     } catch (e) {}
     return null;
   }
@@ -6259,7 +6344,7 @@
     }
     if (badge) return badge;
     if (ll && ll.addr) return { t: ll.addr, kind: ll.k || 'gps' };
-    return myLoc() ? { t: '\ub0b4 \uc704\uce58', kind: '' } : null;
+    return myLoc() ? { t: (window.__gw47I18N ? window.__gw47I18N.t('내 위치') : '내 위치'), kind: '' } : null;
   }
   function paintLoc() {
     var el = document.getElementById('v14WxLoc');
@@ -6271,14 +6356,16 @@
       el.removeAttribute('data-kind');
       return;
     }
-    el.textContent = '\u00b7 ' + a.t + (a.kind === 'guess' ? ' \u00b7 \uadfc\uc0ac' : '');
+    el.textContent = '\u00b7 ' + a.t + (a.kind === 'guess' ? ' \u00b7 ' + (window.__gw47I18N ? window.__gw47I18N.t('근사') : '근사') : '');
     el.setAttribute('data-kind', a.kind || '');
-    el.setAttribute('title', a.kind === 'org' ? '대표 출발지 기준'
-      : (a.kind === 'guess' ? '저장된 좌표로 가장 가까운 지역 \u2014 네트워크가 되면 동\u00b7면까지 표시'
-        : '\uc5ed\uc9c0\uc624\ucf54\ub529 \uc8fc\uc18c'));
+    var I47 = window.__gw47I18N;
+    el.setAttribute('title', a.kind === 'org' ? (I47 ? I47.t('대표 출발지 기준') : '대표 출발지 기준')
+      : (a.kind === 'guess' ? (I47 ? I47.t('저장된 좌표로 가장 가까운 지역 — 네트워크가 되면 동·면까지 표시') : '')
+        : (I47 ? I47.t('역지오코딩 주소') : '역지오코딩 주소')));
   }
   /* 주소는 역지오코딩이 늦게 도착할 수 있어 배지·저장값이 바뀔 때마다 다시 그린다 */
   document.addEventListener('gw:lastloc', paintLoc);
+  try { new MutationObserver(function () { paintLoc(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e47l) {}
   (function watchAddr() {
     var box = document.getElementById('etaAddr');
     if (!box || !window.MutationObserver) return;
@@ -8673,7 +8760,7 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
   function myLoc() {
     try {
       var o = JSON.parse(localStorage.getItem('gw.lastLoc.v1') || 'null');
-      if (o && o.la && (o.ln || o.lo)) return { la: o.la, ln: o.ln || o.lo, addr: o.addr || '' };
+      if (o && o.la && (o.ln || o.lo)) return { la: o.la, ln: o.ln || o.lo, addr: (window.__gw47I18N ? window.__gw47I18N.addrOf(o) : (o.addr || '')) };
     } catch (e) {}
     return null;
   }
@@ -8987,9 +9074,14 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
   var geoBtn = el('gw19Geo');
   function syncGeo() {
     if (!geoBtn) return;
-    var O = myLoc();
+    var O = myLoc(), I = window.__gw47I18N;
     geoBtn.setAttribute('aria-pressed', O ? 'true' : 'false');
-    geoBtn.textContent = O ? '📍 ' + (O.addr || '내 위치') + ' 기준' : '📍 내 위치로 이동시간 보기';
+    if (O) {
+      var a = O.addr || (I ? I.t('내 위치') : '내 위치');
+      geoBtn.textContent = '📍 ' + (I ? I.tpl('{a} 기준', a) : (a + ' 기준'));
+    } else {
+      geoBtn.textContent = '📍 ' + (I ? I.t('내 위치로 이동시간 보기') : '내 위치로 이동시간 보기');
+    }
   }
   if (geoBtn) {
     geoBtn.addEventListener('click', function () {
@@ -8999,6 +9091,7 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
     });
   }
   document.addEventListener('gw:lastloc', function () { syncGeo(); if (input && input.value.trim()) paint(input.value); });
+  try { new MutationObserver(function () { syncGeo(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e47g) {}
   syncGeo();
 
   /* ═══ 하단 고정 메뉴 ═════════════════════════════════════ */
@@ -9613,7 +9706,7 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
     c.width = W; c.height = H;
     var g = c.getContext('2d');
     var F = function (w, s) {
-      return w + ' ' + s + 'px "Jua","Do Hyeon","Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif';
+      return '400 ' + s + 'px "Jua","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif';
     };
     /* 바탕 */
     g.fillStyle = '#F5F0E3'; g.fillRect(0, 0, W, H);
@@ -9628,8 +9721,8 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
       g.stroke();
     }
     g.textAlign = 'left';
-    g.fillStyle = '#F2B33D'; g.font = F(700, 40); g.fillText('강원도착', pad, 92);
-    g.fillStyle = '#F5F0E3'; g.font = F(700, 84); g.fillText('내 동선', pad, 192);
+    g.fillStyle = '#F2B33D'; g.font = F(400, 40); g.fillText('강원도착', pad, 92);
+    g.fillStyle = '#F5F0E3'; g.font = F(400, 84); g.fillText('내 동선', pad, 192);
     g.fillStyle = 'rgba(245,240,227,.82)'; g.font = F(400, 32);
     g.fillText(ids.length + '곳 · 합계 ' + nf(T.km) + 'km · 약 ' + dur(T.min), pad, 250);
     g.textAlign = 'right';
@@ -9652,18 +9745,18 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
       g.fillStyle = i === L.length - 1 ? '#12362B' : '#E0A63B';
       g.fill();
       g.fillStyle = i === L.length - 1 ? '#F5F0E3' : '#20180A';
-      g.font = F(700, 28); g.textAlign = 'center';
+      g.font = F(400, 28); g.textAlign = 'center';
       g.fillText(String(i + 1), pad + 26, cy + 10);
       g.textAlign = 'left';
       /* 이름 */
-      g.fillStyle = '#14211B'; g.font = F(700, 44);
+      g.fillStyle = '#14211B'; g.font = F(400, 44);
       g.fillText(fit(g, l.to, W - pad * 2 - 260), pad + 76, cy + 4);
       /* 시간·거리 */
       g.fillStyle = '#6C776E'; g.font = F(400, 27);
       g.fillText(nf(l.km) + 'km · ' + dur(l.min), pad + 76, cy + 38);
       /* 도착 시각 */
       g.textAlign = 'right';
-      g.fillStyle = '#B93622'; g.font = F(700, 34);
+      g.fillStyle = '#B93622'; g.font = F(400, 34);
       g.fillText(hhmm(arr + cum), W - pad, cy + 2);
       g.fillStyle = '#6C776E'; g.font = F(400, 24);
       g.fillText('도착 예상', W - pad, cy + 34);
@@ -9687,7 +9780,7 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
     g.arcTo(W - pad + 16, fy + 158, W - pad + 16 - rad, fy + 158, rad);
     g.arcTo(pad - 16, fy + 158, pad - 16, fy + 158 - rad, rad);
     g.closePath(); g.fill();
-    g.fillStyle = '#F5F0E3'; g.font = F(700, 32);
+    g.fillStyle = '#F5F0E3'; g.font = F(400, 32);
     g.fillText('합계 ' + nf(T.km) + 'km · 약 ' + dur(T.min), pad + 22, fy + 54);
     g.fillStyle = 'rgba(245,240,227,.72)'; g.font = F(400, 24);
     g.fillText('추정값 — 실시간 교통 미반영 · 동절기 15% 여유 반영', pad + 22, fy + 88);
@@ -9698,7 +9791,7 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
     }
     g.fillStyle = 'rgba(245,240,227,.5)'; g.font = F(400, 22);
     g.fillText(fit(g, shareUrl(), W - pad * 2 - 44), pad + 22, fy + 146);
-    g.fillStyle = '#E0A63B'; g.font = F(700, 24); g.textAlign = 'right';
+    g.fillStyle = '#E0A63B'; g.font = F(400, 24); g.textAlign = 'right';
     g.fillText('강원도착', W - pad, H - 18);
     g.textAlign = 'left';
     try { return c.toDataURL('image/png'); } catch (e) { return ''; }
@@ -10238,10 +10331,11 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
     try {
       var o = JSON.parse(localStorage.getItem('gw.lastLoc.v1') || 'null');
       if (o && o.la != null && Math.abs(o.la - la) < 0.01 && Math.abs((o.ln || o.lo) - ln) < 0.01) {
-        return { addr: o.addr || '', k: o.k || 'gps' };
+        var I = window.__gw47I18N;
+        return { addr: I ? I.addrOf(o) : (o.addr || ''), k: o.k || 'gps', alang: o.alang || '', addrs: o.addrs || null };
       }
     } catch (e) {}
-    return { addr: '', k: 'guess' };
+    return { addr: '', k: 'guess', alang: '', addrs: null };
   }
   function saveLoc(la, ln) {
     var p = { la: la, ln: ln };
@@ -10249,10 +10343,12 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
     ss('gw.eta.loc', JSON.stringify(p));
     ss('gw_geo_v42', JSON.stringify(p));
     var old = prevAddr(la, ln);
+    var lg47 = (window.__gw47I18N ? window.__gw47I18N.lang() : 'ko');
     try {
-      localStorage.setItem('gw.lastLoc.v1', JSON.stringify({
-        v: 1, la: la, ln: ln, addr: old.addr, k: old.k, at: new Date().toISOString()
-      }));
+      var rec47 = { v: 1, la: la, ln: ln, addr: old.addr, k: old.k, at: new Date().toISOString() };
+      if (old.alang) { rec47.alang = old.alang; rec47.addrs = old.addrs || {}; }
+      else if (old.addr) { rec47.alang = lg47; rec47.addrs = {}; rec47.addrs[lg47] = old.addr; }
+      localStorage.setItem('gw.lastLoc.v1', JSON.stringify(rec47));
     } catch (e) {}
     /* 각 모듈이 들고 있는 '지금 위치'도 같이 움직인다 */
     if (window.__gwEtaSetLoc) { try { window.__gwEtaSetLoc(p); } catch (e) {} }
@@ -12483,7 +12579,7 @@ var GW23_PASSES = [
     try {
       var o = JSON.parse(localStorage.getItem(LAST) || 'null');
       if (o && o.la != null && (o.ln != null || o.lo != null)) {
-        return { la: o.la, lo: (o.ln != null ? o.ln : o.lo), addr: o.addr || '', k: o.k || '' };
+        return { la: o.la, lo: (o.ln != null ? o.ln : o.lo), addr: (window.__gw47I18N ? window.__gw47I18N.addrOf(o) : (o.addr || '')), k: o.k || '' };
       }
     } catch (e) {}
     return null;
@@ -12493,7 +12589,7 @@ var GW23_PASSES = [
       if (la == null || lo == null) return '';
       if (window.__gwEta && window.__gwEta.nearest) {
         var n = window.__gwEta.nearest(la, lo);
-        if (n && n.n) return n.d <= 8 ? n.n : n.n + ' 부근';
+        if (n && n.n) return window.__gw47I18N ? window.__gw47I18N.nearTxt(n) : (n.d <= 8 ? n.n : n.n + ' 부근');
       }
     } catch (e) {}
     return '';
@@ -12960,7 +13056,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     try { ll = JSON.parse(localStorage.getItem('gw.lastLoc.v1') || 'null'); } catch (e2) {}
     /* v23g: 출발지를 직접 고른 경우(__gwEta.origin() 이 org — 예: 부산)엔 저장된 내 위치로 덮어쓰지 않는다 */
     if (ll && ll.la != null && (ll.ln != null || ll.lo != null) && (!o || o.la == null)) {
-      o = { la: ll.la, ln: (ll.ln != null ? ll.ln : ll.lo), addr: ll.addr || '', name: '내 위치', my: true };
+      o = { la: ll.la, ln: (ll.ln != null ? ll.ln : ll.lo), addr: (window.__gw47I18N ? window.__gw47I18N.addrOf(ll) : (ll.addr || '')), name: '내 위치', my: true };
     }
     if (!o || o.la == null) o = { la: 37.5547, ln: 126.9707, name: '서울역', addr: '', my: false };
     return o;
@@ -13655,7 +13751,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
   function lastLoc() {
     try {
       var o = JSON.parse(localStorage.getItem('gw.lastLoc.v1') || 'null');
-      if (o && o.la != null && (o.ln != null || o.lo != null)) return { la: o.la, ln: (o.ln != null ? o.ln : o.lo), addr: o.addr || '' };
+      if (o && o.la != null && (o.ln != null || o.lo != null)) return { la: o.la, ln: (o.ln != null ? o.ln : o.lo), addr: (window.__gw47I18N ? window.__gw47I18N.addrOf(o) : (o.addr || '')) };
     } catch (e) {}
     return null;
   }
@@ -23096,14 +23192,14 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       if (el.parentElement && seen.has(el.parentElement)) {
         var pfs = 0;
         try { pfs = parseFloat(window.getComputedStyle(el.parentElement).fontSize) || 0; } catch (e2) {}
-        if (pfs > 0 && Math.abs(fs - pfs) < 0.06) fs = fs / SCALE;
+        if (pfs > 0 && Math.abs(fs - pfs) < 0.06) fs = fs / curScale;
       }
       todo.push({ el: el, fs: fs, orig: el.style.getPropertyValue('font-size'), prio: el.style.getPropertyPriority('font-size') });
     }
     for (var k = 0; k < todo.length; k++) {
       var t = todo[k];
       seen.add(t.el);
-      try { t.el.style.setProperty('font-size', (Math.round(t.fs * SCALE * 10) / 10) + 'px', 'important'); } catch (e3) {}
+      try { t.el.style.setProperty('font-size', (Math.round(t.fs * curScale * 10) / 10) + 'px', 'important'); } catch (e3) {}
       scaled.push({ el: t.el, orig: t.orig, prio: t.prio });
     }
   }
@@ -23120,10 +23216,36 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     seen = new WeakSet();
   }
 
-  function applyBig(on) {
-    bigOn = !!on;
+  /* v47: 3단계 글자 크기 — 큰 1.15배 · 중간 1.07배(기본) · 작은 1.0배(원래 크기) */
+  var V47_SCALES = { big: 1.15, mid: 1.07, small: 1.0 };
+  var curScale = 1.07;
+  var level = 'mid';
+  function normLevel(v) {
+    if (v === '1') return 'big';
+    if (v === '0') return 'small';
+    if (v === 'mid' || v === 'small' || v === 'big') return v;
+    return 'mid';
+  }
+  function syncLevelUI(lv) {
+    var ids = { big: 'v33LargeBtn', mid: 'v33MidBtn', small: 'v33SmallBtn' };
+    for (var k in ids) {
+      var el = $(ids[k]);
+      if (el) el.setAttribute('aria-pressed', k === lv ? 'true' : 'false');
+    }
+    var hint = $('v33EasyHint') || document.querySelector('.v33-easyhint');
+    if (hint) hint.textContent = lv === 'big' ? '큰 글씨 — 위에서 크기를 바꿀 수 있어요'
+      : (lv === 'mid' ? '기본 중간 글씨 — 위에서 크기를 바꿀 수 있어요' : '작은 글씨 — 위에서 크기를 바꿀 수 있어요');
+  }
+  function applyLevel(lv, noPersist) {
+    lv = normLevel(lv);
+    level = lv;
+    curScale = V47_SCALES[lv];
+    bigOn = lv !== 'small';   /* 큰·중간 글씨: 터치 영역 확대 스타일(body.v33-large-text) 유지 */
+    document.body.classList.add('v47-noanim');
     if (bigOn) {
       document.body.classList.add('v33-large-text');
+      restoreAll();
+      void document.body.offsetWidth;
       scan(document.body);
       if (window.MutationObserver && !mo) {
         mo = new MutationObserver(function (muts) {
@@ -23144,45 +23266,52 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       document.body.classList.remove('v33-large-text');
       restoreAll();
     }
-    var b = $('v33LargeBtn');
-    if (b) {
-      b.setAttribute('aria-pressed', bigOn ? 'true' : 'false');
-      var tx = $('v33LargeTx');
-      if (tx) tx.textContent = bigOn ? '큰 글씨 켜짐' : '큰 글씨';
-      b.setAttribute('aria-label', bigOn ? '큰 글씨 모드 끄기' : '큰 글씨 모드 켜기');
-    }
-    try { localStorage.setItem(LS_BIG, bigOn ? '1' : '0'); } catch (e) {}
-    return bigOn;
+    void document.body.offsetWidth;
+    document.body.classList.remove('v47-noanim');
+    syncLevelUI(lv);
+    if (!noPersist) { try { localStorage.setItem(LS_BIG, lv); } catch (e) {} }
+    return lv;
   }
 
-  function syncScaleAfterResize() {
+  function rescanBig() {
     if (!bigOn) return;
-    var keep = scaled.length;
+    document.body.classList.add('v47-noanim');
     restoreAll();
+    void document.body.offsetWidth;
     document.body.classList.add('v33-large-text');
     scan(document.body);
-    /* 같은 요소 수만큼 다시 확대됐으면 OK */
-    void keep;
+    void document.body.offsetWidth;
+    document.body.classList.remove('v47-noanim');
   }
+
+  function syncScaleAfterResize() { rescanBig(); }
   window.addEventListener('resize', function () {
     if (!bigOn) return;
     clearTimeout(resizeT);
     resizeT = setTimeout(syncScaleAfterResize, 260);
   });
 
-  var bigBtn = $('v33LargeBtn');
-  if (bigBtn) {
-    bigBtn.addEventListener('click', function () {
-      applyBig(!bigOn);
-      if (bigOn) toast('🔍 큰 글씨 모드 — 글자를 크게 보여 드려요');
-      else toast('큰 글씨 모드를 껐어요');
+  [['big', 'v33LargeBtn', '큰 글씨로 바꿨어요'], ['mid', 'v33MidBtn', '중간 글씨로 바꿨어요'], ['small', 'v33SmallBtn', '작은 글씨로 바꿨어요']].forEach(function (it) {
+    var btn = $(it[1]);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      applyLevel(it[0]);
+      toast(it[2]);
     });
-  }
-  var savedBig = '0';
-  try { savedBig = localStorage.getItem(LS_BIG) || '0'; } catch (e) {}
-  if (savedBig === '1') applyBig(true);
-  else {
-    var t0 = $('v33LargeTx'); if (t0) t0.textContent = '큰 글씨';
+  });
+  /* v47: 기본 = 중간 글씨. 저장값 호환 — '1'→big, '0'→small, 'big'/'mid'/'small', 없음→mid (초기 적용은 저장값을 덮어쓰지 않는다) */
+  var savedBig = null;
+  try { savedBig = localStorage.getItem(LS_BIG); } catch (e) {}
+  applyLevel(normLevel(savedBig), true);
+
+  /* v47: 언어를 바꾸면(html[lang]) 글꼴 기준이 달라지므로 현재 배율을 다시 계산한다 */
+  if (window.MutationObserver && document.documentElement) {
+    var langMo = new MutationObserver(function () {
+      try { micRedraw(); } catch (eM) {}
+      if (!bigOn) return;
+      rescanBig();
+    });
+    langMo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
   /* ═══════════ ② 👆 3버튼 쉬운 코스 ═══════════ */
@@ -23301,6 +23430,34 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
   var MIC_UNSUPPORTED = '이 화면에서는 키보드 마이크나 아래 3버튼을 이용해 주세요.';
   var micBtn = $('v33Mic'), micNote = $('v33MicNote'), micTx = $('v33MicTx');
   var recognizing = false, recActive = null;
+  /* v47: 음성 입력 문구를 현재 앱 언어(ko/en/ja/zh)로 — 사전의 해당 언어 번역을 바로 쓰고, 언어를 바꾸면 켜져 있는 문구도 갱신 */
+  var MIC_LI = { en: 0, ja: 1, zh: 2 };
+  function micLang() {
+    var l = '';
+    try { l = (window.__GW23 && window.__GW23.lang) ? String(window.__GW23.lang() || '') : ''; } catch (e) {}
+    if (!l) { try { l = String(document.documentElement.lang || 'ko'); } catch (e2) { l = 'ko'; } }
+    if (l.indexOf('zh') === 0) return 'zh';
+    return (l === 'en' || l === 'ja') ? l : 'ko';
+  }
+  function micT(ko) {
+    var lg = micLang();
+    if (lg === 'ko') return ko;
+    try {
+      var d = window.__GW36_PH || window.__GW38_PH || {};
+      var v = d[ko];
+      if (v && v[MIC_LI[lg]]) return v[MIC_LI[lg]];
+    } catch (e) {}
+    return ko;
+  }
+  function micSRTag() {
+    var lg = micLang();
+    return lg === 'en' ? 'en-US' : (lg === 'ja' ? 'ja-JP' : (lg === 'zh' ? 'zh-CN' : 'ko-KR'));
+  }
+  var micLastKey = '', micLastTxt = '';
+  function micRedraw() {
+    if (micTx) micTx.textContent = micT(recognizing ? '듣는 중…' : '말로 입력');
+    if (micLastKey && micNote) { micNote.hidden = false; micNote.textContent = micT(micLastKey).replace('{txt}', micLastTxt || ''); }
+  }
 
   function micSupported() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
   function micMsg(txt) {
@@ -23308,18 +23465,26 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     if (txt) { micNote.hidden = false; micNote.textContent = txt; }
     else { micNote.hidden = true; micNote.textContent = ''; }
   }
+  /* v47: 키(key)로 현재 언어 문구를 만들어 보여 준다 — 언어를 바꿀 때 micRedraw() 로 다시 그림 */
+  function micSay(key, data) {
+    micLastKey = key || ''; micLastTxt = data || '';
+    var s = key ? micT(key).replace('{txt}', data || '') : '';
+    if (!micNote) { if (s) toast(s); return; }
+    if (s) { micNote.hidden = false; micNote.textContent = s; }
+    else { micNote.hidden = true; micNote.textContent = ''; }
+  }
   function setMicUi(on) {
     recognizing = !!on;
     if (micBtn) micBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (micTx) micTx.textContent = on ? '듣는 중…' : '말로 입력';
+    if (micTx) micTx.textContent = micT(on ? '듣는 중…' : '말로 입력');
   }
 
   if (micBtn) {
     micBtn.addEventListener('click', function () {
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        micMsg('🎙️ ' + MIC_UNSUPPORTED);
-        toast(MIC_UNSUPPORTED);
+        micMsg(micT('🎙️ ' + MIC_UNSUPPORTED));
+        toast(micT(MIC_UNSUPPORTED));
         return;
       }
       if (recognizing && recActive) {
@@ -23329,19 +23494,19 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       var rec = null;
       try { rec = new SR(); } catch (e1) { rec = null; }
       if (!rec) {
-        micMsg('🎙️ ' + MIC_UNSUPPORTED);
-        toast(MIC_UNSUPPORTED);
+        micMsg(micT('🎙️ ' + MIC_UNSUPPORTED));
+        toast(micT(MIC_UNSUPPORTED));
         return;
       }
       recActive = rec;
       try {
-        rec.lang = 'ko-KR';
+        rec.lang = micSRTag();
         rec.interimResults = false;
         rec.continuous = false;
         rec.maxAlternatives = 1;
       } catch (e2) {}
       setMicUi(true);
-      micMsg('🎙️ 듣고 있어요 — 여행 문장을 말해 주세요.');
+      micSay('🎙️ 듣고 있어요 — 여행 문장을 말해 주세요.');
       rec.onresult = function (ev) {
         var txt = '';
         try {
@@ -23356,18 +23521,18 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
           var cur = String(inp.value || '').trim();
           inp.value = cur ? (cur + ' ' + txt) : txt;
           try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch (e4) {}
-          micMsg('🎙️ 들었어요: “' + txt + '” — ✨ 맞춤 여행 코스 만들기를 누르면 코스가 만들어져요.');
+          micSay('🎙️ 들었어요: “{txt}” — ✨ 맞춤 여행 코스 만들기를 누르면 코스가 만들어져요.', txt);
         } else {
-          micMsg('🎙️ 음성을 알아듣지 못했어요 — 키보드 마이크나 아래 3버튼을 이용해 주세요.');
+          micSay('🎙️ 음성을 알아듣지 못했어요 — 키보드 마이크나 아래 3버튼을 이용해 주세요.');
         }
       };
       rec.onerror = function (ev) {
         var code = ev && ev.error ? String(ev.error) : '';
         if (code === 'aborted') { micMsg(''); return; }
         if (code === 'not-allowed' || code === 'service-not-allowed') {
-          micMsg('🎙️ 마이크 권한이 없어요 — 이 화면에서는 키보드 마이크나 아래 3버튼을 이용해 주세요.');
+          micSay('🎙️ 마이크 권한이 없어요 — 이 화면에서는 키보드 마이크나 아래 3버튼을 이용해 주세요.');
         } else {
-          micMsg('🎙️ 음성 인식을 쓸 수 없어요 — 이 화면에서는 키보드 마이크나 아래 3버튼을 이용해 주세요.');
+          micSay('🎙️ 음성 인식을 쓸 수 없어요 — 이 화면에서는 키보드 마이크나 아래 3버튼을 이용해 주세요.');
         }
       };
       rec.onend = function () {
@@ -23377,7 +23542,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       try { rec.start(); }
       catch (e5) {
         setMicUi(false); recActive = null;
-        micMsg('🎙️ ' + MIC_UNSUPPORTED);
+        micMsg(micT('🎙️ ' + MIC_UNSUPPORTED));
       }
     });
   }
@@ -23405,8 +23570,11 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     version: 'v33',
     largeText: {
       isOn: function () { return bigOn; },
-      set: applyBig,
-      toggle: function () { return applyBig(!bigOn); },
+      level: function () { return level; },
+      scale: function () { return curScale; },
+      set: applyLevel,
+      setLevel: applyLevel,
+      toggle: function () { return applyLevel(level === 'big' ? 'small' : 'big'); },
       count: function () { return scaled.length; }
     },
     pick: {
@@ -25568,16 +25736,31 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
     if (changed) AREC.set(elx, store);
   }
 
+  /* v47: TEXTAREA·INPUT 은 글자 노드만 건너뛰고 placeholder·aria-label 등 속성은 번역한다 */
+  function isAttrSkip(e) {
+    while (e && e !== document.documentElement) {
+      if (e.nodeType === 1) {
+        if (e.nodeName === 'SCRIPT' || e.nodeName === 'STYLE' || e.nodeName === 'NOSCRIPT' || e.nodeName === 'TITLE') return true;
+        if (e.getAttribute && e.getAttribute('data-v36-notr') != null) return true;
+        if (e.classList && (e.classList.contains('gw23-lang-pop') || e.classList.contains('gw36-api'))) return true;
+      }
+      e = e.parentNode;
+    }
+    return false;
+  }
   function processSubtree(root, lang) {
     if (!root) return;
     if (root.nodeType === 3) { if (!isSkip(root)) translateNode(root, lang); return; }
     if (root.nodeType !== 1) return;
-    if (isSkip(root)) return;
+    if (isSkip(root)) {
+      if ((root.nodeName === 'TEXTAREA' || root.nodeName === 'INPUT') && !isAttrSkip(root)) translateAttrs(root, lang);
+      return;
+    }
     translateAttrs(root, lang);
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n;
     while ((n = w.nextNode())) { if (!isSkip(n)) translateNode(n, lang); }
     var as = root.querySelectorAll ? root.querySelectorAll('[title],[aria-label],[placeholder],[alt]') : [];
-    for (var j = 0; j < as.length; j++) { if (!isSkip(as[j])) translateAttrs(as[j], lang); }
+    for (var j = 0; j < as.length; j++) { if (!isAttrSkip(as[j])) translateAttrs(as[j], lang); }
   }
 
   var writing = false;
@@ -25627,13 +25810,17 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
             }
           } else if (m.type === 'characterData') {
             pending.push(m.target);
+          } else if (m.type === 'attributes') {
+            /* v47: placeholder·aria-label·title·alt 가 동적으로 바뀌어도 그 언어로 번역 */
+            pending.push(m.target);
           }
         }
       }
       if (pending.length > 400) { dbg.wantFull = true; pending = []; }
       if ((pending.length || dbg.wantFull) && !pTimer) pTimer = setTimeout(flushPending, 50);
     });
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ['placeholder', 'aria-label', 'title', 'alt'] });
   }
 
   /* ══════════ ② window.__gwTranslateApi — 사전 → 브라우저 캐시 → 실시간 번역 API → 원문 폴백 ══════════ */
@@ -26187,7 +26374,12 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
     qsa('[data-gwp-start]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-gwp-start') === hv ? 'true' : 'false');
     });
-    qsa('input.v37-time').forEach(function (i) { if (i.value !== hv) i.value = hv; });
+    qsa('.v37-time').forEach(function (i) {
+      if (i.value !== hv) i.value = hv;
+      if (i.tagName === 'SELECT' && i.value !== hv) {
+        var op = document.createElement('option'); op.value = hv; op.textContent = hv; i.appendChild(op); i.value = hv;
+      }
+    });
     qsa('[data-gwp-age]').forEach(function (b) {
       b.setAttribute('aria-pressed', st.ages.indexOf(b.getAttribute('data-gwp-age')) >= 0 ? 'true' : 'false');
     });
@@ -26562,13 +26754,16 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
       var tli = t.closest('#v37MapTl [data-v37tli]');
       if (tli) { var n = parseInt(tli.getAttribute('data-v37tli'), 10) || 1; hlItem(n); return; }
     }, false);
-    document.addEventListener('change', function (ev) {
+    /* v47: 출발 시각은 24시간 <select> — change/input 이벤트 모두 받는다(같은 값 중복 처리 방지) */
+    function v47StartTimeEv(ev) {
       var t = ev.target;
       if (t && t.id && (t.id === 'gwpStartTime' || t.id === 'v37AiStartTime')) {
         var m = parseHH(t.value);
-        if (m != null) setStart(m);
+        if (m != null && m !== st.start) setStart(m);
       }
-    }, false);
+    }
+    document.addEventListener('change', v47StartTimeEv, false);
+    document.addEventListener('input', v47StartTimeEv, false);
     /* 플래너 결과가 다시 그려지면(OSRM 반영 등) 지도 핀·타임라인도 따라 갱신 */
     var out = el('gwpOut');
     if (out && window.MutationObserver) {
@@ -29030,7 +29225,7 @@ window.__GW43B_PH = {"↻ 📍 내 위치로 복귀했어요 — {a} 기준으�
     try {
       var o = JSON.parse(lsGet(LAST) || 'null');
       if (o && o.la != null && (o.ln != null || o.lo != null)) {
-        return { la: o.la, ln: (o.ln != null ? o.ln : o.lo), addr: o.addr || '', k: o.k || '', at: o.at || '' };
+        return { la: o.la, ln: (o.ln != null ? o.ln : o.lo), addr: (window.__gw47I18N ? window.__gw47I18N.addrOf(o) : (o.addr || '')), k: o.k || '', at: o.at || '' };
       }
     } catch (e) {}
     return null;
@@ -29092,7 +29287,7 @@ window.__GW43B_PH = {"↻ 📍 내 위치로 복귀했어요 — {a} 기준으�
     try {
       if (window.__gwEta && window.__gwEta.nearest) {
         var n = window.__gwEta.nearest(la, ln);
-        if (n && n.n) return n.d <= 8 ? n.n : n.n + ' \u0020\ubd80\uadfc';
+        if (n && n.n) return window.__gw47I18N ? window.__gw47I18N.nearTxt(n) : (n.d <= 8 ? n.n : n.n + ' 부근');
       }
     } catch (e3) {}
     return '';
@@ -29109,7 +29304,7 @@ window.__GW43B_PH = {"↻ 📍 내 위치로 복귀했어요 — {a} 기준으�
       } else {
         var n = null;
         try { if (window.__gwEta && window.__gwEta.nearest) n = window.__gwEta.nearest(la, ln); } catch (e0) {}
-        var g = n && n.n ? (n.d <= 8 ? n.n : n.n + ' \u0020\ubd80\uadfc') : '';
+        var g = n && n.n ? (window.__gw47I18N ? window.__gw47I18N.nearTxt(n) : (n.d <= 8 ? n.n : n.n + ' 부근')) : '';
         try { if (window.__gwEta && window.__gwEta.saveLastLoc) window.__gwEta.saveLastLoc(p, g, 'guess'); } catch (e1) {}
         try { if (window.__gwEtaSetLoc) window.__gwEtaSetLoc(p); } catch (e2) {}
       }
@@ -30043,6 +30238,12 @@ window.__GW46B_HERO = [{"sid":"sokcho-seorak","city":"sokcho","b":{"ko":"설악�
   for (k in B) if (Object.prototype.hasOwnProperty.call(B, k)) A[k] = B[k];
   window.__GW36_PH = A;
   try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e46) {}
+window.__GW47_PH = {"글자 크기 고르기":["Choose text size","文字サイズを選ぶ","选择字体大小"],"큰 글씨":["Large text","大きな文字","大字体"],"중간 글씨":["Medium text","中くらいの文字","中字体"],"작은 글씨":["Small text","小さな文字","小字体"],"큰 글씨로 보기":["View in large text","大きな文字で見る","查看大字体"],"중간 글씨로 보기":["View in medium text","中くらいの文字で見る","查看中字体"],"작은 글씨로 보기":["View in small text","小さな文字で見る","查看小字体"],"작은 글씨 — 위에서 크기를 바꿀 수 있어요":["Small text — change the size above","小さな文字 — 上で大きさを変えられます","小字体 — 可在上方更改大小"],"큰 글씨로 바꿨어요":["Switched to large text","大きな文字に切り替えました","已切换为大字体"],"중간 글씨로 바꿨어요":["Switched to medium text","中くらいの文字に切り替えました","已切换为中字体"],"작은 글씨로 바꿨어요":["Switched to small text","小さな文字に切り替えました","已切换为小字体"],"말로 입력":["Input by voice","音声入力","口述输入"],"듣는 중…":["Listening…","聞いています…","正在听…"],"이 화면에서는 키보드 마이크나 아래 3버튼을 이용해 주세요.":["Use your keyboard mic or the 3 buttons below on this screen.","この画面ではキーボードのマイクか下の3ボタンをご利用ください。","此页面请使用键盘麦克风或下方3个按钮。"],"🎙️ 듣고 있어요 — 여행 문장을 말해 주세요.":["🎙️ Listening — please say your travel sentence.","🎙️ 聞き取り中 — 旅行の文章を話してください。","🎙️ 正在聆听 — 请说出您的旅行句子。"],"🎙️ 들었어요: “{txt}” — ✨ 맞춤 여행 코스 만들기를 누르면 코스가 만들어져요.":["🎙️ Heard: “{txt}” — tap ✨ Create a custom itinerary to build your course.","🎙️ 聞き取りました: “{txt}” — ✨ おまかせ日程を作るを押すとコースが作れます。","🎙️ 已听到：“{txt}” — 点击 ✨ 定制行程 即可生成路线。"],"🎙️ 음성을 알아듣지 못했어요 — 키보드 마이크나 아래 3버튼을 이용해 주세요.":["🎙️ Couldn't understand the speech — use your keyboard mic or the 3 buttons below.","🎙️ 音声を聞き取れませんでした — キーボードのマイクか下の3ボタンをご利用ください。","🎙️ 没有听清语音 — 请使用键盘麦克风或下方3个按钮。"],"🎙️ 마이크 권한이 없어요 — 이 화면에서는 키보드 마이크나 아래 3버튼을 이용해 주세요.":["🎙️ No microphone permission — use your keyboard mic or the 3 buttons below.","🎙️ マイクの権限がありません — キーボードのマイクか下の3ボタンをご利用ください。","🎙️ 没有麦克风权限 — 请使用键盘麦克风或下方3个按钮。"],"🎙️ 음성 인식을 쓸 수 없어요 — 이 화면에서는 키보드 마이크나 아래 3버튼을 이용해 주세요.":["🎙️ Speech recognition isn't available — use your keyboard mic or the 3 buttons below.","🎙️ 音声認識を利用できません — キーボードのマイクか下の3ボタンをご利用ください。","🎙️ 无法使用语音识别 — 请使用键盘麦克风或下方3个按钮。"],"예시 1 · 서울→강릉·양양 1박2일 🐶":["Example 1 · Seoul → Gangneung · Yangyang · 1 night 2 days 🐶","例1 · ソウル → 江陵・襄陽 · 1泊2日 🐶","示例1 · 首尔 → 江陵 · 襄阳 · 2天1夜 🐶"],"예시 2 · 서울→속초·고성 1박2일 🐶":["Example 2 · Seoul → Sokcho · Goseong · 1 night 2 days 🐶","例2 · ソウル → 束草・高城 · 1泊2日 🐶","示例2 · 首尔 → 束草 · 高城 · 2天1夜 🐶"],"예시 3 · 서울→춘천·홍천 당일 가족":["Example 3 · Seoul → Chuncheon · Hongcheon · day trip with family","例3 · ソウル → 春川・洪川 · 日帰り家族","示例3 · 首尔 → 春川 · 洪川 · 当日家庭游"],"위치 미확인 — 📍 버튼으로 잡기":["Location not found — tap the 📍 button","位置を確認できません — 📍 ボタンで取得","位置未确认 — 请点 📍 按钮"],"대표 출발지":["Main departure point","代表出発地","代表出发地"],"대표 출발지 출발":["Departing from a main departure point","代表出発地から出発","从代表出发地出发"],"{o} 출발":["Departing from {o}","{o} 出発","从{o}出发"],"{a} 기준":["Based on {a}","{a} 基準","以{a}为准"],"내 위치 기준":["Based on my location","現在地基準","以我的位置为准"],"내 위치로 이동시간 보기":["View travel time from my location","現在地からの移動時間を見る","查看从我的位置出发的移动时间"],"부근":["area","付近","附近"],"근사":["approx.","近似","近似"],"저장된 좌표로 가장 가까운 지역 — 네트워크가 되면 동·면까지 표시":["Nearest area to the saved coordinates — district level shown when online","保存された座標に最も近い地域 — ネットワーク接続時に町・面まで表示","距保存坐标最近的地区 — 联网后显示到洞·面"],"대표 출발지 기준":["Based on a main departure point","代表出発地基準","以代表出发地为准"],"위치를 확인하는 중…":["Checking your location…","位置を確認中…","正在确认位置…"],"이 화면에서는 위치를 받을 수 없어요":["Location is not available on this screen","この画面では位置情報を取得できません","此页面无法获取位置"],"← 옆으로 밀어 더 보기 →":["← Swipe to see more →","← 横にスワイプして続きを見る →","← 左右滑动查看更多 →"],"기본 중간 글씨 — 위에서 크기를 바꿀 수 있어요":["Medium text by default — change the size above","基本は中くらいの文字 — 上で大きさを変えられます","默认中字体 — 可在上方更改大小"],"큰 글씨 — 위에서 크기를 바꿀 수 있어요":["Large text — change the size above","大きな文字 — 上で大きさを変えられます","大字体 — 可在上方更改大小"],"처음부터 글자가 조금 커진 중간 글씨로 보여 드립니다. 위의 버튼으로 큰 글씨·중간 글씨·작은 글씨(원래 크기) 중에서 고를 수 있고, 고른 크기는 이 기기에 저장됩니다.":["Text starts in medium mode, slightly bigger. Use the buttons above to choose large, medium, or small (original size). Your choice is saved on this device.","最初から文字が少し大きい中くらいの文字で表示されます。上のボタンから大きな文字・中くらいの文字・小さな文字（元のサイズ）を選べます。選んだサイズはこの端末に保存されます。","默认以稍大的中字体显示。可通过上方按钮选择大字体、中字体或小字体（原始大小）。所选大小会保存在此设备上。"]};
+; (function () { var A = window.__GW36_PH || {}, B = window.__GW47_PH || {}, k;
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k)) A[k] = B[k];
+  window.__GW36_PH = A;
+  try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e47) {}
+})();
 })();
 /* ══ 강원도착 v46b — 18개 시·군 '겉바속초' 네이밍 (한국어 별칭 단독 · EN/日/中 공식지명 포함) + 메인 히어로 사진 랜덤 ══
    ① 첫 화면(#v46Naming · 🧭 여행 시작하기 바로 아래) 가로 스크롤 18개 시·군 네이밍 칩 바
@@ -30382,3 +30583,29 @@ window.__GW46B_HERO = [{"sid":"sokcho-seorak","city":"sokcho","b":{"ko":"설악�
 
 /* v46:built */
 /* v46b:built */
+/* v47:built */
+
+/* v47: 18개 시·군 네이밍 칩 바 아래 스크롤 안내 — 옆으로 더 볼 것이 있을 때만 보이고, 끝까지 가면 숨긴다 */
+;(function () {
+  'use strict';
+  var bar = document.getElementById('v46NamingBar'), hint = document.getElementById('v47NamingScroll');
+  if (!hint) return;
+  function T(k) { try { var I = window.__gw47I18N; return I ? I.t(k) : k; } catch (e) { return k; } }
+  function paint() { hint.textContent = T('← 옆으로 밀어 더 보기 →'); }
+  function state() {
+    if (!bar) { hint.hidden = true; return; }
+    var sw = bar.scrollWidth, cw = bar.clientWidth;
+    var can = sw > cw + 4;
+    var atEnd = bar.scrollLeft + cw >= sw - 4;
+    hint.hidden = !can || atEnd;
+    hint.setAttribute('data-v47atend', atEnd ? '1' : '0');
+  }
+  if (bar) {
+    bar.addEventListener('scroll', state, { passive: true });
+    window.addEventListener('resize', state);
+  }
+  paint(); state();
+  try { new MutationObserver(function () { paint(); state(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
+  setTimeout(function () { paint(); state(); }, 400);
+  setTimeout(function () { paint(); state(); }, 1400);
+})();
