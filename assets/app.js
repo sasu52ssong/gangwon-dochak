@@ -3935,6 +3935,7 @@
     else if (S.weather === 'cold') pen = s.s > 100 ? 8 : (s.in ? -4 : 0);
     /* 복수 취향: 고른 취향 중 많이 겹치는 곳을 조금 앞세운다 */
     var sc31 = d + pen - themeHits(s) * 4;
+    try { if (window.__gw48 && window.__gw48.what) sc31 -= (window.__gw48.what.score(s) || 0); } catch (e48s) {}
     try { if (window.__gw37 && window.__gw37.ageScore) sc31 += window.__gw37.ageScore(s); } catch (e37s) {}
     /* v31: 🔄 일정 자동 재구성 — 이번에 쓴 조합의 대체 후보는 뒤로 보낸다 */
     try { if (window.__gw31 && window.__gw31.skipSpot && window.__gw31.skipSpot(s.i)) sc31 += 1000; } catch (e31) {}
@@ -3960,6 +3961,13 @@
       if (S.move === 'bus' && G.busMin(d) > 80) return false;
       return true;
     });
+    try {
+      var w48 = window.__gw48 && window.__gw48.what ? window.__gw48.what.ids() : [];
+      if (w48 && w48.length) {
+        var f48 = out.filter(function (s) { return window.__gw48.what.allow(s); });
+        if (f48.length >= 3) out = f48;
+      }
+    } catch (e48p) {}
     if (S.alt) {
       /* 플랜 B(눈·비·일몰·결항): 케이블카·래프팅·서핑 같은 액티비티를 빼고 실내를 앞세운다 */
       var safe = out.filter(function (s) { return s.k !== '액티비티'; });
@@ -7343,7 +7351,7 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
   var hint = document.getElementById('gw17Hint');
   if (!mapInner || !nav || !btn) return;
 
-  var CITY = D.cities, CID = {}, REST = D.rest || [], RAD = D.rad, MAX = 12;
+  var CITY = D.cities, CID = {}, REST = D.rest || [], RAD = D.rad, MAX = 18;
   var NEAR = D.near || [], NF = 'all', NEXP = {}, nCache = { sig: '', list: [] };
   var NKIND = { all: '전체', rest: '🛣️ 휴게소·주유·충전', eat: '🍽️ 맛집', cafe: '☕ 카페', spot: '🏔️ 명소' };
   var NORDER = ['all', 'rest', 'eat', 'cafe', 'spot'];
@@ -8927,6 +8935,10 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
       return;
     }
     var bar = v34BarHtml(r);
+    if (window.__gw48 && window.__gw48.dataBlock && window.__gw48.dataState() !== 'ok') {
+      window.__gw48.dataBlock('search', box);
+      box.hidden = false; input.setAttribute('aria-expanded', 'true'); active = -1; place(); return;
+    }
     if (!r.total) {
       if (!r.allTotal) {
         box.innerHTML = bar + '<div class="gw19-empty"><b>“' + esc(q2) + '”</b>에 맞는 곳이 없어요. '
@@ -20966,32 +20978,70 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     if (!h) return null;
     return { la: h[0], ln: h[1], name: h[2] };
   }
-  function naverTransit(dest, fromMy) {
-    if (!dest) return 'https://map.naver.com/p/directions/-/-/transit';
-    var start = fromMy ? '-' : (SEOUL.ln + ',' + SEOUL.la + ',' + enc(SEOUL.name) + ',,');
-    var end = dest.ln + ',' + dest.la + ',' + enc(dest.name) + ',,';
-    return 'https://map.naver.com/p/directions/' + start + '/' + end + '/-/transit';
+  /* v48: 대중교통 기본 출발지 = 현재 내 위치(gw.lastLoc.v1 → ETA·지도 모듈의 내 위치 → 지도 기준점) */
+  function transitMyPoint() {
+    try {
+      var o = JSON.parse(localStorage.getItem('gw.lastLoc.v1') || 'null');
+      if (o && o.la != null && (o.ln != null || o.lo != null)) return { la: Number(o.la), ln: Number(o.ln != null ? o.ln : o.lo), name: '현위치' };
+    } catch (e) {}
+    try { if (window.__gwEta && window.__gwEta.loc) { var q = window.__gwEta.loc(); if (q && q.la != null && q.ln != null) return { la: Number(q.la), ln: Number(q.ln), name: '현위치' }; } } catch (e2) {}
+    try { var d = window.GW17_DATA || {}; if (d.org) return { la: Number(d.org[0]), ln: Number(d.org[1]), name: (d.org[2] || '현위치') }; } catch (e3) {}
+    return null;
   }
-  function kakaoTransit(dest) {
+  function naverTransitFrom(from, dest) {
+    if (!dest) return 'https://map.naver.com/p/directions/-/-/transit';
+    var st = from ? (from.ln.toFixed(6) + ',' + from.la.toFixed(6) + ',' + enc(from.name) + ',,') : '-';
+    var end = dest.ln.toFixed(6) + ',' + dest.la.toFixed(6) + ',' + enc(dest.name) + ',,';
+    return 'https://map.naver.com/p/directions/' + st + '/' + end + '/-/transit';
+  }
+  function kakaoTransitFrom(from, dest) {
     if (!dest) return 'https://map.kakao.com/';
-    return 'https://map.kakao.com/link/by/traffic/' + enc(SEOUL.name) + ',' + SEOUL.la + ',' + SEOUL.ln + '/' +
-      enc(dest.name) + ',' + dest.la + ',' + dest.ln;
+    if (!from) return 'https://map.kakao.com/link/by/traffic/-/-';
+    return 'https://map.kakao.com/link/by/traffic/' + enc(from.name) + ',' + from.la.toFixed(6) + ',' + from.ln.toFixed(6) + '/' +
+      enc(dest.name) + ',' + dest.la.toFixed(6) + ',' + dest.ln.toFixed(6);
+  }
+  function naverTransit(dest, fromMy) {
+    var from = fromMy ? null : (transitMyPoint() || SEOUL);
+    return naverTransitFrom(from, dest);
+  }
+  function kakaoTransit(dest, fromMy) {
+    var from = (fromMy === false) ? SEOUL : (transitMyPoint() || SEOUL);
+    return kakaoTransitFrom(from, dest);
   }
   function transitCardHtml(id, idx) {
     var T = TRANSIT[id]; if (!T) return '';
     var c = GD().cities ? (GD().cities.filter(function (x) { return x.i === id; })[0] || {}) : {};
     var hub = transitHub(id);
     var rows = T.rows.map(function (r) { return '<span class="v30-trow"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></span>'; }).join('');
-    return '<div class="v30-tcard" data-v30tcity="' + esc(id) + '">' +
+    var my = transitMyPoint();
+    var links;
+    if (my) {
+      links = '<a class="pri" data-v30tlink="naver" data-v48from="my" target="_blank" rel="noopener" href="' + esc(naverTransitFrom(my, hub)) + '">📍 현위치 → 대중교통 (네이버) ↗</a>' +
+        '<a data-v30tlink="kakao" data-v48from="my" target="_blank" rel="noopener" href="' + esc(kakaoTransitFrom(my, hub)) + '">📍 현위치 → 대중교통 (카카오) ↗</a>' +
+        '<a class="v48-tr-seoul" data-v30tlink="naver-seoul" data-v48from="seoul" target="_blank" rel="noopener" href="' + esc(naverTransitFrom(SEOUL, hub)) + '">서울역 출발 (보조) ↗</a>';
+    } else {
+      links = '<a class="pri v48-needloc" data-v30tlink="naver" data-v48from="seoul" data-v48needloc="1" target="_blank" rel="noopener" href="' + esc(naverTransitFrom(SEOUL, hub)) + '">📍 현위치 → 대중교통 (네이버) ↗</a>' +
+        '<a class="v48-needloc" data-v30tlink="kakao" data-v48from="seoul" data-v48needloc="1" target="_blank" rel="noopener" href="' + esc(kakaoTransitFrom(SEOUL, hub)) + '">📍 현위치 → 대중교통 (카카오) ↗</a>';
+    }
+    return '<div class="v30-tcard" data-v30tcity="' + esc(id) + '" data-v48from="' + (my ? 'my' : 'seoul') + '">' +
       '<p class="v30-tcard-h"><b>' + esc(String(idx + 1).padStart(2, '0') + ' ' + (c.n || id)) + '</b>' +
       '<span>' + esc(hub ? hub.name : '') + '</span>' +
       '<span class="v30-tbadge">' + esc(T.tag) + '</span></p>' +
       '<div class="v30-trows">' + rows + '</div>' +
-      '<div class="v30-tlinks">' +
-      '<a class="pri" data-v30tlink="naver" target="_blank" rel="noopener" href="' + esc(naverTransit(hub, false)) + '">🚆 네이버 대중교통 길찾기 ↗</a>' +
-      '<a data-v30tlink="kakao" target="_blank" rel="noopener" href="' + esc(kakaoTransit(hub)) + '">🚌 카카오맵 대중교통 ↗</a>' +
-      '<a data-v30tlink="naver-my" target="_blank" rel="noopener" href="' + esc(naverTransit(hub, true)) + '">📍 내 위치 출발 (네이버) ↗</a>' +
-      '</div></div>';
+      '<div class="v30-tlinks">' + links + '</div></div>';
+  }
+  function refreshTransit() {
+    var body = el('v30TransitBody');
+    if (body && body.getAttribute('data-built') === '1') { body.removeAttribute('data-built'); body.innerHTML = ''; buildTransitBody(); }
+    var my = transitMyPoint();
+    qsa('[data-v30rtransit]').forEach(function (box) {
+      var id = box.getAttribute('data-v30rtransit'); var hub = transitHub(id); if (!hub) return;
+      var as = box.querySelectorAll('a');
+      if (as[0]) { as[0].setAttribute('href', naverTransitFrom(my || SEOUL, hub)); as[0].setAttribute('data-v48from', my ? 'my' : 'seoul'); }
+      if (as[1]) { as[1].setAttribute('href', kakaoTransitFrom(my || SEOUL, hub)); as[1].setAttribute('data-v48from', my ? 'my' : 'seoul'); }
+    });
+    try { if (window.__gw48 && window.__gw48.transit) window.__gw48.transit.notice(); } catch (e48t) {}
+    return !!my;
   }
   function buildTransitBody() {
     var body = el('v30TransitBody'); if (!body || body.getAttribute('data-built') === '1') return;
@@ -21001,9 +21051,9 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     cityList().forEach(function (c, i) {
       if (!TRANSIT[c.i]) TRANSIT[c.i] = { tag: '참고', short: '', rows: [['안내', '환승 정보 준비 중']] };
     });
-    var html = '<p class="v30-tnote">🚉 <b>18개 시·군 거점 환승 가이드</b> — KTX-이음(강릉선·중앙선·동해선), ITX-청춘, 고속·시외버스 거점과 수도권·영남권에서 오는 환승 루트입니다. ' +
-      '아래 버튼은 네이버지도·카카오맵 <b>대중교통 길찾기</b>로 바로 연결됩니다. ' +
-      '<b>실시간 배차·환승 조회는 정식 서버에서 공공데이터 API를 연동한 뒤 제공</b>하며, 지금 소요시간은 대략값이라 코레일·버스터미널 공식 앱에서 확인하세요. (기준 2026.12)</p>' +
+    var html = '<div class="v48-tmy" id="v48TransitMy" role="status" aria-live="polite"></div>' +
+      '<p class="v30-tnote"><b>🚉 18개 시·군 거점 환승 가이드</b>' +
+      ' — KTX-이음(강릉선·중앙선·동해선), ITX-청춘, 고속·시외버스 거점입니다. 아래 버튼은 현재 내 위치에서 출발하는 네이버지도·카카오맵 대중교통 길찾기로 연결됩니다. 실시간 배차·환승 조회는 서버 연동 후 제공되며, 지금 소요시간은 대략값이라 코레일·버스터미널 공식 앱에서 확인하세요. (기준 2026.12)</p>' +
       '<div class="v30-tlist">' + ids.map(function (id, i) { return transitCardHtml(id, i); }).join('') + '</div>';
     body.innerHTML = html;
   }
@@ -21028,8 +21078,8 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
         '<div class="v30-rtransit" data-v30rtransit="' + esc(c.i) + '">' +
         '<b>🚌 대중교통</b><span>' + esc(T.short) + '</span>' +
         '<span class="v30-rtr-links">' +
-        '<a target="_blank" rel="noopener" href="' + esc(naverTransit(hub, false)) + '">네이버 대중교통 ↗</a>' +
-        '<a target="_blank" rel="noopener" href="' + esc(kakaoTransit(hub)) + '">카카오 ↗</a>' +
+        '<a target="_blank" rel="noopener" data-v48from="' + (transitMyPoint() ? 'my' : 'seoul') + '" href="' + esc(naverTransit(hub)) + '">📍 현위치 → 대중교통 (네이버) ↗</a>' +
+        '<a target="_blank" rel="noopener" data-v48from="' + (transitMyPoint() ? 'my' : 'seoul') + '" href="' + esc(kakaoTransit(hub)) + '">📍 현위치 → 대중교통 (카카오) ↗</a>' +
         '<button type="button" data-v30transit="' + esc(c.i) + '">환승 안내</button>' +
         '</span></div>');
     });
@@ -21954,6 +22004,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     transit: TRANSIT,
     transitIds: function () { return Object.keys(TRANSIT); },
     naverTransit: naverTransit, kakaoTransit: kakaoTransit,
+    transitMy: transitMyPoint, naverTransitFrom: naverTransitFrom, kakaoTransitFrom: kakaoTransitFrom, refreshTransit: refreshTransit,
     openTransit: openTransit, closeModal: closeModal,
     share: { text: routeSummaryText, kakao: doKakaoShare, copy: copySummaryCard, refresh: refreshShareCard },
     walk: { scan: scanWalk, measure: measureWalkRow },
@@ -22785,31 +22836,66 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       '<p>🐾 목줄·배변봉투 지참, 야외 위주 코스입니다. 직선거리 기준 추정이며 실제 보행로·출입 가능 여부는 현장에서 확인하세요.</p>' +
       '</article>';
   }
+  function petBootPending() {
+    try { var b = window.__GW35_BOOT; if (!b || !b.mode) return true; } catch (e) { return true; }
+    return false;
+  }
+  function petDataOk() {
+    var G = GD(), pl = PL();
+    return !!(G && G.spots && G.spots.length && pl && pl.length);
+  }
+  function petStateHtml(kind) {
+    if (kind === 'loading') return '<div class="v31-pet-state v48-petstate" role="status" data-v48petstate="loading"><span class="v48-petstate-ic" aria-hidden="true">⏳</span><div><b>불러오는 중…</b><p class="v48-petstate-p">반려견 전문관 장소를 불러오고 있어요. 잠시만 기다려 주세요.</p></div></div>';
+    if (kind === 'error') return '<div class="v31-pet-state v48-petstate err" role="alert" data-v48petstate="error"><span class="v48-petstate-ic" aria-hidden="true">⚠️</span><div><b>불러오지 못했어요 — ↻ 다시 시도</b><p class="v48-petstate-p">관광 정보를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p><button type="button" class="v48-retry" data-v48retry="pet">↻ 다시 시도</button></div></div>';
+    return '<div class="v31-pet-state v48-petstate empty" role="status" data-v48petstate="empty"><span class="v48-petstate-ic" aria-hidden="true">🔎</span><div><b>조건에 맞는 곳이 없어요</b><p class="v48-petstate-p">이 탭에 보여 드릴 반려견 동반 장소가 아직 없어요. 다른 탭을 골라 보세요.</p></div></div>';
+  }
   function renderPetHub() {
     var body = el('v31PetBody'); if (!body) return;
-    var d = petData();
     qsa('.v31-pet-tab').forEach(function (b) {
       b.setAttribute('aria-selected', b.getAttribute('data-v31pettab') === PET_TAB ? 'true' : 'false');
     });
+    var force = ''; try { force = window.__GW48_PET_FORCE || ''; } catch (e0) {}
+    var state = (force === 'loading' || force === 'error' || force === 'empty') ? force : (!petDataOk() ? (petBootPending() ? 'loading' : 'error') : 'ok');
+    if (state === 'loading') {
+      qsa('[data-v31petn]').forEach(function (b) { b.textContent = '…'; });
+      body.innerHTML = petStateHtml('loading');
+      body.setAttribute('data-v31pettab', PET_TAB); body.setAttribute('data-v48petstate', 'loading');
+      return;
+    }
+    if (state === 'error') {
+      qsa('[data-v31petn]').forEach(function (b) { b.textContent = '—'; });
+      body.innerHTML = petStateHtml('error');
+      body.setAttribute('data-v31pettab', PET_TAB); body.setAttribute('data-v48petstate', 'error');
+      return;
+    }
+    var d = (state === 'empty') ? { spots: [], stays: [], eats: [], eatsOk: [], eatsChk: [], byI: {}, walks: [] } : petData();
     var nEls = { spot: d.spots.length, eat: d.eats.length, stay: d.stays.length, walk: d.walks.length };
-    qsa('[data-v31petn]').forEach(function (b) { b.textContent = String(nEls[b.getAttribute('data-v31petn')] || 0); });
+    qsa('[data-v31petn]').forEach(function (b) { var k = b.getAttribute('data-v31petn'); b.textContent = String(nEls[k] || 0); });
+    var emptyHtml = petStateHtml('empty');
     var html = '';
     if (PET_TAB === 'spot') {
-      html = '<div class="v31-pet-grid">' + d.spots.map(function (s) { return petSpotCard(s, d.byI); }).join('') + '</div>';
+      html = d.spots.length ? '<div class="v31-pet-grid">' + d.spots.map(function (s) { return petSpotCard(s, d.byI); }).join('') + '</div>' : emptyHtml;
     } else if (PET_TAB === 'eat') {
-      html = '<p class="v31-pet-empty v32-pet-head-ok">✅ <b>반려견 동반이 확인된 식당·카페 ' + d.eatsOk.length + '곳</b> — 공공데이터·매장 안내·방문 후기로 확인한 매장입니다. 실내/야외 동반 범위와 크기 제한은 표시된 조건을 확인하고 방문 전 한 번 더 전화로 확인하세요.</p>' +
-        '<div class="v31-pet-grid">' + d.eatsOk.map(petEatCard).join('') + '</div>' +
-        '<p class="v31-pet-empty v32-pet-head-chk">⚠️ <b>현장 확인 필요 후보 ' + d.eatsChk.length + '곳</b> — 해변·야외와 가까운 식당·카페 후보입니다. 방문 전 꼭 전화로 반려견 출입을 확인하세요.</p>' +
-        '<div class="v31-pet-grid">' + d.eatsChk.map(petEatCard).join('') + '</div>';
+      if (!d.eats.length) html = emptyHtml;
+      else {
+        html = (d.eatsOk.length ? '<p class="v31-pet-empty v32-pet-head-ok">✅ <b>반려견 동반이 확인된 식당·카페 ' + d.eatsOk.length + '곳</b> — 공공데이터·매장 안내·방문 후기로 확인한 매장입니다. 실내/야외 동반 범위와 크기 제한은 표시된 조건을 확인하고 방문 전 한 번 더 전화로 확인하세요.</p>' +
+          '<div class="v31-pet-grid">' + d.eatsOk.map(petEatCard).join('') + '</div>' : '') +
+          (d.eatsChk.length ? '<p class="v31-pet-empty v32-pet-head-chk">⚠️ <b>현장 확인 필요 후보 ' + d.eatsChk.length + '곳</b> — 해변·야외와 가까운 식당·카페 후보입니다. 방문 전 꼭 전화로 반려견 출입을 확인하세요.</p>' +
+          '<div class="v31-pet-grid">' + d.eatsChk.map(petEatCard).join('') + '</div>' : '');
+      }
     } else if (PET_TAB === 'stay') {
-      html = '<p class="v31-pet-empty">✅ <b>애견동반으로 등록된 숙소 ' + d.stays.length + '곳</b> — 크기·마릿수·요금 조건은 예약 전에 꼭 확인하세요.</p>' +
-        '<div class="v31-pet-grid">' + d.stays.map(petStayCard).join('') + '</div>';
+      html = d.stays.length ? '<p class="v31-pet-empty">✅ <b>애견동반으로 등록된 숙소 ' + d.stays.length + '곳</b> — 크기·마릿수·요금 조건은 예약 전에 꼭 확인하세요.</p>' +
+        '<div class="v31-pet-grid">' + d.stays.map(petStayCard).join('') + '</div>' : emptyHtml;
     } else {
-      html = d.walks.map(petWalkCard).join('');
+      html = d.walks.length ? d.walks.map(petWalkCard).join('') : emptyHtml;
     }
     body.innerHTML = html;
     body.setAttribute('data-v31pettab', PET_TAB);
+    body.setAttribute('data-v48petstate', state === 'empty' ? 'empty' : 'ok');
+    var cards = (PET_TAB === 'walk') ? body.querySelectorAll('[data-v31petwalk]').length : body.querySelectorAll('[data-v31petcard]').length;
+    body.setAttribute('data-v48pet-rendered', String(cards));
   }
+
   function petOneClick() {
     var txt = '서울에서 출발해서 강릉과 양양을 여행하고 싶어. 반려견과 함께하는 1박 2일 여행이고 맛집도 포함해 줘.';
     var inp = el('v30AiInput'); if (inp) inp.value = txt;
@@ -23614,36 +23700,41 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
 
   /* ═══════════ ① 👆 쉬운 고르기 — 복수 선택 · 연인 · 2박 3일 ═══════════ */
   var PLACE = {
-    sokcho: ['속초'], gangneung: ['강릉'], chuncheon: ['춘천'], pyeongchang_yangyang: ['평창', '양양']
+    sokcho: ['속초'], inje: ['인제'], goseong: ['고성'], yangyang: ['양양'], donghae: ['동해'], jeongseon: ['정선'],
+    samcheok: ['삼척'], wonju: ['원주'], gangneung: ['강릉'], chuncheon: ['춘천'], pyeongchang: ['평창'], taebaek: ['태백'],
+    hongcheon: ['홍천'], hoengseong: ['횡성'], yeongwol: ['영월'], cheorwon: ['철원'], hwacheon: ['화천'], yanggu: ['양구'],
+    pyeongchang_yangyang: ['평창', '양양']
   };
   var DAYS = { day: '당일치기로', two: '1박 2일로', three: '2박 3일로' };
   var WHO = { family: '가족·아이', parents: '부모님', dog: '반려견', couple: '연인', solo: '혼자' };
-  var pick = { where: [], days: '', who: [] };
+  var pick = { where: [], days: '', who: [], what: [] };
+  var WHATK = { eat: '맛집·카페', culture: '문화·역사', nature: '자연·등산', active: '액티비티', heal: '힐링·휴양', shop: '시장·쇼핑' };
   var lastSentence = '';
   var runT = null;
 
   function pickCount() {
-    return (pick.where.length ? 1 : 0) + (pick.days ? 1 : 0) + (pick.who.length ? 1 : 0);
+    return (pick.where.length ? 1 : 0) + (pick.days ? 1 : 0) + (pick.who.length ? 1 : 0) + ((pick.what && pick.what.length) ? 1 : 0);
   }
   function pickStatus() {
     var el = $('v33PickStatus');
     var n = pickCount();
     if (!el) return n;
-    if (n >= 3) {
-      el.textContent = '✅ 조건을 다 골랐어요 — 9단계 코스가 만들어졌고, 지역·동행을 더하거나 빼면 바로 바뀝니다!';
+    if (n >= 4) {
+      el.textContent = '✅ 조건을 다 골랐어요 — 9단계 코스가 만들어졌고, 지역·동행·취향을 더하거나 빼면 바로 바뀝니다!';
       el.classList.add('is-done');
     } else {
       var left = [];
       if (!pick.where.length) left.push('어디?');
       if (!pick.days) left.push('며칠?');
       if (!pick.who.length) left.push('누구랑?');
-      el.textContent = '3가지만 누르면 바로 코스가 만들어져요 (' + n + '/3) — 다음: ' + left[0] + ' · 지역·동행은 여러 개 고를 수 있어요';
+      if (!(pick.what && pick.what.length)) left.push('무엇을?');
+      el.textContent = '4가지만 누르면 바로 코스가 만들어져요 (' + n + '/4) — 다음: ' + left[0] + ' · 지역·동행·취향은 여러 개 고를 수 있어요';
       el.classList.remove('is-done');
     }
     return n;
   }
   function syncPickBtns() {
-    var groups = [['v33PickWhere', 'where'], ['v33PickDays', 'days'], ['v33PickWho', 'who']];
+    var groups = [['v33PickWhere', 'where'], ['v33PickDays', 'days'], ['v33PickWho', 'who'], ['v33PickWhat', 'what']];
     for (var g = 0; g < groups.length; g++) {
       var root = $(groups[g][0]), key = groups[g][1];
       if (!root) continue;
@@ -23651,13 +23742,14 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       for (var i = 0; i < bs.length; i++) {
         var v = bs[i].getAttribute('data-v33val'), on = false;
         if (key === 'days') on = (pick.days === v);
+        else if (key === 'what') on = (v === 'any') ? (!pick.what.length || pick.what.indexOf('any') >= 0) : (pick.what.indexOf(v) >= 0);
         else on = pick[key].indexOf(v) >= 0;
         bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
       }
     }
   }
   function buildSentence() {
-    if (!pick.where.length || !pick.days || !pick.who.length) return '';
+    if (!pick.where.length || !pick.days || !pick.who.length || !(pick.what && pick.what.length)) return '';
     var places = [];
     pick.where.forEach(function (v) {
       (PLACE[v] || [v]).forEach(function (nm) { if (places.indexOf(nm) < 0) places.push(nm); });
@@ -23670,8 +23762,10 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       var last = wn[wn.length - 1];
       whoTxt = wn.join('·') + (hasJong(last) ? '과' : '와') + ' 함께';
     }
+    var ws = pick.what.filter(function (w) { return w !== 'any'; });
+    var tail = ws.length ? (ws.map(function (w) { return WHATK[w] || w; }).join(', ') + ' 위주로 짜줘.') : '취향은 상관없어.';
     return '서울에서 출발해서 ' + placeTxt + (hasJong(placeTxt) ? '을 ' : '를 ') + DAYS[pick.days] + ' ' +
-      whoTxt + ' 여행하고 싶어. 맛집도 포함해 줘.';
+      whoTxt + ' 여행하고 싶어. ' + tail;
   }
   function runPick() {
     var sent = buildSentence();
@@ -23679,8 +23773,11 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     lastSentence = sent;
     var inp = $('v30AiInput');
     if (inp) { inp.value = sent; try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} }
+    try { document.dispatchEvent(new CustomEvent('gw48:pickrun', { detail: pickState() })); } catch (e1) {}
+    window.__GW48_AI_PICKRUN = true;
     var res = null;
     try { if (window.__gw30 && window.__gw30.runAi) res = window.__gw30.runAi(sent); } catch (e2) {}
+    window.__GW48_AI_PICKRUN = false;
     if (!res) {
       var go = $('v30AiGo');
       if (go) { try { go.click(); } catch (e3) {} res = window.__gw30 && window.__gw30.last9 ? window.__gw30.last9() : null; }
@@ -23695,7 +23792,8 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
   function afterChange() {
     syncPickBtns();
     var n = pickStatus();
-    if (n >= 3) schedulePick();
+    try { document.dispatchEvent(new CustomEvent('gw48:pickchange', { detail: pickState() })); } catch (e0) {}
+    if (n >= 4) schedulePick();
     else {
       clearTimeout(runT); runT = null;
       var out = $('v30AiOut'); if (out) { out.hidden = true; out.innerHTML = ''; }
@@ -23703,14 +23801,23 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     }
   }
   function resetPick() {
-    pick.where = []; pick.days = ''; pick.who = [];
+    pick.where = []; pick.days = ''; pick.who = []; pick.what = [];
     lastSentence = '';
     clearTimeout(runT); runT = null;
     syncPickBtns(); pickStatus();
     var out = $('v30AiOut'); if (out) { out.hidden = true; out.innerHTML = ''; }
   }
   function pickState() {
-    return { where: pick.where.slice(), days: pick.days, who: pick.who.slice(), sentence: lastSentence };
+    return { where: pick.where.slice(), days: pick.days, who: pick.who.slice(), what: (pick.what || []).slice(), sentence: lastSentence };
+  }
+  function pickSet(o) {
+    o = o || {};
+    if (o.where) pick.where = o.where.slice();
+    if (o.days != null) pick.days = o.days;
+    if (o.who) pick.who = o.who.slice();
+    if (o.what) pick.what = o.what.slice();
+    syncPickBtns(); pickStatus();
+    return pickState();
   }
 
   /* v33.js의 단수 선택 클릭 처리보다 먼저(캡처 단계) 가로채 복수 선택으로 처리한다 */
@@ -23729,6 +23836,14 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       } else if (grp === 'where') {
         var iw = pick.where.indexOf(val);
         if (iw >= 0) pick.where.splice(iw, 1); else pick.where.push(val);
+      } else if (grp === 'what') {
+        if (val === 'any') {
+          pick.what = ['any'];
+        } else {
+          var ia = pick.what.indexOf('any'); if (ia >= 0) pick.what.splice(ia, 1);
+          var iw2 = pick.what.indexOf(val);
+          if (iw2 >= 0) pick.what.splice(iw2, 1); else pick.what.push(val);
+        }
       } else if (grp === 'who') {
         if (val === 'solo') {
           pick.who = (pick.who.length === 1 && pick.who[0] === 'solo') ? [] : ['solo'];
@@ -23879,6 +23994,8 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       state: pickState,
       reset: resetPick,
       run: runPick,
+      set: pickSet,
+      count: pickCount,
       status: function () { var e = $('v33PickStatus'); return e ? e.textContent : ''; },
       sentence: buildSentence
     },
@@ -26391,6 +26508,7 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
 
   /* ── 다시 계산 ── */
   function rerun(kind) {
+    if (window.__GW48_NO_RERUN) return false;
     var t = tTxt();
     var out = el('v30AiOut');
     var L9 = null; try { L9 = window.__gw30 && window.__gw30.last9 ? window.__gw30.last9() : null; } catch (e) {}
@@ -28447,10 +28565,11 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
       cardHtml('act', '🪂 액티비티·체험', itemsHtml(acts, 'act', cities, l), l) +
       festCardHtml(cities, l) +
       '</div>' +
-      '<p class="v41-book-note">' + esc(T('예약·요금 확인 링크는 외부 검색·예약처로 연결되며 수수료를 받지 않는 일반 정보입니다. 제휴·입점 문의는 입점·제휴 창구로 이어집니다.', l)) + '</p>' +
+      '<p class="v41-book-note"><span class="v48-st v48-st-live">실제 운영</span> <span>' + esc(T('예약·요금 확인 링크는 외부 검색·예약처로 연결되며 수수료를 받지 않는 일반 정보입니다. 제휴·입점 문의는 입점·제휴 창구로 이어집니다.', l)) + '</span> <span class="v48-st v48-st-plan">개발 예정</span> <span>' + esc(t48book(l, '온라인 예약·결제')) + '</span></p>' +
       '</section>';
   }
 
+  function t48book(l, ko) { var d = window.__GW48_PH || {}; var i = (l === 'ja') ? 1 : (l === 'zh' ? 2 : 0); if (l === 'ko') return ko; return (d[ko] && d[ko][i]) || ko; }
   /* ── 첫 화면 여행 시작하기 2버튼 ── */
   function startMap() {
     var mb = document.querySelector('#gw19Bnav [data-gw19nav="map"]');
@@ -30244,6 +30363,13 @@ window.__GW47_PH = {"글자 크기 고르기":["Choose text size","文字サイ�
   window.__GW36_PH = A;
   try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e47) {}
 })();
+/* ══ 강원도착 v48 — 새 UI 문구 사전(EN/日/中) — v36 사전에 병합 (강제 덮어쓰기) ══ */
+window.__GW48_PH = {" — KTX-이음(강릉선·중앙선·동해선), ITX-청춘, 고속·시외버스 거점입니다. 아래 버튼은 현재 내 위치에서 출발하는 네이버지도·카카오맵 대중교통 길찾기로 연결됩니다. 실시간 배차·환승 조회는 서버 연동 후 제공되며, 지금 소요시간은 대략값이라 코레일·버스터미널 공식 앱에서 확인하세요. (기준 2026.12)":[" — KTX-Eum (Gangneung·Jungang·Donghae lines), ITX-Cheongchun and express/intercity bus hubs. The buttons below open Naver Map and Kakao Map transit directions departing from your current location. Live arrivals and transfers will come after server integration; times shown now are approximate — check Korail and terminal apps. (As of 2026.12)"," — KTX-イウム（江陵線・中央線・東海線）、ITX-チョンチュン、高速・市外バスの拠点です。下のボタンは現在地から出発するNaver地図・Kakao地図の公共交通経路に接続します。リアルタイムの運行・乗換検索はサーバー連携後に提供され、現在の所要時間は目安ですのでKORAIL・バスターミナルの公式アプリでご確認ください。（基準 2026.12）"," — KTX-Eum（江陵线·中央线·东海线）、ITX-青春、高速/市外巴士枢纽。下方按钮连接到从当前位置出发的 Naver 地图、Kakao 地图公共交通路线。实时班次与换乘查询将在服务器接入后提供，目前耗时为约值，请以 Korail 及客运站官方应用为准。（基准 2026.12）"],"+ {n}곳 더 — 09 지도 기반 최종 일정에서 전체 보기":["+ {n} more — see all in 09 Map-based final itinerary","＋{n}か所 — 09 地図ベースの最終日程で全体を見る","+ {n} 处 — 在09 基于地图的最终行程中查看全部"],"01 출발지 → 02 여행 지역 → 03 여행 날짜 → 04 교통수단 → 05 동행자 → 06 여행 취향 → 07 예산 → 08 관광지 자동 추천 → 09 지도 기반 최종 일정. 간편 입력과 상세 입력은 하나의 조건을 함께 씁니다.":["01 Departure → 02 Region → 03 Date → 04 Transport → 05 Companions → 06 Interests → 07 Budget → 08 Auto-recommended attractions → 09 Map-based final itinerary. Quick and detailed input share the same conditions.","01 出発地 → 02 旅行地域 → 03 旅行日 → 04 交通手段 → 05 同行者 → 06 旅行の好み → 07 予算 → 08 観光地の自動推薦 → 09 地図ベースの最終日程。かんたん入力と詳細入力は同じ条件を共有します。","01 出发地 → 02 旅行地区 → 03 旅行日期 → 04 交通方式 → 05 同行者 → 06 旅行偏好 → 07 预算 → 08 景点自动推荐 → 09 基于地图的最终行程。简便输入与详细输入共用同一条件。"],"01~07 조건을 고르면 08 관광지 추천 → 09 지도 기반 최종 일정까지 한 번에 만듭니다. 지도에 그린 동선이 있으면 그 순서대로 짭니다.":["Set steps 01–07 and go from 08 attraction recommendations to 09 your map-based final itinerary in one go. A route drawn on the map is followed in that order.","01〜07の条件を選ぶと、08観光地のおすすめ → 09地図ベースの最終日程まで一気に作ります。地図で描いたルートがあればその順に組みます。","选好01~07条件后，从08景点推荐到09基于地图的最终行程一次生成。若地图上画了路线，则按该顺序编排。"],"18개 시·군":["18 cities & counties","18市・郡","18个市·郡"],"18개 시·군 · 여러 개 선택":["18 cities & counties · select multiple","18市・郡・複数選択可","18个市·郡 · 可多选"],"1박 2일":["1 night 2 days","1泊2日","2天1夜"],"2~3시간":["2–3 hours","2〜3時間","2~3小时"],"2박 3일":["2 nights 3 days","2泊3日","3天2夜"],"4가지 조건을 다 골랐어요 — ✨ 맞춤 여행 코스 만들기를 누르면 바로 코스가 만들어져요":["All four conditions are set — tap ✨ Build my trip course to generate it right away","4つの条件がそろいました — ✨ カスタム旅行コースを作る を押すとすぐに作られます","4项条件已选好 — 点击 ✨ 生成定制旅行路线 即可立即生成"],"4가지만 누르면 바로 코스가 만들어져요 (0/4) — 다음: 누구랑? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (0/4) — Next: With whom? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（0/4）— 次：誰と？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（0/4）— 下一步：和谁？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (0/4) — 다음: 며칠? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (0/4) — Next: How many days? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（0/4）— 次：何日？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（0/4）— 下一步：几天？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (0/4) — 다음: 무엇을? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (0/4) — Next: What for? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（0/4）— 次：何を？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（0/4）— 下一步：做什么？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (0/4) — 다음: 어디? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (0/4) — Next: Where? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（0/4）— 次：どこ？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（0/4）— 下一步：去哪？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (1/4) — 다음: 누구랑? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (1/4) — Next: With whom? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（1/4）— 次：誰と？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（1/4）— 下一步：和谁？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (1/4) — 다음: 며칠? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (1/4) — Next: How many days? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（1/4）— 次：何日？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（1/4）— 下一步：几天？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (1/4) — 다음: 무엇을? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (1/4) — Next: What for? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（1/4）— 次：何を？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（1/4）— 下一步：做什么？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (1/4) — 다음: 어디? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (1/4) — Next: Where? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（1/4）— 次：どこ？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（1/4）— 下一步：去哪？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (2/4) — 다음: 누구랑? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (2/4) — Next: With whom? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（2/4）— 次：誰と？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（2/4）— 下一步：和谁？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (2/4) — 다음: 며칠? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (2/4) — Next: How many days? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（2/4）— 次：何日？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（2/4）— 下一步：几天？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (2/4) — 다음: 무엇을? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (2/4) — Next: What for? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（2/4）— 次：何を？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（2/4）— 下一步：做什么？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (2/4) — 다음: 어디? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (2/4) — Next: Where? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（2/4）— 次：どこ？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（2/4）— 下一步：去哪？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (3/4) — 다음: 누구랑? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (3/4) — Next: With whom? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（3/4）— 次：誰と？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（3/4）— 下一步：和谁？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (3/4) — 다음: 며칠? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (3/4) — Next: How many days? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（3/4）— 次：何日？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（3/4）— 下一步：几天？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (3/4) — 다음: 무엇을? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (3/4) — Next: What for? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（3/4）— 次：何を？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（3/4）— 下一步：做什么？ · 地区、同行者、偏好可多选"],"4가지만 누르면 바로 코스가 만들어져요 (3/4) — 다음: 어디? · 지역·동행·취향은 여러 개 고를 수 있어요":["Just tap 4 things to build a course right away (3/4) — Next: Where? · Regions, companions and interests can be multi-selected","4つだけ押すとすぐにコースが作られます（3/4）— 次：どこ？・地域・同行・好みは複数選べます","只需点击4项即可立即生成路线（3/4）— 下一步：去哪？ · 地区、同行者、偏好可多选"],"4️⃣ 무엇을?":["4️⃣ What for?","4️⃣ 何を？","4️⃣ 做什么？"],"9단계 일정표 · 지도 번호 핀 ①→② 타임라인 · 바로 예약 패널이 함께 표시됩니다.":["The 9-step timetable, numbered map pins ①→②, the timeline and the quick booking panel are shown together.","9ステップ日程表・地図の番号ピン①→②のタイムライン・すぐ予約パネルが一緒に表示されます。","9步行程表、地图编号图钉①→②时间线及快捷预订面板会一并显示。"],"KTX-이음 강릉선·중앙선·동해선 · ITX-청춘 · 고속/시외버스 거점 + 📍 현위치 출발 네이버·카카오 대중교통 길찾기. 실시간 배차·환승 조회는 서버 연동 후 제공됩니다.":["KTX-Eum Gangneung·Jungang·Donghae lines · ITX-Cheongchun · express/intercity bus hubs + 📍 transit directions from your current location on Naver and Kakao. Live arrivals and transfers will come after server integration.","KTX-イウム江陵線・中央線・東海線・ITX-チョンチュン・高速/市外バス拠点＋📍現在地出発のNaver・Kakao公共交通経路。リアルタイムの運行・乗換検索はサーバー連携後に提供されます。","KTX-Eum 江陵线·中央线·东海线 · ITX-青春 · 高速/市外巴士枢纽 + 📍 从当前位置出发的 Naver·Kakao 公共交通路线。实时班次与换乘查询将在服务器接入后提供。"],"{h}시간 {m}분":["{h}h {m}m","{h}時間{m}分","{h}小时{m}分钟"],"{n}곳 선택 — 선택한 지역을 경유해 코스를 짭니다. 다시 누르면 해제":["{n} selected — the course passes through these regions. Tap again to remove.","{n}か所選択 — 選んだ地域を通るコースを組みます。もう一度押すと解除。","已选 {n} 处 — 路线将途经所选地区。再次点击取消。"],"— KTX-이음(강릉선·중앙선·동해선), ITX-청춘, 고속·시외버스 거점입니다. 아래 버튼은 현재 내 위치에서 출발하는 네이버지도·카카오맵 대중교통 길찾기로 연결됩니다. 실시간 배차·환승 조회는 서버 연동 후 제공되며, 지금 소요시간은 대략값이라 코레일·버스터미널 공식 앱에서 확인하세요. (기준 2026.12)":["— KTX-Eum (Gangneung·Jungang·Donghae lines), ITX-Cheongchun and express/intercity bus hubs. The buttons below open Naver Map and Kakao Map transit directions departing from your current location. Live arrivals and transfers will come after server integration; times shown now are approximate — check Korail and terminal apps. (As of 2026.12)","— KTX-イウム（江陵線・中央線・東海線）、ITX-チョンチュン、高速・市外バスの拠点です。下のボタンは現在地から出発するNaver地図・Kakao地図の公共交通経路に接続します。リアルタイムの運行・乗換検索はサーバー連携後に提供され、現在の所要時間は目安ですのでKORAIL・バスターミナルの公式アプリでご確認ください。（基準 2026.12）","— KTX-Eum（江陵线·中央线·东海线）、ITX-青春、高速/市外巴士枢纽。下方按钮连接到从当前位置出发的 Naver 地图、Kakao 地图公共交通路线。实时班次与换乘查询将在服务器接入后提供，目前耗时为约值，请以 Korail 及客运站官方应用为准。（基准 2026.12）"],"— 지금은 서울역 출발로 연결됩니다.":["— directions currently start from Seoul Station.","— 今はソウル駅出発で接続されます。","— 目前以首尔站为起点连接。"],"— 카드의 버튼을 누르면 현위치에서 대중교통 길찾기가 열립니다. (서울역 출발은 보조 링크)":["— tap a card button to open transit directions from your current location. (Seoul Station is a secondary link)","— カードのボタンを押すと現在地からの公共交通経路が開きます。（ソウル駅出発は補助リンク）","— 点击卡片按钮即可打开从当前位置出发的公共交通路线。（首尔站出发为备用链接）"],"↺ 다시 고르기":["↺ Pick again","↺ 選び直す","↺ 重新选择"],"↺ 초기화":["↺ Reset","↺ リセット","↺ 重置"],"↻ 다시 시도":["↻ Try again","↻ もう一度","↻ 重试"],"⏰ 직접 입력":["⏰ Set time","⏰ 時刻を入力","⏰ 直接输入时间"],"⏳ 불러오는 중…":["⏳ Loading…","⏳ 読み込み中…","⏳ 加载中…"],"ⓘ 상태 안내":["ⓘ Status guide","ⓘ 状態案内","ⓘ 状态说明"],"ⓘ 안내":["ⓘ Guide","ⓘ 案内","ⓘ 说明"],"▦ 전체메뉴 — 모든 기능 한눈에":["▦ Full menu — every feature at a glance","▦ 全体メニュー — すべての機能を一覧","▦ 全部菜单 — 所有功能一目了然"],"☕ 강릉":["☕ Gangneung","☕ 江陵","☕ 江陵"],"⚙️ 상세 입력 — 01~07 조건":["⚙️ Detailed input — steps 01–07","⚙️ 詳細入力 — 01〜07 条件","⚙️ 详细输入 — 01~07 条件"],"⚠️ 불러오지 못했어요 — ↻ 다시 시도":["⚠️ Couldn't load — ↻ Try again","⚠️ 読み込めませんでした — ↻ もう一度","⚠️ 加载失败 — ↻ 重试"],"⛰️ 태백":["⛰️ Taebaek","⛰️ 太白","⛰️ 太白"],"⛺ 캠핑·낚시·등산":["⛺ Camping · fishing · hiking","⛺ キャンプ・釣り・登山","⛺ 露营·钓鱼·登山"],"✅ 조건을 다 골랐어요 — 9단계 코스가 만들어졌고, 지역·동행·취향을 더하거나 빼면 바로 바뀝니다!":["✅ All set — your 9-step course is ready. Adding or removing a region, companion or interest updates it right away!","✅ 条件がそろいました — 9ステップのコースが完成。地域・同行・好みを足したり外したりするとすぐに変わります！","✅ 条件已选齐 — 9步路线已生成。增减地区、同行者或偏好会立即重新计算！"],"✨ 간편 입력 — 문장·4버튼":["✨ Quick input — sentence · 4 buttons","✨ かんたん入力 — 文章・4ボタン","✨ 简便输入 — 一句话·4按钮"],"⭐ 영월":["⭐ Yeongwol","⭐ 寧越","⭐ 宁越"],"간편 입력":["Quick input","かんたん入力","简便输入"],"간편 입력 — 문장·4버튼":["Quick input — sentence · 4 buttons","かんたん入力 — 文章・4ボタン","简便输入 — 一句话·4按钮"],"강릉":["Gangneung","江陵","江陵"],"강릉역":["Gangneung Station","江陵駅","江陵站"],"개발 예정":["Coming soon","開発予定","开发中"],"개발 예정 예시":["Examples of upcoming features","開発予定の例","开发中示例"],"고른 조건(지역·취향·예산·기간)에 맞는 관광지가 없어요. 조건을 조금 넓혀 다시 시도해 주세요.":["No attractions match the selected conditions (region, interests, budget, duration). Try widening them.","選んだ条件（地域・好み・予算・期間）に合う観光地がありません。条件を少し広げてお試しください。","所选条件（地区、偏好、预算、时长）下没有景点。请稍微放宽条件后重试。"],"고성":["Goseong","高城","高城"],"공지·업데이트":["News · updates","お知らせ・アップデート","公告·更新"],"관광 정보를 불러오고 있어요. 잠시만 기다려 주세요.":["Loading tourism information. Please wait a moment.","観光情報を読み込んでいます。少々お待ちください。","正在加载旅游信息，请稍候。"],"관광 정보를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.":["Couldn't load tourism information. Check your internet connection and try again.","観光情報を読み込めませんでした。インターネット接続を確認してもう一度お試しください。","无法加载旅游信息。请检查网络连接后重试。"],"관광지 {n}곳":["{n} attractions","観光地 {n}か所","景点 {n}处"],"관광지 자동 추천":["Auto-recommended attractions","観光地の自動推薦","景点自动推荐"],"관리자":["Admin","管理者","管理员"],"관리자 잠금 해제 시 표시 · 공개 시트 CSV를 읽어 장소 정보를 반영합니다 (3분 캐시)":["Shown after unlocking admin · reads the public Sheet CSV to update place information (3-minute cache)","管理者ロック解除時に表示・公開シートのCSVを読み込みスポット情報に反映します（3分キャッシュ）","解锁管理员后显示 · 读取公开表格 CSV 更新地点信息（3分钟缓存）"],"광주 (광주역/시청 일대)":["Gwangju (Gwangju Stn / City Hall)","光州（光州駅・市庁一帯）","光州（光州站/市厅一带）"],"교통":["Transport","交通","交通"],"교통수단 선택":["Choose transport","交通手段を選ぶ","选择交通方式"],"규칙 기반 맞춤 일정":["Rule-based custom itinerary","ルールベースのカスタム日程","基于规则的定制行程"],"규칙 기반 추천":["Rule-based picks","ルールベース推薦","基于规则推荐"],"규칙 기반 추천 · AI 대화형 추천은 개발 예정":["Rule-based recommendations · conversational AI coming soon","ルールベース推薦・AI対話型の推薦は開発予定","基于规则推荐 · AI 对话式推荐开发中"],"규칙 기반으로 먼저 동작을 제공하는 기능입니다. 맞춤 일정 추천, 문장 해석, 버튼 선택, 대중교통 노선 안내, 경비 추정 계산.":["Features that run on rules for now: custom itinerary recommendations, sentence parsing, button picks, transit route guides and cost estimates.","ルールベースで先に動作を提供する機能です。カスタム日程の推薦、文章解析、ボタン選択、公共交通の路線案内、費用の推定計算。","以规则方式先行提供的功能：定制行程推荐、语句解析、按钮选择、公共交通线路指南、费用估算。"],"글씨 크기":["Text size","文字サイズ","文字大小"],"기타":["More","その他","其他"],"날짜":["Date","日付","日期"],"날짜 · 기간 · 날씨 · 출발 시각":["Date · duration · weather · departure time","日付・期間・天気・出発時刻","日期·时长·天气·出发时间"],"내 계정·일정 코드":["My account · itinerary code","マイアカウント・日程コード","我的账号·行程代码"],"내 동선":["My route","マイルート","我的路线"],"내 위치":["My location","現在地","我的位置"],"내 위치 도착시간":["Arrival time from my location","現在地からの到着時刻","从当前位置的到达时间"],"누구와 함께?":["Who's coming along?","誰と一緒に？","和谁一起？"],"당일 8시간":["Day trip · 8 hours","日帰り 8時間","一日游 8小时"],"대구 (대구역/시청 일대)":["Daegu (Daegu Stn / City Hall)","大邱（大邱駅・市庁一帯）","大邱（大邱站/市厅一带）"],"대전 (대전역/시청 일대)":["Daejeon (Daejeon Stn / City Hall)","大田（大田駅・市庁一帯）","大田（大田站/市厅一带）"],"동해":["Donghae","東海","东海"],"동행":["With","同行","同行"],"동행자 · 인원 · 연령대":["Companions · group size · age group","同行者・人数・年代","同行者·人数·年龄段"],"동행자 고르기 — 복수 선택 가능":["Choose companions — select multiple","同行者を選ぶ — 複数選択可","选择同行者 — 可多选"],"동행자 선택":["Choose companions","同行者を選ぶ","选择同行者"],"맛집·카페 {n}곳":["{n} food & cafés","グルメ・カフェ {n}か所","美食·咖啡 {n}处"],"맞춤 일정 만들기":["Build a custom itinerary","カスタム日程を作る","生成定制行程"],"명소":["Attractions","名所","景点"],"무엇을":["What","何を","做什么"],"무엇을 할까요 · 테마":["Interests & themes","何をするか・テーマ","做什么 · 主题"],"무엇을 할까요 — 취향·테마 복수 선택":["What would you like to do — select multiple interests and themes","何をするか — 好み・テーマを複数選択","想做什么 — 偏好·主题可多选"],"무엇을 할까요?":["What would you like to do?","何をしますか？","想做什么？"],"문장 한 줄 또는 버튼 4번이면 01~07 조건이 채워지고 08 추천·09 일정까지 완성":["One sentence or four taps fill in steps 01–07 and complete 08 recommendations and 09 itinerary","一文か4回のタップで01〜07の条件が入り、08おすすめ・09日程まで完成","一句话或点击4次即可填好01~07条件，并完成08推荐·09行程"],"미선택":["Not selected","未選択","未选择"],"반나절 5시간":["Half day · 5 hours","半日 5時間","半天 5小时"],"반려견 전문관 장소를 불러오고 있어요. 잠시만 기다려 주세요.":["Loading pet-friendly places. Please wait a moment.","犬同伴スポットを読み込んでいます。少々お待ちください。","正在加载可携宠地点，请稍候。"],"베타":["Beta","ベータ","测试版"],"베타 테스트":["Beta test","ベータテスト","测试版"],"베타 테스트 예시":["Examples of beta features","ベータテストの例","测试版示例"],"보물찾기":["Treasure hunt","宝探し","寻宝"],"보통":["Standard","標準","标准"],"부산 (부산역/시청 일대)":["Busan (Busan Stn / City Hall)","釜山（釜山駅・市庁一帯）","釜山（釜山站/市厅一带）"],"불러오는 중…":["Loading…","読み込み中…","加载中…"],"불러오지 못했어요 — ↻ 다시 시도":["Couldn't load — ↻ Try again","読み込めませんでした — ↻ もう一度","加载失败 — ↻ 重试"],"삼척":["Samcheok","三陟","三陟"],"상세 입력 — 01 출발지 · 02 여행 지역 · 03 여행 날짜 · 04 교통수단 · 05 동행자 · 06 여행 취향 · 07 예산":["Detailed input — 01 Departure · 02 Region · 03 Date · 04 Transport · 05 Companions · 06 Interests · 07 Budget","詳細入力 — 01 出発地・02 旅行地域・03 旅行日・04 交通手段・05 同行者・06 旅行の好み・07 予算","详细输入 — 01 出发地 · 02 旅行地区 · 03 旅行日期 · 04 交通方式 · 05 同行者 · 06 旅行偏好 · 07 预算"],"상세 입력 — 01~07 조건":["Detailed input — steps 01–07","詳細入力 — 01〜07 条件","详细输入 — 01~07 条件"],"상태 표시 — 실제 운영 · 베타 테스트 · 개발 예정":["Status labels — Live · Beta test · Coming soon","状態表示 — 本番運営・ベータテスト・開発予定","状态标识 — 正式运营 · 测试版 · 开发中"],"상태 표시 — 실제 운영 · 베타 테스트 · 개발 예정 안내":["Status labels — Live · Beta test · Coming soon","状態表示 — 本番運営・ベータテスト・開発予定の案内","状态标识 — 正式运营·测试版·开发中说明"],"상태 표시 안내":["About status labels","状態表示について","状态标识说明"],"서울 (서울역/시청 일대)":["Seoul (Seoul Stn / City Hall)","ソウル（ソウル駅・市庁一帯）","首尔（首尔站/市厅一带）"],"서울역":["Seoul Station","ソウル駅","首尔站"],"서울역 출발 (보조) ↗":["From Seoul Station (secondary) ↗","ソウル駅出発（補助）↗","首尔站出发（备用）↗"],"선택 안 함":["Not selected","未選択","未选择"],"선택하지 않으면 출발지에서 가까운 순서로 18개 시·군 전체에서 고릅니다.":["If none is selected, attractions are picked from all 18 cities & counties, nearest to your departure first.","選択しない場合は、出発地から近い順に18市・郡全体から選びます。","不选则从18个市·郡全部中按离出发地由近到远挑选。"],"선택한 곳":["Selected place","選択した場所","所选地点"],"세종 (세종시청 일대)":["Sejong (City Hall area)","世宗（世宗市庁一帯）","世宗（世宗市厅一带）"],"속초":["Sokcho","束草","束草"],"수원 (수원역 일대)":["Suwon (Suwon Stn area)","水原（水原駅一帯）","水原（水原站一带）"],"수원역":["Suwon Station","水原駅","水原站"],"숙소 {n}곳":["{n} stays","宿泊 {n}か所","住宿 {n}处"],"숙소·예약":["Stays · booking","宿泊・予約","住宿·预订"],"실제 운영":["Live","本番運営","正式运营"],"실제 운영 예시":["Examples of live features","本番運営の例","正式运营示例"],"아직 준비 중이며, 서버·계정 연동 후 열리는 기능입니다. 실시간 교통 반영, 실시간 대중교통 배차·환승 조회, AI 대화형 추천, 온라인 예약·결제, 회원 로그인·기기 간 동기화, 광고 게재.":["Still in preparation and opening after server and account integration: real-time traffic, live transit arrivals and transfers, conversational AI recommendations, online booking and payment, member sign-in and cross-device sync, and ads.","まだ準備中で、サーバー・アカウント連携後に開く機能です。リアルタイム交通の反映、公共交通のリアルタイム運行・乗換検索、AI対話型の推薦、オンライン予約・決済、会員ログイン・端末間同期、広告掲載。","仍在准备中，将在服务器与账号接入后开放：实时交通、实时公交到站与换乘查询、AI 对话式推荐、在线预约与支付、会员登录与跨设备同步、广告投放。"],"아직 추천된 관광지가 없어요 — 위에서 조건을 고르고 [코스 만들기]를 눌러 주세요.":["No recommendations yet — choose your conditions above and tap [Build course].","まだ推薦された観光地はありません — 上で条件を選び［コースを作る］を押してください。","还没有推荐景点 — 请在上方选好条件并点击［生成路线］。"],"아직 코스를 만들지 않았어요. 출발지·날씨·남은 시간·취향을 고르고 🧭 코스 만들기를 눌러 보세요. 조건에 맞는 명소를 가까운 순서로 세우고, 점심·주차·1박 숙소까지 붙여 드립니다.":["No course yet. Pick your departure point, weather, time and interests, then tap 🧭 Build course. Attractions are arranged nearest first, with lunch, parking and an overnight stay added.","まだコースを作っていません。出発地・天気・残り時間・好みを選んで🧭 コースを作る を押してください。条件に合う名所を近い順に並べ、昼食・駐車場・1泊の宿まで添えます。","还未生成路线。请选择出发地、天气、可用时间和偏好后点击 🧭 生成路线。将按由近到远安排景点，并加上午餐、停车和住宿。"],"알뜰":["Budget","節約","省钱"],"액티비티·스포츠":["Activities & sports","アクティビティ・スポーツ","活动·运动"],"약 {t}":["about {t}","約 {t}","约 {t}"],"양구":["Yanggu","楊口","杨口"],"양양":["Yangyang","襄陽","襄阳"],"어디? → 며칠? → 누구랑? → 무엇을? · 4가지를 고르면 바로 코스가 만들어져요 (지역·동행·취향은 복수 선택)":["Where? → How many days? → With whom? → What for? · Pick all four and a course is built right away (region, companions and interests allow multiple picks)","どこ？ → 何日？ → 誰と？ → 何を？・4つ選ぶとすぐにコースが作られます（地域・同行・好みは複数選択可）","去哪？ → 几天？ → 和谁？ → 做什么？· 选满4项立即生成路线（地区、同行者、偏好可多选）"],"언어 바꾸기":["Change language","言語を変える","切换语言"],"업체 입점·제휴 문의":["Partner listing · inquiries","店舗掲載・提携のお問い合わせ","商户入驻·合作咨询"],"여러 개 선택 가능":["Select multiple","複数選択可","可多选"],"여유":["Comfort","ゆとり","宽裕"],"여행 경비 계산기":["Trip cost calculator","旅行費用計算機","旅行费用计算器"],"여행 기간 · 남은 시간":["Trip length · time available","旅行期間・残り時間","旅行时长·可用时间"],"여행 날짜 선택":["Choose travel date","旅行日を選ぶ","选择旅行日期"],"여행 인원":["Group size","旅行人数","旅行人数"],"여행 정보":["Travel information","旅行情報","旅行信息"],"여행 조건 — 01~07":["Trip conditions — 01–07","旅行条件 — 01〜07","旅行条件 — 01~07"],"여행 준비":["Plan your trip","旅行の準備","旅行准备"],"여행 지역 고르기 — 18개 시·군 복수 선택":["Choose travel regions — 18 cities & counties, select multiple","旅行地域を選ぶ — 18市・郡から複数選択","选择旅行地区 — 18个市·郡可多选"],"여행 지역 선택":["Choose travel regions","旅行地域を選ぶ","选择旅行地区"],"여행 취향":["Interests","旅行の好み","旅行偏好"],"여행 취향 선택":["Choose interests","旅行の好みを選ぶ","选择旅行偏好"],"여행 코스 만들기 — 9단계 통합":["Build a trip course — unified 9 steps","旅行コース作り — 9ステップ統合","创建旅行路线 — 9步整合"],"연령대":["Age group","年代","年龄段"],"영월":["Yeongwol","寧越","宁越"],"예산":["Budget","予算","预算"],"예산 선택":["Choose budget","予算を選ぶ","选择预算"],"오늘":["Today","今日","今天"],"오늘 날씨":["Today's weather","今日の天気","今日天气"],"울산 (울산역/시청 일대)":["Ulsan (Ulsan Stn / City Hall)","蔚山（蔚山駅・市庁一帯）","蔚山（蔚山站/市厅一带）"],"원주":["Wonju","原州","原州"],"원주역":["Wonju Station","原州駅","原州站"],"위치를 못 받았어요 — 위치 권한을 허용하거나 서울역 출발 보조 링크를 이용해 주세요":["Couldn't get your location — allow location access or use the Seoul Station link","位置情報を取得できませんでした — 位置情報の許可をオンにするか、ソウル駅出発の補助リンクをご利用ください","无法获取位置 — 请允许位置权限或使用首尔站出发备用链接"],"이 브라우저에서는 위치를 쓸 수 없어요":["Location isn't available in this browser","このブラウザでは位置情報を使えません","此浏览器无法使用定位"],"이 사이트의 기능은 세 가지 상태 중 하나로 표시합니다.":["Every feature on this site carries one of three status labels.","このサイトの機能は3つの状態のいずれかで表示します。","本站功能以三种状态之一标示。"],"이 탭에 보여 드릴 반려견 동반 장소가 아직 없어요. 다른 탭을 골라 보세요.":["No dog-friendly places to show in this tab yet. Try another tab.","このタブに表示できる犬同伴スポットはまだありません。別のタブをお試しください。","此标签下暂无可展示的携宠地点，请切换其他标签。"],"이동 수단":["Transport","移動手段","交通方式"],"인제":["Inje","麟蹄","麟蹄"],"인천":["Incheon","仁川","仁川"],"인천 (인천역/시청 일대)":["Incheon (Incheon Stn / City Hall)","仁川（仁川駅・市庁一帯）","仁川（仁川站/市厅一带）"],"입력 방식 — 간편 입력 · 상세 입력":["Input mode — quick or detailed","入力方式 — かんたん入力・詳細入力","输入方式 — 简便输入 · 详细输入"],"전주 (전주역/시청 일대)":["Jeonju (Jeonju Stn / City Hall)","全州（全州駅・市庁一帯）","全州（全州站/市厅一带）"],"전체":["All","全体","全部"],"전체메뉴 닫기":["Close full menu","全体メニューを閉じる","关闭全部菜单"],"전체메뉴 펼치기":["Open full menu","全体メニューを開く","展开全部菜单"],"정선":["Jeongseon","旌善","旌善"],"제주공항 (제주국제공항)":["Jeju Airport (Jeju Int'l Airport)","済州空港（済州国際空港）","济州机场（济州国际机场）"],"조건 초기화 — 출발 위치·여행 지역·날짜·날씨·남은 시간·취향·이동 수단·인원·예산을 기본값으로":["Reset conditions — departure, regions, date, weather, time, interests, transport, group size and budget to defaults","条件をリセット — 出発地・地域・日付・天気・残り時間・好み・移動手段・人数・予算を初期値に","重置条件 — 出发地、地区、日期、天气、可用时间、偏好、交通方式、人数、预算恢复默认"],"조건에 맞는 곳이 없어요":["No places match these conditions","条件に合う場所がありません","没有符合条件的地点"],"지금 실제로 동작하는 기능입니다. 장소 정보(892곳)·지도 동선·도로 경로 계산(OSRM), 구글 시트 장소 반영, 업체 입점 접수(Google 시트 저장), 이 기기에 저장되는 일정 코드.":["Features that work right now: place data (892), map routes, road-based routing (OSRM), Google Sheet place updates, partner intake (saved to a Google Sheet), and itinerary codes saved on this device.","今実際に動作する機能です。スポット情報（892か所）・地図ルート・道路経路計算（OSRM）、Googleシートのスポット反映、提携申し込み受付（Googleシートに保存）、この端末に保存される日程コード。","目前实际运行的功能：地点信息（892处）、地图路线、道路路径计算（OSRM）、Google 表格地点更新、商户入驻申请（保存到 Google 表格）、保存在本机的行程代码。"],"지금은 이 기기에서 4명 점수를 합산하는 베타 테스트 단계입니다.":["Right now this is a beta that totals four players' scores on this device.","現在はこの端末で4人の点数を合計するベータテスト段階です。","目前为在本机汇总4人分数的测试版阶段。"],"지금은 주소·지도 링크만 제공하며, 서버 연동 후 실시간 길안내·혼잡도가 열립니다.":["Now only addresses and map links are provided; live navigation and congestion will open after server integration.","現在は住所・地図リンクのみ提供し、サーバー連携後にリアルタイム経路案内・混雑度が開きます。","目前仅提供地址和地图链接，服务器接入后开放实时导航与拥堵信息。"],"지도 기반 최종 일정":["Map-based final itinerary","地図ベースの最終日程","基于地图的最终行程"],"지도에서 코스 그리기":["Draw a course on the map","地図でコースを描く","在地图上画路线"],"지역":["Region","地域","地区"],"지역 전체 해제":["Clear regions","地域をすべて解除","清除全部地区"],"지역 카드·검색·반려견 전문관 정보를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.":["Couldn't load region cards, search and pet hub information. Check your internet connection and try again.","地域カード・検索・犬同伴専門館の情報を読み込めませんでした。インターネット接続を確認してもう一度お試しください。","无法加载地区卡片、搜索及携宠专区信息。请检查网络连接后重试。"],"창원 (창원역/시청 일대)":["Changwon (Changwon Stn / City Hall)","昌原（昌原駅・市庁一帯）","昌原（昌原站/市厅一带）"],"천안 (천안역 일대)":["Cheonan (Cheonan Stn area)","天安（天安駅一帯）","天安（天安站一带）"],"철원":["Cheorwon","鉄原","铁原"],"청주 (청주시청 일대)":["Cheongju (City Hall area)","清州（清州市庁一帯）","清州（清州市厅一带）"],"총 {km}km":["{km} km total","合計 {km}km","共 {km}km"],"축제·지역화폐":["Festivals · local currency","祭り・地域通貨","庆典·地方货币"],"춘천":["Chuncheon","春川","春川"],"춘천역":["Chuncheon Station","春川駅","春川站"],"출발":["From","出発","出发"],"출발 시각":["Departure time","出発時刻","出发时间"],"출발 위치":["Departure point","出発地","出发地"],"출발지 선택":["Choose departure","出発地を選ぶ","选择出发地"],"취향·테마 · 여러 개 선택":["Interests & themes · select multiple","好み・テーマ・複数選択可","偏好·主题 · 可多选"],"코스를 만들면 조건에 맞는 관광지·맛집·숙소를 먼저 골라 여기에 정리합니다.":["When a course is built, matching attractions, food spots and stays are picked and listed here first.","コースを作ると、条件に合う観光地・グルメ・宿泊先を先に選んでここにまとめます。","生成路线后，会先在此列出符合条件的景点、美食和住宿。"],"쿠폰·지역화폐":["Coupons · local currency","クーポン・地域通貨","优惠券·地方货币"],"태백":["Taebaek","太白","太白"],"테마":["Theme","テーマ","主题"],"테마·반려견":["Themes · with a dog","テーマ・愛犬","主题·带宠物"],"편의·혜택":["Convenience & benefits","便利・特典","便利·优惠"],"평창":["Pyeongchang","平昌","平昌"],"포항 (포항역/시청 일대)":["Pohang (Pohang Stn / City Hall)","浦項（浦項駅・市庁一帯）","浦项（浦项站/市厅一带）"],"한 자리에 없어도 됩니다 — 같은 팀 코드로 친구와 함께 칩니다. 팀 점수 합산·정산은 서버 연동 후 제공됩니다.":["No need to be in the same place — play with friends using the same team code. Team score totals and settlement will come after server integration.","同じ場所にいなくても大丈夫 — 同じチームコードで友達と一緒にプレイできます。チーム合計・精算はサーバー連携後に提供されます。","不必在同一地点 — 使用同一团队代码即可与朋友一起挑战。团队分数汇总与结算将在服务器接入后提供。"],"현위치 출발":["From my location","現在地から出発","当前位置出发"],"현위치를 먼저 잡아 주세요":["Set your current location first","まず現在地を取得してください","请先获取当前位置"],"현재 조건":["Current conditions","現在の条件","当前条件"],"홍천":["Hongcheon","洪川","洪川"],"화천":["Hwacheon","華川","华川"],"횡성":["Hoengseong","横城","横城"],"🌅 동해":["🌅 Donghae","🌅 東海","🌅 东海"],"🌅 새벽출발~밤도착":["🌅 Dawn start – late night","🌅 早朝出発〜夜到着","🌅 凌晨出发~夜晚到达"],"🌊 고성":["🌊 Goseong","🌊 高城","🌊 高城"],"🌲 인제":["🌲 Inje","🌲 麟蹄","🌲 麟蹄"],"🌽 홍천":["🌽 Hongcheon","🌽 洪川","🌽 洪川"],"🍗 춘천":["🍗 Chuncheon","🍗 春川","🍗 春川"],"🍽️ 맛집·카페":["🍽️ Food · Cafés","🍽️ グルメ・カフェ","🍽️ 美食·咖啡"],"🎨 문화·역사":["🎨 Culture · History","🎨 文化・歴史","🎨 文化·历史"],"🎨 원주":["🎨 Wonju","🎨 原州","🎨 原州"],"🎯 도착: 맞춤 코스 자동 추천":["🎯 Destination: custom course recommendation","🎯 到着：カスタムコース自動推薦","🎯 目的地：定制路线自动推荐"],"🎯 양구":["🎯 Yanggu","🎯 楊口","🎯 杨口"],"🎵 정선":["🎵 Jeongseon","🎵 旌善","🎵 旌善"],"🏂 액티비티":["🏂 Activities","🏂 アクティビティ","🏂 活动体验"],"🏄 양양":["🏄 Yangyang","🏄 襄陽","🏄 襄阳"],"🏔️ 자연·등산":["🏔️ Nature · Hiking","🏔️ 自然・登山","🏔️ 自然·登山"],"🏨 숙소":["🏨 Stay","🏨 宿泊","🏨 住宿"],"🐄 횡성":["🐄 Hoengseong","🐄 横城","🐄 横城"],"🐑 평창":["🐑 Pyeongchang","🐑 平昌","🐑 平昌"],"🐟 화천":["🐟 Hwacheon","🐟 華川","🐟 华川"],"🐶 반려견":["🐶 With a dog","🐶 愛犬と","🐶 带宠物狗"],"🐶 반려견 동반":["🐶 With a dog","🐶 愛犬同伴","🐶 可携宠"],"👆 버튼으로 쉽게 고르기":["👆 Easy pick with buttons","👆 ボタンでかんたん選択","👆 按钮轻松选"],"👨‍👩‍👧 가족·아이":["👨‍👩‍👧 Family · kids","👨‍👩‍👧 家族・子ども","👨‍👩‍👧 家庭·孩子"],"👨‍👩‍👧‍👦 가족·아이":["👨‍👩‍👧‍👦 Family · kids","👨‍👩‍👧‍👦 家族・子ども","👨‍👩‍👧‍👦 家庭·孩子"],"👴 어르신·부모님":["👴 Seniors · parents","👴 お年寄り・ご両親","👴 长辈·父母"],"💑 연인·커플":["💑 Couples","💑 恋人・カップル","💑 情侣·恋人"],"💑 커플 드라이브":["💑 Couple drive","💑 カップルドライブ","💑 情侣自驾"],"📍 명소":["📍 Attraction","📍 名所","📍 景点"],"📍 찾는 중…":["📍 Locating…","📍 取得中…","📍 定位中…"],"📍 현위치 → 대중교통 (네이버) ↗":["📍 From my location → transit (Naver) ↗","📍 現在地 → 公共交通（Naver）↗","📍 当前位置 → 公共交通（Naver）↗"],"📍 현위치 → 대중교통 (카카오) ↗":["📍 From my location → transit (Kakao) ↗","📍 現在地 → 公共交通（Kakao）↗","📍 当前位置 → 公共交通（Kakao）↗"],"📍 현위치 잡기":["📍 Get my location","📍 現在地を取得","📍 获取当前位置"],"📍 현위치를 출발지로 잡았어요":["📍 Using your current location as the departure point","📍 現在地を出発地に設定しました","📍 已将当前位置设为出发地"],"🕊️ 철원":["🕊️ Cheorwon","🕊️ 鉄原","🕊️ 铁原"],"🕳️ 삼척":["🕳️ Samcheok","🕳️ 三陟","🕳️ 三陟"],"🗂 전체메뉴":["🗂 Full menu","🗂 全体メニュー","🗂 全部菜单"],"🚉 18개 시·군 거점 환승 가이드":["🚉 Transfer guide to 18 cities & counties","🚉 18市・郡の拠点乗換ガイド","🚉 18个市·郡枢纽换乘指南"],"🚌 대중교통":["🚌 Public transit","🚌 公共交通","🚌 公共交通"],"🚗 자동차":["🚗 Car","🚗 車","🚗 自驾"],"🚧 서버 연동 후 제공되는 기능":["🚧 Features coming after server integration","🚧 サーバー連携後に提供される機能","🚧 服务器接入后提供的功能"],"🚶 도보":["🚶 Walk","🚶 徒歩","🚶 步行"],"🛍️ 시장·쇼핑":["🛍️ Markets · Shopping","🛍️ 市場・ショッピング","🛍️ 市场·购物"],"🦑 속초":["🦑 Sokcho","🦑 束草","🦑 束草"],"🧘 혼자":["🧘 Solo","🧘 ひとり","🧘 独自一人"],"🧘 혼자 힐링":["🧘 Solo healing","🧘 ひとり癒し","🧘 独自疗愈"],"🧘 힐링·휴양":["🧘 Healing · Relaxation","🧘 ヒーリング・保養","🧘 疗愈·休养"],"🧭 코스 만들기 — 01~07 조건으로":["🧭 Build course — with conditions 01–07","🧭 コースを作る — 01〜07の条件で","🧭 生成路线 — 按01~07条件"],"반려견과 함께 갈 수 있는 곳만 모았습니다. 확인된 반려견 동반 명소 13곳 · 반려견 동반 확인 식당·카페 36곳 + 현장 확인 후보 6곳(합계 42곳) · 애견동반 숙소 25곳 · 시·군별 산책 코스 9개. 출입 가능 여부는 꼭 현장에서 한 번 더 확인하세요.":["Only places you can visit with a dog are collected here. Confirmed dog-friendly attractions 13 · confirmed dog-friendly restaurants & cafés 36 + 6 candidates to confirm on site (42 total) · dog-friendly stays 25 · 9 walking courses by city/county. Please double-check entry rules on site before visiting.","愛犬と一緒に行ける場所だけを集めました。確認済みの犬同伴名所13か所・犬同伴確認済みの飲食店・カフェ36か所＋現地確認候補6か所（合計42か所）・犬同伴宿泊25か所・市・郡別散歩コース9本。入場可否は必ず現地でもう一度ご確認ください。","仅收录可携宠物狗前往的地点。已确认可携宠景点13处 · 已确认可携宠餐厅·咖啡36处 + 需现场确认候选6处（合计42处）· 可携宠住宿25处 · 各市·郡散步路线9条。能否进入请务必在现场再次确认。"],"식당/카페 42곳 — 반려견 동반 확인 36곳 + 현장 확인 후보 6곳":["Food & café 42 — 36 confirmed dog-friendly + 6 to confirm on site","飲食店・カフェ42か所 — 犬同伴確認済み36か所＋現地確認候補6か所","餐厅·咖啡42处 — 已确认可携宠36处 + 需现场确认候选6处"],"명소 13곳 — 반려견 동반 명소":["Attractions 13 — dog-friendly attractions","名所13か所 — 犬同伴名所","景点13处 — 可携宠景点"],"숙소 25곳 — 애견동반 숙소":["Stays 25 — dog-friendly stays","宿泊25か所 — 犬同伴宿泊","住宿25处 — 可携宠住宿"],"산책 코스 9개 — 시·군별 반려견 산책 코스":["9 walking courses — dog walks by city/county","散歩コース9本 — 市・郡別犬散歩コース","散步路线9条 — 各市·郡携宠散步路线"],"전체메뉴 — 모든 기능 한눈에":["Full menu — every feature at a glance","全体メニュー — すべての機能を一覧","全部菜单 — 所有功能一目了然"],"ⓘ 안내 — 상태 표시 · 규칙 기반(베타) · 쉬운 화면 사용법":["ⓘ Guide — status labels · rule-based (beta) · easy screen tips","ⓘ 案内 — 状態表示・ルールベース（ベータ）・わかりやすい画面の使い方","ⓘ 说明 — 状态标识 · 基于规则（测试版）· 易用界面用法"],"장소 데이터 892곳":["Place data: 892 places","スポットデータ892か所","地点数据892处"],"지도 동선":["Map route","地図ルート","地图路线"],"도로 경로(OSRM)":["Road routing (OSRM)","道路経路（OSRM）","道路路径（OSRM）"],"실시간 교통 반영":["Real-time traffic","リアルタイム交通の反映","实时交通"],"반려견 동반 정보":["Dog-friendly information","犬同伴情報","携宠信息"],"입점·제휴 접수":["Partner listings & inquiries","掲載・提携の受付","入驻·合作申请"],"Google 시트 저장":["Saved to Google Sheet","Googleシートに保存","保存到 Google 表格"],"회원 서버·온라인 예약·결제":["Member server · online booking & payment","会員サーバー・オンライン予約・決済","会员服务器·在线预约·支付"],"업체 입점·제휴":["Partner listings","店舗掲載・提携","商户入驻·合作"],"입점·제휴 신청은 아래 접수 폼으로 받으며, 접수 내용은 Google 시트에 저장됩니다. 광고·제휴 업체는 제휴·광고(예정) 배지로 일반 관광정보(일반 정보)와 엄격히 구분합니다.":["Listing and partnership requests are taken through the form below and saved to a Google Sheet. Partnered or advertised places are clearly marked with the 'Partner · Ad (planned)' badge and kept separate from general information ('General info').","掲載・提携のお申し込みは下の受付フォームで受け付け、内容はGoogleシートに保存されます。広告・提携先は「提携・広告（予定）」バッジで一般の観光情報（一般情報）と明確に区別します。","入驻·合作申请可通过下方表单提交，内容会保存到 Google 表格。广告·合作商户以“合作·广告（计划）”标识与一般旅游信息（一般信息）严格区分。"]};
+; (function () { var A = window.__GW36_PH || {}, B = window.__GW48_PH || {}, k;
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k)) A[k] = B[k];
+  window.__GW36_PH = A;
+  try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e48) {}
+})();
 })();
 /* ══ 강원도착 v46b — 18개 시·군 '겉바속초' 네이밍 (한국어 별칭 단독 · EN/日/中 공식지명 포함) + 메인 히어로 사진 랜덤 ══
    ① 첫 화면(#v46Naming · 🧭 여행 시작하기 바로 아래) 가로 스크롤 18개 시·군 네이밍 칩 바
@@ -30609,3 +30735,692 @@ window.__GW47_PH = {"글자 크기 고르기":["Choose text size","文字サイ�
   setTimeout(function () { paint(); state(); }, 400);
   setTimeout(function () { paint(); state(); }, 1400);
 })();
+
+/* ══ 강원도착 v48 추가분 ══ */
+/* ══ 강원도착 v48 — ① 반려견 전문관 수치·상태(불러오는 중/오류/결과 없음) ② 9단계 통합 여행 코스 + 4버튼(무엇을?)
+     ③ 실제 운영 / 베타 테스트 / 개발 예정 상태 표시 ④ 대중교통 현위치 출발 ══
+   - 반려견 전문관: renderPetHub 패치는 build_v48.py에서 app.js 원문을 교체(상태 구분·탭 숫자=렌더 결과 수)
+   - 9단계 통합: 01 출발지 → 02 여행 지역(18개 시·군) → 03 여행 날짜 → 04 교통수단 → 05 동행자 → 06 여행 취향(무엇을 + 테마)
+     → 07 예산 → 08 관광지 자동 추천(#v48Recs) → 09 지도 기반 최종 일정(#gwpOut + #v30AiOut)
+     · 간편 입력(#v39PaneSimple) ↔ 상세 입력(#v39PaneDetail) 은 같은 상태를 공유(요약 #v48Summary)
+     · 02 도시 칩 ↔ __GW17.ids() ↔ 3버튼 pick.where / 05 동행자 칩 ↔ 연령대·테마·인원 ↔ pick.who / 06 무엇을 칩 ↔ pick.what + 맛집 비중 칩
+   - 상태 표시: 배지(.v48-st) · ⓘ 안내 모달 범례 · 데이터 로딩 실패/0건 구분(#v48DataErr · 검색 결과 오류 카드)
+   - 대중교통: 대중교통 모달 카드·시군 상세 링크를 현위치(gw.lastLoc.v1) 출발로 — 없으면 안내 + 📍 현위치 잡기 */
+(function () {
+  'use strict';
+  if (window.__gw48) return;
+  var LI = { en: 0, ja: 1, zh: 2 };
+  var HANG = /[\uac00-\ud7a3]/;
+  function $(id) { return document.getElementById(id); }
+  function qs(s, r) { try { return (r || document).querySelector(s); } catch (e) { return null; } }
+  function qsa(s, r) { try { return Array.prototype.slice.call((r || document).querySelectorAll(s)); } catch (e) { return []; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function lang() {
+    try { if (window.__GW23 && window.__GW23.lang) { var l = window.__GW23.lang(); if (l) return l.indexOf('zh') === 0 ? 'zh' : l; } } catch (e) {}
+    try { var s = localStorage.getItem('gw.lang.v23'); if (s === 'en' || s === 'ja' || s === 'zh') return s; } catch (e2) {}
+    var d = String(document.documentElement.getAttribute('lang') || 'ko');
+    if (d.indexOf('zh') === 0) return 'zh';
+    return (d === 'en' || d === 'ja') ? d : 'ko';
+  }
+  function t48(ko) {
+    var l = lang(); if (l === 'ko') return ko;
+    var d = window.__GW48_PH || {}; var v = d[ko];
+    if (v && v[LI[l]]) return v[LI[l]];
+    try { var I = window.__gw47I18N; if (I && I.t) { var x = I.t(ko); if (x && x !== ko && !HANG.test(x)) return x; } } catch (e) {}
+    return ko;
+  }
+  function t48f(ko, map) {
+    var s = t48(ko);
+    for (var k in (map || {})) if (Object.prototype.hasOwnProperty.call(map, k)) s = s.split('{' + k + '}').join(String(map[k] == null ? '' : map[k]));
+    return s;
+  }
+  function toast(msg) { try { if (window.__GWP && window.__GWP.toast) { window.__GWP.toast(msg); return; } } catch (e) {} }
+  function cityName(id) {
+    var cs = ((window.__GWP_DATA || {}).cities) || [];
+    for (var i = 0; i < cs.length; i++) if (cs[i].i === id) return cs[i].n;
+    return id || '';
+  }
+  function pressedVal(sel) { var b = qs(sel + '[aria-pressed="true"]'); return b ? b.getAttribute(sel.replace(/.*\[/, '').replace(/\]$/, '')) : ''; }
+  function chipVal(sel, attrSel) { var b = qs(sel + '[aria-pressed="true"]'); return b ? b.getAttribute(attrSel) : ''; }
+
+  /* ═════════ ① 데이터 로딩 상태 (불러오는 중 / 오류 / 정상) ═════════ */
+  function dataState() {
+    var force = '';
+    try { force = window.__GW48_DATA_FORCE || ''; } catch (e0) {}
+    if (force) return force;
+    var boot = null; try { boot = window.__GW35_BOOT; } catch (e1) {}
+    if (!boot || !boot.mode) return 'loading';
+    var G = window.__GWP_DATA; var pl = window.__gwPL || window.PL || window.__GW_PL_RAW || [];
+    if (!G || !Array.isArray(G.spots) || !G.spots.length) return 'error';
+    if (!pl || !pl.length) return 'error';
+    return 'ok';
+  }
+  function dataBlockHtml(kind) {
+    var st = dataState();
+    if (st === 'loading') {
+      return '<div class="gw19-empty v48-data-block" data-v48data="loading" role="status"><b>⏳ 불러오는 중…</b><br>관광 정보를 불러오고 있어요. 잠시만 기다려 주세요.</div>';
+    }
+    return '<div class="gw19-empty v48-data-block err" data-v48data="error" role="alert"><b>⚠️ 불러오지 못했어요 — ↻ 다시 시도</b><br>관광 정보를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요. <button type="button" class="v48-retry" data-v48retry="data">↻ 다시 시도</button></div>';
+  }
+  function dataBlock(kind, box) {
+    var st = dataState();
+    if (st === 'ok') return false;
+    if (box) box.innerHTML = dataBlockHtml(kind);
+    return true;
+  }
+  function syncDataBanner() {
+    var b = $('v48DataErr'); if (!b) return;
+    var st = dataState();
+    if (st === 'ok') { b.hidden = true; b.innerHTML = ''; return; }
+    b.hidden = false;
+    b.innerHTML = st === 'loading'
+      ? '<b>⏳ 불러오는 중…</b> <span>관광 정보를 불러오고 있어요. 잠시만 기다려 주세요.</span>'
+      : '<b>⚠️ 불러오지 못했어요 — ↻ 다시 시도</b> <span>지역 카드·검색·반려견 전문관 정보를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.</span> <button type="button" class="v48-retry" data-v48retry="data">↻ 다시 시도</button>';
+  }
+  function retryData() {
+    window.__GW48_DATA_FORCE = ''; window.__GW48_PET_FORCE = '';
+    if (dataState() === 'ok') {
+      try { if (window.__gw31 && window.__gw31.renderPet) window.__gw31.renderPet(); } catch (e) {}
+      syncDataBanner(); renderRecs(); renderSummary();
+    } else {
+      try { location.reload(); } catch (e2) {}
+    }
+  }
+  function petState() { var b = $('v31PetBody'); return b ? (b.getAttribute('data-v48petstate') || '') : ''; }
+
+  /* ═════════ ② 4️⃣ 무엇을? (취향/테마) — 06 여행 취향 단계와 같은 상태 ═════════ */
+  var WHAT_IDS = ['eat', 'culture', 'nature', 'active', 'heal', 'shop'];
+  var WHAT_LB = { eat: '🍽️ 맛집·카페', culture: '🎨 문화·역사', nature: '🏔️ 자연·등산', active: '🏂 액티비티', heal: '🧘 힐링·휴양', shop: '🛍️ 시장·쇼핑' };
+  var WHAT_RE = {
+    culture: /박물관|미술관|전시관|전시|문학관|기념관|사찰|역사유적|전통마을|마을|유적|향교|서원|사적/,
+    nature: /계곡|자연명소|공원|산|산·|폭포|해변|해안|수목원|휴양림|숲|호수|섬|고원|동굴|약수터|탐방로|산책로|케이블카|목장|정자|전망|바위|강·|나루|지질|댐|드라이브/,
+    active: /액티비티|체험|레저|스키|설원|서핑|수상|카트|루지|패러글라이딩|케이블카|레일바이크|캠핑|빠지/,
+    heal: /휴양림|온천|수목원|공원|호수|사찰|미술관|문학관|산책로|마을길|정자|전망|휴양|명상|힐링/,
+    shop: /시장|먹거리|마트|마을|상가|거리/
+  };
+  var whatSel = [];
+  function whatIds() { return (whatSel || []).filter(function (x) { return x !== 'any' && x !== 'eat'; }); }
+  function whatAllow(s) {
+    var w = whatIds(); if (!w.length) return true;
+    var k = String((s && s.k) || ''), nm = String((s && s.n) || ''), th = (s && s.th) || [];
+    var txt = k + ' ' + nm;
+    for (var i = 0; i < w.length; i++) {
+      var id = w[i];
+      if (id === 'nature' && th.indexOf('camp') >= 0) return true;
+      if (id === 'heal' && th.indexOf('solo') >= 0) return true;
+      if (WHAT_RE[id] && WHAT_RE[id].test(txt)) return true;
+    }
+    return false;
+  }
+  function whatScore(s) {
+    var w = whatIds(); if (!w.length) return 0;
+    var k = String((s && s.k) || ''), nm = String((s && s.n) || ''), th = (s && s.th) || [], n = 0, txt = k + ' ' + nm;
+    for (var i = 0; i < w.length; i++) {
+      var id = w[i];
+      if ((WHAT_RE[id] && WHAT_RE[id].test(txt)) || (id === 'nature' && th.indexOf('camp') >= 0) || (id === 'heal' && th.indexOf('solo') >= 0)) n++;
+    }
+    return n * 3;
+  }
+  function parseWhatFromText(t) {
+    t = String(t || '');
+    if (t.indexOf('취향은 상관없어') >= 0) return ['any'];
+    var out = [];
+    if (/맛집|카페|먹거리|먹방|음식|식당/.test(t)) out.push('eat');
+    if (/문화|역사|박물관|미술관|사찰|전시|유적/.test(t)) out.push('culture');
+    if (/자연|등산|계곡|바다|해변|산행|숲|폭포|트레킹|산책/.test(t)) out.push('nature');
+    if (/액티비티|체험|레저|서핑|스키|루지|카트|패러글라이딩|케이블카|수상/.test(t)) out.push('active');
+    if (/힐링|휴양|온천|조용|한적/.test(t)) out.push('heal');
+    if (/시장|쇼핑|장보기|마트/.test(t)) out.push('shop');
+    return out;
+  }
+  function syncWhatChips() {
+    qsa('.v48-what[data-v48what]').forEach(function (b) {
+      var v = b.getAttribute('data-v48what'), on = false;
+      if (v === 'any') on = (!whatSel.length || whatSel.indexOf('any') >= 0);
+      else on = whatSel.indexOf(v) >= 0;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var ec = $('gw26EatChip');
+    if (ec) {
+      var eatOn = whatSel.indexOf('eat') >= 0;
+      if ((ec.getAttribute('aria-pressed') === 'true') !== eatOn) {
+        /* 맛집 비중 칩(같은 상태)과 동기 — 클릭 이벤트로 기존 상태(state.eat)까지 맞춘다 */
+        try { ec.click(); } catch (e) {}
+      }
+    }
+  }
+  function setWhat(arr, src) {
+    var next = [];
+    (arr || []).forEach(function (x) {
+      if (x === 'any') { if (!next.length) next = ['any']; return; }
+      if (WHAT_IDS.indexOf(x) < 0) return;
+      var ia = next.indexOf('any'); if (ia >= 0) next.splice(ia, 1);
+      if (next.indexOf(x) < 0) next.push(x);
+    });
+    whatSel = next;
+    syncWhatChips();
+    try { if (window.__gw34 && window.__gw34.pick && window.__gw34.pick.set) window.__gw34.pick.set({ what: whatSel.slice() }); } catch (e1) {}
+    afterStateChange(src || 'what');
+    return whatSel.slice();
+  }
+  function toggleWhat(id) {
+    if (id === 'any') { whatSel = (whatSel.length === 1 && whatSel[0] === 'any') ? [] : ['any']; }
+    else {
+      var ia = whatSel.indexOf('any'); if (ia >= 0) whatSel.splice(ia, 1);
+      var i = whatSel.indexOf(id);
+      if (i >= 0) whatSel.splice(i, 1); else whatSel.push(id);
+    }
+    syncWhatChips();
+    try { if (window.__gw34 && window.__gw34.pick && window.__gw34.pick.set) window.__gw34.pick.set({ what: whatSel.slice() }); } catch (e1) {}
+    afterStateChange('what');
+    return whatSel.slice();
+  }
+  function toggleWhatNoRerun(id) {
+    window.__GW48_NO_RERUN = true;
+    try { return toggleWhat(id); } finally { window.__GW48_NO_RERUN = false; }
+  }
+
+  /* ═════════ ② 동행자 칩 ↔ 연령대·테마·인원 ═════════ */
+  var WHO_IDS = ['family', 'parents', 'dog', 'couple', 'solo'];
+  function themePressed(t) { var b = qs('#gwpForm [data-gwp-t="' + t + '"]'); return !!(b && b.getAttribute('aria-pressed') === 'true'); }
+  function clickTheme(t, on) { var b = qs('#gwpForm [data-gwp-t="' + t + '"]'); if (b && ((b.getAttribute('aria-pressed') === 'true') !== on)) { try { b.click(); } catch (e) {} } }
+  function agePressed(a) { try { var ag = (window.__gw37 && window.__gw37.ages) ? window.__gw37.ages() : []; return ag.indexOf(a) >= 0; } catch (e) { return false; } }
+  function clickAge(a, on) { var b = qs('#gwpForm [data-gwp-age="' + a + '"]'); if (b && (agePressed(a) !== on)) { try { b.click(); } catch (e) {} } }
+  function clickPeople(p) { var b = qs('#gwpForm [data-gwp-p="' + p + '"]'); if (b && b.getAttribute('aria-pressed') !== 'true') { try { b.click(); } catch (e) {} } }
+  function derivedWho() {
+    var out = [];
+    if (themePressed('family') || agePressed('infant')) out.push('family');
+    if (agePressed('senior')) out.push('parents');
+    if (themePressed('dog')) out.push('dog');
+    if (themePressed('couple') || agePressed('2030')) out.push('couple');
+    if (themePressed('solo')) out.push('solo');
+    return out;
+  }
+  function toggleWho(id) {
+    var on = derivedWho().indexOf(id) >= 0;
+    window.__GW48_NO_RERUN = true;
+    if (id === 'family') { clickTheme('family', !on); clickAge('infant', !on); if (!on) clickPeople('34'); }
+    else if (id === 'parents') { clickAge('senior', !on); if (!on) clickPeople('34'); }
+    else if (id === 'dog') { clickTheme('dog', !on); }
+    else if (id === 'couple') { clickTheme('couple', !on); clickAge('2030', !on); if (!on) clickPeople('2'); }
+    else if (id === 'solo') {
+      if (!on) { clickTheme('dog', false); clickTheme('family', false); clickTheme('couple', false); clickAge('infant', false); clickAge('senior', false); clickAge('2030', false); clickPeople('1'); }
+      clickTheme('solo', !on);
+    }
+    window.__GW48_NO_RERUN = false;
+    syncAll(true);
+  }
+  function syncWhoChips() {
+    var d = derivedWho();
+    qsa('.v48-who[data-v48who]').forEach(function (b) {
+      b.setAttribute('aria-pressed', d.indexOf(b.getAttribute('data-v48who')) >= 0 ? 'true' : 'false');
+    });
+    return d;
+  }
+
+  /* ═════════ ② 상태 읽기·요약·동기화 ═════════ */
+  function localState() {
+    var ids = []; try { ids = (window.__GW17 && window.__GW17.ids) ? (window.__GW17.ids() || []) : []; } catch (e) {}
+    var sel = $('gwpOrg');
+    var themes = qsa('#gwpForm [data-gwp-t][aria-pressed="true"]').map(function (b) { return b.getAttribute('data-gwp-t'); }).filter(function (x) { return x !== 'any'; });
+    var dd = $('gwpDate');
+    var eatC = $('gw26EatChip');
+    var p = { where: [], days: '', who: [], what: [] };
+    try { if (window.__gw34 && window.__gw34.pick && window.__gw34.pick.state) p = window.__gw34.pick.state() || p; } catch (e2) {}
+    return {
+      mode: (function () { var pd = $('v39PaneDetail'); return (pd && !pd.hidden) ? 'detail' : 'simple'; })(),
+      origin: sel ? sel.value : 'my',
+      cities: ids.slice(),
+      date: dd ? dd.value : '',
+      budget: chipVal('#gwpForm [data-gwp-b]', 'data-gwp-b'),
+      weather: chipVal('#gwpForm [data-gwp-w]', 'data-gwp-w'),
+      move: chipVal('#gwpForm [data-gwp-m]', 'data-gwp-m'),
+      people: chipVal('#gwpForm [data-gwp-p]', 'data-gwp-p'),
+      cost: chipVal('#gwpForm [data-gwp-c]', 'data-gwp-c'),
+      themes: themes,
+      eat: !!(eatC && eatC.getAttribute('aria-pressed') === 'true'),
+      who: derivedWho(),
+      what: whatSel.slice(),
+      ages: (function () { try { return (window.__gw37 && window.__gw37.ages) ? window.__gw37.ages() : []; } catch (e3) { return []; } })(),
+      start: (function () { try { return (window.__gw37 && window.__gw37.startMin) ? window.__gw37.startMin() : null; } catch (e4) { return null; } })(),
+      pick: p
+    };
+  }
+  var BUDGET_KO = { '2h': '2~3시간', 'half': '반나절 5시간', 'day': '당일 8시간', '2day': '1박 2일', '3day': '2박 3일', 'dawn': '🌅 새벽출발~밤도착' };
+  var BUDGET_PICK = { '2h': '', 'half': '', 'day': 'day', '2day': 'two', '3day': 'three', 'dawn': '' };
+  var MOVE_KO = { car: '🚗 자동차', bus: '🚌 대중교통', walk: '🚶 도보' };
+  var COST_KO = { save: '알뜰', normal: '보통', rich: '여유' };
+  var THEME_KO = { dog: '🐶 반려견 동반', family: '👨‍👩‍👧‍👦 가족·아이', couple: '💑 커플 드라이브', solo: '🧘 혼자 힐링', camp: '⛺ 캠핑·낚시·등산' };
+  function originLabel() {
+    var sel = $('gwpOrg'); if (!sel) return t48('선택 안 함');
+    var v = sel.value;
+    if (v === 'my') return t48('내 위치');
+    if (v && v.indexOf('h:') === 0) return t48(cityName(v.slice(2))) + ' ' + t48('출발');
+    if (v && v.indexOf('o:') === 0) {
+      var id = v.slice(2), nm = '';
+      var os = ((window.__GWP_DATA || {}).orgs) || [];
+      for (var i = 0; i < os.length; i++) if (os[i][0] === id) { nm = os[i][1]; break; }
+      if (!nm && sel.options && sel.selectedIndex >= 0) nm = String(sel.options[sel.selectedIndex].textContent || '').replace(/\s+/g, ' ').trim();
+      return t48(nm) + ' ' + t48('출발');
+    }
+    return t48('선택 안 함');
+  }
+  var lastSummarySig = '';
+  function renderSummary() {
+    var box = $('v48Summary'); if (!box) return;
+    var S = localState();
+    var parts = [];
+    parts.push(t48('출발') + ' ' + originLabel());
+    parts.push(t48('지역') + ' ' + (S.cities.length ? S.cities.map(function (id) { return t48(cityName(id)); }).join('·') : t48('전체')));
+    parts.push(t48('날짜') + ' ' + (S.date ? S.date : t48('오늘')) + (S.budget ? ' · ' + t48(BUDGET_KO[S.budget] || S.budget) : ''));
+    parts.push(t48('교통') + ' ' + t48(MOVE_KO[S.move] || '🚗 자동차'));
+    parts.push(t48('동행') + ' ' + (S.who.length ? S.who.map(function (w) { return t48(WHO_LB[w] || w); }).join('·') : t48('미선택')));
+    parts.push(t48('무엇을') + ' ' + (S.what.length && S.what.indexOf('any') < 0 ? S.what.map(function (w) { return t48(WHAT_LB[w] || w); }).join('·') : t48('전체')));
+    parts.push(t48('테마') + ' ' + (S.themes.length ? S.themes.map(function (w) { return t48(THEME_KO[w] || w); }).join('·') : t48('전체')));
+    parts.push(t48('예산') + ' ' + t48(COST_KO[S.cost] || '보통'));
+    if (S.start != null) parts.push(t48('출발 시각') + ' ' + ('0' + Math.floor(S.start / 60)).slice(-2) + ':' + ('0' + (S.start % 60)).slice(-2));
+    var txt = t48('현재 조건') + ' · ' + parts.join(' · ');
+    var sig = txt + '|' + lang();
+    if (sig === lastSummarySig && box.textContent === txt) return;
+    lastSummarySig = sig;
+    box.textContent = txt;
+    syncCityHint();
+  }
+  var WHO_LB = { family: '👨‍👩‍👧 가족·아이', parents: '👴 어르신·부모님', dog: '🐶 반려견', couple: '💑 연인·커플', solo: '🧘 혼자' };
+  function syncCityHint() {
+    var h = $('v48CityHint'); if (!h) return;
+    var ids = []; try { ids = (window.__GW17 && window.__GW17.ids) ? (window.__GW17.ids() || []) : []; } catch (e) {}
+    var txt = ids.length
+      ? t48f('{n}곳 선택 — 선택한 지역을 경유해 코스를 짭니다. 다시 누르면 해제', { n: ids.length })
+      : t48('선택하지 않으면 출발지에서 가까운 순서로 18개 시·군 전체에서 고릅니다.');
+    if (h.textContent !== txt) h.textContent = txt;
+  }
+  function syncCityChips() {
+    var ids = []; try { ids = (window.__GW17 && window.__GW17.ids) ? (window.__GW17.ids() || []) : []; } catch (e) {}
+    var sig = ids.join('|');
+    if (sig === lastCitySig) return ids;
+    lastCitySig = sig;
+    qsa('.v48-city[data-v48city]').forEach(function (b) {
+      b.setAttribute('aria-pressed', ids.indexOf(b.getAttribute('data-v48city')) >= 0 ? 'true' : 'false');
+    });
+    return ids;
+  }
+  var lastCitySig = '';
+  function toggleCity(id) {
+    var ids = []; try { ids = (window.__GW17 && window.__GW17.ids) ? (window.__GW17.ids() || []) : []; } catch (e) {}
+    var i = ids.indexOf(id);
+    if (i >= 0) ids.splice(i, 1); else ids.push(id);
+    applyCities(ids);
+  }
+  function applyCities(ids, noSync) {
+    try {
+      if (window.__GW17) {
+        if (ids.length && window.__GW17.on && !window.__GW17.on()) window.__GW17.toggle(true);
+        window.__GW17.setIds(ids);
+      }
+    } catch (e) {}
+    lastCitySig = '';
+    if (!noSync) syncAll(true);
+  }
+  /* ⏰ 직접 입력 칩 — 현재 출발 시각 표시 · 4개 칩과 동기화 · 칩에 없으면 직접 입력 활성 표시 */
+  function syncDirect48() {
+    var st = 540; try { st = (window.__gw37 && window.__gw37.startMin) ? window.__gw37.startMin() : 540; } catch (e) { }
+    if (st == null) st = 540;
+    var hv = ('0' + Math.floor(st / 60)).slice(-2) + ':' + ('0' + (st % 60)).slice(-2);
+    var isChip = [360, 540, 720, 900].indexOf(st) >= 0;
+    qsa('[data-v48directtx]').forEach(function (s) { var tx = t48('⏰ 직접 입력') + ' · ' + hv; if (s.textContent !== tx) s.textContent = tx; });
+    var lab = $('v48DirectA');
+    if (lab) {
+      if (isChip) lab.classList.remove('is-active'); else lab.classList.add('is-active');
+      lab.setAttribute('data-v48direct', isChip ? 'chip' : 'active');
+      lab.setAttribute('aria-current', isChip ? 'false' : 'true');
+    }
+  }
+  var syncing = false, lastSyncSig = '';
+  var lastPickMirror = '';
+  var mirrorSkip = false, budgetTouched = false;
+  var PICK_BUDGET = { day: 'day', two: '2day', three: '3day' };
+  function mirrorSig(S, who) {
+    return JSON.stringify({ w: S.cities, d: budgetTouched ? (BUDGET_PICK[S.budget] || '') : '', wh: who, wh2: whatSel });
+  }
+  function setWhoOn(id, on) {
+    if (id === 'family') { clickTheme('family', on); clickAge('infant', on); if (on) clickPeople('34'); }
+    else if (id === 'parents') { clickAge('senior', on); if (on) clickPeople('34'); }
+    else if (id === 'dog') { clickTheme('dog', on); }
+    else if (id === 'couple') { clickTheme('couple', on); clickAge('2030', on); if (on) clickPeople('2'); }
+    else if (id === 'solo') {
+      if (on) { clickTheme('dog', false); clickTheme('family', false); clickTheme('couple', false); clickAge('infant', false); clickAge('senior', false); clickAge('2030', false); clickPeople('1'); }
+      clickTheme('solo', on);
+    }
+  }
+  function syncWhoFromPick(list) {
+    list = list || [];
+    var cur = derivedWho();
+    list.forEach(function (w) { if (whoIdsOk(w) && derivedWho().indexOf(w) < 0) setWhoOn(w, true); });
+    cur = derivedWho();
+    cur.forEach(function (w) { if (list.indexOf(w) < 0) setWhoOn(w, false); });
+  }
+  function whoIdsOk(w) { return WHO_IDS.indexOf(w) >= 0; }
+  /* 3버튼 pick 이 바뀌면 → 상세 조건(상태)으로 반영 (반대 방향은 syncAll 미러링) */
+  function fromPick() {
+    var st = null; try { st = (window.__gw34 && window.__gw34.pick && window.__gw34.pick.state) ? window.__gw34.pick.state() : null; } catch (e) { return; }
+    if (!st) return;
+    mirrorSkip = true;
+    window.__GW48_NO_RERUN = true;
+    try {
+      var wNow = st.what || [];
+      if (JSON.stringify(wNow) !== JSON.stringify(whatSel)) { whatSel = wNow.slice(); syncWhatChips(); }
+      var ids = []; try { ids = (window.__GW17 && window.__GW17.ids) ? (window.__GW17.ids() || []) : []; } catch (e1) {}
+      if (JSON.stringify(st.where || []) !== JSON.stringify(ids)) { applyCities((st.where || []).slice(), true); }
+      if (st.days) {
+        var b = PICK_BUDGET[st.days]; var cur = chipVal('#gwpForm [data-gwp-b]', 'data-gwp-b');
+        if (b && b !== cur) { var chip = qs('#gwpForm [data-gwp-b="' + b + '"]'); if (chip) { budgetTouched = true; try { chip.click(); } catch (e2) {} } }
+      }
+      syncWhoFromPick(st.who || []);
+    } catch (e3) {}
+    window.__GW48_NO_RERUN = false;
+    mirrorSkip = false;
+    try { var S = localState(); lastPickMirror = mirrorSig(S, syncWhoChips()); } catch (e4) {}
+    syncAll(true);
+  }
+  function syncAll(force) {
+    if (syncing) return; syncing = true;
+    try {
+      var S = localState();
+      syncCityChips();
+      var who = syncWhoChips();
+      syncWhatChips();
+      syncDirect48();
+      /* pick(3버튼) 쪽으로 현재 상태 반영 — pick 이 모두 차 있어도 자동 실행은 하지 않는다(간편에서 버튼을 누를 때 실행) */
+      if (!mirrorSkip) {
+        var mirror = mirrorSig(S, who);
+        if (mirror !== lastPickMirror) {
+          lastPickMirror = mirror;
+          try {
+            if (window.__gw34 && window.__gw34.pick && window.__gw34.pick.set) {
+              window.__gw34.pick.set({ where: S.cities.slice(), days: budgetTouched ? (BUDGET_PICK[S.budget] || '') : '', who: who.slice(), what: whatSel.slice() });
+              var st = window.__gw34.pick.state();
+              var n = (st.where.length ? 1 : 0) + (st.days ? 1 : 0) + (st.who.length ? 1 : 0) + (st.what.length ? 1 : 0);
+              var pst = $('v33PickStatus');
+              if (pst && n >= 4) pst.textContent = t48('4가지 조건을 다 골랐어요 — ✨ 맞춤 여행 코스 만들기를 누르면 바로 코스가 만들어져요');
+            }
+          } catch (e1) {}
+        }
+      }
+      var sig = JSON.stringify(S) + lang();
+      if (force || sig !== lastSyncSig) { lastSyncSig = sig; renderSummary(); }
+    } catch (e2) {}
+    syncing = false;
+  }
+  function afterStateChange(src) {
+    syncAll(true);
+  }
+
+  /* ═════════ ② 08 관광지 자동 추천 · 09 안내 ═════════ */
+  var TYPE_KO = { spot: '📍 명소', eat: '🍽️ 맛집·카페', stay: '🏨 숙소' };
+  var CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯', '⑰', '⑱', '⑲', '⑳'];
+  function planStops() {
+    var s = []; try { if (window.__gw37 && window.__gw37.stops) s = window.__gw37.stops() || []; } catch (e) {}
+    return s;
+  }
+  function renderRecs() {
+    var box = $('v48Recs'); if (!box) return;
+    box.setAttribute('data-v48lang', lang());
+    if (dataState() !== 'ok') {
+      box.innerHTML = dataBlockHtml('recs');
+      return;
+    }
+    if (window.__GW48_RECS_FORCE === 'empty') {
+      box.innerHTML = '<div class="v48-recs-empty" role="status" data-v48recs="empty"><b>🔎 ' + esc(t48('조건에 맞는 곳이 없어요')) + '</b><p>' + esc(t48('고른 조건(지역·취향·예산·기간)에 맞는 관광지가 없어요. 조건을 조금 넓혀 다시 시도해 주세요.')) + '</p></div>';
+      return;
+    }
+    var stops = planStops();
+    var aiOut = $('v30AiOut'); var aiMade = !!(aiOut && !aiOut.hidden && aiOut.querySelector('.v30-res-head'));
+    if (!stops.length && !aiMade) {
+      box.innerHTML = '<p class="v48-recs-empty" data-v48recs="wait">' + esc(t48('아직 추천된 관광지가 없어요 — 위에서 조건을 고르고 [코스 만들기]를 눌러 주세요.')) + '</p>';
+      return;
+    }
+    if (!stops.length) {
+      box.innerHTML = '<div class="v48-recs-empty" role="status" data-v48recs="empty"><b>🔎 ' + esc(t48('조건에 맞는 곳이 없어요')) + '</b><p>' + esc(t48('고른 조건(지역·취향·예산·기간)에 맞는 관광지가 없어요. 조건을 조금 넓혀 다시 시도해 주세요.')) + '</p></div>';
+      return;
+    }
+    var nS = 0, nE = 0, nT = 0, km = 0, min = 0;
+    stops.forEach(function (s) { if (s.type === 'eat') nE++; else if (s.type === 'stay') nT++; else nS++; });
+    try { var tot = (window.__GW17 && window.__GW17.total) ? window.__GW17.total() : null; if (tot) { km = tot.km || 0; min = tot.min || 0; } } catch (e) {}
+    var chips = [];
+    chips.push(t48f('관광지 {n}곳', { n: nS }));
+    if (nE) chips.push(t48f('맛집·카페 {n}곳', { n: nE }));
+    if (nT) chips.push(t48f('숙소 {n}곳', { n: nT }));
+    if (km) chips.push(t48f('총 {km}km', { km: Math.round(km) }));
+    if (min) chips.push(t48f('약 {t}', { t: dur48(min) }));
+    var html = '<p class="v48-recs-sum" data-v48recsum="1">' + chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</p><ol class="v48-recs-list">';
+    stops.slice(0, 14).forEach(function (s, i) {
+      var ty = TYPE_KO[s.type] || TYPE_KO.spot;
+      html += '<li class="v48-rec-li" data-v48rec="' + esc(String(i + 1)) + '"><span class="v48-rec-n" aria-hidden="true">' + (CIRCLED[i] || (i + 1)) + '</span>' +
+        '<span class="v48-rec-b"><b>' + esc(s.name) + '</b><span class="v48-rec-m"><span class="v48-rec-ty">' + esc(t48(ty)) + '</span>' + (s.time ? ' · <span>' + esc(s.time) + '</span>' : '') + '</span></span></li>';
+    });
+    html += '</ol>';
+    if (stops.length > 14) html += '<p class="v48-recs-more">' + esc(t48f('+ {n}곳 더 — 09 지도 기반 최종 일정에서 전체 보기', { n: stops.length - 14 })) + '</p>';
+    box.innerHTML = html;
+  }
+  function dur48(m) {
+    m = Math.max(0, Math.round(Number(m) || 0));
+    var h = Math.floor(m / 60), mm = m % 60, l = lang();
+    if (l === 'ko') return (h ? h + '시간 ' : '') + (mm ? mm + '분' : (h ? '' : '0분'));
+    var tm = t48('{h}시간 {m}분');
+    return tm.replace('{h}', h ? String(h) : '').replace('{m}', String(mm)).replace(/\s+/g, ' ').trim();
+  }
+
+  /* ═════════ ④ 대중교통 — 현위치 출발 안내 ═════════ */
+  function transitMyPoint48() {
+    try { if (window.__gw30 && window.__gw30.transitMy) return window.__gw30.transitMy(); } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem('gw.lastLoc.v1') || 'null'); if (o && o.la != null && (o.ln != null || o.lo != null)) return { la: Number(o.la), ln: Number(o.ln != null ? o.ln : o.lo), name: '현위치' }; } catch (e2) {}
+    return null;
+  }
+  function syncTransitNotice() {
+    var box = $('v48TransitMy'); if (!box) return;
+    var my = transitMyPoint48();
+    if (my) {
+      box.className = 'v48-tmy ok'; box.setAttribute('data-v48tmy', 'my');
+      box.innerHTML = '<span class="v48-tmy-ic" aria-hidden="true">📍</span> <b>현위치 출발</b> <span class="v48-tmy-co">' + esc(my.la.toFixed(2)) + ', ' + esc(my.ln.toFixed(2)) + '</span> <span>— 카드의 버튼을 누르면 현위치에서 대중교통 길찾기가 열립니다. (서울역 출발은 보조 링크)</span>';
+    } else {
+      box.className = 'v48-tmy no'; box.setAttribute('data-v48tmy', 'none');
+      box.innerHTML = '<span class="v48-tmy-ic" aria-hidden="true">⚠️</span> <b>현위치를 먼저 잡아 주세요</b> <span>— 지금은 서울역 출발로 연결됩니다.</span> <button type="button" class="v48-getloc" data-v48getloc="transit">📍 현위치 잡기</button>';
+    }
+  }
+  function getMyLoc48(btn) {
+    if (!navigator.geolocation) { toast(t48('이 브라우저에서는 위치를 쓸 수 없어요')); return; }
+    if (btn) { btn.disabled = true; btn.setAttribute('data-busy', '1'); var bt = btn.textContent; btn.setAttribute('data-v48bt', bt); btn.textContent = t48('📍 찾는 중…'); }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var la = Number(pos.coords.latitude), ln = Number(pos.coords.longitude);
+      try {
+        var prev = {}; try { prev = JSON.parse(localStorage.getItem('gw.lastLoc.v1') || 'null') || {}; } catch (e1) {}
+        var rec = { v: 1, la: la, ln: ln, addr: '', k: 'gps', at: new Date().toISOString() };
+        if (prev && prev.la === la && prev.ln === ln) { rec.addr = prev.addr || ''; rec.alang = prev.alang; rec.addrs = prev.addrs; }
+        localStorage.setItem('gw.lastLoc.v1', JSON.stringify(rec));
+      } catch (e2) {}
+      try { if (window.__gwEtaSetLoc) window.__gwEtaSetLoc({ la: la, ln: ln }); } catch (e3) {}
+      try { if (window.__gw30 && window.__gw30.refreshTransit) window.__gw30.refreshTransit(); } catch (e4) {}
+      syncTransitNotice();
+      syncAll(true);
+      toast('📍 현위치를 출발지로 잡았어요');
+    }, function () {
+      if (btn) { btn.disabled = false; btn.removeAttribute('data-busy'); btn.textContent = t48('📍 현위치 잡기'); }
+      toast('위치를 못 받았어요 — 위치 권한을 허용하거나 서울역 출발 보조 링크를 이용해 주세요');
+    }, { enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 });
+  }
+
+  /* ═════════ 이벤트 ═════════ */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!t || !t.closest) return;
+    var cb = t.closest('.v48-city[data-v48city]');
+    if (cb) { ev.preventDefault(); toggleCity(cb.getAttribute('data-v48city')); return; }
+    var wb = t.closest('button.v48-what[data-v48what]');
+    if (wb) { ev.preventDefault(); toggleWhatNoRerun(wb.getAttribute('data-v48what')); return; }
+    var hb = t.closest('button.v48-who[data-v48who]');
+    if (hb) { ev.preventDefault(); toggleWho(hb.getAttribute('data-v48who')); return; }
+    var rb = t.closest('[data-v48retry]');
+    if (rb) { ev.preventDefault(); retryData(); return; }
+    var gl = t.closest('[data-v48getloc]');
+    if (gl) { ev.preventDefault(); getMyLoc8Safe(gl); return; }
+    var ml = t.closest('[data-v48mode]');
+    if (ml) { /* v39 모듈이 전환 — 잠시 뒤 요약 갱신 */ setTimeout(function () { syncAll(true); }, 60); return; }
+    if (t.closest('[data-gwp-start]') || t.closest('#v48DirectA')) { setTimeout(function () { syncDirect48(); syncAll(true); }, 30); return; }
+    var amgo = t.closest('[data-v48amgo]');
+    if (amgo) { ev.preventDefault(); allMenuGo(amgo.getAttribute('data-v48amgo')); return; }
+    var amt = t.closest('#v48AmBtn');
+    if (amt) { ev.preventDefault(); toggleAllMenu(); return; }
+    if (t.closest('#v48CityClear')) { ev.preventDefault(); applyCities([]); return; }
+    if (t.closest('#gwpReset')) {
+      setTimeout(function () { whatSel = []; budgetTouched = false; lastCitySig = ''; try { if (window.__GW17 && window.__GW17.ids().length) window.__GW17.setIds([]); } catch (e5) {} syncAll(true); }, 30);
+      return;
+    }
+    if (t.closest('#gwpForm [data-gwp-b]')) { budgetTouched = true; setTimeout(function () { syncAll(true); }, 40); return; }
+    if (t.closest('#gwpForm [data-gwp-t]') || t.closest('#gwpForm [data-gwp-age]') || t.closest('#gwpForm [data-gwp-p]')) { setTimeout(function () { syncAll(true); }, 60); return; }
+    if (t.closest('#v33PickReset')) { setTimeout(function () { syncAll(true); }, 30); return; }
+    /* 02 여행 지역 빠른 칩(전체 해제) */
+    if (t.closest('#v48CityClear')) { ev.preventDefault(); whatNow(); applyCities([]); return; }
+    /* 08·09 결과 안내로 */
+    if (t.closest('#v48Step9Note')) { /* nothing */ }
+  }, false);
+  function getMyLoc8Safe(btn) { try { getMyLoc48(btn); } catch (e) {} }
+
+  /* ═════════ ☰ 서랍 접이식 전체메뉴 ═════════ */
+  function toggleAllMenu(force) {
+    var btn = $('v48AmBtn'), body = $('v48AmBody');
+    if (!btn || !body) return false;
+    var open = (force != null) ? !!force : (btn.getAttribute('aria-expanded') !== 'true');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? t48('전체메뉴 닫기') : t48('전체메뉴 펼치기'));
+    body.hidden = !open;
+    return open;
+  }
+  function closeDrawer48() {
+    try {
+      var d = $('gw20Drawer');
+      if (!d || d.hidden) return;
+      var x = d.querySelector('.gw20-dr-x');
+      if (x) { x.click(); }
+      /* 안전망: 전환·포키스 영향으로 hidden 이 안 잡히면 강제로 닫는다 */
+      setTimeout(function () {
+        var d2 = $('gw20Drawer'); if (!d2 || d2.hidden) return;
+        if (d2.classList.contains('on')) {
+          d2.classList.remove('on');
+          var mb = $('gw20Menu'); if (mb) mb.setAttribute('aria-expanded', 'false');
+          document.documentElement.classList.remove('gw20-lock');
+        }
+        setTimeout(function () { var d3 = $('gw20Drawer'); if (d3 && !d3.classList.contains('on')) d3.hidden = true; }, 230);
+      }, 300);
+    } catch (e) {}
+  }
+  function scroll48(sel, block) {
+    var n = typeof sel === 'string' ? qs(sel) : sel; if (!n) return false;
+    n.style.scrollMarginTop = '92px';
+    try { n.scrollIntoView({ behavior: 'smooth', block: block || 'start' }); } catch (e) { try { n.scrollIntoView(); } catch (e2) {} }
+    try { n.classList.remove('v22-flash'); void n.offsetWidth; n.classList.add('v22-flash'); setTimeout(function () { try { n.classList.remove('v22-flash'); } catch (e3) {} }, 1400); } catch (e4) {}
+    return true;
+  }
+  function allMenuGo(k) {
+    closeDrawer48();
+    setTimeout(function () {
+      try {
+        if (k === 'route') { scroll48('#route'); return; }
+        if (k === 'eta') { var mc = qs('.map-card') || $('mapInner'); if (mc) scroll48(mc); var ea = $('etaAddr'); if (ea) { try { ea.classList.remove('v22-flash'); void ea.offsetWidth; ea.classList.add('v22-flash'); } catch (e1) {} } return; }
+        if (k === 'lang') { var lb = $('gw23LangBtn'); if (lb) { lb.click(); var f = qs('#gw23LangPop [data-gw23lang]'); if (f) setTimeout(function () { try { f.focus(); } catch (e2) {} }, 80); } return; }
+        if (k === 'size') { window.scrollTo(0, 0); var eb = qs('.v33-easybar'); if (eb) scroll48(eb); var mb = $('v33MidBtn'); if (mb) setTimeout(function () { try { mb.focus({ preventScroll: true }); } catch (e3) {} }, 250); return; }
+        if (k === 'news') { var nh = qs('.gw18-nh'); if (nh) scroll48(nh); var nm = $('v21NewsMore'); if (nm && nm.getAttribute('aria-expanded') !== 'true') { try { nm.click(); } catch (e4) {} } return; }
+        if (k === 'info') { var im = $('v33InfoModal'); if (im) { im.hidden = false; var x = im.querySelector('.v33-modal-x'); if (x) { try { x.focus({ preventScroll: true }); } catch (e5) {} } } return; }
+        if (k === 'admin') { var ad = $('v31AdminReports') || $('v31AdminBanner'); if (ad) { if (ad.hidden) { try { if (window.__gw31 && window.__gw31.adminOn && !window.__gw31.adminOn()) { var rb = $('v30AdminReq'); if (rb) scroll48(rb); } } catch (e6) {} } scroll48(ad); } return; }
+      } catch (e7) {}
+    }, 70);
+  }
+  function syncAdminTile() {
+    var t = qs('[data-v48admin]'); if (!t) return;
+    var on = false; try { on = !!(window.__gw31 && window.__gw31.adminOn && window.__gw31.adminOn()); } catch (e) {}
+    if (!on) { var b = $('v31AdminBanner'); on = !!(b && !b.hidden); }
+    t.hidden = !on;
+  }
+
+  document.addEventListener('gw48:pickchange', function () {
+    try { fromPick(); } catch (e) {}
+  }, false);
+  document.addEventListener('gw48:pickrun', function () {
+    /* 3버튼 pick 실행: 문장 속 무엇을/동행을 그대로 상태로 반영 */
+    try {
+      var st = (window.__gw34 && window.__gw34.pick && window.__gw34.pick.state) ? window.__gw34.pick.state() : null;
+      if (st && st.what) { whatSel = st.what.slice(); syncWhatChips(); }
+    } catch (e) {}
+  }, false);
+  try { document.addEventListener('gw39:mode', function () { setTimeout(function () { syncAll(true); renderRecs(); }, 40); }); } catch (e) {}
+
+  /* runAi 래핑 — 문장에서 무엇을/취향을 읽어 상태에 반영 */
+  function wrapRunAi() {
+    if (!window.__gw30 || !window.__gw30.runAi || window.__gw30.__v48wrap) return;
+    var orig = window.__gw30.runAi;
+    window.__gw30.runAi = function (txtOpt) {
+      var txt = (txtOpt != null) ? String(txtOpt) : String(($('v30AiInput') || {}).value || '');
+      var r = orig.apply(this, arguments);
+      try {
+        if (!window.__GW48_AI_PICKRUN) {
+          whatSel = parseWhatFromText(txt);
+          syncWhatChips();
+        }
+        setTimeout(function () { syncAll(true); renderRecs(); }, 30);
+        setTimeout(function () { syncAll(true); renderRecs(); }, 900);
+        setTimeout(function () { renderRecs(); }, 3000);
+      } catch (e) {}
+      return r;
+    };
+    window.__gw30.__v48wrap = 1;
+  }
+
+  /* 관찰자: 결과(#v30AiOut · #gwpOut) 변화 → 08 추천 갱신 */
+  function observeResults() {
+    if (!window.MutationObserver) return;
+    var tm = null;
+    function kick() { if (tm) return; tm = setTimeout(function () { tm = null; try { syncAll(true); renderRecs(); } catch (e) {} }, 220); }
+    ['v30AiOut', 'gwpOut'].forEach(function (id) {
+      var n = $(id); if (!n) return;
+      try { new MutationObserver(kick).observe(n, { childList: true, subtree: true }); } catch (e) {}
+    });
+    try { new MutationObserver(function () { setTimeout(function () { syncAll(true); renderRecs(); syncTransitNotice(); }, 260); setTimeout(function () { syncAll(true); renderRecs(); syncTransitNotice(); }, 1100); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e2) {}
+  }
+
+  function boot() {
+    try { wrapRunAi(); } catch (e0) {}
+    try { observeResults(); } catch (e1) {}
+    try { syncDataBanner(); } catch (e2) {}
+    try { syncAll(true); } catch (e3) {}
+    try { renderRecs(); } catch (e4) {}
+    try { syncTransitNotice(); } catch (e5) {}
+    try { syncAdminTile(); } catch (e8) {}
+    try { document.addEventListener('change', function (ev) { var t = ev.target; if (t && (t.id === 'v37AiStartTime' || t.id === 'gwpStartTime')) setTimeout(function () { syncDirect48(); syncAll(true); }, 30); }, true); } catch (e9) {}
+    setInterval(function () { try { syncAll(false); if (dataState() !== 'ok') syncDataBanner(); syncAdminTile(); } catch (e6) {} }, 650);
+    window.addEventListener('load', function () { setTimeout(function () { try { syncAll(true); renderRecs(); syncTransitNotice(); syncAdminTile(); } catch (e7) {} }, 400); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+  window.__gw48 = {
+    version: 'v48',
+    state: localState,
+    what: { get: function () { return whatSel.slice(); }, set: setWhat, toggle: toggleWhat, allow: whatAllow, score: whatScore, ids: whatIds },
+    summary: renderSummary,
+    recs: renderRecs,
+    sync: function () { syncAll(true); },
+    pet: {
+      force: function (s) { window.__GW48_PET_FORCE = s || ''; try { if (window.__gw31 && window.__gw31.renderPet) window.__gw31.renderPet(); } catch (e) {} },
+      state: petState
+    },
+    dataState: dataState,
+    dataForce: function (s) { window.__GW48_DATA_FORCE = s || ''; syncDataBanner(); renderRecs(); },
+    dataBlock: dataBlock,
+    retryData: retryData,
+    getLoc: getMyLoc48,
+    transit: { myPoint: transitMyPoint48, notice: syncTransitNotice },
+    recsForce: function (s) { window.__GW48_RECS_FORCE = s || ''; renderRecs(); },
+    direct: syncDirect48,
+    allMenu: { toggle: toggleAllMenu, go: allMenuGo, open: function () { return toggleAllMenu(true); }, close: function () { return toggleAllMenu(false); } },
+    aiPickFlag: function (v) { window.__GW48_AI_PICKRUN = !!v; }
+  };
+})();
+/* v48:built */

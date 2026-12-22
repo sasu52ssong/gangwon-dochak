@@ -427,6 +427,7 @@
 </section>
 <!--/v22:recs-->
 <div class="cols v21-core v21c-core" data-v30step="3">
+<p class="v48-strip" id="v48MapStrip"><span class="v48-mst"><span class="v48-st v48-st-live">실제 운영</span> 장소 데이터 892곳 · 지도 동선 · 도로 경로(OSRM)</span> <span class="v48-mst"><span class="v48-st v48-st-plan">개발 예정</span> 실시간 교통 반영</span></p>
 <aside class="map-col">
       <p class="v21-step v21c-step-map" id="v21cStepMap"><b>③</b> 지도 기반 여행 코스 — 지도에서 동선을 그리고 번호 핀·이동시간을 봐요</p>
       
@@ -587,25 +588,28 @@
   </div>
 </section>
 </div>
+<div class="v48-dataerr" id="v48DataErr" role="alert" hidden></div>
 <!--v39:hub-->
-<section class="v39-hub" id="v39PlanHub" data-v30step="4" aria-labelledby="v39HubT">
-  <div class="v39-hub-head">
-    <p class="v22-kicker v39-kicker"><span class="v30-stepn" aria-hidden="true">④</span> <span aria-hidden="true">✨</span> 맞춤 일정·조건 추천 통합 허브</p>
+<section class="v39-hub v48-hub" id="v39PlanHub" data-v30step="4" aria-labelledby="v39HubT">
+  <div class="v39-hub-head v48-hub-head">
+    <p class="v22-kicker v39-kicker"><span class="v30-stepn" aria-hidden="true">④</span> <span aria-hidden="true">✨</span> 여행 코스 만들기 — 9단계 통합</p>
     <h2 class="v39-hub-t" id="v39HubT">맞춤 여행 일정 만들기</h2>
-    <p class="v39-hub-sub">간편 입력과 상세 조건(01~09)을 한곳에 모았습니다 — 원하는 방식만 골라 바로 일정을 짜 보세요.</p>
-    <div class="v39-tabs" role="tablist" aria-label="맞춤 여행 일정 입력 방식">
-      <button type="button" class="v39-tab" id="v39TabSimple" role="tab" aria-selected="true" aria-controls="v39PaneSimple" tabindex="0">✨ 간편 입력 (문장·3버튼)</button>
-      <button type="button" class="v39-tab" id="v39TabDetail" role="tab" aria-selected="false" aria-controls="v39PaneDetail" tabindex="-1">⚙️ 상세 조건 (01~09)</button>
+    <p class="v39-hub-sub">01 출발지 → 02 여행 지역 → 03 여행 날짜 → 04 교통수단 → 05 동행자 → 06 여행 취향 → 07 예산 → 08 관광지 자동 추천 → 09 지도 기반 최종 일정. 간편 입력과 상세 입력은 하나의 조건을 함께 씁니다.</p>
+    <p class="v48-stline"><span class="v48-st v48-st-beta" data-v48st="beta">베타 테스트</span> <span class="v48-st-tx">규칙 기반 맞춤 일정</span> <button type="button" class="v48-legend-btn" data-v33info="legend" aria-label="상태 표시 — 실제 운영 · 베타 테스트 · 개발 예정 안내">ⓘ 상태 안내</button></p>
+    <div class="v39-tabs v48-modes" role="tablist" aria-label="입력 방식 — 간편 입력 · 상세 입력">
+      <button type="button" class="v39-tab v48-mode" id="v39TabSimple" role="tab" aria-selected="true" aria-controls="v39PaneSimple" tabindex="0" data-v48mode="simple">✨ 간편 입력 — 문장·4버튼</button>
+      <button type="button" class="v39-tab v48-mode" id="v39TabDetail" role="tab" aria-selected="false" aria-controls="v39PaneDetail" tabindex="-1" data-v48mode="detail">⚙️ 상세 입력 — 01~07 조건</button>
     </div>
+    <p class="v48-summary" id="v48Summary" role="status" aria-live="polite" data-v36-notr></p>
   </div>
   <div class="v39-pane" id="v39PaneSimple" role="tabpanel" aria-labelledby="v39TabSimple">
 <section class="v30-ai" id="v30Ai" aria-labelledby="v30AiT">
   <div class="v30-ai-h">
-    <p class="v30-ai-kick"><span aria-hidden="true">✨</span> 맞춤 여행 만들기</p>
-    <span class="v30-ai-badge" title="실제 LLM 연동 전 규칙 기반 추천">규칙 기반 · 베타</span>
+    <p class="v30-ai-kick"><span aria-hidden="true">✨</span> 간편 입력 — 문장·4버튼</p>
+    <span class="v30-ai-badge" title="규칙 기반 추천 · AI 대화형 추천은 개발 예정"><span class="v48-st v48-st-beta">베타</span> 규칙 기반 추천</span>
   </div>
   <h2 class="v30-ai-t" id="v30AiT">문장 한 줄로 맞춤 여행 코스</h2>
-  <p class="v30-ai-sub">문장 한 줄 또는 버튼 3번이면 9단계 코스 완성 <button type="button" class="v33-info-btn" data-v33info="beta" aria-label="규칙 기반·현장 확인 안내 자세히">ⓘ 안내</button></p>
+  <p class="v30-ai-sub">문장 한 줄 또는 버튼 4번이면 01~07 조건이 채워지고 08 추천·09 일정까지 완성 <button type="button" class="v33-info-btn" data-v33info="beta" aria-label="규칙 기반·현장 확인 안내 자세히">ⓘ 안내</button></p>
   <label class="v30-ai-lab" for="v30AiInput">여행 문장 <span>(직접 쓰거나 🎙️ 말로 입력)</span></label>
   <div class="v33-inrow"><textarea class="v30-ai-in" id="v30AiInput" rows="2" maxlength="300" aria-label="여행 문장 입력 — 맞춤 여행 코스 9단계" placeholder="예: 서울에서 출발해서 강릉과 양양을 여행하고 싶어. 반려견과 함께하는 1박 2일 여행이고 맛집도 포함해 줘."></textarea><button type="button" class="v33-mic" id="v33Mic" aria-pressed="false" aria-label="말로 입력 — 음성으로 여행 문장 채우기"><span class="v33-mic-ic" aria-hidden="true">🎙️</span><span class="v33-mic-tx" id="v33MicTx">말로 입력</span></button></div>
   <p class="v33-mic-note" id="v33MicNote" role="status" aria-live="polite" hidden></p>
@@ -618,37 +622,29 @@
     <button type="button" class="v30-ai-go" id="v30AiGo">✨ 맞춤 여행 코스 만들기</button>
     <button type="button" class="v30-ai-clr" id="v30AiClear" aria-label="입력 지우기">↺ 지우기</button>
   </div>
-<div class="v37-ai-cond" id="v37AiCond" role="group" aria-label="맞춤 일정 조건 — 출발 시각 · 연령대">
-  <div class="v37-ai-row">
-    <span class="v37-ai-lab">🕒 출발 시각</span>
-    <div class="v37-ai-chips" role="group" aria-label="출발 시각 고르기">
-      <button type="button" class="v37-achip" data-gwp-start="06:00" aria-pressed="false">🌅 이른 아침 (06:00)</button>
-      <button type="button" class="v37-achip" data-gwp-start="09:00" aria-pressed="true">☀️ 오전 (09:00)</button>
-      <button type="button" class="v37-achip" data-gwp-start="12:00" aria-pressed="false">🌤️ 낮 (12:00)</button>
-      <button type="button" class="v37-achip" data-gwp-start="15:00" aria-pressed="false">🌇 오후 (15:00)</button>
-      <label class="v37-atime-l"><span>⏰ 직접</span><select id="v37AiStartTime" class="v37-time v47-timesel" data-v47time="1" aria-label="출발 시각 직접 선택 (간편)"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select></label>
-    </div>
-  </div>
-  <div class="v37-ai-row">
-    <span class="v37-ai-lab">👥 연령대 <small>복수 선택</small></span>
-    <div class="v37-ai-chips" role="group" aria-label="연령대 고르기 — 복수 선택 가능">
-      <button type="button" class="v37-achip" data-gwp-age="infant" aria-pressed="false">👶 영유아·어린이</button>
-      <button type="button" class="v37-achip" data-gwp-age="2030" aria-pressed="false">🧑 2030 청년</button>
-      <button type="button" class="v37-achip" data-gwp-age="4050" aria-pressed="false">👨‍👩‍👧 4050 중년</button>
-      <button type="button" class="v37-achip" data-gwp-age="senior" aria-pressed="false">👴 60+ 시니어</button>
-    </div>
-  </div>
-  <p class="v37-ai-note" id="v37AiCondNote" role="status" aria-live="polite">🕒 09:00 출발 · 연령대 선택 없음 — 조건을 바꾸면 9단계 일정표가 바로 다시 계산됩니다.</p>
-</div>
 <div class="v33-pick" id="v33Pick" role="group" aria-labelledby="v33PickT">
-  <div class="v33-pick-h"><b id="v33PickT">👆 버튼으로 쉽게 고르기</b><span>어디? → 며칠? → 누구랑? · 지역·동행은 여러 개 고를 수 있어요</span><button type="button" class="v33-pick-reset" id="v33PickReset">↺ 다시 고르기</button></div>
+  <div class="v33-pick-h"><b id="v33PickT">👆 버튼으로 쉽게 고르기</b><span>어디? → 며칠? → 누구랑? → 무엇을? · 4가지를 고르면 바로 코스가 만들어져요 (지역·동행·취향은 복수 선택)</span><button type="button" class="v33-pick-reset" id="v33PickReset">↺ 다시 고르기</button></div>
   <div class="v33-pick-step" id="v33PickWhere" data-v33group="where" role="group" aria-label="어디로 갈까요">
-    <span class="v33-pick-lab">1️⃣ 어디로 갈까요?</span>
-    <div class="v33-pick-opts">
-      <button type="button" class="v33-pick-btn" data-v33val="sokcho" aria-pressed="false">🦑 속초</button>
-      <button type="button" class="v33-pick-btn" data-v33val="gangneung" aria-pressed="false">🌊 강릉</button>
-      <button type="button" class="v33-pick-btn" data-v33val="chuncheon" aria-pressed="false">🏞️ 춘천</button>
-      <button type="button" class="v33-pick-btn" data-v33val="pyeongchang_yangyang" aria-pressed="false">⛰️ 평창·양양</button>
+    <span class="v33-pick-lab">1️⃣ 어디로 갈까요? <small class="v48-pick-sm">18개 시·군 · 여러 개 선택</small></span>
+    <div class="v33-pick-opts v48-pick18">
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="sokcho" aria-pressed="false">🦑 속초</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="inje" aria-pressed="false">🌲 인제</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="goseong" aria-pressed="false">🌊 고성</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="yangyang" aria-pressed="false">🏄 양양</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="donghae" aria-pressed="false">🌅 동해</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="jeongseon" aria-pressed="false">🎵 정선</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="samcheok" aria-pressed="false">🕳️ 삼척</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="wonju" aria-pressed="false">🎨 원주</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="gangneung" aria-pressed="false">☕ 강릉</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="chuncheon" aria-pressed="false">🍗 춘천</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="pyeongchang" aria-pressed="false">🐑 평창</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="taebaek" aria-pressed="false">⛰️ 태백</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="hongcheon" aria-pressed="false">🌽 홍천</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="hoengseong" aria-pressed="false">🐄 횡성</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="yeongwol" aria-pressed="false">⭐ 영월</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="cheorwon" aria-pressed="false">🕊️ 철원</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="hwacheon" aria-pressed="false">🐟 화천</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="yanggu" aria-pressed="false">🎯 양구</button>
     </div>
   </div>
   <div class="v33-pick-step" id="v33PickDays" data-v33group="days" role="group" aria-label="며칠 동안?">
@@ -669,45 +665,48 @@
       <button type="button" class="v33-pick-btn" data-v33val="solo" aria-pressed="false">🧘 혼자</button>
     </div>
   </div>
-  <p class="v33-pick-status" id="v33PickStatus" role="status" aria-live="polite">3가지만 누르면 바로 코스가 만들어져요 (0/3)</p>
+  <div class="v33-pick-step" id="v33PickWhat" data-v33group="what" role="group" aria-label="무엇을 할까요 — 취향·테마 복수 선택">
+    <span class="v33-pick-lab">4️⃣ 무엇을? <small class="v48-pick-sm">취향·테마 · 여러 개 선택</small></span>
+    <div class="v33-pick-opts v48-pickwhat">
+      <button type="button" class="v33-pick-btn v48-pick-any" data-v33val="any" aria-pressed="true">전체</button>
+      <button type="button" class="v33-pick-btn" data-v33val="eat" aria-pressed="false">🍽️ 맛집·카페</button>
+      <button type="button" class="v33-pick-btn" data-v33val="culture" aria-pressed="false">🎨 문화·역사</button>
+      <button type="button" class="v33-pick-btn" data-v33val="nature" aria-pressed="false">🏔️ 자연·등산</button>
+      <button type="button" class="v33-pick-btn" data-v33val="active" aria-pressed="false">🏂 액티비티</button>
+      <button type="button" class="v33-pick-btn" data-v33val="heal" aria-pressed="false">🧘 힐링·휴양</button>
+      <button type="button" class="v33-pick-btn" data-v33val="shop" aria-pressed="false">🛍️ 시장·쇼핑</button>
+    </div>
+  </div>
+  <p class="v33-pick-status" id="v33PickStatus" role="status" aria-live="polite">4가지만 누르면 바로 코스가 만들어져요 (0/4) — 다음: 어디? · 지역·동행·취향은 여러 개 고를 수 있어요</p>
 </div>
   <p class="v30-ai-note">⚠️ 규칙 기반(베타) 추천 · 시간·요금은 현장 확인 필수 <button type="button" class="v33-info-btn" data-v33info="beta" aria-label="규칙 기반·현장 확인 안내 자세히">ⓘ 자세히</button></p>
-  <div class="v30-ai-out" id="v30AiOut" aria-live="polite" hidden></div>
-</section><button type="button" class="v30-transitbar" id="v30TransitBtn" data-v30open="transit" aria-haspopup="dialog">
-  <span><span aria-hidden="true">🚌</span> 대중교통 환승 안내 — 18개 시·군</span>
-  <small>KTX-이음 강릉선·중앙선·동해선 · ITX-청춘 · 고속/시외버스 거점 + 네이버·카카오 대중교통 길찾기. 실시간 배차·환승 조회는 정식 서버 연동 예정입니다.</small>
+</section>
+<button type="button" class="v30-transitbar" id="v30TransitBtn" data-v30open="transit" aria-haspopup="dialog">
+  <span><span aria-hidden="true">🚌</span> 대중교통 환승 안내 — 18개 시·군 <span class="v48-st v48-st-beta">베타 테스트</span> <span class="v48-st v48-st-plan">개발 예정</span></span>
+  <small>KTX-이음 강릉선·중앙선·동해선 · ITX-청춘 · 고속/시외버스 거점 + 📍 현위치 출발 네이버·카카오 대중교통 길찾기. 실시간 배차·환승 조회는 서버 연동 후 제공됩니다.</small>
   <span class="go" aria-hidden="true">보기 →</span>
-</button>  </div>
+</button>
+  </div>
   <div class="v39-pane" id="v39PaneDetail" role="tabpanel" aria-labelledby="v39TabDetail" hidden>
 <!--v21:top-->
-<section class="region gwp v21-planner" id="r-planner" role="region" aria-label="맞춤 코스 자동 추천 — 오늘 어디 가지?" data-v21-sec="planner" style="--d:#12362B;--l:#E0A63B">
-  <div class="gwp-hero">
-    <p class="v21-step v21-step-dark">맞춤 여행 만들기 — 출발지·날짜·출발시각·교통수단·여행 유형·연령대</p>
+<section class="region gwp v21-planner v48-planner" id="r-planner" role="region" aria-label="맞춤 코스 자동 추천 — 오늘 어디 가지?" data-v21-sec="planner" style="--d:#12362B;--l:#E0A63B">
+<div class="gwp-hero v48-hero">
+    <p class="v21-step v21-step-dark">상세 입력 — 01 출발지 · 02 여행 지역 · 03 여행 날짜 · 04 교통수단 · 05 동행자 · 06 여행 취향 · 07 예산</p>
     <p class="gwp-kicker"><b aria-hidden="true">🧭</b> · GANGWON PLANNER · 맞춤 코스 자동 추천</p>
     <h2 class="gwp-title" data-v23h="planTitle">오늘 <em>어디</em> 가지?</h2>
-    <p class="gwp-tag">지도에 그린 동선이 있으면 그 순서대로, 없으면 출발지에서 가까운 순서로 — 조건만 고르면 최단 코스를 바로 짭니다.</p>
+    <p class="gwp-tag">01~07 조건을 고르면 08 관광지 추천 → 09 지도 기반 최종 일정까지 한 번에 만듭니다. 지도에 그린 동선이 있으면 그 순서대로 짭니다.</p>
     <p class="gwp-sub">명소·맛집·주차를 묶어 이동·체류 시간을 계산합니다. <button type="button" class="v27-info" data-v27info="planner" aria-label="맞춤 코스 추천 기준 안내">ⓘ</button></p>
-    <div class="gwp-meta"><span>거점 892</span><span>명소 362</span><span>맛집·카페 271</span><span>숙소 65</span><span>공영주차 55</span><span>액티비티 53</span><span>축제·시장·마트·주유소 86</span></div>
+    <div class="gwp-meta v48-meta"><span>거점 892</span><span>명소 362</span><span>맛집·카페 271</span><span>숙소 65</span><span>공영주차 55</span><span>액티비티 53</span><span>축제·시장·마트·주유소 86</span></div>
   </div>
-
-  <div class="gw26-nl" id="gw26Nl" data-v23-notr>
-    <div class="gw26-nl-h"><b>✨ 문장으로 코스 짜기</b><span class="gw26-beta">규칙 기반 추천</span><button type="button" class="v27-info" data-v27info="nl" aria-label="문장 해석 기준 안내">ⓘ</button></div>
-    <label class="gw26-nl-l" for="gw26NlInput">여행하고 싶은 걸 문장으로 적어 주세요 (출발지·시·군·일정·취향)</label>
-    <textarea class="gw26-nl-in" id="gw26NlInput" rows="2" aria-label="자연어 여행 요청 입력" placeholder="예: 서울에서 출발해서 속초와 고성을 1박 2일로 여행하고 싶어. 강아지와 함께 갈 수 있는 장소와 맛집 위주로 짜줘."></textarea>
-    <div class="gw26-nl-row">
-      <button type="button" class="gw26-nl-go" id="gw26NlGo">✨ 문장으로 코스 짜기</button>
-      <button type="button" class="gw26-nl-clr" id="gw26NlClear">지우기</button>
-    </div>
-    <div class="gw26-nl-res" id="gw26NlRes" aria-live="polite" hidden></div>
-    <p class="gw26-nl-note">문장에서 출발지·시·군·일정·취향을 읽어 조건을 채워 드려요. <button type="button" class="v27-info" data-v27info="nl" aria-label="문장 해석 기준 안내">ⓘ</button></p>
-  </div>
-
-  <div class="gwp-shell">
-    <div class="gwp-card">
-      <div class="gwp-h gwp-h-cond"><h3>조건 고르기</h3><button type="button" class="gwp-reset" id="gwpReset" aria-label="조건 초기화 — 출발 위치·날씨·남은 시간·취향·이동 수단·인원·예산을 기본값으로">↺ 초기화</button><span class="gwp-h-note gw23g-dest" id="gwpDestBadge" role="status" aria-live="polite" title="🎯 도착: 맞춤 코스 자동 추천">🎯 도착: 맞춤 코스 자동 추천</span></div>
-      <div class="gwp-form" id="gwpForm">
+  <textarea id="gw26NlInput" hidden aria-hidden="true" tabindex="-1"></textarea>
+  <div class="gwp-shell v48-shell">
+    <div class="gwp-card v48-card">
+<div class="gwp-h gwp-h-cond"><h3>여행 조건 — 01~07</h3><button type="button" class="gwp-reset" id="gwpReset" aria-label="조건 초기화 — 출발 위치·날씨·남은 시간·취향·이동 수단·인원·예산을 기본값으로">↺ 초기화</button><span class="gwp-h-note gw23g-dest" id="gwpDestBadge" role="status" aria-live="polite" title="🎯 도착: 맞춤 코스 자동 추천">🎯 도착: 맞춤 코스 자동 추천</span></div>
+          <div class="gwp-form v48-form" id="gwpForm">
+            <fieldset class="v48-step" id="v48Step1" data-v48step="1">
+              <legend class="v48-step-h"><span class="v48-num" aria-hidden="true">01</span> 출발지 선택</legend>
         <div class="gwp-field">
-          <span class="gwp-lbl"><b>01</b> 출발 위치</span>
+          <span class="gwp-lbl">출발 위치</span>
           <div class="gwp-originrow">
             <select class="gwp-sel" id="gwpOrg" aria-label="출발지 고르기"><option value="my">내 위치 (📍 버튼으로 찾기)</option><optgroup label="시·군 터미널·역"><option value="h:sokcho">속초고속버스터미널 · 속초</option><option value="h:inje">인제시외버스터미널 · 인제</option><option value="h:goseong">간성시외버스터미널 · 고성</option><option value="h:yangyang">양양시외버스터미널 · 양양</option><option value="h:donghae">동해역·동해시외버스터미널 · 동해</option><option value="h:jeongseon">정선시외버스터미널 · 정선</option><option value="h:samcheok">삼척시외버스터미널 · 삼척</option><option value="h:wonju">원주역·원주고속버스터미널 · 원주</option><option value="h:gangneung">강릉역·강릉고속버스터미널 · 강릉</option><option value="h:chuncheon">춘천역·춘천시외버스터미널 · 춘천</option><option value="h:pyeongchang">진부(오대산)역 · 평창</option><option value="h:taebaek">태백역·태백시외버스터미널 · 태백</option><option value="h:hongcheon">홍천시외버스터미널 · 홍천</option><option value="h:hoengseong">횡성시외버스터미널 · 횡성</option><option value="h:yeongwol">영월역·영월시외버스터미널 · 영월</option><option value="h:cheorwon">동송시외버스터미널 · 철원</option><option value="h:hwacheon">화천시외버스터미널 · 화천</option><option value="h:yanggu">양구시외버스터미널 · 양구</option></optgroup><optgroup label="주요 출발지"><option value="o:seoul">서울역</option><option value="o:incheon">인천</option><option value="o:suwon">수원역</option><option value="o:chuncheon">춘천역</option><option value="o:gangneung">강릉역</option><option value="o:wonju">원주역</option><option value="o:n_seoul">서울 (서울역/시청 일대)</option><option value="o:n_incheon">인천 (인천역/시청 일대)</option><option value="o:n_suwon">수원 (수원역 일대)</option><option value="o:n_daejeon">대전 (대전역/시청 일대)</option><option value="o:n_sejong">세종 (세종시청 일대)</option><option value="o:n_cheongju">청주 (청주시청 일대)</option><option value="o:n_daegu">대구 (대구역/시청 일대)</option><option value="o:n_busan">부산 (부산역/시청 일대)</option><option value="o:n_ulsan">울산 (울산역/시청 일대)</option><option value="o:n_gwangju">광주 (광주역/시청 일대)</option><option value="o:n_jeonju">전주 (전주역/시청 일대)</option><option value="o:n_changwon">창원 (창원역/시청 일대)</option><option value="o:n_pohang">포항 (포항역/시청 일대)</option><option value="o:n_cheonan">천안 (천안역 일대)</option><option value="o:n_jeju">제주공항 (제주국제공항)</option></optgroup></select>
             <button class="gwp-mini" type="button" id="gwpMy" aria-pressed="false">📍 내 위치</button>
@@ -719,6 +718,34 @@
             <span class="gwp-opt-note">끄면 그린 동선 순서 그대로</span>
           </div>
         </div>
+            </fieldset>
+            <fieldset class="v48-step" id="v48Step2" data-v48step="2">
+              <legend class="v48-step-h"><span class="v48-num" aria-hidden="true">02</span> 여행 지역 선택 <small>18개 시·군 · 여러 개 선택</small></legend>
+              <div class="v48-cities" id="v48Cities" role="group" aria-label="여행 지역 고르기 — 18개 시·군 복수 선택">
+                <button type="button" class="v48-city" data-v48city="sokcho" aria-pressed="false">🦑 속초</button>
+                <button type="button" class="v48-city" data-v48city="inje" aria-pressed="false">🌲 인제</button>
+                <button type="button" class="v48-city" data-v48city="goseong" aria-pressed="false">🌊 고성</button>
+                <button type="button" class="v48-city" data-v48city="yangyang" aria-pressed="false">🏄 양양</button>
+                <button type="button" class="v48-city" data-v48city="donghae" aria-pressed="false">🌅 동해</button>
+                <button type="button" class="v48-city" data-v48city="jeongseon" aria-pressed="false">🎵 정선</button>
+                <button type="button" class="v48-city" data-v48city="samcheok" aria-pressed="false">🕳️ 삼척</button>
+                <button type="button" class="v48-city" data-v48city="wonju" aria-pressed="false">🎨 원주</button>
+                <button type="button" class="v48-city" data-v48city="gangneung" aria-pressed="false">☕ 강릉</button>
+                <button type="button" class="v48-city" data-v48city="chuncheon" aria-pressed="false">🍗 춘천</button>
+                <button type="button" class="v48-city" data-v48city="pyeongchang" aria-pressed="false">🐑 평창</button>
+                <button type="button" class="v48-city" data-v48city="taebaek" aria-pressed="false">⛰️ 태백</button>
+                <button type="button" class="v48-city" data-v48city="hongcheon" aria-pressed="false">🌽 홍천</button>
+                <button type="button" class="v48-city" data-v48city="hoengseong" aria-pressed="false">🐄 횡성</button>
+                <button type="button" class="v48-city" data-v48city="yeongwol" aria-pressed="false">⭐ 영월</button>
+                <button type="button" class="v48-city" data-v48city="cheorwon" aria-pressed="false">🕊️ 철원</button>
+                <button type="button" class="v48-city" data-v48city="hwacheon" aria-pressed="false">🐟 화천</button>
+                <button type="button" class="v48-city" data-v48city="yanggu" aria-pressed="false">🎯 양구</button>
+              </div>
+              <p class="v48-hint" id="v48CityHint" data-v36-notr></p>
+              <button type="button" class="v48-cityclear" id="v48CityClear" aria-label="지역 전체 해제">↺ 지역 전체 해제</button>
+            </fieldset>
+            <fieldset class="v48-step" id="v48Step3" data-v48step="3">
+              <legend class="v48-step-h"><span class="v48-num" aria-hidden="true">03</span> 여행 날짜 선택 <small>날짜 · 기간 · 날씨 · 출발 시각</small></legend>
         <div class="gwp-field v25-datefield" id="v25DateField" data-v23-notr>
           <span class="gwp-lbl"><b>📅</b> <span data-v25-t="dateLabel">여행 날짜</span> <small class="gwp-multi" data-v25-t="dateMulti">요일·계절 반영 · 휴무일 제외</small></span>
           <div class="v25-daterow">
@@ -728,15 +755,7 @@
           <p class="v25-datehint" data-v25-t="dateHint">고른 날의 요일·계절을 반영해 그날 휴무인 곳은 일정에서 빼고, 영업시간과 겹치면 ⚠️로 알려 드려요.</p>
         </div>
         <div class="gwp-field">
-          <span class="gwp-lbl"><b>02</b> 오늘 날씨</span>
-          <div class="gwp-chips" role="group" aria-label="날씨 고르기">
-            <button class="gwp-chip" type="button" data-gwp-w="clear" aria-pressed="true">☀️ 맑음</button>
-            <button class="gwp-chip" type="button" data-gwp-w="rain" aria-pressed="false">🌨️ 눈·비 — 실내 우선</button>
-            <button class="gwp-chip" type="button" data-gwp-w="cold" aria-pressed="false">🥶 한파</button>
-          </div>
-        </div>
-        <div class="gwp-field">
-          <span class="gwp-lbl"><b>03</b> 남은 시간</span>
+          <span class="gwp-lbl">여행 기간 · 남은 시간</span>
           <div class="gwp-chips" role="group" aria-label="남은 시간 고르기">
             <button class="gwp-chip" type="button" data-gwp-b="2h" aria-pressed="false">2~3시간</button>
             <button class="gwp-chip" type="button" data-gwp-b="half" aria-pressed="false">반나절 5시간</button>
@@ -747,19 +766,52 @@
           </div>
         </div>
         <div class="gwp-field">
-          <span class="gwp-lbl"><b>04</b> 여행 취향 <small class="gwp-multi">여러 개 선택 가능</small></span>
-          <div class="gwp-chips" role="group" aria-label="여행 취향 고르기 — 복수 선택 가능" data-gwp-multi="theme"><button class="gwp-chip" type="button" data-gwp-t="any" aria-pressed="true">전체</button><button class="gwp-chip" type="button" data-gwp-t="dog" aria-pressed="false">🐶 반려견 동반</button><button class="gwp-chip" type="button" data-gwp-t="family" aria-pressed="false">👨‍👩‍👧‍👦 가족·아이</button><button class="gwp-chip" type="button" data-gwp-t="couple" aria-pressed="false">💑 커플 드라이브</button><button class="gwp-chip" type="button" data-gwp-t="solo" aria-pressed="false">🧘 혼자 힐링</button><button class="gwp-chip" type="button" data-gwp-t="camp" aria-pressed="false">⛺ 캠핑·낚시·등산</button><button class="gwp-chip gw26-eat" type="button" id="gw26EatChip" data-gw26-eat aria-pressed="false">🍽️ 맛집·카페 비중 ↑</button></div>
+          <span class="gwp-lbl">오늘 날씨</span>
+          <div class="gwp-chips" role="group" aria-label="날씨 고르기">
+            <button class="gwp-chip" type="button" data-gwp-w="clear" aria-pressed="true">☀️ 맑음</button>
+            <button class="gwp-chip" type="button" data-gwp-w="rain" aria-pressed="false">🌨️ 눈·비 — 실내 우선</button>
+            <button class="gwp-chip" type="button" data-gwp-w="cold" aria-pressed="false">🥶 한파</button>
+          </div>
         </div>
+        <div class="gwp-field v37-field v48-f" id="v37StartField">
+          <span class="gwp-lbl">출발 시각 <small class="gwp-multi">9단계 일정표 시간표 기준</small></span>
+          <div class="gwp-chips v37-startchips v48-startchips" role="group" aria-label="출발 시각 고르기">
+            <button class="gwp-chip v37-start v37-achip" type="button" data-gwp-start="06:00" aria-pressed="false">🌅 이른 아침 (06:00)</button>
+            <button class="gwp-chip v37-start v37-achip" type="button" data-gwp-start="09:00" aria-pressed="true">☀️ 오전 (09:00)</button>
+            <button class="gwp-chip v37-start v37-achip" type="button" data-gwp-start="12:00" aria-pressed="false">🌤️ 낮 (12:00)</button>
+            <button class="gwp-chip v37-start v37-achip" type="button" data-gwp-start="15:00" aria-pressed="false">🌇 오후 (15:00)</button>
+            <label class="v37-atime-l v48-atime-l" id="v48DirectA" for="v37AiStartTime"><span class="v48-direct-tx" data-v48directtx="1" data-v36-notr>⏰ 직접 입력</span><select id="v37AiStartTime" class="v37-time v47-timesel v48-directsel" data-v47time="1" aria-label="출발 시각 직접 선택 (간편)"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select></label>
+          </div>
+          <span class="v48-ghidden" hidden aria-hidden="true"><select id="gwpStartTime" class="v37-time v47-timesel" data-v47time="1" aria-label="출발 시각 직접 선택"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select></span>
+          <p class="v37-hint" id="v37StartHint">출발 시각을 바꾸면 9단계 일정표의 도착·체류·식사·숙소 시간이 그 시각 기준으로 다시 계산됩니다.</p>
+          <p class="v37-ai-note v48-condnote" id="v37AiCondNote" role="status" aria-live="polite">🕒 09:00 출발 · 연령대 선택 없음 — 조건을 바꾸면 9단계 일정표가 바로 다시 계산됩니다.</p>
+        </div>
+            </fieldset>
+            <fieldset class="v48-step" id="v48Step4" data-v48step="4">
+              <legend class="v48-step-h"><span class="v48-num" aria-hidden="true">04</span> 교통수단 선택</legend>
         <div class="gwp-field">
-          <span class="gwp-lbl"><b>05</b> 이동 수단</span>
+          <span class="gwp-lbl">이동 수단</span>
           <div class="gwp-chips" role="group" aria-label="이동수단 고르기">
             <button class="gwp-chip" type="button" data-gwp-m="car" aria-pressed="true">🚗 자동차</button>
             <button class="gwp-chip" type="button" data-gwp-m="bus" aria-pressed="false">🚌 대중교통</button>
             <button class="gwp-chip" type="button" data-gwp-m="walk" aria-pressed="false">🚶 도보</button>
           </div>
         </div>
+            </fieldset>
+            <fieldset class="v48-step" id="v48Step5" data-v48step="5">
+              <legend class="v48-step-h"><span class="v48-num" aria-hidden="true">05</span> 동행자 선택 <small>동행자 · 인원 · 연령대</small></legend>
+          <div class="gwp-field v48-f">
+            <span class="gwp-lbl">누구와 함께? <small class="gwp-multi">여러 개 선택 가능</small></span>
+            <div class="gwp-chips v48-whochips" role="group" aria-label="동행자 고르기 — 복수 선택 가능">
+              <button type="button" class="gwp-chip v48-who" data-v48who="family" aria-pressed="false">👨‍👩‍👧 가족·아이</button>
+              <button type="button" class="gwp-chip v48-who" data-v48who="parents" aria-pressed="false">👴 어르신·부모님</button>
+              <button type="button" class="gwp-chip v48-who" data-v48who="dog" aria-pressed="false">🐶 반려견</button>
+              <button type="button" class="gwp-chip v48-who" data-v48who="couple" aria-pressed="false">💑 연인·커플</button>
+              <button type="button" class="gwp-chip v48-who" data-v48who="solo" aria-pressed="false">🧘 혼자</button>
+            </div>
+          </div>
         <div class="gwp-field">
-          <span class="gwp-lbl"><b>06</b> 여행 인원</span>
+          <span class="gwp-lbl">여행 인원</span>
           <div class="gwp-chips" role="group" aria-label="여행 인원 고르기">
             <button class="gwp-chip" type="button" data-gwp-p="1" aria-pressed="true">1명</button>
             <button class="gwp-chip" type="button" data-gwp-p="2" aria-pressed="false">2명</button>
@@ -767,27 +819,8 @@
             <button class="gwp-chip" type="button" data-gwp-p="5" aria-pressed="false">5명+</button>
           </div>
         </div>
-        <div class="gwp-field">
-          <span class="gwp-lbl"><b>07</b> 예산 수준</span>
-          <div class="gwp-chips" role="group" aria-label="예산 수준 고르기">
-            <button class="gwp-chip" type="button" data-gwp-c="save" aria-pressed="false">알뜰</button>
-            <button class="gwp-chip" type="button" data-gwp-c="normal" aria-pressed="true">보통</button>
-            <button class="gwp-chip" type="button" data-gwp-c="rich" aria-pressed="false">여유</button>
-          </div>
-        </div>
-        <div class="gwp-field v37-field" id="v37StartField">
-          <span class="gwp-lbl"><b>08</b> 출발 시각 <small class="gwp-multi">9단계 일정표 시간표 기준</small></span>
-          <div class="gwp-chips v37-startchips" role="group" aria-label="출발 시각 고르기">
-            <button class="gwp-chip v37-start" type="button" data-gwp-start="06:00" aria-pressed="false">🌅 이른 아침 (06:00)</button>
-            <button class="gwp-chip v37-start" type="button" data-gwp-start="09:00" aria-pressed="true">☀️ 오전 (09:00)</button>
-            <button class="gwp-chip v37-start" type="button" data-gwp-start="12:00" aria-pressed="false">🌤️ 낮 (12:00)</button>
-            <button class="gwp-chip v37-start" type="button" data-gwp-start="15:00" aria-pressed="false">🌇 오후 (15:00)</button>
-          </div>
-          <div class="v37-timewrap"><label class="v37-timelbl" for="gwpStartTime">⏰ 시간 직접 선택</label><select class="v37-time v47-timesel" data-v47time="1" id="gwpStartTime" aria-label="출발 시각 직접 선택"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select></div>
-          <p class="v37-hint" id="v37StartHint">출발 시각을 바꾸면 9단계 일정표의 도착·체류·식사·숙소 시간이 그 시각 기준으로 다시 계산됩니다.</p>
-        </div>
         <div class="gwp-field v37-field" id="v37AgeField">
-          <span class="gwp-lbl"><b>09</b> 연령대 <small class="gwp-multi">여러 개 선택 가능</small></span>
+          <span class="gwp-lbl">연령대 <small class="gwp-multi">여러 개 선택 가능</small></span>
           <div class="gwp-chips v37-agechips" role="group" aria-label="연령대 고르기 — 복수 선택 가능">
             <button class="gwp-chip v37-age" type="button" data-gwp-age="infant" aria-pressed="false">👶 영유아·어린이</button>
             <button class="gwp-chip v37-age" type="button" data-gwp-age="2030" aria-pressed="false">🧑 2030 청년</button>
@@ -796,22 +829,62 @@
           </div>
           <p class="v37-hint" id="v37AgeHint">60+ 시니어·영유아는 걷기 부담 적은 곳과 여유 체류, 2030은 카페·액티비티를 우선합니다.</p>
         </div>
+            </fieldset>
+            <fieldset class="v48-step" id="v48Step6" data-v48step="6">
+              <legend class="v48-step-h"><span class="v48-num" aria-hidden="true">06</span> 여행 취향 선택 <small>무엇을 할까요 · 테마</small></legend>
+          <div class="gwp-field v48-f">
+            <span class="gwp-lbl">무엇을 할까요? <small class="gwp-multi">취향·테마 · 여러 개 선택</small></span>
+            <div class="v48-whats" id="v48Whats" role="group" aria-label="무엇을 할까요 — 취향·테마 복수 선택">
+              <button type="button" class="v48-what" data-v48what="any" aria-pressed="true">전체</button>
+              <button type="button" class="v48-what" data-v48what="eat" aria-pressed="false">🍽️ 맛집·카페</button>
+              <button type="button" class="v48-what" data-v48what="culture" aria-pressed="false">🎨 문화·역사</button>
+              <button type="button" class="v48-what" data-v48what="nature" aria-pressed="false">🏔️ 자연·등산</button>
+              <button type="button" class="v48-what" data-v48what="active" aria-pressed="false">🏂 액티비티</button>
+              <button type="button" class="v48-what" data-v48what="heal" aria-pressed="false">🧘 힐링·휴양</button>
+              <button type="button" class="v48-what" data-v48what="shop" aria-pressed="false">🛍️ 시장·쇼핑</button>
+            </div>
+          </div>
+        <div class="gwp-field">
+          <span class="gwp-lbl">테마 <small class="gwp-multi">여러 개 선택 가능</small></span>
+          <div class="gwp-chips" role="group" aria-label="여행 취향 고르기 — 복수 선택 가능" data-gwp-multi="theme"><button class="gwp-chip" type="button" data-gwp-t="any" aria-pressed="true">전체</button><button class="gwp-chip" type="button" data-gwp-t="dog" aria-pressed="false">🐶 반려견 동반</button><button class="gwp-chip" type="button" data-gwp-t="family" aria-pressed="false">👨‍👩‍👧‍👦 가족·아이</button><button class="gwp-chip" type="button" data-gwp-t="couple" aria-pressed="false">💑 커플 드라이브</button><button class="gwp-chip" type="button" data-gwp-t="solo" aria-pressed="false">🧘 혼자 힐링</button><button class="gwp-chip" type="button" data-gwp-t="camp" aria-pressed="false">⛺ 캠핑·낚시·등산</button><button class="gwp-chip gw26-eat" type="button" id="gw26EatChip" data-gw26-eat aria-pressed="false">🍽️ 맛집·카페 비중 ↑</button></div>
+        </div>
+            </fieldset>
+            <fieldset class="v48-step" id="v48Step7" data-v48step="7">
+              <legend class="v48-step-h"><span class="v48-num" aria-hidden="true">07</span> 예산 선택</legend>
+        <div class="gwp-field">
+          <span class="gwp-lbl">예산</span>
+          <div class="gwp-chips" role="group" aria-label="예산 수준 고르기">
+            <button class="gwp-chip" type="button" data-gwp-c="save" aria-pressed="false">알뜰</button>
+            <button class="gwp-chip" type="button" data-gwp-c="normal" aria-pressed="true">보통</button>
+            <button class="gwp-chip" type="button" data-gwp-c="rich" aria-pressed="false">여유</button>
+          </div>
+        </div>
+            </fieldset>
         <button class="gwp-go" type="button" id="gwpGo">🧭 코스 만들기</button>
         <p class="gwp-src" data-v23h="planSrc">이동시간은 <b>도로 기준 추정</b>입니다. 위치는 [📍 내 위치]를 누를 때만 한 번 받습니다. <button type="button" class="v27-info" data-v27info="route" aria-label="이동시간 계산 기준 안내">ⓘ</button></p>
       </div>
     </div>
-
+  </div>
+</section>
+<!--/v21:top-->
+  </div>
+  <div class="v48-results">
+    <section class="v48-stepcard v48-step8" id="v48Step8" aria-labelledby="v48Step8T">
+      <h3 class="v48-step-h" id="v48Step8T"><span class="v48-num" aria-hidden="true">08</span> 관광지 자동 추천</h3>
+      <p class="v48-sub" id="v48Step8Sub">코스를 만들면 조건에 맞는 관광지·맛집·숙소를 먼저 골라 여기에 정리합니다.</p>
+      <div class="v48-recs" id="v48Recs" aria-live="polite"></div>
+    </section>
+    <section class="v48-stepcard v48-step9 gwp" id="v48Step9" aria-labelledby="v48Step9T">
+      <h3 class="v48-step-h" id="v48Step9T"><span class="v48-num" aria-hidden="true">09</span> 지도 기반 최종 일정</h3>
+      <p class="v48-sub" id="v48Step9Sub">9단계 일정표 · 지도 번호 핀 ①→② 타임라인 · 바로 예약 패널이 함께 표시됩니다.</p>
     <div class="gwp-card">
       <div class="gwp-h"><h3>오늘의 코스</h3><span>조건을 누르고 [코스 만들기]</span></div>
       <div class="gwp-out" id="gwpOut" aria-live="polite">
         <p class="gwp-empty" data-v23h="planEmpty">아직 코스를 만들지 않았어요. 출발지·날씨·남은 시간·취향을 고르고 <b>🧭 코스 만들기</b>를 눌러 보세요. 조건에 맞는 명소를 가까운 순서로 세우고, 점심·주차·1박 숙소까지 붙여 드립니다.</p>
       </div>
     </div>
-
-    
-  </div>
-</section>
-<!--/v21:top-->
+      <div class="v30-ai-out v48-aiout" id="v30AiOut" aria-live="polite" hidden></div>
+    </section>
   </div>
 </section>
 <!--/v39:hub-->
@@ -887,20 +960,20 @@
   <div class="v22-sec-h">
     <p class="v22-kicker"><span aria-hidden="true">🐶</span> 반려견 여행 전문관 <span class="v31-new">NEW</span></p>
     <h2 id="v31PetHubT">🐶 반려견 여행 전문관 — 명소 · 식당/카페 · 숙소 · 산책 코스</h2>
-    <p class="v22-sub">반려견과 함께 갈 수 있는 곳만 모았습니다. 확인된 반려견 동반 명소 13곳 · 애견동반 숙소 25곳 · <b>반려견 동반 확인 식당·카페 36곳</b>(현장 확인 후보와 구분) · 산책 코스. 출입 가능 여부는 꼭 현장에서 한 번 더 확인하세요.</p>
+    <p class="v22-sub" id="v31PetIntro">반려견과 함께 갈 수 있는 곳만 모았습니다. 확인된 반려견 동반 명소 13곳 · 반려견 동반 확인 식당·카페 36곳 + 현장 확인 후보 6곳(합계 42곳) · 애견동반 숙소 25곳 · 시·군별 산책 코스 9개. 출입 가능 여부는 꼭 현장에서 한 번 더 확인하세요.</p>
   </div>
   <div class="v31-pet-cta">
     <button type="button" class="v31-pet-plan" id="v31PetPlanBtn">🐶 반려견 맞춤 1박 2일 바로 짜기</button>
     <span class="v31-pet-cta-n">서울 출발 · 강릉·양양 · 1박 2일 · 애견동반 숙소 우선 — 맞춤 여행 코스가 바로 짜집니다</span>
   </div>
   <div class="v31-pet-tabs" role="tablist" aria-label="반려견 전문관 4탭">
-    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="spot" aria-selected="true">🐾 명소 <b data-v31petn="spot">0</b></button>
-    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="eat" aria-selected="false">🍽️ 식당/카페 <b data-v31petn="eat">0</b></button>
-    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="stay" aria-selected="false">🏨 숙소 <b data-v31petn="stay">0</b></button>
-    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="walk" aria-selected="false">🚶 산책 코스 <b data-v31petn="walk">0</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="spot" aria-selected="true" aria-label="명소 13곳 — 반려견 동반 명소">🐾 명소 <b data-v31petn="spot">13</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="eat" aria-selected="false" aria-label="식당/카페 42곳 — 반려견 동반 확인 36곳 + 현장 확인 후보 6곳">🍽️ 식당/카페 <b data-v31petn="eat">42</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="stay" aria-selected="false" aria-label="숙소 25곳 — 애견동반 숙소">🏨 숙소 <b data-v31petn="stay">25</b></button>
+    <button type="button" class="v31-pet-tab" role="tab" data-v31pettab="walk" aria-selected="false" aria-label="산책 코스 9개 — 시·군별 반려견 산책 코스">🚶 산책 코스 <b data-v31petn="walk">9</b></button>
   </div>
-  <div class="v31-pet-body" id="v31PetBody" aria-live="polite"></div>
-  <p class="v31-pet-note">ℹ️ 반려견 동반 정보는 지도·공공데이터·매장 안내·방문 후기 기준(2026.12.20 확인 기준)입니다. ✅ 확인된 동반 매장과 ⚠️ 현장 확인 필요 후보를 구분해 보여 드리며, 동반 범위·목줄·이동장·체급 기준은 방문 전 전화로 꼭 다시 확인하세요.</p>
+  <div class="v31-pet-body" id="v31PetBody" aria-live="polite" data-v48petstate="loading"><div class="v31-pet-state v48-petstate" role="status" data-v48petstate="loading"><span class="v48-petstate-ic" aria-hidden="true">⏳</span><div><b>불러오는 중…</b><p class="v48-petstate-p">반려견 전문관 장소를 불러오고 있어요. 잠시만 기다려 주세요.</p></div></div></div>
+  <p class="v31-pet-note"><span class="v48-st v48-st-live">실제 운영</span> ℹ️ 반려견 동반 정보는 지도·공공데이터·매장 안내·방문 후기 기준(2026.12.20 확인 기준)입니다. ✅ 확인된 동반 매장과 ⚠️ 현장 확인 필요 후보를 구분해 보여 드리며, 동반 범위·목줄·이동장·체급 기준은 방문 전 전화로 꼭 다시 확인하세요.</p>
 </section>
 <!--/v31:pethub-->
   </div>
@@ -922,7 +995,7 @@
     <p class="v21-ch-kicker"><span class="v30-stepn" aria-hidden="true">⑥</span> <span aria-hidden="true">🗺️</span> 18개 시·군 관광 안내</p>
     <h2 id="v21CitiesT">강원도 어디로 떠나볼까요?</h2>
     <p class="v21-ch-sub">시·군 카드를 고르면 바로 아래에 관광정보가 열립니다.</p>
-    <div class="v22-badges" aria-label="강원도착 정보 범위"><span>18개 시·군</span><span>362곳</span><span>정보 검증 2026.12.15~17</span><button type="button" class="v27-info" data-v27info="data" aria-label="데이터 출처·검증 안내">ⓘ</button></div>
+    <div class="v22-badges" aria-label="강원도착 정보 범위"><span>18개 시·군</span><span>362곳</span><span>정보 검증 2026.12.15~17</span><span class="v48-st v48-st-live">실제 운영</span><button type="button" class="v27-info" data-v27info="data" aria-label="데이터 출처·검증 안내">ⓘ</button></div>
   </div>
 <div class="tabs" role="tablist" aria-label="시·군 고르기">
     <button class="tab" type="button" role="tab" id="tab-sokcho" data-tab="sokcho" data-rgrp="yd-n" aria-controls="r-sokcho" aria-selected="false" aria-label="속초 · 겉바속초" style="--c:#0A2239"><img class="tab-av" src="chars/sokcho.webp" alt="" width="224" height="224" loading="lazy" decoding="async"><span class="tab-lb">겉바<span class="city-hi">속초</span></span><span class="n">01</span><span class="cnt" data-tabcnt="sokcho" hidden>0</span></button>
@@ -5192,7 +5265,7 @@
       <p>4명 전원이 <b>150점 이상</b>이면 전원 +1,000원과 모임장 보너스(초대한 사람 몫) 쿠폰이 함께 나옵니다.</p>
       <div class="rl-row" id="rlTeamRow"></div>
       <div id="rlBonusBox"></div>
-      <p class="rl-team-note">한 자리에 없어도 됩니다 — 링크로 초대한 친구도 같은 팀으로 칩니다. <b>지금은 로컬 시안 데모</b>라 4명 점수를 이 기기에서만 합산하고, 실서비스에서는 서버 DB·계정 인증으로 실시간 팀 집계·정산이 이뤄집니다.</p>
+      <p class="rl-team-note"><span class="v48-st v48-st-beta">베타 테스트</span> 한 자리에 없어도 됩니다 — 같은 팀 코드로 친구와 함께 칩니다. 팀 점수 합산·정산은 서버 연동 후 제공됩니다.</p>
     </div>
 
     <div class="rl-ref" id="rlRef">
@@ -5295,8 +5368,9 @@
 <section class="v22-sec v30-partner" id="v30Partner" aria-labelledby="v30PartnerT">
   <div class="v22-sec-h">
     <p class="v22-kicker">업체 입점·제휴 — 광고·입점·홍보 신청</p>
+    <p class="v48-stline"><span class="v48-st v48-st-live">실제 운영</span> <span class="v48-st-tx">입점·제휴 접수</span> <span class="v48-st-tx">Google 시트 저장</span> · <span class="v48-st v48-st-plan">개발 예정</span> <span class="v48-st-tx">회원 서버·온라인 예약·결제</span></p>
     <h2 id="v30PartnerT">🏢 업체 입점 · 제휴 — 6대 수익 구조</h2>
-    <p class="v22-sub">숙박 · 맛집·카페 · 관광 체험 · 렌터카 · 지자체 · 지역 축제 — 강원도착의 6대 수익 모델입니다. 지금은 예비창업 시안(데모) 단계라 입점·제휴 접수함과 메일 초안으로 받습니다. 광고·제휴 업체는 <b>제휴·광고(예정)</b> 배지로 일반 관광정보(<b>일반 정보</b>)와 엄격히 구분합니다.</p>
+    <p class="v22-sub">숙박 · 맛집·카페 · 관광 체험 · 렌터카 · 지자체 · 지역 축제 — 강원도착의 6대 수익 모델입니다. 입점·제휴 신청은 아래 접수 폼으로 받으며, 접수 내용은 Google 시트에 저장됩니다. 광고·제휴 업체는 <b>제휴·광고(예정)</b> 배지로 일반 관광정보(<b>일반 정보</b>)와 엄격히 구분합니다.</p>
   </div>
   <div class="v30-rev-grid" id="v30RevGrid" role="list" aria-label="6대 수익 모델">
     <article class="v30-rev" role="listitem" data-v30rev="stay">
@@ -5383,7 +5457,7 @@
 <button type="button" class="v21-more v21-legal-more" id="v21LegalMore" data-v21-more="legal" aria-expanded="false">📄 서비스 안내 · 법적 고지 더 보기 ▾</button>
 <div class="v21-block v21-legalbox" id="v21LegalBox">
 <div class="soon" id="soon">
-      <p class="soon-h">🚧 서버 연동 때 열리는 기능 — 지금 화면은 프론트엔드 시안입니다</p>
+      <p class="soon-h">🚧 서버 연동 후 제공되는 기능</p>
       <ul class="soon-list">
         <li><b>일정 저장 · 여러 기기 동기화</b><span>지금은 이 기기 저장(데모) · 정식 출시 시 계정 클라우드 동기화, 링크로 같은 일정 공유</span></li>
         <li><b>친구 초대 · 동행 랠리 팀 집계</b><span>지금은 로컬 시안 데모 · 서버 DB·인증 연동 시 4명 점수 실시간 합산·정산</span></li>
@@ -5426,7 +5500,7 @@
 </section>
 <!--v40:sheet-->
 <section class="v31-adm v40-sheet" id="v40SheetPanel" hidden aria-label="구글 시트 연동 (관리자)">
-  <div class="v40-sheet-h"><b id="v40SheetT">📊 구글 시트 연동 — 강원도착_장소관리_892곳</b><small id="v40SheetSub">관리자 잠금 해제 시 표시 · 공개 시트 CSV를 읽어 장소 정보를 실시간 반영합니다</small></div>
+  <div class="v40-sheet-h"><b id="v40SheetT">📊 구글 시트 연동 — 강원도착_장소관리_892곳</b><small id="v40SheetSub">관리자 잠금 해제 시 표시 · 공개 시트 CSV를 읽어 장소 정보를 반영합니다 (3분 캐시)</small></div>
   <p class="v40-sheet-lead" id="v40SheetLead">구글 시트에서 장소명·주소·영업시간·휴무일·입장료·요금·주차장·반려견동반·한줄설명·확인링크·최종확인일·상태·좌표를 고치면 이 사이트가 3분 안에(또는 아래 버튼으로 즉시) 불러와 반영합니다. 행을 추가하면 새 장소도 생기고, 상태를 숨김이나 폐업으로 바꾸면 목록에서 빠집니다.</p>
   <div class="v40-sheet-row">
     <a class="v40-sheet-open" id="v40SheetLink" href="https://docs.google.com/spreadsheets/d/1nifleD0EE23xw8NBgmpCXLYIVgZCizeMdlaUPoNk6Kg/edit" target="_blank" rel="noopener">📄 Google 시트 바로 열기 ↗</a>
@@ -5582,7 +5656,14 @@
 <!--v19:lb--><div class="gw19-lb" id="gw19Lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden><div class="gw19-lb-in"><div class="gw19-lb-top"><b class="gw19-lb-nm"></b><span class="gw19-lb-role"></span><button type="button" class="gw19-lb-x" data-gw19-lbclose aria-label="사진 크게 보기 닫기">✕</button></div><div class="gw19-lb-stage"><img class="gw19-lb-img" alt=""><button type="button" class="gw19-lb-nav" data-gw19-lbstep="-1" aria-label="이전 사진">‹</button><button type="button" class="gw19-lb-nav" data-gw19-lbstep="1" aria-label="다음 사진">›</button></div><p class="gw19-lb-foot"><b class="gw19-lb-idx"></b><span class="gw19-lb-note"></span><span class="gw19-lb-swipe">← 옆으로 밀어 넘기기</span></p></div></div><!--/v19:lb-->
 
 
-<!--v20:chrome--><div class="gw20-sbar" id="gw20Sbar" aria-hidden="true"><i class="gw20-sb-thumb" id="gw20Sthumb"></i></div><button class="gw20-top" type="button" id="gw20Top" hidden><span aria-hidden="true">⬆️</span> 맨 위로</button><div class="gw20-png" id="gw20Png" role="dialog" aria-modal="true" aria-labelledby="gw20PngT" hidden><div class="gw20-png-in"><div class="gw20-png-h"><b id="gw20PngT">🖼️ 강원도착 내 동선</b><button type="button" data-gw20-pngclose aria-label="동선 이미지 닫기">✕</button></div><div class="gw20-png-box"><img id="gw20PngImg" alt="강원도착 내 동선 요약 카드"></div><div class="gw20-png-acts"><button type="button" class="pri" id="gw20PngSave">⬇️ 이미지 저장</button><button type="button" data-gw20-pngclose>닫기</button></div><p class="gw20-png-note">이미지를 길게 눌러 ‘이미지 저장’해도 됩니다. 카톡·인스타에 그대로 붙여넣을 수 있어요.</p></div></div></div><!--/v20:chrome--><!--v20:drawer--><div class="gw20-drawer" id="gw20Drawer" role="dialog" aria-modal="true" aria-labelledby="gw20DrawerT" hidden><div class="gw20-dr-bd" data-gw20-drclose></div><div class="gw20-dr-panel" role="document"><div class="gw20-dr-h"><b id="gw20DrawerT">☰ 전체 메뉴</b><button type="button" class="gw20-dr-x" data-gw20-drclose aria-label="메뉴 닫기">✕</button></div><div class="gw20-dr-body"><section class="gw20-sec v39-drgroup" id="v39DrMap"><h3><span aria-hidden="true">🗺️</span> 지도·코스</h3><p class="gw20-sec-n">지도에 동선을 그리고, 조건을 고르면 최단 코스를 자동으로 짜 줍니다.</p><div class="v27-acts" id="v25Acts" role="group" aria-label="핵심 행동 2가지 — 바로 코스 추천받기 · 지도에서 동선 찍기" data-v23-notr><button type="button" class="v27-act v27-act-course" data-v25act="ai" id="v25ActAi"><span class="v27-act-ic" aria-hidden="true">🧭</span><span class="v27-act-tx"><b>바로 코스 추천받기</b><span>출발지·취향만 고르면 최단 코스를 자동 편성</span></span><span class="v27-act-go" aria-hidden="true">→</span></button><button type="button" class="v27-act v27-act-map" data-v25act="map" id="v25ActMap"><span class="v27-act-ic" aria-hidden="true">🗺️</span><span class="v27-act-tx"><b>지도에서 동선 찍기</b><span>시·군 핀을 눌러 순서대로 경유지 담기</span></span><span class="v27-act-go" aria-hidden="true">→</span></button></div><div class="gw20-tools"><button type="button" class="gw20-tool" data-v31go="planner">🎨 조건으로 코스 맞춤 설정</button><button type="button" class="gw20-tool" data-gw20tool="routeMap">🗺️ 지도에서 동선 그리기</button><button type="button" class="gw20-tool" data-v31go="pethub">🐶 반려견 여행 전문관</button></div></section><section class="gw20-sec v39-drgroup" id="v39DrExplore"><h3><span aria-hidden="true">🧭</span> 장소 탐색</h3><p class="gw20-sec-n">지역·시·군·맛집 메뉴별로 장소를 빠르게 찾아봅니다.</p><div class="v22-quick" role="group" aria-label="빠른 메뉴 5가지">
+<!--v20:chrome--><div class="gw20-sbar" id="gw20Sbar" aria-hidden="true"><i class="gw20-sb-thumb" id="gw20Sthumb"></i></div><button class="gw20-top" type="button" id="gw20Top" hidden><span aria-hidden="true">⬆️</span> 맨 위로</button><div class="gw20-png" id="gw20Png" role="dialog" aria-modal="true" aria-labelledby="gw20PngT" hidden><div class="gw20-png-in"><div class="gw20-png-h"><b id="gw20PngT">🖼️ 강원도착 내 동선</b><button type="button" data-gw20-pngclose aria-label="동선 이미지 닫기">✕</button></div><div class="gw20-png-box"><img id="gw20PngImg" alt="강원도착 내 동선 요약 카드"></div><div class="gw20-png-acts"><button type="button" class="pri" id="gw20PngSave">⬇️ 이미지 저장</button><button type="button" data-gw20-pngclose>닫기</button></div><p class="gw20-png-note">이미지를 길게 눌러 ‘이미지 저장’해도 됩니다. 카톡·인스타에 그대로 붙여넣을 수 있어요.</p></div></div></div><!--/v20:chrome--><!--v20:drawer--><div class="gw20-drawer" id="gw20Drawer" role="dialog" aria-modal="true" aria-labelledby="gw20DrawerT" hidden><div class="gw20-dr-bd" data-gw20-drclose></div><div class="gw20-dr-panel" role="document"><div class="gw20-dr-h"><b id="gw20DrawerT">☰ 전체 메뉴</b><button type="button" class="gw20-dr-x" data-gw20-drclose aria-label="메뉴 닫기">✕</button></div><div class="gw20-dr-body">
+<div class="v48-am" id="v48AllMenu">
+  <button type="button" class="v48-am-toggle" id="v48AmBtn" aria-expanded="false" aria-controls="v48AmBody">
+    <span class="v48-am-ic" aria-hidden="true">▦</span> <span class="v48-am-tx">전체메뉴 — 모든 기능 한눈에</span> <span class="v48-am-caret" aria-hidden="true">▾</span>
+  </button>
+  <div class="v48-am-body" id="v48AmBody" hidden>
+<div class="v48-am-g"><h4 class="v48-am-gh">여행 준비</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile" data-v25act="map"><span class="v48-am-t-ic" aria-hidden="true">🗺️</span><span class="v48-am-t-tx">지도에서 코스 그리기</span></button><button type="button" class="v48-am-tile" data-v31go="planner"><span class="v48-am-t-ic" aria-hidden="true">🧭</span><span class="v48-am-t-tx">맞춤 일정 만들기</span></button><button type="button" class="v48-am-tile" data-v48amgo="route"><span class="v48-am-t-ic" aria-hidden="true">🛣️</span><span class="v48-am-t-tx">내 동선</span></button><button type="button" class="v48-am-tile" data-v48amgo="eta"><span class="v48-am-t-ic" aria-hidden="true">📍</span><span class="v48-am-t-tx">내 위치 도착시간</span></button><button type="button" class="v48-am-tile" data-v39go="budget"><span class="v48-am-t-ic" aria-hidden="true">🧮</span><span class="v48-am-t-tx">여행 경비 계산기</span></button></div></div><div class="v48-am-g"><h4 class="v48-am-gh">여행 정보</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile" data-v22q="cities"><span class="v48-am-t-ic" aria-hidden="true">🏞️</span><span class="v48-am-t-tx">18개 시·군</span></button><button type="button" class="v48-am-tile" data-gw20cat="spot"><span class="v48-am-t-ic" aria-hidden="true">✨</span><span class="v48-am-t-tx">명소</span></button><button type="button" class="v48-am-tile" data-v22q="eat"><span class="v48-am-t-ic" aria-hidden="true">🍽️</span><span class="v48-am-t-tx">맛집·카페</span></button><button type="button" class="v48-am-tile" data-v22q="stay"><span class="v48-am-t-ic" aria-hidden="true">🏨</span><span class="v48-am-t-tx">숙소·예약</span></button><button type="button" class="v48-am-tile" data-v22q="activity"><span class="v48-am-t-ic" aria-hidden="true">🏂</span><span class="v48-am-t-tx">액티비티·스포츠</span></button><button type="button" class="v48-am-tile" data-gw20tool="festival"><span class="v48-am-t-ic" aria-hidden="true">🎉</span><span class="v48-am-t-tx">축제·지역화폐</span></button><button type="button" class="v48-am-tile" data-v31go="pethub"><span class="v48-am-t-ic" aria-hidden="true">🐶</span><span class="v48-am-t-tx">테마·반려견</span></button></div></div><div class="v48-am-g"><h4 class="v48-am-gh">편의·혜택</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile" data-gw20tool="treasure"><span class="v48-am-t-ic" aria-hidden="true">🏴‍☠️</span><span class="v48-am-t-tx">보물찾기</span></button><button type="button" class="v48-am-tile" data-gw20tool="reward"><span class="v48-am-t-ic" aria-hidden="true">🎁</span><span class="v48-am-t-tx">쿠폰·지역화폐</span></button><button type="button" class="v48-am-tile" data-v48amgo="lang"><span class="v48-am-t-ic" aria-hidden="true">🌐</span><span class="v48-am-t-tx">언어 바꾸기</span></button><button type="button" class="v48-am-tile" data-v48amgo="size"><span class="v48-am-t-ic" aria-hidden="true">🔍</span><span class="v48-am-t-tx">글씨 크기</span></button><button type="button" class="v48-am-tile" data-v29open="code"><span class="v48-am-t-ic" aria-hidden="true">🗂</span><span class="v48-am-t-tx">내 계정·일정 코드</span></button><button type="button" class="v48-am-tile" data-v30go="partner"><span class="v48-am-t-ic" aria-hidden="true">🏢</span><span class="v48-am-t-tx">업체 입점·제휴 문의</span></button></div></div><div class="v48-am-g"><h4 class="v48-am-gh">기타</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile" data-v48amgo="news"><span class="v48-am-t-ic" aria-hidden="true">📣</span><span class="v48-am-t-tx">공지·업데이트</span></button><button type="button" class="v48-am-tile" data-v48amgo="info"><span class="v48-am-t-ic" aria-hidden="true">ⓘ</span><span class="v48-am-t-tx">ⓘ 안내</span></button><button type="button" class="v48-am-tile" data-v48amgo="admin" data-v48admin="1" hidden><span class="v48-am-t-ic" aria-hidden="true">🔒</span><span class="v48-am-t-tx">관리자</span></button></div></div>  </div>
+</div><section class="gw20-sec v39-drgroup" id="v39DrMap"><h3><span aria-hidden="true">🗺️</span> 지도·코스</h3><p class="gw20-sec-n">지도에 동선을 그리고, 조건을 고르면 최단 코스를 자동으로 짜 줍니다.</p><div class="v27-acts" id="v25Acts" role="group" aria-label="핵심 행동 2가지 — 바로 코스 추천받기 · 지도에서 동선 찍기" data-v23-notr><button type="button" class="v27-act v27-act-course" data-v25act="ai" id="v25ActAi"><span class="v27-act-ic" aria-hidden="true">🧭</span><span class="v27-act-tx"><b>바로 코스 추천받기</b><span>출발지·취향만 고르면 최단 코스를 자동 편성</span></span><span class="v27-act-go" aria-hidden="true">→</span></button><button type="button" class="v27-act v27-act-map" data-v25act="map" id="v25ActMap"><span class="v27-act-ic" aria-hidden="true">🗺️</span><span class="v27-act-tx"><b>지도에서 동선 찍기</b><span>시·군 핀을 눌러 순서대로 경유지 담기</span></span><span class="v27-act-go" aria-hidden="true">→</span></button></div><div class="gw20-tools"><button type="button" class="gw20-tool" data-v31go="planner">🎨 조건으로 코스 맞춤 설정</button><button type="button" class="gw20-tool" data-gw20tool="routeMap">🗺️ 지도에서 동선 그리기</button><button type="button" class="gw20-tool" data-v31go="pethub">🐶 반려견 여행 전문관</button></div></section><section class="gw20-sec v39-drgroup" id="v39DrExplore"><h3><span aria-hidden="true">🧭</span> 장소 탐색</h3><p class="gw20-sec-n">지역·시·군·맛집 메뉴별로 장소를 빠르게 찾아봅니다.</p><div class="v22-quick" role="group" aria-label="빠른 메뉴 5가지">
       <button type="button" class="v22-q" data-v22q="cities"><span class="v22-q-ic" aria-hidden="true">🗺️</span><b>지역별 여행</b><span class="v22-q-sub">18개 시·군 둘러보기</span></button>
       <button type="button" class="v22-q" data-v22q="eat"><span class="v22-q-ic" aria-hidden="true">🍽️</span><b>맛집·카페</b><span class="v22-q-sub">현지 인기 장소</span></button>
       <button type="button" class="v22-q" data-v22q="stay"><span class="v22-q-ic" aria-hidden="true">🏨</span><b>숙박·예약</b><span class="v22-q-sub">여행 숙소 찾기</span></button>
@@ -5632,8 +5713,15 @@
 <div class="v33-modal" id="v33InfoModal" role="dialog" aria-modal="true" aria-labelledby="v33InfoTitle" hidden data-v23-notr>
   <div class="v33-modal-back" data-v33mclose></div>
   <div class="v33-modal-in" role="document">
-    <div class="v33-modal-h"><b id="v33InfoTitle">ⓘ 안내 — 규칙 기반(베타) · 쉬운 화면 사용법</b><button type="button" class="v33-modal-x" data-v33mclose aria-label="닫기">✕</button></div>
+    <div class="v33-modal-h"><b id="v33InfoTitle">ⓘ 안내 — 상태 표시 · 규칙 기반(베타) · 쉬운 화면 사용법</b><button type="button" class="v33-modal-x" data-v33mclose aria-label="닫기">✕</button></div>
     <div class="v33-modal-b">
+      <h3>상태 표시 — 실제 운영 · 베타 테스트 · 개발 예정</h3>
+      <p>이 사이트의 기능은 세 가지 상태 중 하나로 표시합니다.</p>
+      <ul class="v48-legend">
+        <li><span class="v48-st v48-st-live">실제 운영</span><span>지금 실제로 동작하는 기능입니다. 장소 정보(892곳)·지도 동선·도로 경로 계산(OSRM), 구글 시트 장소 반영, 업체 입점 접수(Google 시트 저장), 이 기기에 저장되는 일정 코드.</span></li>
+        <li><span class="v48-st v48-st-beta">베타 테스트</span><span>규칙 기반으로 먼저 동작을 제공하는 기능입니다. 맞춤 일정 추천, 문장 해석, 버튼 선택, 대중교통 노선 안내, 경비 추정 계산.</span></li>
+        <li><span class="v48-st v48-st-plan">개발 예정</span><span>아직 준비 중이며, 서버·계정 연동 후 열리는 기능입니다. 실시간 교통 반영, 실시간 대중교통 배차·환승 조회, AI 대화형 추천, 온라인 예약·결제, 회원 로그인·기기 간 동기화, 광고 게재.</span></li>
+      </ul>
       <h3>규칙 기반(베타) 추천이란?</h3>
       <p>출발지 분석부터 지도 동선·시간대별 일정까지 9단계로 코스를 만듭니다. 실제 AI(LLM) API 연동 전이라 문장의 출발지·시·군·기간·취향을 규칙으로 읽어 계산합니다.</p>
       <h3>현장 확인 필수</h3>
@@ -5707,6 +5795,7 @@
 <!--v46:built-->
 <!--v46b:built-->
 <!--v47:built-->
+<!--v48:built-->
 <!--v34:built-->
 
 <script>
