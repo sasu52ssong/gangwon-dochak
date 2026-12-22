@@ -6468,7 +6468,7 @@
       var pk = nearestParkIn(near.i);
       box.innerHTML =
         '<div class="v14c-top"><span class="v14c-k">선택한 거점</span>' +
-        '<b class="v14c-b">' + esc((near.n && near.b) ? (near.n + ' · ' + near.b) : (near.b || near.n)) + '</b>' +
+        '<b class="v14c-b">' + esc(near.b || near.n) + '</b>' +
         '<span class="v14c-time">도착 <b>~' + hhmm(arr) + '</b></span></div>' +
         '<p class="v14c-l">' + (enter ? '이제 곧 ' : '') + '<b>\'' + esc(near.b || near.n) + '\' 구역</b>' +
         (enter ? ' 진입' : '까지') + ' · 약 ' + Math.round(near.k) + 'km · ' + dur(min) + ' (추정)</p>' +
@@ -6481,7 +6481,7 @@
       var q = near.n + ' 화장실';
       box.innerHTML =
         '<div class="v14c-top"><span class="v14c-k">선택한 거점</span>' +
-        '<b class="v14c-b">' + esc((near.n && near.b) ? (near.n + ' · ' + near.b) : (near.b || near.n)) + '</b>' +
+        '<b class="v14c-b">' + esc(near.b || near.n) + '</b>' +
         '<span class="v14c-time">약 ' + dur(min) + '</span></div>' +
         '<ul class="v14c-list">' +
         '<li><span>🍽️ 다음 핀 먹거리</span><b>' + (eat ? esc(eat.e.n) : '—') + '</b>' +
@@ -24979,6 +24979,90 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
 
   function pat(text, li, lang) {
     var m;
+    /* v46b:dynpat — 날짜·일몰·영업시간·식사 추천 등 날짜에 따라 달라지는 문장 규칙 번역 */
+    if ((m = /^📅 (\d{4})\.(\d{2})\.(\d{2})\(([월화수목금토일])\)$/.exec(text))) {
+      var wde = { '월': 'Mon', '화': 'Tue', '수': 'Wed', '목': 'Thu', '금': 'Fri', '토': 'Sat', '일': 'Sun' }[m[4]];
+      var wdj = { '월': '月', '화': '火', '수': '水', '목': '木', '금': '金', '토': '土', '일': '日' }[m[4]];
+      var wdz = { '월': '周一', '화': '周二', '수': '周三', '목': '周四', '금': '周五', '토': '周六', '일': '周日' }[m[4]];
+      if (li === 0) return '📅 ' + m[1] + '.' + m[2] + '.' + m[3] + ' (' + wde + ')';
+      if (li === 1) return '📅 ' + m[1] + '.' + m[2] + '.' + m[3] + '(' + wdj + ')';
+      return '📅 ' + m[1] + '.' + m[2] + '.' + m[3] + '（' + wdz + '）';
+    }
+    if ((m = /^📅 (\d{1,2})월 (\d{1,2})일 \(([월화수목금토일])\)(?: · (.*))?$/.exec(text))) {
+      var wde2 = { '월': 'Mon', '화': 'Tue', '수': 'Wed', '목': 'Thu', '금': 'Fri', '토': 'Sat', '일': 'Sun' }[m[3]];
+      var wdj2 = { '월': '月', '화': '火', '수': '水', '목': '木', '금': '金', '토': '土', '일': '日' }[m[3]];
+      var wdz2 = { '월': '周一', '화': '周二', '수': '周三', '목': '周四', '금': '周五', '토': '周六', '일': '周日' }[m[3]];
+      var mnames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      var okSuf = true, sufOut = [];
+      if (m[4]) {
+        var sparts = m[4].split(' · ');
+        for (var si = 0; si < sparts.length; si++) {
+          var sv = lookupExact(sparts[si], li);
+          if (sv == null) {
+            var em2 = /^((?:[\u2190-\u21FF\u2300-\u27BF\u2B00-\u2BFF\uFE0F\u200D]|[\uD83C-\uD83E][\uDC00-\uDFFF])+\s*)(.+)$/.exec(sparts[si]);
+            if (em2) { var iv = lookupExact(em2[2], li); if (iv != null) sv = em2[1] + iv; }
+          }
+          if (sv == null || HANG.test(sv)) { okSuf = false; break; }
+          sufOut.push(sv);
+        }
+      }
+      if (okSuf) {
+        var tail2 = m[4] ? (' · ' + sufOut.join(' · ')) : '';
+        var me2n = mnames[(+m[1]) - 1] || m[1];
+        if (li === 0) return '📅 ' + me2n + ' ' + (+m[2]) + ' (' + wde2 + ')' + tail2;
+        if (li === 1) return '📅 ' + m[1] + '月' + m[2] + '日 (' + wdj2 + ')' + tail2;
+        return '📅 ' + m[1] + '月' + m[2] + '日（' + wdz2 + '）' + tail2;
+      }
+    }
+    if ((m = /^🌅 (\d{1,2})월 (\d{1,2})일 강원 해·하늘$/.exec(text))) {
+      var mnamesH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      if (li === 0) return '🌅 ' + (mnamesH[(+m[1]) - 1] || m[1]) + ' ' + (+m[2]) + ': Sun and sky in Gangwon';
+      if (li === 1) return '🌅 ' + m[1] + '月' + m[2] + '日:江原の太陽と空';
+      return '🌅 ' + m[1] + '月' + m[2] + '日：江原的太阳与天空';
+    }
+    if ((m = /^(.+?) · 일몰 (\d{2}:\d{2}) · (\d{1,2})시 전 마무리$/.exec(text))) {
+      var preT = m[1] === '결빙 주의' ? ['Beware of icing', '凍結注意', '注意结冰'][li] : lookupExact(m[1], li);
+      if (preT != null && !HANG.test(preT)) {
+        if (li === 0) return preT + ' · Sunset ' + m[2] + ' · Finish before ' + m[3] + ':00';
+        if (li === 1) return preT + ' · 日没 ' + m[2] + ' · ' + m[3] + '時までに終了';
+        return preT + ' · 日落' + m[2] + ' · ' + m[3] + '点前完成';
+      }
+    }
+    if ((m = /^(.+?) 기준 (\d{1,2})월 (\d{1,2})일 일출·일몰\(천문 계산값, 해발·지형 차이로 1~2분 다를 수 있음\)$/.exec(text))) {
+      var ctyT = lookupExact(m[1], li);
+      if (ctyT != null && !HANG.test(ctyT)) {
+        var mnames2 = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        if (li === 0) return 'Sunrise and sunset on ' + (mnames2[(+m[2]) - 1] || m[2]) + ' ' + (+m[3]) + ' based on ' + ctyT + ' (astronomical estimate; may differ by 1–2 minutes depending on elevation and terrain)';
+        if (li === 1) return ctyT + ' 基準 ' + m[2] + '月' + m[3] + '日の日の出・日の入り（天文計算値・標高や地形により1〜2分異なる場合があります）';
+        return ctyT + '基准 ' + m[2] + '月' + m[3] + '日日出·日落（天文计算值，海拔和地形可能导致1~2分钟差异）';
+      }
+    }
+    if ((m = /^🕒 이용 가능시간 (.+)$/.exec(text))) {
+      var schT = lookupExact(m[1], li), okSch = schT != null && !HANG.test(schT);
+      if (!okSch) {
+        var hparts = m[1].split(' · '), hout = [];
+        okSch = true;
+        for (var hi = 0; hi < hparts.length; hi++) {
+          var hv = lookupExact(hparts[hi], li);
+          if (hv == null || HANG.test(hv)) { okSch = false; break; }
+          hout.push(hv);
+        }
+        if (okSch) schT = hout.join(' · ');
+      }
+      if (okSch) {
+        if (li === 0) return '🕒 Available hours ' + schT;
+        if (li === 1) return '🕒 利用可能時間 ' + schT;
+        return '🕒 开放时间 ' + schT;
+      }
+    }
+    if ((m = /^🍽️ (저녁|점심): (.+?) — (.+)$/.exec(text))) {
+      var nmT = lookupExact(m[2], li), prT = lookupExact(m[3], li);
+      if (nmT != null && !HANG.test(nmT) && prT != null && !HANG.test(prT)) {
+        if (li === 0) return '🍽️ ' + (m[1] === '저녁' ? 'Dinner' : 'Lunch') + ': ' + nmT + ' — ' + prT;
+        if (li === 1) return '🍽️ ' + (m[1] === '저녁' ? '夕食' : '昼食') + ': ' + nmT + ' — ' + prT;
+        return '🍽️ ' + (m[1] === '저녁' ? '晚餐' : '午餐') + '：' + nmT + ' — ' + prT;
+      }
+    }
     if ((m = /^📍 (.+?)에서 🚗 약 (?:(\d+)시간\s*)?(?:(\d+)\s*분)? · 추정$/.exec(text))) {
       var org = orgTxt(m[1], li), d = durTxt(m[2] || 0, m[3] || 0, li);
       return li === 0 ? '📍 from ' + org + ' 🚗 about ' + d + ' · est.' : (li === 1 ? '📍 ' + org + 'から 🚗 約' + d + '・推定' : '📍 从' + org + ' 🚗 约' + d + ' · 估算');
@@ -29951,22 +30035,28 @@ window.__GW45B_FORCE = ["유튜브","인스타그램"];
 
 ; 
 /* ══ 강원도착 v46 추가분 (18개 시·군 '겉바속초' 네이밍 첫 화면 칩 바 · TOP 6 배지 · 지도 핀 라벨) ══ */
-window.__GW46_PH = {"속초 · 겉바속초":["Sokcho · Geotba-Sokcho","束草 · Geotba-Sokcho","束草 · Geotba-Sokcho"],"인제 · 인제가자":["Inje · Inje-gaja","麟蹄 · Inje-gaja","麟蹄 · Inje-gaja"],"고성 · 고성방가":["Goseong · Goseong-bangga","高城 · Goseong-bangga","高城 · Goseong-bangga"],"양양 · 의기양양":["Yangyang · Uigi-yangyang","襄陽 · Uigi-yangyang","襄阳 · Uigi-yangyang"],"동해 · 동해번쩍":["Donghae · Donghae-beonjjeok","東海 · Donghae-beonjjeok","东海 · Donghae-beonjjeok"],"정선 · 정선넘네":["Jeongseon · Jeongseon-neomne","旌善 · Jeongseon-neomne","旌善 · Jeongseon-neomne"],"삼척 · 삼척동자":["Samcheok · Samcheok-dongja","三陟 · Samcheok-dongja","三陟 · Samcheok-dongja"],"원주 · 원주율":["Wonju · Wonju-yul","原州 · Wonju-yul","原州 · Wonju-yul"],"강릉 · 강릉해":["Gangneung · Gangneung-hae","江陵 · Gangneung-hae","江陵 · Gangneung-hae"],"춘천 · 춘천천히":["Chuncheon · Chuncheon-cheonhi","春川 · Chuncheon-cheonhi","春川 · Chuncheon-cheonhi"],"평창 · 앞날평창":["Pyeongchang · Apnal-pyeongchang","平昌 · Apnal-pyeongchang","平昌 · Apnal-pyeongchang"],"태백 · 태백점":["Taebaek · Taebaek-jeom","太白 · Taebaek-jeom","太白 · Taebaek-jeom"],"홍천 · 홍천만별":["Hongcheon · Hongcheon-manbyeol","洪川 · Hongcheon-manbyeol","洪川 · Hongcheon-manbyeol"],"횡성 · 횡성수설":["Hoengseong · Hoengseong-suseol","橫城 · Hoengseong-suseol","横城 · Hoengseong-suseol"],"영월 · 세월영월":["Yeongwol · Sewol-yeongwol","寧越 · Sewol-yeongwol","宁越 · Sewol-yeongwol"],"철원 · 철두철원":["Cheorwon · Cheoldu-cheorwon","鐵原 · Cheoldu-cheorwon","铁原 · Cheoldu-cheorwon"],"화천 · 화천만개":["Hwacheon · Hwacheon-mangae","華川 · Hwacheon-mangae","华川 · Hwacheon-mangae"],"양구 · 양구만족":["Yanggu · Yanggu-manjok","楊口 · Yanggu-manjok","杨口 · Yanggu-manjok"],"속초 · 겉바속초 — 여행 열기":["Sokcho · Geotba-Sokcho — Open trip","束草 · Geotba-Sokcho — 旅を開く","束草 · Geotba-Sokcho — 打开旅行"],"인제 · 인제가자 — 여행 열기":["Inje · Inje-gaja — Open trip","麟蹄 · Inje-gaja — 旅を開く","麟蹄 · Inje-gaja — 打开旅行"],"고성 · 고성방가 — 여행 열기":["Goseong · Goseong-bangga — Open trip","高城 · Goseong-bangga — 旅を開く","高城 · Goseong-bangga — 打开旅行"],"양양 · 의기양양 — 여행 열기":["Yangyang · Uigi-yangyang — Open trip","襄陽 · Uigi-yangyang — 旅を開く","襄阳 · Uigi-yangyang — 打开旅行"],"동해 · 동해번쩍 — 여행 열기":["Donghae · Donghae-beonjjeok — Open trip","東海 · Donghae-beonjjeok — 旅を開く","东海 · Donghae-beonjjeok — 打开旅行"],"정선 · 정선넘네 — 여행 열기":["Jeongseon · Jeongseon-neomne — Open trip","旌善 · Jeongseon-neomne — 旅を開く","旌善 · Jeongseon-neomne — 打开旅行"],"삼척 · 삼척동자 — 여행 열기":["Samcheok · Samcheok-dongja — Open trip","三陟 · Samcheok-dongja — 旅を開く","三陟 · Samcheok-dongja — 打开旅行"],"원주 · 원주율 — 여행 열기":["Wonju · Wonju-yul — Open trip","原州 · Wonju-yul — 旅を開く","原州 · Wonju-yul — 打开旅行"],"강릉 · 강릉해 — 여행 열기":["Gangneung · Gangneung-hae — Open trip","江陵 · Gangneung-hae — 旅を開く","江陵 · Gangneung-hae — 打开旅行"],"춘천 · 춘천천히 — 여행 열기":["Chuncheon · Chuncheon-cheonhi — Open trip","春川 · Chuncheon-cheonhi — 旅を開く","春川 · Chuncheon-cheonhi — 打开旅行"],"평창 · 앞날평창 — 여행 열기":["Pyeongchang · Apnal-pyeongchang — Open trip","平昌 · Apnal-pyeongchang — 旅を開く","平昌 · Apnal-pyeongchang — 打开旅行"],"태백 · 태백점 — 여행 열기":["Taebaek · Taebaek-jeom — Open trip","太白 · Taebaek-jeom — 旅を開く","太白 · Taebaek-jeom — 打开旅行"],"홍천 · 홍천만별 — 여행 열기":["Hongcheon · Hongcheon-manbyeol — Open trip","洪川 · Hongcheon-manbyeol — 旅を開く","洪川 · Hongcheon-manbyeol — 打开旅行"],"횡성 · 횡성수설 — 여행 열기":["Hoengseong · Hoengseong-suseol — Open trip","橫城 · Hoengseong-suseol — 旅を開く","横城 · Hoengseong-suseol — 打开旅行"],"영월 · 세월영월 — 여행 열기":["Yeongwol · Sewol-yeongwol — Open trip","寧越 · Sewol-yeongwol — 旅を開く","宁越 · Sewol-yeongwol — 打开旅行"],"철원 · 철두철원 — 여행 열기":["Cheorwon · Cheoldu-cheorwon — Open trip","鐵原 · Cheoldu-cheorwon — 旅を開く","铁原 · Cheoldu-cheorwon — 打开旅行"],"화천 · 화천만개 — 여행 열기":["Hwacheon · Hwacheon-mangae — Open trip","華川 · Hwacheon-mangae — 旅を開く","华川 · Hwacheon-mangae — 打开旅行"],"양구 · 양구만족 — 여행 열기":["Yanggu · Yanggu-manjok — Open trip","楊口 · Yanggu-manjok — 旅を開く","杨口 · Yanggu-manjok — 打开旅行"],"18개 시·군 겉바속초 네이밍":["18 cities & counties — Geotba-Sokcho naming","18市・郡「Geotba-Sokcho」ネーミング","18个市郡 Geotba-Sokcho 别称"],"누르면 그 시·군으로 이동":["Tap to jump to that city","押すとその市・郡へ移動","点击即可前往该市·郡"],"18개 시·군 겉바속초 네이밍 바로가기":["Jump to the 18 cities & counties Geotba-Sokcho naming","18市・郡 Geotba-Sokcho ネーミングへジャンプ","18个市郡 Geotba-Sokcho 别称快捷跳转"],"18개 시·군 네이밍 칩 — 누르면 해당 시·군으로 이동":["Naming chips for the 18 cities & counties — tap to go to that city","18市・郡のネーミングチップ — 押すとその市・郡へ移動","18个市郡别称标签 — 点击前往该市·郡"],"설악산 소공원 — 속초시 · 겉바속초 명소 카드 열기":["Seoraksan Sogongwon — Open Sokcho · Geotba-Sokcho attractions card","雪岳山小公園 — 束草 · Geotba-Sokchoの名所カードを開く","雪岳山小公园 — 打开束草 · Geotba-Sokcho景点卡"],"경포해변 — 강릉시 · 강릉해 명소 카드 열기":["Gyeongpo Beach — Open Gangneung · Gangneung-hae attractions card","鏡浦海辺 — 江陵 · Gangneung-haeの名所カードを開く","镜浦海边 — 打开江陵 · Gangneung-hae景点卡"],"월정사 전나무숲길 — 평창군 · 앞날평창 명소 카드 열기":["Woljeongsa Fir Forest Trail — Open Pyeongchang · Apnal-pyeongchang attractions card","月精寺モミ林道 — 平昌 · Apnal-pyeongchangの名所カードを開く","月精寺冷杉林道 — 打开平昌 · Apnal-pyeongchang景点卡"],"낙산사 — 양양군 · 의기양양 명소 카드 열기":["Naksansa Temple — Open Yangyang · Uigi-yangyang attractions card","洛山寺 — 襄陽 · Uigi-yangyangの名所カードを開く","洛山寺 — 打开襄阳 · Uigi-yangyang景点卡"],"원대리 자작나무숲 — 인제군 · 인제가자 명소 카드 열기":["Wondae-ri Birch Forest — Open Inje · Inje-gaja attractions card","院垈里白樺林 — 麟蹄 · Inje-gajaの名所カードを開く","院垈里白桦林 — 打开麟蹄 · Inje-gaja景点卡"],"소양강스카이워크 — 춘천시 · 춘천천히 명소 카드 열기":["Soyanggang Skywalk — Open Chuncheon · Chuncheon-cheonhi attractions card","昭陽江スカイウォーク — 春川 · Chuncheon-cheonhiの名所カードを開く","昭阳江天空步道 — 打开春川 · Chuncheon-cheonhi景点卡"],"대관령 양떼목장 — 평창군 · 앞날평창 명소 카드 열기":["Daegwallyeong Sheep Farm — Open Pyeongchang · Apnal-pyeongchang attractions card","大関嶺羊牧場 — 平昌 · Apnal-pyeongchangの名所カードを開く","大关岭羊群牧场 — 打开平昌 · Apnal-pyeongchang景点卡"],"안목해변 커피거리 — 강릉시 · 강릉해 명소 카드 열기":["Anmok Beach Coffee Street — Open Gangneung · Gangneung-hae attractions card","安木海辺コーヒー通り — 江陵 · Gangneung-haeの名所カードを開く","安木海边咖啡街 — 打开江陵 · Gangneung-hae景点卡"],"태백산 당골광장 — 태백시 · 태백점 명소 카드 열기":["Taebaeksan Danggol Square — Open Taebaek · Taebaek-jeom attractions card","太白山タンゴル広場 — 太白 · Taebaek-jeomの名所カードを開く","太白山堂谷广场 — 打开太白 · Taebaek-jeom景点卡"],"장호항 — 삼척시 · 삼척동자 명소 카드 열기":["Jangho Port — Open Samcheok · Samcheok-dongja attractions card","長湖港 — 三陟 · Samcheok-dongjaの名所カードを開く","长湖港 — 打开三陟 · Samcheok-dongja景点卡"],"고석정 — 철원군 · 철두철원 명소 카드 열기":["Goseokjeong Pavilion — Open Cheorwon · Cheoldu-cheorwon attractions card","孤石亭 — 鉄原 · Cheoldu-cheorwonの名所カードを開く","孤石亭 — 打开铁原 · Cheoldu-cheorwon景点卡"],"화천 산천어축제장 — 화천군 · 화천만개 명소 카드 열기":["Hwacheon Sancheoneo Ice Festival Grounds — Open Hwacheon · Hwacheon-mangae attractions card","華川ヤマメ祭り会場 — 華川 · Hwacheon-mangaeの名所カードを開く","华川山鳟鱼庆典场地 — 打开华川 · Hwacheon-mangae景点卡"]};
-window.__GW46_FORCE = ["속초 · 겉바속초","인제 · 인제가자","고성 · 고성방가","양양 · 의기양양","동해 · 동해번쩍","정선 · 정선넘네","삼척 · 삼척동자","원주 · 원주율","강릉 · 강릉해","춘천 · 춘천천히","평창 · 앞날평창","태백 · 태백점","홍천 · 홍천만별","횡성 · 횡성수설","영월 · 세월영월","철원 · 철두철원","화천 · 화천만개","양구 · 양구만족","속초 · 겉바속초 — 여행 열기","인제 · 인제가자 — 여행 열기","고성 · 고성방가 — 여행 열기","양양 · 의기양양 — 여행 열기","동해 · 동해번쩍 — 여행 열기","정선 · 정선넘네 — 여행 열기","삼척 · 삼척동자 — 여행 열기","원주 · 원주율 — 여행 열기","강릉 · 강릉해 — 여행 열기","춘천 · 춘천천히 — 여행 열기","평창 · 앞날평창 — 여행 열기","태백 · 태백점 — 여행 열기","홍천 · 홍천만별 — 여행 열기","횡성 · 횡성수설 — 여행 열기","영월 · 세월영월 — 여행 열기","철원 · 철두철원 — 여행 열기","화천 · 화천만개 — 여행 열기","양구 · 양구만족 — 여행 열기","18개 시·군 겉바속초 네이밍","누르면 그 시·군으로 이동","18개 시·군 겉바속초 네이밍 바로가기","18개 시·군 네이밍 칩 — 누르면 해당 시·군으로 이동","설악산 소공원 — 속초시 · 겉바속초 명소 카드 열기","경포해변 — 강릉시 · 강릉해 명소 카드 열기","월정사 전나무숲길 — 평창군 · 앞날평창 명소 카드 열기","낙산사 — 양양군 · 의기양양 명소 카드 열기","원대리 자작나무숲 — 인제군 · 인제가자 명소 카드 열기","소양강스카이워크 — 춘천시 · 춘천천히 명소 카드 열기","대관령 양떼목장 — 평창군 · 앞날평창 명소 카드 열기","안목해변 커피거리 — 강릉시 · 강릉해 명소 카드 열기","태백산 당골광장 — 태백시 · 태백점 명소 카드 열기","장호항 — 삼척시 · 삼척동자 명소 카드 열기","고석정 — 철원군 · 철두철원 명소 카드 열기","화천 산천어축제장 — 화천군 · 화천만개 명소 카드 열기"];
+window.__GW46_PH = {"속초 · 겉바속초":["Sokcho · Geotba-Sokcho","束草 · Geotba-Sokcho","束草 · Geotba-Sokcho"],"인제 · 인제가자":["Inje · Inje-gaja","麟蹄 · Inje-gaja","麟蹄 · Inje-gaja"],"고성 · 고성방가":["Goseong · Goseong-bangga","高城 · Goseong-bangga","高城 · Goseong-bangga"],"양양 · 의기양양":["Yangyang · Uigi-yangyang","襄陽 · Uigi-yangyang","襄阳 · Uigi-yangyang"],"동해 · 동해번쩍":["Donghae · Donghae-beonjjeok","東海 · Donghae-beonjjeok","东海 · Donghae-beonjjeok"],"정선 · 정선넘네":["Jeongseon · Jeongseon-neomne","旌善 · Jeongseon-neomne","旌善 · Jeongseon-neomne"],"삼척 · 삼척동자":["Samcheok · Samcheok-dongja","三陟 · Samcheok-dongja","三陟 · Samcheok-dongja"],"원주 · 원주율":["Wonju · Wonju-yul","原州 · Wonju-yul","原州 · Wonju-yul"],"강릉 · 강릉해":["Gangneung · Gangneung-hae","江陵 · Gangneung-hae","江陵 · Gangneung-hae"],"춘천 · 춘천천히":["Chuncheon · Chuncheon-cheonhi","春川 · Chuncheon-cheonhi","春川 · Chuncheon-cheonhi"],"평창 · 앞날평창":["Pyeongchang · Apnal-pyeongchang","平昌 · Apnal-pyeongchang","平昌 · Apnal-pyeongchang"],"태백 · 태백점":["Taebaek · Taebaek-jeom","太白 · Taebaek-jeom","太白 · Taebaek-jeom"],"홍천 · 홍천만별":["Hongcheon · Hongcheon-manbyeol","洪川 · Hongcheon-manbyeol","洪川 · Hongcheon-manbyeol"],"횡성 · 횡성수설":["Hoengseong · Hoengseong-suseol","橫城 · Hoengseong-suseol","横城 · Hoengseong-suseol"],"영월 · 세월영월":["Yeongwol · Sewol-yeongwol","寧越 · Sewol-yeongwol","宁越 · Sewol-yeongwol"],"철원 · 철두철원":["Cheorwon · Cheoldu-cheorwon","鐵原 · Cheoldu-cheorwon","铁原 · Cheoldu-cheorwon"],"화천 · 화천만개":["Hwacheon · Hwacheon-mangae","華川 · Hwacheon-mangae","华川 · Hwacheon-mangae"],"양구 · 양구만족":["Yanggu · Yanggu-manjok","楊口 · Yanggu-manjok","杨口 · Yanggu-manjok"],"속초 · 겉바속초 — 여행 열기":["Sokcho · Geotba-Sokcho — Open trip","束草 · Geotba-Sokcho — 旅を開く","束草 · Geotba-Sokcho — 打开旅行"],"인제 · 인제가자 — 여행 열기":["Inje · Inje-gaja — Open trip","麟蹄 · Inje-gaja — 旅を開く","麟蹄 · Inje-gaja — 打开旅行"],"고성 · 고성방가 — 여행 열기":["Goseong · Goseong-bangga — Open trip","高城 · Goseong-bangga — 旅を開く","高城 · Goseong-bangga — 打开旅行"],"양양 · 의기양양 — 여행 열기":["Yangyang · Uigi-yangyang — Open trip","襄陽 · Uigi-yangyang — 旅を開く","襄阳 · Uigi-yangyang — 打开旅行"],"동해 · 동해번쩍 — 여행 열기":["Donghae · Donghae-beonjjeok — Open trip","東海 · Donghae-beonjjeok — 旅を開く","东海 · Donghae-beonjjeok — 打开旅行"],"정선 · 정선넘네 — 여행 열기":["Jeongseon · Jeongseon-neomne — Open trip","旌善 · Jeongseon-neomne — 旅を開く","旌善 · Jeongseon-neomne — 打开旅行"],"삼척 · 삼척동자 — 여행 열기":["Samcheok · Samcheok-dongja — Open trip","三陟 · Samcheok-dongja — 旅を開く","三陟 · Samcheok-dongja — 打开旅行"],"원주 · 원주율 — 여행 열기":["Wonju · Wonju-yul — Open trip","原州 · Wonju-yul — 旅を開く","原州 · Wonju-yul — 打开旅行"],"강릉 · 강릉해 — 여행 열기":["Gangneung · Gangneung-hae — Open trip","江陵 · Gangneung-hae — 旅を開く","江陵 · Gangneung-hae — 打开旅行"],"춘천 · 춘천천히 — 여행 열기":["Chuncheon · Chuncheon-cheonhi — Open trip","春川 · Chuncheon-cheonhi — 旅を開く","春川 · Chuncheon-cheonhi — 打开旅行"],"평창 · 앞날평창 — 여행 열기":["Pyeongchang · Apnal-pyeongchang — Open trip","平昌 · Apnal-pyeongchang — 旅を開く","平昌 · Apnal-pyeongchang — 打开旅行"],"태백 · 태백점 — 여행 열기":["Taebaek · Taebaek-jeom — Open trip","太白 · Taebaek-jeom — 旅を開く","太白 · Taebaek-jeom — 打开旅行"],"홍천 · 홍천만별 — 여행 열기":["Hongcheon · Hongcheon-manbyeol — Open trip","洪川 · Hongcheon-manbyeol — 旅を開く","洪川 · Hongcheon-manbyeol — 打开旅行"],"횡성 · 횡성수설 — 여행 열기":["Hoengseong · Hoengseong-suseol — Open trip","橫城 · Hoengseong-suseol — 旅を開く","横城 · Hoengseong-suseol — 打开旅行"],"영월 · 세월영월 — 여행 열기":["Yeongwol · Sewol-yeongwol — Open trip","寧越 · Sewol-yeongwol — 旅を開く","宁越 · Sewol-yeongwol — 打开旅行"],"철원 · 철두철원 — 여행 열기":["Cheorwon · Cheoldu-cheorwon — Open trip","鐵原 · Cheoldu-cheorwon — 旅を開く","铁原 · Cheoldu-cheorwon — 打开旅行"],"화천 · 화천만개 — 여행 열기":["Hwacheon · Hwacheon-mangae — Open trip","華川 · Hwacheon-mangae — 旅を開く","华川 · Hwacheon-mangae — 打开旅行"],"양구 · 양구만족 — 여행 열기":["Yanggu · Yanggu-manjok — Open trip","楊口 · Yanggu-manjok — 旅を開く","杨口 · Yanggu-manjok — 打开旅行"],"18개 시·군 겉바속초 네이밍":["18 cities & counties — Geotba-Sokcho naming","18市・郡「Geotba-Sokcho」ネーミング","18个市郡 Geotba-Sokcho 别称"],"누르면 그 시·군으로 이동":["Tap to jump to that city","押すとその市・郡へ移動","点击即可前往该市·郡"],"18개 시·군 겉바속초 네이밍 바로가기":["Jump to the 18 cities & counties Geotba-Sokcho naming","18市・郡 Geotba-Sokcho ネーミングへジャンプ","18个市郡 Geotba-Sokcho 别称快捷跳转"],"18개 시·군 네이밍 칩 — 누르면 해당 시·군으로 이동":["Naming chips for the 18 cities & counties — tap to go to that city","18市・郡のネーミングチップ — 押すとその市・郡へ移動","18个市郡别称标签 — 点击前往该市·郡"],"설악산 소공원 — 속초시 · 겉바속초 명소 카드 열기":["Seoraksan Sogongwon — Open Sokcho · Geotba-Sokcho attractions card","雪岳山小公園 — 束草 · Geotba-Sokchoの名所カードを開く","雪岳山小公园 — 打开束草 · Geotba-Sokcho景点卡"],"경포해변 — 강릉시 · 강릉해 명소 카드 열기":["Gyeongpo Beach — Open Gangneung · Gangneung-hae attractions card","鏡浦海辺 — 江陵 · Gangneung-haeの名所カードを開く","镜浦海边 — 打开江陵 · Gangneung-hae景点卡"],"월정사 전나무숲길 — 평창군 · 앞날평창 명소 카드 열기":["Woljeongsa Fir Forest Trail — Open Pyeongchang · Apnal-pyeongchang attractions card","月精寺モミ林道 — 平昌 · Apnal-pyeongchangの名所カードを開く","月精寺冷杉林道 — 打开平昌 · Apnal-pyeongchang景点卡"],"낙산사 — 양양군 · 의기양양 명소 카드 열기":["Naksansa Temple — Open Yangyang · Uigi-yangyang attractions card","洛山寺 — 襄陽 · Uigi-yangyangの名所カードを開く","洛山寺 — 打开襄阳 · Uigi-yangyang景点卡"],"원대리 자작나무숲 — 인제군 · 인제가자 명소 카드 열기":["Wondae-ri Birch Forest — Open Inje · Inje-gaja attractions card","院垈里白樺林 — 麟蹄 · Inje-gajaの名所カードを開く","院垈里白桦林 — 打开麟蹄 · Inje-gaja景点卡"],"소양강스카이워크 — 춘천시 · 춘천천히 명소 카드 열기":["Soyanggang Skywalk — Open Chuncheon · Chuncheon-cheonhi attractions card","昭陽江スカイウォーク — 春川 · Chuncheon-cheonhiの名所カードを開く","昭阳江天空步道 — 打开春川 · Chuncheon-cheonhi景点卡"],"대관령 양떼목장 — 평창군 · 앞날평창 명소 카드 열기":["Daegwallyeong Sheep Farm — Open Pyeongchang · Apnal-pyeongchang attractions card","大関嶺羊牧場 — 平昌 · Apnal-pyeongchangの名所カードを開く","大关岭羊群牧场 — 打开平昌 · Apnal-pyeongchang景点卡"],"안목해변 커피거리 — 강릉시 · 강릉해 명소 카드 열기":["Anmok Beach Coffee Street — Open Gangneung · Gangneung-hae attractions card","安木海辺コーヒー通り — 江陵 · Gangneung-haeの名所カードを開く","安木海边咖啡街 — 打开江陵 · Gangneung-hae景点卡"],"태백산 당골광장 — 태백시 · 태백점 명소 카드 열기":["Taebaeksan Danggol Square — Open Taebaek · Taebaek-jeom attractions card","太白山タンゴル広場 — 太白 · Taebaek-jeomの名所カードを開く","太白山堂谷广场 — 打开太白 · Taebaek-jeom景点卡"],"장호항 — 삼척시 · 삼척동자 명소 카드 열기":["Jangho Port — Open Samcheok · Samcheok-dongja attractions card","長湖港 — 三陟 · Samcheok-dongjaの名所カードを開く","长湖港 — 打开三陟 · Samcheok-dongja景点卡"],"고석정 — 철원군 · 철두철원 명소 카드 열기":["Goseokjeong Pavilion — Open Cheorwon · Cheoldu-cheorwon attractions card","孤石亭 — 鉄原 · Cheoldu-cheorwonの名所カードを開く","孤石亭 — 打开铁原 · Cheoldu-cheorwon景点卡"],"화천 산천어축제장 — 화천군 · 화천만개 명소 카드 열기":["Hwacheon Sancheoneo Ice Festival Grounds — Open Hwacheon · Hwacheon-mangae attractions card","華川ヤマメ祭り会場 — 華川 · Hwacheon-mangaeの名所カードを開く","华川山鳟鱼庆典场地 — 打开华川 · Hwacheon-mangae景点卡"],"설악산 소공원 — 겉바속초 명소 카드 열기":["Seoraksan Sogongwon — Open Sokcho · Geotba-Sokcho attractions card","雪岳山小公園 — 束草 · Geotba-Sokchoの名所カードを開く","雪岳山小公园 — 打开束草 · Geotba-Sokcho景点卡"],"경포해변 — 강릉해 명소 카드 열기":["Gyeongpo Beach — Open Gangneung · Gangneung-hae attractions card","鏡浦海辺 — 江陵 · Gangneung-haeの名所カードを開く","镜浦海边 — 打开江陵 · Gangneung-hae景点卡"],"월정사 전나무숲길 — 앞날평창 명소 카드 열기":["Woljeongsa Fir Forest Trail — Open Pyeongchang · Apnal-pyeongchang attractions card","月精寺モミ林道 — 平昌 · Apnal-pyeongchangの名所カードを開く","月精寺冷杉林道 — 打开平昌 · Apnal-pyeongchang景点卡"],"낙산사 — 의기양양 명소 카드 열기":["Naksansa Temple — Open Yangyang · Uigi-yangyang attractions card","洛山寺 — 襄陽 · Uigi-yangyangの名所カードを開く","洛山寺 — 打开襄阳 · Uigi-yangyang景点卡"],"원대리 자작나무숲 — 인제가자 명소 카드 열기":["Wondae-ri Birch Forest — Open Inje · Inje-gaja attractions card","院垈里白樺林 — 麟蹄 · Inje-gajaの名所カードを開く","院垈里白桦林 — 打开麟蹄 · Inje-gaja景点卡"],"소양강스카이워크 — 춘천천히 명소 카드 열기":["Soyanggang Skywalk — Open Chuncheon · Chuncheon-cheonhi attractions card","昭陽江スカイウォーク — 春川 · Chuncheon-cheonhiの名所カードを開く","昭阳江天空步道 — 打开春川 · Chuncheon-cheonhi景点卡"],"대관령 양떼목장 — 앞날평창 명소 카드 열기":["Daegwallyeong Sheep Farm — Open Pyeongchang · Apnal-pyeongchang attractions card","大関嶺羊牧場 — 平昌 · Apnal-pyeongchangの名所カードを開く","大关岭羊群牧场 — 打开平昌 · Apnal-pyeongchang景点卡"],"안목해변 커피거리 — 강릉해 명소 카드 열기":["Anmok Beach Coffee Street — Open Gangneung · Gangneung-hae attractions card","安木海辺コーヒー通り — 江陵 · Gangneung-haeの名所カードを開く","安木海边咖啡街 — 打开江陵 · Gangneung-hae景点卡"],"태백산 당골광장 — 태백점 명소 카드 열기":["Taebaeksan Danggol Square — Open Taebaek · Taebaek-jeom attractions card","太白山タンゴル広場 — 太白 · Taebaek-jeomの名所カードを開く","太白山堂谷广场 — 打开太白 · Taebaek-jeom景点卡"],"장호항 — 삼척동자 명소 카드 열기":["Jangho Port — Open Samcheok · Samcheok-dongja attractions card","長湖港 — 三陟 · Samcheok-dongjaの名所カードを開く","长湖港 — 打开三陟 · Samcheok-dongja景点卡"],"고석정 — 철두철원 명소 카드 열기":["Goseokjeong Pavilion — Open Cheorwon · Cheoldu-cheorwon attractions card","孤石亭 — 鉄原 · Cheoldu-cheorwonの名所カードを開く","孤石亭 — 打开铁原 · Cheoldu-cheorwon景点卡"],"화천 산천어축제장 — 화천만개 명소 카드 열기":["Hwacheon Sancheoneo Ice Festival Grounds — Open Hwacheon · Hwacheon-mangae attractions card","華川ヤマメ祭り会場 — 華川 · Hwacheon-mangaeの名所カードを開く","华川山鳟鱼庆典场地 — 打开华川 · Hwacheon-mangae景点卡"]};
+window.__GW46_FORCE = ["속초 · 겉바속초","인제 · 인제가자","고성 · 고성방가","양양 · 의기양양","동해 · 동해번쩍","정선 · 정선넘네","삼척 · 삼척동자","원주 · 원주율","강릉 · 강릉해","춘천 · 춘천천히","평창 · 앞날평창","태백 · 태백점","홍천 · 홍천만별","횡성 · 횡성수설","영월 · 세월영월","철원 · 철두철원","화천 · 화천만개","양구 · 양구만족","속초 · 겉바속초 — 여행 열기","인제 · 인제가자 — 여행 열기","고성 · 고성방가 — 여행 열기","양양 · 의기양양 — 여행 열기","동해 · 동해번쩍 — 여행 열기","정선 · 정선넘네 — 여행 열기","삼척 · 삼척동자 — 여행 열기","원주 · 원주율 — 여행 열기","강릉 · 강릉해 — 여행 열기","춘천 · 춘천천히 — 여행 열기","평창 · 앞날평창 — 여행 열기","태백 · 태백점 — 여행 열기","홍천 · 홍천만별 — 여행 열기","횡성 · 횡성수설 — 여행 열기","영월 · 세월영월 — 여행 열기","철원 · 철두철원 — 여행 열기","화천 · 화천만개 — 여행 열기","양구 · 양구만족 — 여행 열기","18개 시·군 겉바속초 네이밍","누르면 그 시·군으로 이동","18개 시·군 겉바속초 네이밍 바로가기","18개 시·군 네이밍 칩 — 누르면 해당 시·군으로 이동","설악산 소공원 — 속초시 · 겉바속초 명소 카드 열기","경포해변 — 강릉시 · 강릉해 명소 카드 열기","월정사 전나무숲길 — 평창군 · 앞날평창 명소 카드 열기","낙산사 — 양양군 · 의기양양 명소 카드 열기","원대리 자작나무숲 — 인제군 · 인제가자 명소 카드 열기","소양강스카이워크 — 춘천시 · 춘천천히 명소 카드 열기","대관령 양떼목장 — 평창군 · 앞날평창 명소 카드 열기","안목해변 커피거리 — 강릉시 · 강릉해 명소 카드 열기","태백산 당골광장 — 태백시 · 태백점 명소 카드 열기","장호항 — 삼척시 · 삼척동자 명소 카드 열기","고석정 — 철원군 · 철두철원 명소 카드 열기","화천 산천어축제장 — 화천군 · 화천만개 명소 카드 열기","설악산 소공원 — 겉바속초 명소 카드 열기","경포해변 — 강릉해 명소 카드 열기","월정사 전나무숲길 — 앞날평창 명소 카드 열기","낙산사 — 의기양양 명소 카드 열기","원대리 자작나무숲 — 인제가자 명소 카드 열기","소양강스카이워크 — 춘천천히 명소 카드 열기","대관령 양떼목장 — 앞날평창 명소 카드 열기","안목해변 커피거리 — 강릉해 명소 카드 열기","태백산 당골광장 — 태백점 명소 카드 열기","장호항 — 삼척동자 명소 카드 열기","고석정 — 철두철원 명소 카드 열기","화천 산천어축제장 — 화천만개 명소 카드 열기"];
+window.__GW46B_HERO = [{"sid":"sokcho-seorak","city":"sokcho","b":{"ko":"설악산 소공원 · 겉바속초","en":"Seoraksan Sogongwon · Geotba-Sokcho","ja":"雪岳山小公園 · Geotba-Sokcho","zh":"雪岳山小公园 · Geotba-Sokcho"},"s":{"ko":"케이블카 타고 권금성으로","en":"Cable car up to Gwongeumseong","ja":"ケーブルカーで権金城へ","zh":"乘缆车登上权金城"},"alt":{"ko":"설악산 소공원 · 겉바속초 — 케이블카 타고 권금성으로","en":"Seoraksan Sogongwon · Geotba-Sokcho — Cable car up to Gwongeumseong","ja":"雪岳山小公園 · Geotba-Sokcho — ケーブルカーで権金城へ","zh":"雪岳山小公园 · Geotba-Sokcho — 乘缆车登上权金城"},"aria":{"ko":"강원도 메인 사진 — 설악산 소공원","en":"Main photo of Gangwon Province — Seoraksan Sogongwon","ja":"江原道のメイン写真 — 雪岳山小公園","zh":"江原道主图 — 雪岳山小公园"}},{"sid":"sokcho-yeongrang","city":"sokcho","b":{"ko":"영랑호수윗길 · 겉바속초","en":"Yeongnangho Lake Trail · Geotba-Sokcho","ja":"永郎湖水上の道 · Geotba-Sokcho","zh":"永郎湖水上路 · Geotba-Sokcho"},"s":{"ko":"호수 위로 이어지는 노을 산책로","en":"Sunset boardwalk over the lake","ja":"湖の上に続く夕焼けの散歩道","zh":"湖面上的晚霞步道"},"alt":{"ko":"영랑호수윗길 · 겉바속초 — 호수 위로 이어지는 노을 산책로","en":"Yeongnangho Lake Trail · Geotba-Sokcho — Sunset boardwalk over the lake","ja":"永郎湖水上の道 · Geotba-Sokcho — 湖の上に続く夕焼けの散歩道","zh":"永郎湖水上路 · Geotba-Sokcho — 湖面上的晚霞步道"},"aria":{"ko":"강원도 메인 사진 — 영랑호수윗길","en":"Main photo of Gangwon Province — Yeongnangho Lake Trail","ja":"江原道のメイン写真 — 永郎湖水上の道","zh":"江原道主图 — 永郎湖水上路"}},{"sid":"inje-birch","city":"inje","b":{"ko":"원대리 자작나무숲 · 인제가자","en":"Wondae-ri Birch Forest · Inje-gaja","ja":"院垈里白樺林 · Inje-gaja","zh":"院垈里白桦林 · Inje-gaja"},"s":{"ko":"하얀 자작나무가 빼곡한 숲","en":"A forest of slender white birches","ja":"白い白樺が並ぶ森","zh":"白桦林立的白色森林"},"alt":{"ko":"원대리 자작나무숲 · 인제가자 — 하얀 자작나무가 빼곡한 숲","en":"Wondae-ri Birch Forest · Inje-gaja — A forest of slender white birches","ja":"院垈里白樺林 · Inje-gaja — 白い白樺が並ぶ森","zh":"院垈里白桦林 · Inje-gaja — 白桦林立的白色森林"},"aria":{"ko":"강원도 메인 사진 — 원대리 자작나무숲","en":"Main photo of Gangwon Province — Wondae-ri Birch Forest","ja":"江原道のメイン写真 — 院垈里白樺林","zh":"江原道主图 — 院垈里白桦林"}},{"sid":"inje-raft","city":"inje","b":{"ko":"내린천 래프팅 · 인제가자","en":"Naerincheon Rafting · Inje-gaja","ja":"内麟川ラフティング · Inje-gaja","zh":"内麟川漂流 · Inje-gaja"},"s":{"ko":"물살을 가르는 내린천 래프팅","en":"Rafting through the Naerincheon rapids","ja":"急流を下る内麟川ラフティング","zh":"劈波斩浪的内麟川漂流"},"alt":{"ko":"내린천 래프팅 · 인제가자 — 물살을 가르는 내린천 래프팅","en":"Naerincheon Rafting · Inje-gaja — Rafting through the Naerincheon rapids","ja":"内麟川ラフティング · Inje-gaja — 急流を下る内麟川ラフティング","zh":"内麟川漂流 · Inje-gaja — 劈波斩浪的内麟川漂流"},"aria":{"ko":"강원도 메인 사진 — 내린천 래프팅","en":"Main photo of Gangwon Province — Naerincheon Rafting","ja":"江原道のメイン写真 — 内麟川ラフティング","zh":"江原道主图 — 内麟川漂流"}},{"sid":"goseong-cheonggan","city":"goseong","b":{"ko":"청간정 · 고성방가","en":"Cheongganjeong Pavilion · Goseong-bangga","ja":"清澗亭 · Goseong-bangga","zh":"清涧亭 · Goseong-bangga"},"s":{"ko":"파도 소리 들리는 관동팔경 정자","en":"A Gwandong pavilion above the waves","ja":"波音が聞こえる関東八景の亭","zh":"涛声相伴的关东八景名亭"},"alt":{"ko":"청간정 · 고성방가 — 파도 소리 들리는 관동팔경 정자","en":"Cheongganjeong Pavilion · Goseong-bangga — A Gwandong pavilion above the waves","ja":"清澗亭 · Goseong-bangga — 波音が聞こえる関東八景の亭","zh":"清涧亭 · Goseong-bangga — 涛声相伴的关东八景名亭"},"aria":{"ko":"강원도 메인 사진 — 청간정","en":"Main photo of Gangwon Province — Cheongganjeong Pavilion","ja":"江原道のメイン写真 — 清澗亭","zh":"江原道主图 — 清涧亭"}},{"sid":"goseong-hwajinpo","city":"goseong","b":{"ko":"화진포 호수 · 고성방가","en":"Hwajinpo Lake · Goseong-bangga","ja":"花津浦湖 · Goseong-bangga","zh":"花津浦湖 · Goseong-bangga"},"s":{"ko":"호수와 바다가 나란히 보이는 곳","en":"Where the lake meets the sea","ja":"湖と海が並んで見える場所","zh":"湖海相望的地方"},"alt":{"ko":"화진포 호수 · 고성방가 — 호수와 바다가 나란히 보이는 곳","en":"Hwajinpo Lake · Goseong-bangga — Where the lake meets the sea","ja":"花津浦湖 · Goseong-bangga — 湖と海が並んで見える場所","zh":"花津浦湖 · Goseong-bangga — 湖海相望的地方"},"aria":{"ko":"강원도 메인 사진 — 화진포 호수","en":"Main photo of Gangwon Province — Hwajinpo Lake","ja":"江原道のメイン写真 — 花津浦湖","zh":"江原道主图 — 花津浦湖"}},{"sid":"yangyang-naksan","city":"yangyang","b":{"ko":"낙산사 · 의기양양","en":"Naksansa Temple · Uigi-yangyang","ja":"洛山寺 · Uigi-yangyang","zh":"洛山寺 · Uigi-yangyang"},"s":{"ko":"동해를 굽어보는 천년 고찰","en":"A thousand-year temple overlooking the East Sea","ja":"東海を見下ろす千年の古刹","zh":"俯瞰东海的千年古刹"},"alt":{"ko":"낙산사 · 의기양양 — 동해를 굽어보는 천년 고찰","en":"Naksansa Temple · Uigi-yangyang — A thousand-year temple overlooking the East Sea","ja":"洛山寺 · Uigi-yangyang — 東海を見下ろす千年の古刹","zh":"洛山寺 · Uigi-yangyang — 俯瞰东海的千年古刹"},"aria":{"ko":"강원도 메인 사진 — 낙산사","en":"Main photo of Gangwon Province — Naksansa Temple","ja":"江原道のメイン写真 — 洛山寺","zh":"江原道主图 — 洛山寺"}},{"sid":"yangyang-hajodae","city":"yangyang","b":{"ko":"하조대 · 의기양양","en":"Hajodae Pavilion · Uigi-yangyang","ja":"河趙台 · Uigi-yangyang","zh":"河赵台 · Uigi-yangyang"},"s":{"ko":"소나무와 바다가 만나는 절벽 정자","en":"A cliffside pavilion above the blue sea","ja":"松と海が交わる断崖の亭","zh":"松海相接的悬崖凉亭"},"alt":{"ko":"하조대 · 의기양양 — 소나무와 바다가 만나는 절벽 정자","en":"Hajodae Pavilion · Uigi-yangyang — A cliffside pavilion above the blue sea","ja":"河趙台 · Uigi-yangyang — 松と海が交わる断崖の亭","zh":"河赵台 · Uigi-yangyang — 松海相接的悬崖凉亭"},"aria":{"ko":"강원도 메인 사진 — 하조대","en":"Main photo of Gangwon Province — Hajodae Pavilion","ja":"江原道のメイン写真 — 河趙台","zh":"江原道主图 — 河赵台"}},{"sid":"donghae-chuam","city":"donghae","b":{"ko":"추암촛대바위 · 동해번쩍","en":"Chuam Chotdaebawi (Candle Rock) · Donghae-beonjjeok","ja":"湫岩燭台岩 · Donghae-beonjjeok","zh":"湫岩烛台岩 · Donghae-beonjjeok"},"s":{"ko":"수평선 해돋이가 빛나는 곳","en":"Where the sunrise meets the horizon","ja":"水平線の日の出が輝く場所","zh":"地平线日出的闪耀之地"},"alt":{"ko":"추암촛대바위 · 동해번쩍 — 수평선 해돋이가 빛나는 곳","en":"Chuam Chotdaebawi (Candle Rock) · Donghae-beonjjeok — Where the sunrise meets the horizon","ja":"湫岩燭台岩 · Donghae-beonjjeok — 水平線の日の出が輝く場所","zh":"湫岩烛台岩 · Donghae-beonjjeok — 地平线日出的闪耀之地"},"aria":{"ko":"강원도 메인 사진 — 추암촛대바위","en":"Main photo of Gangwon Province — Chuam Chotdaebawi (Candle Rock)","ja":"江原道のメイン写真 — 湫岩燭台岩","zh":"江原道主图 — 湫岩烛台岩"}},{"sid":"donghae-dojebi","city":"donghae","b":{"ko":"도째비골 스카이밸리 · 동해번쩍","en":"Dojebigol Sky Valley · Donghae-beonjjeok","ja":"ドジェビゴル・スカイバレー · Donghae-beonjjeok","zh":"道济谷天空谷 · Donghae-beonjjeok"},"s":{"ko":"바다 위를 걷는 스카이밸리","en":"Sky Valley walkway over the sea","ja":"海の上を歩くスカイバレー","zh":"漫步海上的天空谷"},"alt":{"ko":"도째비골 스카이밸리 · 동해번쩍 — 바다 위를 걷는 스카이밸리","en":"Dojebigol Sky Valley · Donghae-beonjjeok — Sky Valley walkway over the sea","ja":"ドジェビゴル・スカイバレー · Donghae-beonjjeok — 海の上を歩くスカイバレー","zh":"道济谷天空谷 · Donghae-beonjjeok — 漫步海上的天空谷"},"aria":{"ko":"강원도 메인 사진 — 도째비골 스카이밸리","en":"Main photo of Gangwon Province — Dojebigol Sky Valley","ja":"江原道のメイン写真 — ドジェビゴル・スカイバレー","zh":"江原道主图 — 道济谷天空谷"}},{"sid":"jeongseon-byeongbang","city":"jeongseon","b":{"ko":"병방치 스카이워크 · 정선넘네","en":"Byeongbangchi Skywalk · Jeongseon-neomne","ja":"ピョンバンチ・スカイウォーク · Jeongseon-neomne","zh":"兵防峙天空步道 · Jeongseon-neomne"},"s":{"ko":"동강 굽이를 내려다보는 전망대","en":"A skywalk over the winding Donggang","ja":"東江の蛇行を見下ろす展望台","zh":"俯瞰东江蜿蜒的观景台"},"alt":{"ko":"병방치 스카이워크 · 정선넘네 — 동강 굽이를 내려다보는 전망대","en":"Byeongbangchi Skywalk · Jeongseon-neomne — A skywalk over the winding Donggang","ja":"ピョンバンチ・スカイウォーク · Jeongseon-neomne — 東江の蛇行を見下ろす展望台","zh":"兵防峙天空步道 · Jeongseon-neomne — 俯瞰东江蜿蜒的观景台"},"aria":{"ko":"강원도 메인 사진 — 병방치 스카이워크","en":"Main photo of Gangwon Province — Byeongbangchi Skywalk","ja":"江原道のメイン写真 — ピョンバンチ・スカイウォーク","zh":"江原道主图 — 兵防峙天空步道"}},{"sid":"jeongseon-high1","city":"jeongseon","b":{"ko":"하이원리조트 · 정선넘네","en":"High1 Resort · Jeongseon-neomne","ja":"ハイワンリゾート · Jeongseon-neomne","zh":"High1度假村 · Jeongseon-neomne"},"s":{"ko":"눈 덮인 슬로프와 겨울 산","en":"Snowy slopes and winter mountains","ja":"雪化粧のゲレンデと冬の山","zh":"白雪皑皑的雪道与冬日群山"},"alt":{"ko":"하이원리조트 · 정선넘네 — 눈 덮인 슬로프와 겨울 산","en":"High1 Resort · Jeongseon-neomne — Snowy slopes and winter mountains","ja":"ハイワンリゾート · Jeongseon-neomne — 雪化粧のゲレンデと冬の山","zh":"High1度假村 · Jeongseon-neomne — 白雪皑皑的雪道与冬日群山"},"aria":{"ko":"강원도 메인 사진 — 하이원리조트","en":"Main photo of Gangwon Province — High1 Resort","ja":"江原道のメイン写真 — ハイワンリゾート","zh":"江原道主图 — High1度假村"}},{"sid":"samcheok-jangho","city":"samcheok","b":{"ko":"장호항 · 삼척동자","en":"Jangho Port · Samcheok-dongja","ja":"長湖港 · Samcheok-dongja","zh":"长湖港 · Samcheok-dongja"},"s":{"ko":"에메랄드빛 바다가 반기는 항구","en":"A harbor with emerald-blue water","ja":"エメラルドの海が広がる港","zh":"碧绿海水环抱的港湾"},"alt":{"ko":"장호항 · 삼척동자 — 에메랄드빛 바다가 반기는 항구","en":"Jangho Port · Samcheok-dongja — A harbor with emerald-blue water","ja":"長湖港 · Samcheok-dongja — エメラルドの海が広がる港","zh":"长湖港 · Samcheok-dongja — 碧绿海水环抱的港湾"},"aria":{"ko":"강원도 메인 사진 — 장호항","en":"Main photo of Gangwon Province — Jangho Port","ja":"江原道のメイン写真 — 長湖港","zh":"江原道主图 — 长湖港"}},{"sid":"samcheok-hwanseon","city":"samcheok","b":{"ko":"환선굴 · 삼척동자","en":"Hwanseon Cave · Samcheok-dongja","ja":"幻仙窟 · Samcheok-dongja","zh":"幻仙窟 · Samcheok-dongja"},"s":{"ko":"석회암 동굴이 빚은 지하 세계","en":"A limestone cave of underground wonders","ja":"石灰岩洞窟が生んだ地下世界","zh":"石灰岩溶洞造就的地下世界"},"alt":{"ko":"환선굴 · 삼척동자 — 석회암 동굴이 빚은 지하 세계","en":"Hwanseon Cave · Samcheok-dongja — A limestone cave of underground wonders","ja":"幻仙窟 · Samcheok-dongja — 石灰岩洞窟が生んだ地下世界","zh":"幻仙窟 · Samcheok-dongja — 石灰岩溶洞造就的地下世界"},"aria":{"ko":"강원도 메인 사진 — 환선굴","en":"Main photo of Gangwon Province — Hwanseon Cave","ja":"江原道のメイン写真 — 幻仙窟","zh":"江原道主图 — 幻仙窟"}},{"sid":"wonju-sogeum","city":"wonju","b":{"ko":"소금산 출렁다리 · 원주율","en":"Sogeumsan Suspension Bridge · Wonju-yul 3.14","ja":"ソグムサン吊り橋 · Wonju-yul 3.14","zh":"小金山吊桥 · Wonju-yul 3.14"},"s":{"ko":"계곡 위로 길게 놓인 출렁다리","en":"A long suspension bridge over the valley","ja":"渓谷に架かる長い吊り橋","zh":"横跨山谷的长吊桥"},"alt":{"ko":"소금산 출렁다리 · 원주율 — 계곡 위로 길게 놓인 출렁다리","en":"Sogeumsan Suspension Bridge · Wonju-yul 3.14 — A long suspension bridge over the valley","ja":"ソグムサン吊り橋 · Wonju-yul 3.14 — 渓谷に架かる長い吊り橋","zh":"小金山吊桥 · Wonju-yul 3.14 — 横跨山谷的长吊桥"},"aria":{"ko":"강원도 메인 사진 — 소금산 출렁다리","en":"Main photo of Gangwon Province — Sogeumsan Suspension Bridge","ja":"江原道のメイン写真 — ソグムサン吊り橋","zh":"江原道主图 — 小金山吊桥"}},{"sid":"wonju-museum","city":"wonju","b":{"ko":"뮤지엄산 · 원주율","en":"Museum SAN · Wonju-yul 3.14","ja":"ミュージアムSAN · Wonju-yul 3.14","zh":"博物馆SAN · Wonju-yul 3.14"},"s":{"ko":"물길과 건축이 만나는 미술관","en":"An art museum where water meets architecture","ja":"水辺と建築が出会う美術館","zh":"水景与建筑交融的美术馆"},"alt":{"ko":"뮤지엄산 · 원주율 — 물길과 건축이 만나는 미술관","en":"Museum SAN · Wonju-yul 3.14 — An art museum where water meets architecture","ja":"ミュージアムSAN · Wonju-yul 3.14 — 水辺と建築が出会う美術館","zh":"博物馆SAN · Wonju-yul 3.14 — 水景与建筑交融的美术馆"},"aria":{"ko":"강원도 메인 사진 — 뮤지엄산","en":"Main photo of Gangwon Province — Museum SAN","ja":"江原道のメイン写真 — ミュージアムSAN","zh":"江原道主图 — 博物馆SAN"}},{"sid":"gangneung-gyeongpo","city":"gangneung","b":{"ko":"경포해변 · 강릉해","en":"Gyeongpo Beach · Gangneung-hae","ja":"鏡浦海辺 · Gangneung-hae","zh":"镜浦海边 · Gangneung-hae"},"s":{"ko":"겨울 동해 바다","en":"Winter East Sea","ja":"冬の東海","zh":"冬季东海"},"alt":{"ko":"경포해변 · 강릉해 — 겨울 동해 바다","en":"Gyeongpo Beach · Gangneung-hae — Winter East Sea","ja":"鏡浦海辺 · Gangneung-hae — 冬の東海","zh":"镜浦海边 · Gangneung-hae — 冬季东海"},"aria":{"ko":"강원도 메인 사진 — 경포해변","en":"Main photo of Gangwon Province — Gyeongpo Beach","ja":"江原道のメイン写真 — 鏡浦海辺","zh":"江原道主图 — 镜浦海边"}},{"sid":"gangneung-anmok","city":"gangneung","b":{"ko":"안목해변 커피거리 · 강릉해","en":"Anmok Beach Coffee Street · Gangneung-hae","ja":"安木海辺コーヒー通り · Gangneung-hae","zh":"安木海边咖啡街 · Gangneung-hae"},"s":{"ko":"커피 한 잔과 바다를 나란히","en":"A cup of coffee beside the sea","ja":"コーヒー一杯と海を並べて","zh":"一杯咖啡，一片海"},"alt":{"ko":"안목해변 커피거리 · 강릉해 — 커피 한 잔과 바다를 나란히","en":"Anmok Beach Coffee Street · Gangneung-hae — A cup of coffee beside the sea","ja":"安木海辺コーヒー通り · Gangneung-hae — コーヒー一杯と海を並べて","zh":"安木海边咖啡街 · Gangneung-hae — 一杯咖啡，一片海"},"aria":{"ko":"강원도 메인 사진 — 안목해변 커피거리","en":"Main photo of Gangwon Province — Anmok Beach Coffee Street","ja":"江原道のメイン写真 — 安木海辺コーヒー通り","zh":"江原道主图 — 安木海边咖啡街"}},{"sid":"chuncheon-skywalk","city":"chuncheon","b":{"ko":"소양강스카이워크 · 춘천천히","en":"Soyanggang Skywalk · Chuncheon-cheonhi","ja":"昭陽江スカイウォーク · Chuncheon-cheonhi","zh":"昭阳江天空步道 · Chuncheon-cheonhi"},"s":{"ko":"의암호 위를 걷는 유리 데크","en":"A glass walkway over Uiamho Lake","ja":"衣岩湖の上を歩くガラスデッキ","zh":"漫步衣岩湖上的玻璃栈道"},"alt":{"ko":"소양강스카이워크 · 춘천천히 — 의암호 위를 걷는 유리 데크","en":"Soyanggang Skywalk · Chuncheon-cheonhi — A glass walkway over Uiamho Lake","ja":"昭陽江スカイウォーク · Chuncheon-cheonhi — 衣岩湖の上を歩くガラスデッキ","zh":"昭阳江天空步道 · Chuncheon-cheonhi — 漫步衣岩湖上的玻璃栈道"},"aria":{"ko":"강원도 메인 사진 — 소양강스카이워크","en":"Main photo of Gangwon Province — Soyanggang Skywalk","ja":"江原道のメイン写真 — 昭陽江スカイウォーク","zh":"江原道主图 — 昭阳江天空步道"}},{"sid":"chuncheon-cablecar","city":"chuncheon","b":{"ko":"삼악산 호수케이블카 · 춘천천히","en":"Samaksan Lake Cable Car · Chuncheon-cheonhi","ja":"三岳山湖水ケーブルカー · Chuncheon-cheonhi","zh":"三岳山湖水缆车 · Chuncheon-cheonhi"},"s":{"ko":"호수와 산을 잇는 케이블카","en":"Cable car linking the lake and mountains","ja":"湖と山を結ぶケーブルカー","zh":"连接湖泊与群山的缆车"},"alt":{"ko":"삼악산 호수케이블카 · 춘천천히 — 호수와 산을 잇는 케이블카","en":"Samaksan Lake Cable Car · Chuncheon-cheonhi — Cable car linking the lake and mountains","ja":"三岳山湖水ケーブルカー · Chuncheon-cheonhi — 湖と山を結ぶケーブルカー","zh":"三岳山湖水缆车 · Chuncheon-cheonhi — 连接湖泊与群山的缆车"},"aria":{"ko":"강원도 메인 사진 — 삼악산 호수케이블카","en":"Main photo of Gangwon Province — Samaksan Lake Cable Car","ja":"江原道のメイン写真 — 三岳山湖水ケーブルカー","zh":"江原道主图 — 三岳山湖水缆车"}},{"sid":"pyeongchang-woljeongsa","city":"pyeongchang","b":{"ko":"월정사 전나무숲길 · 앞날평창","en":"Woljeongsa Fir Forest Trail · Apnal-pyeongchang","ja":"月精寺モミ林道 · Apnal-pyeongchang","zh":"月精寺冷杉林道 · Apnal-pyeongchang"},"s":{"ko":"전나무 향 가득한 천년 숲길","en":"A centuries-old fir forest path","ja":"モミの香り満ちる千年の森道","zh":"千年冷杉林间的芬芳小径"},"alt":{"ko":"월정사 전나무숲길 · 앞날평창 — 전나무 향 가득한 천년 숲길","en":"Woljeongsa Fir Forest Trail · Apnal-pyeongchang — A centuries-old fir forest path","ja":"月精寺モミ林道 · Apnal-pyeongchang — モミの香り満ちる千年の森道","zh":"月精寺冷杉林道 · Apnal-pyeongchang — 千年冷杉林间的芬芳小径"},"aria":{"ko":"강원도 메인 사진 — 월정사 전나무숲길","en":"Main photo of Gangwon Province — Woljeongsa Fir Forest Trail","ja":"江原道のメイン写真 — 月精寺モミ林道","zh":"江原道主图 — 月精寺冷杉林道"}},{"sid":"pyeongchang-sheep","city":"pyeongchang","b":{"ko":"대관령 양떼목장 · 앞날평창","en":"Daegwallyeong Sheep Farm · Apnal-pyeongchang","ja":"大関嶺羊牧場 · Apnal-pyeongchang","zh":"大关岭羊群牧场 · Apnal-pyeongchang"},"s":{"ko":"초원을 달리는 양 떼와 능선","en":"Sheep grazing the rolling green hills","ja":"草原を行く羊の群れと稜線","zh":"草原上漫步的羊群与山脊"},"alt":{"ko":"대관령 양떼목장 · 앞날평창 — 초원을 달리는 양 떼와 능선","en":"Daegwallyeong Sheep Farm · Apnal-pyeongchang — Sheep grazing the rolling green hills","ja":"大関嶺羊牧場 · Apnal-pyeongchang — 草原を行く羊の群れと稜線","zh":"大关岭羊群牧场 · Apnal-pyeongchang — 草原上漫步的羊群与山脊"},"aria":{"ko":"강원도 메인 사진 — 대관령 양떼목장","en":"Main photo of Gangwon Province — Daegwallyeong Sheep Farm","ja":"江原道のメイン写真 — 大関嶺羊牧場","zh":"江原道主图 — 大关岭羊群牧场"}},{"sid":"taebaek-danggol","city":"taebaek","b":{"ko":"태백산 당골광장 · 태백점","en":"Taebaeksan Danggol Square · Taebaek-jeom","ja":"太白山タンゴル広場 · Taebaek-jeom","zh":"太白山堂谷广场 · Taebaek-jeom"},"s":{"ko":"설경이 반짝이는 태백산","en":"Taebaeksan glistening with snow","ja":"雪景色きらめく太白山","zh":"银装素裹的太白山"},"alt":{"ko":"태백산 당골광장 · 태백점 — 설경이 반짝이는 태백산","en":"Taebaeksan Danggol Square · Taebaek-jeom — Taebaeksan glistening with snow","ja":"太白山タンゴル広場 · Taebaek-jeom — 雪景色きらめく太白山","zh":"太白山堂谷广场 · Taebaek-jeom — 银装素裹的太白山"},"aria":{"ko":"강원도 메인 사진 — 태백산 당골광장","en":"Main photo of Gangwon Province — Taebaeksan Danggol Square","ja":"江原道のメイン写真 — 太白山タンゴル広場","zh":"江原道主图 — 太白山堂谷广场"}},{"sid":"taebaek-hwangji","city":"taebaek","b":{"ko":"황지연못 · 태백점","en":"Hwangji Pond · Taebaek-jeom","ja":"黄池 · Taebaek-jeom","zh":"黄池 · Taebaek-jeom"},"s":{"ko":"도심 속에 잠든 고요한 연못","en":"A quiet pond in the heart of town","ja":"街の中心にたたずむ静かな池","zh":"静静坐落市中心的池塘"},"alt":{"ko":"황지연못 · 태백점 — 도심 속에 잠든 고요한 연못","en":"Hwangji Pond · Taebaek-jeom — A quiet pond in the heart of town","ja":"黄池 · Taebaek-jeom — 街の中心にたたずむ静かな池","zh":"黄池 · Taebaek-jeom — 静静坐落市中心的池塘"},"aria":{"ko":"강원도 메인 사진 — 황지연못","en":"Main photo of Gangwon Province — Hwangji Pond","ja":"江原道のメイン写真 — 黄池","zh":"江原道主图 — 黄池"}},{"sid":"hongcheon-sutaesa","city":"hongcheon","b":{"ko":"수타사 · 홍천만별","en":"Sutaesa Temple · Hongcheon-manbyeol","ja":"寿陀寺 · Hongcheon-manbyeol","zh":"寿陀寺 · Hongcheon-manbyeol"},"s":{"ko":"계곡물 흐르는 산사의 풍경","en":"A mountain temple beside a clear stream","ja":"渓流が流れる山寺の風景","zh":"溪水潺潺的山寺风光"},"alt":{"ko":"수타사 · 홍천만별 — 계곡물 흐르는 산사의 풍경","en":"Sutaesa Temple · Hongcheon-manbyeol — A mountain temple beside a clear stream","ja":"寿陀寺 · Hongcheon-manbyeol — 渓流が流れる山寺の風景","zh":"寿陀寺 · Hongcheon-manbyeol — 溪水潺潺的山寺风光"},"aria":{"ko":"강원도 메인 사진 — 수타사","en":"Main photo of Gangwon Province — Sutaesa Temple","ja":"江原道のメイン写真 — 寿陀寺","zh":"江原道主图 — 寿陀寺"}},{"sid":"hongcheon-vivaldi","city":"hongcheon","b":{"ko":"비발디파크 · 홍천만별","en":"Vivaldi Park · Hongcheon-manbyeol","ja":"ビバルディパーク · Hongcheon-manbyeol","zh":"Vivaldi公园 · Hongcheon-manbyeol"},"s":{"ko":"겨울 스키 슬로프가 펼쳐진 리조트","en":"Winter ski slopes stretching out","ja":"冬のスキーゲレンデが広がるリゾート","zh":"冬日雪道铺展的度假村"},"alt":{"ko":"비발디파크 · 홍천만별 — 겨울 스키 슬로프가 펼쳐진 리조트","en":"Vivaldi Park · Hongcheon-manbyeol — Winter ski slopes stretching out","ja":"ビバルディパーク · Hongcheon-manbyeol — 冬のスキーゲレンデが広がるリゾート","zh":"Vivaldi公园 · Hongcheon-manbyeol — 冬日雪道铺展的度假村"},"aria":{"ko":"강원도 메인 사진 — 비발디파크","en":"Main photo of Gangwon Province — Vivaldi Park","ja":"江原道のメイン写真 — ビバルディパーク","zh":"江原道主图 — Vivaldi公园"}},{"sid":"hoengseong-taegi","city":"hoengseong","b":{"ko":"태기산 · 횡성수설","en":"Taegisan Mountain · Hoengseong-suseol","ja":"泰岐山 · Hoengseong-suseol","zh":"泰岐山 · Hoengseong-suseol"},"s":{"ko":"풍력발전기와 어우러진 겨울 능선","en":"Wind turbines along a snowy ridge","ja":"風車と重なる雪の稜線","zh":"与风车相映的冬日山脊"},"alt":{"ko":"태기산 · 횡성수설 — 풍력발전기와 어우러진 겨울 능선","en":"Taegisan Mountain · Hoengseong-suseol — Wind turbines along a snowy ridge","ja":"泰岐山 · Hoengseong-suseol — 風車と重なる雪の稜線","zh":"泰岐山 · Hoengseong-suseol — 与风车相映的冬日山脊"},"aria":{"ko":"강원도 메인 사진 — 태기산","en":"Main photo of Gangwon Province — Taegisan Mountain","ja":"江原道のメイン写真 — 泰岐山","zh":"江原道主图 — 泰岐山"}},{"sid":"hoengseong-wellihilli","city":"hoengseong","b":{"ko":"웰리힐리파크 · 횡성수설","en":"Welli Hilli Park · Hoengseong-suseol","ja":"ウェリヒリパーク · Hoengseong-suseol","zh":"Welli Hilli公园 · Hoengseong-suseol"},"s":{"ko":"희고 넓은 슬로프의 설원","en":"Wide white snowfields of the slope","ja":"真っ白に広がるゲレンデの雪原","zh":"洁白宽阔的滑雪场雪原"},"alt":{"ko":"웰리힐리파크 · 횡성수설 — 희고 넓은 슬로프의 설원","en":"Welli Hilli Park · Hoengseong-suseol — Wide white snowfields of the slope","ja":"ウェリヒリパーク · Hoengseong-suseol — 真っ白に広がるゲレンデの雪原","zh":"Welli Hilli公园 · Hoengseong-suseol — 洁白宽阔的滑雪场雪原"},"aria":{"ko":"강원도 메인 사진 — 웰리힐리파크","en":"Main photo of Gangwon Province — Welli Hilli Park","ja":"江原道のメイン写真 — ウェリヒリパーク","zh":"江原道主图 — Welli Hilli公园"}},{"sid":"yeongwol-cheongnyeongpo","city":"yeongwol","b":{"ko":"청령포 · 세월영월","en":"Cheongnyeongpo · Sewol-yeongwol","ja":"清泠浦 · Sewol-yeongwol","zh":"清泠浦 · Sewol-yeongwol"},"s":{"ko":"강이 감싸 안은 울창한 솔숲","en":"A pine island cradled by the river","ja":"川に抱かれた松の森","zh":"江水环抱的松林岛屿"},"alt":{"ko":"청령포 · 세월영월 — 강이 감싸 안은 울창한 솔숲","en":"Cheongnyeongpo · Sewol-yeongwol — A pine island cradled by the river","ja":"清泠浦 · Sewol-yeongwol — 川に抱かれた松の森","zh":"清泠浦 · Sewol-yeongwol — 江水环抱的松林岛屿"},"aria":{"ko":"강원도 메인 사진 — 청령포","en":"Main photo of Gangwon Province — Cheongnyeongpo","ja":"江原道のメイン写真 — 清泠浦","zh":"江原道主图 — 清泠浦"}},{"sid":"yeongwol-bando","city":"yeongwol","b":{"ko":"영월 한반도 지형 · 세월영월","en":"Yeongwol Korean Peninsula Landform · Sewol-yeongwol","ja":"寧越朝鮮半島地形 · Sewol-yeongwol","zh":"宁越韩半岛地形 · Sewol-yeongwol"},"s":{"ko":"강물이 빚은 한반도 모양의 지형","en":"The river-carved Korean Peninsula landform","ja":"川が刻んだ朝鮮半島の地形","zh":"江水雕琢的韩半岛地形"},"alt":{"ko":"영월 한반도 지형 · 세월영월 — 강물이 빚은 한반도 모양의 지형","en":"Yeongwol Korean Peninsula Landform · Sewol-yeongwol — The river-carved Korean Peninsula landform","ja":"寧越朝鮮半島地形 · Sewol-yeongwol — 川が刻んだ朝鮮半島の地形","zh":"宁越韩半岛地形 · Sewol-yeongwol — 江水雕琢的韩半岛地形"},"aria":{"ko":"강원도 메인 사진 — 영월 한반도 지형","en":"Main photo of Gangwon Province — Yeongwol Korean Peninsula Landform","ja":"江原道のメイン写真 — 寧越朝鮮半島地形","zh":"江原道主图 — 宁越韩半岛地形"}},{"sid":"cheorwon-goseokjeong","city":"cheorwon","b":{"ko":"고석정 · 철두철원","en":"Goseokjeong Pavilion · Cheoldu-cheorwon","ja":"孤石亭 · Cheoldu-cheorwon","zh":"孤石亭 · Cheoldu-cheorwon"},"s":{"ko":"바위와 정자가 어우러진 절경","en":"A pavilion beside dramatic rock cliffs","ja":"奇岩と亭が調和した絶景","zh":"奇岩与古亭相映的绝景"},"alt":{"ko":"고석정 · 철두철원 — 바위와 정자가 어우러진 절경","en":"Goseokjeong Pavilion · Cheoldu-cheorwon — A pavilion beside dramatic rock cliffs","ja":"孤石亭 · Cheoldu-cheorwon — 奇岩と亭が調和した絶景","zh":"孤石亭 · Cheoldu-cheorwon — 奇岩与古亭相映的绝景"},"aria":{"ko":"강원도 메인 사진 — 고석정","en":"Main photo of Gangwon Province — Goseokjeong Pavilion","ja":"江原道のメイン写真 — 孤石亭","zh":"江原道主图 — 孤石亭"}},{"sid":"cheorwon-jiktang","city":"cheorwon","b":{"ko":"직탕폭포 · 철두철원","en":"Jiktang Falls · Cheoldu-cheorwon","ja":"直湯滝 · Cheoldu-cheorwon","zh":"直汤瀑布 · Cheoldu-cheorwon"},"s":{"ko":"쏟아지는 물줄기가 시원한 폭포","en":"A wide waterfall rushing over the rocks","ja":"岩を越えて流れ落ちる迫力の滝","zh":"奔涌而下的宽阔瀑布"},"alt":{"ko":"직탕폭포 · 철두철원 — 쏟아지는 물줄기가 시원한 폭포","en":"Jiktang Falls · Cheoldu-cheorwon — A wide waterfall rushing over the rocks","ja":"直湯滝 · Cheoldu-cheorwon — 岩を越えて流れ落ちる迫力の滝","zh":"直汤瀑布 · Cheoldu-cheorwon — 奔涌而下的宽阔瀑布"},"aria":{"ko":"강원도 메인 사진 — 직탕폭포","en":"Main photo of Gangwon Province — Jiktang Falls","ja":"江原道のメイン写真 — 直湯滝","zh":"江原道主图 — 直汤瀑布"}},{"sid":"hwacheon-paroho","city":"hwacheon","b":{"ko":"파로호 전망대 · 화천만개","en":"Paroho Lake Observatory · Hwacheon-mangae","ja":"破虜湖展望台 · Hwacheon-mangae","zh":"破虏湖观景台 · Hwacheon-mangae"},"s":{"ko":"호수와 산 능선이 맞닿은 풍경","en":"Lake views framed by mountain ridges","ja":"湖と山の稜線が重なる風景","zh":"湖光山色相连的风景"},"alt":{"ko":"파로호 전망대 · 화천만개 — 호수와 산 능선이 맞닿은 풍경","en":"Paroho Lake Observatory · Hwacheon-mangae — Lake views framed by mountain ridges","ja":"破虜湖展望台 · Hwacheon-mangae — 湖と山の稜線が重なる風景","zh":"破虏湖观景台 · Hwacheon-mangae — 湖光山色相连的风景"},"aria":{"ko":"강원도 메인 사진 — 파로호 전망대","en":"Main photo of Gangwon Province — Paroho Lake Observatory","ja":"江原道のメイン写真 — 破虜湖展望台","zh":"江原道主图 — 破虏湖观景台"}},{"sid":"hwacheon-peace","city":"hwacheon","b":{"ko":"평화의 댐 · 화천만개","en":"Peace Dam · Hwacheon-mangae","ja":"平和のダム · Hwacheon-mangae","zh":"和平之坝 · Hwacheon-mangae"},"s":{"ko":"굽이치는 물길과 거대한 댐","en":"The vast dam along the winding river","ja":"曲がりくねる川と巨大なダム","zh":"蜿蜒江水与宏伟水坝"},"alt":{"ko":"평화의 댐 · 화천만개 — 굽이치는 물길과 거대한 댐","en":"Peace Dam · Hwacheon-mangae — The vast dam along the winding river","ja":"平和のダム · Hwacheon-mangae — 曲がりくねる川と巨大なダム","zh":"和平之坝 · Hwacheon-mangae — 蜿蜒江水与宏伟水坝"},"aria":{"ko":"강원도 메인 사진 — 평화의 댐","en":"Main photo of Gangwon Province — Peace Dam","ja":"江原道のメイン写真 — 平和のダム","zh":"江原道主图 — 和平之坝"}},{"sid":"yanggu-dutayeon","city":"yanggu","b":{"ko":"두타연 · 양구만족","en":"Dutayeon Valley · Yanggu-manjok","ja":"頭陀渕 · Yanggu-manjok","zh":"头陀渊 · Yanggu-manjok"},"s":{"ko":"비경을 간직한 깊은 계곡","en":"A hidden valley of untouched beauty","ja":"秘境を秘めた深い渓谷","zh":"深藏秘境的幽深溪谷"},"alt":{"ko":"두타연 · 양구만족 — 비경을 간직한 깊은 계곡","en":"Dutayeon Valley · Yanggu-manjok — A hidden valley of untouched beauty","ja":"頭陀渕 · Yanggu-manjok — 秘境を秘めた深い渓谷","zh":"头陀渊 · Yanggu-manjok — 深藏秘境的幽深溪谷"},"aria":{"ko":"강원도 메인 사진 — 두타연","en":"Main photo of Gangwon Province — Dutayeon Valley","ja":"江原道のメイン写真 — 頭陀渕","zh":"江原道主图 — 头陀渊"}},{"sid":"yanggu-center","city":"yanggu","b":{"ko":"국토정중앙 배꼽점 · 양구만족","en":"Center of Korea 'Bae-kkop' Marker · Yanggu-manjok","ja":"国土正中央へその地点 · Yanggu-manjok","zh":"国土正中央肚脐点 · Yanggu-manjok"},"s":{"ko":"한반도 정중앙을 밟는 자리","en":"Stand at the exact center of Korea","ja":"朝鮮半島の真ん中に立つ場所","zh":"站在韩半岛正中央的地方"},"alt":{"ko":"국토정중앙 배꼽점 · 양구만족 — 한반도 정중앙을 밟는 자리","en":"Center of Korea 'Bae-kkop' Marker · Yanggu-manjok — Stand at the exact center of Korea","ja":"国土正中央へその地点 · Yanggu-manjok — 朝鮮半島の真ん中に立つ場所","zh":"国土正中央肚脐点 · Yanggu-manjok — 站在韩半岛正中央的地方"},"aria":{"ko":"강원도 메인 사진 — 국토정중앙 배꼽점","en":"Main photo of Gangwon Province — Center of Korea 'Bae-kkop' Marker","ja":"江原道のメイン写真 — 国土正中央へその地点","zh":"江原道主图 — 国土正中央肚脐点"}}];
 ; (function () { var A = window.__GW36_PH || {}, B = window.__GW46_PH || {}, F = window.__GW46_FORCE || [], i, k;
   for (i = 0; i < F.length; i++) if (Object.prototype.hasOwnProperty.call(B, F[i])) A[F[i]] = B[F[i]];
   for (k in B) if (Object.prototype.hasOwnProperty.call(B, k)) A[k] = B[k];
   window.__GW36_PH = A;
   try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e46) {}
 })();
-/* ══ 강원도착 v46 — 18개 시·군 '겉바속초' 네이밍 첫 화면 복원 ══
+/* ══ 강원도착 v46b — 18개 시·군 '겉바속초' 네이밍 (한국어 별칭 단독 · EN/日/中 공식지명 포함) + 메인 히어로 사진 랜덤 ══
    ① 첫 화면(#v46Naming · 🧭 여행 시작하기 바로 아래) 가로 스크롤 18개 시·군 네이밍 칩 바
-      · 칩 = 이모지 + "공식지명 · 별칭" (예: 🦑 속초 · 겉바속초)
-      · 누르면 openSectionFor(#r-시군) 로 ⑥ 접힌 섹션을 먼저 펼치고 __gwSelect(id, {scroll:true, tab:true})
-        → 해당 시·군 상세(#r-<id>)로 즉시 이동
-   ② 지도 핀 라벨(.pin b)도 "속초 · 겉바속초" — v27 applyOfficialOrder 가 __GW46.pinLabel(id, lang) 를 쓰도록 패치됨
-      (혹시 다른 경로가 덮어써도 여기서 다시 맞춘다)
-   ③ EN/日/中: 칩 바·aria 는 data-v23-notr/data-v36-notr 로 번역 엔진을 건너뛰고 이 모듈이 __GW46_PH 로 직접 맞춘다
+      · ko: 이모지 + 별칭 단독 (예: 🦑 겉바속초 · ☕ 강릉해)
+      · EN/日/中: data-v46key('속초 · 겉바속초') 사전 번역 (예: Sokcho · Geotba-Sokcho) — 외국인은 공식 지명 확인 가능
+      · 누르면 openSectionFor(#r-시군) 로 ⑥ 접힌 섹션을 먼저 펼치고 __gwSelect(id, {scroll:true, tab:true}) → #r-<id>
+   ② 지도 핀 라벨(.pin b)도 같은 규칙 — ko '겉바속초' / EN·日·中 'Sokcho · Geotba-Sokcho'
+      (v27 applyOfficialOrder 가 __GW46.pinLabel(id, lang) 를 쓰도록 패치됨. 다른 경로가 덮어써도 여기서 다시 맞춘다)
+   ③ ② 인기 여행지 TOP 6 카드의 시·군 배지(.v22-rec-city) — ko '겉바속초' / EN·日·中 'Sokcho · Geotba-Sokcho'
+      (배지 span 에 data-v23-notr·data-v36-notr 를 달고 이 모듈이 직접 맞춘다. TOP 6 aria 는 ph46 새 키로 번역)
+   ④ 첫 화면 메인 히어로 사진(.v31-hero-photo) — 페이지를 열거나 새로고침할 때마다 window.__GW46B_HERO(36장 · 18개 시·군 × 2)에서 랜덤 1장
+      · localStorage 'gw.lastHero.v46b' 에 마지막 index 기록 → 직전 사진(과 같은 시·군)은 연속으로 나오지 않는다
+      · 사진에 맞춰 figcaption('장소명 · 별칭' + 짧은 한 줄 부제) · alt · aria-label 도 4개 언어로 함께 바뀐다
+  ⑤ EN/日/中: 칩 바·배지·핀은 data-v23-notr/data-v36-notr 로 번역 엔진을 건너뛰고 이 모듈이 __GW46_PH 를 직접 맞춘다
       (v45b 유튜브·인스타그램 라벨과 같은 방식 — 언어 전환·html lang 변경·클릭을 모두 감지) */
 (function () {
   'use strict';
@@ -29974,6 +30064,8 @@ window.__GW46_FORCE = ["속초 · 겉바속초","인제 · 인제가자","고성
   var LANG_I = { en: 0, ja: 1, zh: 2 };
   var HANG = /[\uac00-\ud7a3]/;
   var ann = false;
+  var HERO_KEY = 'gw.lastHero.v46b';
+  var heroIdx = -1;
 
   function el(id) { return document.getElementById(id); }
   function qsa(s, r) { try { return Array.prototype.slice.call((r || document).querySelectorAll(s)); } catch (e) { return []; } }
@@ -29990,22 +30082,29 @@ window.__GW46_FORCE = ["속초 · 겉바속초","인제 · 인제가자","고성
     try { var v2 = (window.__GW36_PH || {})[ko]; if (v2 && v2[LANG_I[l]] != null) return v2[LANG_I[l]]; } catch (e) {}
     return ko;
   }
-  function combos() {
-    var cs = (window.__GWP_DATA && window.__GWP_DATA.cities) || [];
-    var out = [], i, c;
-    for (i = 0; i < cs.length; i++) { c = cs[i]; if (c && c.i && c.n && c.b) out.push({ i: c.i, key: c.n + ' · ' + c.b }); }
-    return out;
-  }
-  /* 시·군 id → 현재 언어의 "공식지명 · 별칭" */
-  function chipKey(id) {
+  function cityOf(id) {
     var cs = (window.__GWP_DATA && window.__GWP_DATA.cities) || [], i;
-    for (i = 0; i < cs.length; i++) if (cs[i] && cs[i].i === id) return cs[i].n + ' · ' + cs[i].b;
-    return '';
+    for (i = 0; i < cs.length; i++) if (cs[i] && cs[i].i === id) return cs[i];
+    return null;
+  }
+  /* 시·군 id → '속초 · 겉바속초' (사전 번역 키) */
+  function chipKey(id) {
+    var c = cityOf(id);
+    return (c && c.n && c.b) ? (c.n + ' · ' + c.b) : '';
+  }
+  /* 시·군 id → '겉바속초' (한국어 별칭 단독) */
+  function chipNick(id) {
+    var c = cityOf(id);
+    return (c && c.b) ? c.b : '';
+  }
+  /* 시·군 id → 현재 언어 표시 라벨: ko 별칭 단독 / EN·日·中 공식지명 포함 번역 */
+  function chipLabel(id, lang) {
+    var l = lang || curLang();
+    if (!l || l === 'ko') return chipNick(id) || chipKey(id);
+    return T(chipKey(id), l) || chipNick(id);
   }
   function pinLabel(id, lang) {
-    var k = chipKey(id);
-    if (!k) return '';
-    return T(k, lang || curLang());
+    return chipLabel(id, lang);
   }
 
   /* ── 칩 바 라벨(텍스트·aria) 언어별 적용 ── */
@@ -30022,18 +30121,20 @@ window.__GW46_FORCE = ["속초 · 겉바속초","인제 · 인제가자","고성
     }
     var chips = qsa('.v46-chip', sec), n = 0;
     for (i = 0; i < chips.length; i++) {
-      var k = chips[i].getAttribute('data-v46key') || chipKey(chips[i].getAttribute('data-v46city'));
+      var id = chips[i].getAttribute('data-v46city');
+      var k = chips[i].getAttribute('data-v46key') || chipKey(id);
+      var nick = chips[i].getAttribute('data-v46nick') || chipNick(id);
       var tx = chips[i].querySelector('.v46-tx');
-      var lab = T(k, l);
+      var lab = (l === 'ko') ? nick : T(k, l);
       if (tx && tx.textContent !== lab) tx.textContent = lab;
-      var ar = T(k + ' — 여행 열기', l);
+      var ar = (l === 'ko') ? (nick + ' — 여행 열기') : T(k + ' — 여행 열기', l);
       if (chips[i].getAttribute('aria-label') !== ar) chips[i].setAttribute('aria-label', ar);
       n++;
     }
     return n;
   }
 
-  /* ── 지도 핀 라벨: "속초 · 겉바속초" ── */
+  /* ── 지도 핀 라벨: ko '겉바속초' / EN·日·中 'Sokcho · Geotba-Sokcho' ── */
   function applyPinLabels(lang) {
     var l = lang || curLang();
     var pins = qsa('#mapInner [data-pin]'), i, n = 0;
@@ -30044,6 +30145,88 @@ window.__GW46_FORCE = ["속초 · 겉바속초","인제 · 인제가자","고성
       if (t && b.textContent !== t) { b.textContent = t; n++; }
     }
     return n;
+  }
+
+  /* ── ② 인기 여행지 TOP 6 배지: ko 별칭 단독 / EN·日·中 공식지명 포함 번역 ── */
+  function applyBadgeLabels(lang) {
+    var l = lang || curLang();
+    var bs = qsa('#v22Recs .v22-rec-city'), i, n = 0;
+    for (i = 0; i < bs.length; i++) {
+      var btn = bs[i].closest ? bs[i].closest('.v22-rec') : null;
+      var id = bs[i].getAttribute('data-v46city') || btn && btn.getAttribute('data-region') || '';
+      if (!id) continue;
+      var lab = (l === 'ko') ? (chipNick(id) || bs[i].textContent) : T(chipKey(id), l);
+      if (lab && bs[i].textContent !== lab) bs[i].textContent = lab;
+      n++;
+    }
+    return n;
+  }
+
+  /* ── ④ 첫 화면 메인 히어로 사진 랜덤 (페이지 열기·새로고침마다) ── */
+  function heroPool() { return window.__GW46B_HERO || []; }
+  function pickHero() {
+    var pool = heroPool(), n = pool.length;
+    if (!n) return -1;
+    var last = -1;
+    try { last = parseInt(localStorage.getItem(HERO_KEY), 10); } catch (e) {}
+    if (isNaN(last) || last < 0 || last >= n) last = -1;
+    var lastCity = last >= 0 ? pool[last].city : '';
+    var cand = [];
+    for (var i = 0; i < n; i++) if (i !== last && (!lastCity || pool[i].city !== lastCity)) cand.push(i);
+    if (!cand.length) for (var j = 0; j < n; j++) if (j !== last) cand.push(j);
+    if (!cand.length) cand.push(Math.floor(Math.random() * n));
+    var idx = cand[Math.floor(Math.random() * cand.length)];
+    try { localStorage.setItem(HERO_KEY, String(idx)); } catch (e2) {}
+    return idx;
+  }
+  function langKey(l) { return (l === 'en' || l === 'ja' || l === 'zh') ? l : 'ko'; }
+  /* spot id → 실제 사진 주소: 웹은 img/... , 미니앱은 __GWP_DATA 에 인라인된 data URI 1벌을 그대로 쓴다 */
+  function heroImgSrc(h) {
+    var spots = (window.__GWP_DATA && window.__GWP_DATA.spots) || [], i;
+    for (i = 0; i < spots.length; i++) if (spots[i] && spots[i].i === h.sid) return spots[i].img || '';
+    return '';
+  }
+  function applyHero(lang) {
+    var fig = document.querySelector('.v31-hero-photo');
+    var pool = heroPool();
+    if (!fig || !pool.length) return false;
+    if (heroIdx < 0 || !pool[heroIdx]) heroIdx = pickHero();
+    if (heroIdx < 0 || !pool[heroIdx]) return false;
+    var h = pool[heroIdx], l = langKey(lang || curLang());
+    var img = fig.querySelector('img');
+    var src = heroImgSrc(h);
+    if (img && src && img.getAttribute('src') !== src) img.setAttribute('src', src);
+    if (img && h.alt && h.alt[l] && img.getAttribute('alt') !== h.alt[l]) img.setAttribute('alt', h.alt[l]);
+    var b = fig.querySelector('figcaption b'), sp = fig.querySelector('figcaption span');
+    if (b && h.b && h.b[l] && b.textContent !== h.b[l]) b.textContent = h.b[l];
+    if (sp && h.s && h.s[l] && sp.textContent !== h.s[l]) sp.textContent = h.s[l];
+    if (h.aria && h.aria[l] && fig.getAttribute('aria-label') !== h.aria[l]) fig.setAttribute('aria-label', h.aria[l]);
+    return true;
+  }
+  /* 새 사진으로 (직전 사진·시·군 제외): ↻ 새로고침 버튼을 눌렀을 때 */
+  function rotateHero() {
+    heroIdx = pickHero();
+    applyHero();
+    return heroIdx;
+  }
+  /* v43b 가 window 캡처 단계에서 ↻ 클릭을 가로채므로(§ GPS 재조회) 버튼의 busy 속성 변화로 감지 */
+  function hookReload() {
+    try {
+      var btns = [el('v14Reload'), el('gw20cRefresh'), el('etaRe')].filter(Boolean), i;
+      if (!btns.length || !window.MutationObserver) return;
+      var pend = false;
+      function arm() { if (pend) return; pend = true; setTimeout(function () { pend = false; rotateHero(); }, 80); }
+      var mo = new MutationObserver(function (muts) {
+        for (var j = 0; j < muts.length; j++) {
+          var m = muts[j], tg = m.target;
+          if (m.type === 'attributes' && tg && (tg.id === 'v14Reload' || tg.id === 'etaRe' || tg.id === 'gw20cRefresh')) {
+            var busy = tg.getAttribute('data-gw43b-busy') === '1' || tg.getAttribute('data-busy') === '1';
+            if (busy) { arm(); break; }
+          }
+        }
+      });
+      for (i = 0; i < btns.length; i++) mo.observe(btns[i], { attributes: true, attributeFilter: ['data-gw43b-busy', 'data-busy'] });
+    } catch (e) {}
   }
 
   /* ── 현재 선택된 시·군 칩 강조 ── */
@@ -30116,7 +30299,9 @@ window.__GW46_FORCE = ["속초 · 겉바속초","인제 · 인제가자","고성
   function relabel() {
     try { applyLabels(); } catch (e1) {}
     try { applyPinLabels(); } catch (e2) {}
-    try { syncCurrent(); } catch (e3) {}
+    try { applyBadgeLabels(); } catch (e3) {}
+    try { applyHero(); } catch (e4) {}
+    try { syncCurrent(); } catch (e5) {}
   }
 
   function hookLang() {
@@ -30166,20 +30351,29 @@ window.__GW46_FORCE = ["속초 · 겉바속초","인제 · 인제가자","고성
   function init() {
     relabel();
     hookLang();
+    hookReload();
     setTimeout(relabel, 400);
     setTimeout(relabel, 1400);
     setTimeout(relabel, 2800);
+    setTimeout(relabel, 4200);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
   window.__GW46 = {
-    version: 'v46',
+    version: 'v46b',
     T: T,
     chipKey: chipKey,
+    chipNick: chipNick,
+    chipLabel: chipLabel,
     pinLabel: pinLabel,
     applyLabels: applyLabels,
     applyPinLabels: applyPinLabels,
+    applyBadgeLabels: applyBadgeLabels,
+    heroIndex: function () { return heroIdx; },
+    pickHero: pickHero,
+    rotateHero: rotateHero,
+    applyHero: applyHero,
     openCity: openCity,
     syncCurrent: syncCurrent,
     relabel: relabel
@@ -30187,3 +30381,4 @@ window.__GW46_FORCE = ["속초 · 겉바속초","인제 · 인제가자","고성
 })();
 
 /* v46:built */
+/* v46b:built */
