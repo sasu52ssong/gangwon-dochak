@@ -10613,3 +10613,25 @@ body.v33-large-text .v48-am-tile { min-height: 76px; }
 .v48b-hint { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--muted, #5c6d65); word-break: keep-all; text-align: center; }
 body.v33-large-text .v48b-go { min-height: 58px; }
 html:not([lang="ko"]) .v48b-go { font-size: 14.5px; }
+
+/* ══ 강원도착 v48b — 모바일 카드 1열 · 상세 팩트 줄 세로 꺾임 수정 (현진님 09:06) ══ */
+@media (max-width: 640px) {
+  /* 1) 상세 팩트(.v28-rel · .v23-facts)를 담은 카드 목록은 모바일에서 1열 */
+  .gw23c-actgrid { grid-template-columns: 1fr !important; gap: 10px; }
+  .xs-grid { grid-template-columns: 1fr !important; }
+  .v22-eat .panel-list { grid-template-columns: 1fr !important; }
+  .gw26b-cardgrid { grid-template-columns: 1fr !important; }
+  .v31-pet-grid { grid-template-columns: 1fr !important; }
+  /* 2) 팩트 줄 — 라벨 위 / 값 아래 스택(라벨 한 줄 고정, 값은 카드 폭 전체 사용) · 숫자·단어 세로 꺾임 방지 */
+  .v28-rel-grid { grid-template-columns: 1fr !important; gap: 7px; }
+  .v28-rel-grid > div { display: block !important; }
+  .v28-rel-grid dt { display: block; white-space: nowrap; margin: 0 0 1px; }
+  .v28-rel-grid dd { display: block; overflow-wrap: normal !important; word-break: keep-all; }
+  .v23-facts .sf, .xspot .v23-facts .sf { grid-template-columns: 1fr !important; gap: 1px 0 !important; padding: 6px 0; }
+  .v23-facts .sf-k, .xspot .v23-facts .sf-k { display: block; white-space: nowrap; }
+  .v23-facts .sf-v, .xspot .v23-facts .sf-v { display: block; overflow-wrap: normal !important; word-break: keep-all; }
+  /* 한국어 공통 규칙(html[lang=ko] body * → break-word !important)보다 우선 */
+  html[lang="ko"] body .v28-rel-grid dd,
+  html[lang="ko"] body .v23-facts .sf-v,
+  html[lang="ko"] body .xspot .v23-facts .sf-v { overflow-wrap: normal !important; word-break: keep-all !important; }
+}
