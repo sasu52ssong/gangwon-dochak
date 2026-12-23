@@ -1,5 +1,5 @@
 /* 강원도착 PWA 서비스워커 — 앱 셸 오프라인 캐시 */
-const CACHE = 'gangwon-dochak-v49c';
+const CACHE = 'gangwon-dochak-v49d';
 /* v49b:r2 — EN/日/中 다중 좌표 도착지 이름 번역 보강 */
 const ASSETS = [
   './',
@@ -10,10 +10,10 @@ const ASSETS = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon-180.png',
   './icons/favicon-32.png',
-  './assets/app.css',
-  './assets/app.js',
-  './data/places.json',
-  './data/platform.json'
+  './assets/app.css?v=49d',
+  './assets/app.js?v=49d',
+  './data/places.json?v=49d',
+  './data/platform.json?v=49d'
 ];
 
 self.addEventListener('install', (event) => {
@@ -42,7 +42,7 @@ self.addEventListener('fetch', (event) => {
   // 페이지 이동: 네트워크 우선, 실패하면 캐시된 셸로
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
