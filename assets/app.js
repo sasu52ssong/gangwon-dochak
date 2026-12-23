@@ -32484,6 +32484,14 @@ window.__GW49B_PH = {"하나의 여행 일정 엔진 — 🤖 간편 입력(AI �
   }
 
   /* ②-2 카드 상세 — 수단별 추천 도착지(대표/입구/주차장 분리 · 미등록은 정직하게 표시) */
+  function trPlace(p, l) { var tr = p && p.tr && p.tr[l]; return (tr && tr.n) || p.n; }
+  function destName(p, d) {
+    var l = lang(); if (l === 'ko') return d.name;
+    if (!HANG.test(d.name)) return d.name;
+    try { var x = window.__gwTranslateApi && window.__gwTranslateApi.dictLookup ? window.__gwTranslateApi.dictLookup(d.name, l) : null; if (x && !HANG.test(x)) return x; } catch (e) {}
+    var suf = d.kind === 'parking' ? { en: ' parking', ja: ' 駐車場', zh: ' 停车场' }[l] : (d.kind === 'entrance' ? { en: ' entrance', ja: ' 入口', zh: ' 入口' }[l] : { en: ' transit stop', ja: ' 降車場', zh: ' 下车点' }[l]);
+    return trPlace(p, l) + suf;
+  }
   function modeRowsHtml(p) {
     var modes = [['car', '🚗 자가용'], ['bus', '🚌 대중교통'], ['walk', '🚶 도보']];
     var h = '<div class="v49b-modes" data-v49bmodes="1"><p class="v49b-mh"><b>' + esc(T('🎯 수단별 추천 도착지')) + '</b> <small>' + esc(T('다중 좌표(대표·입구·주차장)에서 수단별로 자동 선택합니다')) + '</small></p><ul class="v49b-mlist">';
@@ -32493,7 +32501,7 @@ window.__GW49B_PH = {"하나의 여행 일정 엔진 — 🤖 간편 입력(AI �
       h += '<li class="v49b-mrow" data-v49bm="' + m + '" data-v49bk="' + k + '"><span class="v49b-mlab">' + esc(T(modes[i][1])) + '</span>' +
         '<span class="v49b-mkind">' + esc(kindLabel(d, m)) + '</span>';
       if (d) {
-        h += '<b class="v49b-mnm">' + esc(d.name) + '</b>' +
+        h += '<b class="v49b-mnm">' + esc(destName(p, d)) + '</b>' +
           '<span class="v49b-mlks"><a class="v49b-na" href="' + esc(nDir(d, m)) + '" target="_blank" rel="noopener">' + esc(T('네이버 지도')) + ' ↗</a>' +
           '<a class="v49b-ka" href="' + esc(kDir(d)) + '" target="_blank" rel="noopener">' + esc(T('카카오맵')) + ' ↗</a></span>';
       } else h += '<span class="v49b-mna">' + esc(T('좌표 미등록 · 현장 확인')) + '</span>';

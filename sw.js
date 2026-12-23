@@ -1,5 +1,6 @@
 /* 강원도착 PWA 서비스워커 — 앱 셸 오프라인 캐시 */
 const CACHE = 'gangwon-dochak-v49b';
+/* v49b:r2 — EN/日/中 다중 좌표 도착지 이름 번역 보강 */
 const ASSETS = [
   './',
   './index.html',
