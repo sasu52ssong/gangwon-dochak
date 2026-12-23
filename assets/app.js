@@ -23713,22 +23713,45 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
   var runT = null;
 
   function pickCount() {
-    return (pick.where.length ? 1 : 0) + (pick.days ? 1 : 0) + (pick.who.length ? 1 : 0) + ((pick.what && pick.what.length) ? 1 : 0);
+    /* v48b: 4️⃣ 무엇을? 은 기본 '전체'도 선택으로 인정 — 화면에서 '전체'가 켜져 있으면 (4/4) */
+    return (pick.where.length ? 1 : 0) + (pick.days ? 1 : 0) + (pick.who.length ? 1 : 0) + 1;
+  }
+  /* v48b: 상태 문구·버튼 번역 — ph48b 사전(__GW48_PH) 우선, 없으면 __GW36_PH */
+  function pickT(ko, rep) {
+    var l = 'ko';
+    try { if (window.__GW23 && window.__GW23.lang) l = window.__GW23.lang() || 'ko'; } catch (eT) {}
+    l = String(l || 'ko'); if (l.indexOf('zh') === 0) l = 'zh';
+    var li = (l === 'en') ? 0 : (l === 'ja' ? 1 : (l === 'zh' ? 2 : -1));
+    var s = ko;
+    if (li >= 0) {
+      var d = window.__GW48_PH || window.__GW36_PH || {};
+      var v = d[ko];
+      if (v && v[li] != null) s = v[li];
+    }
+    for (var k in (rep || {})) if (Object.prototype.hasOwnProperty.call(rep, k)) s = s.split('{' + k + '}').join(String(rep[k]));
+    return s;
   }
   function pickStatus() {
     var el = $('v33PickStatus');
     var n = pickCount();
+    var btn = $('v48bGo');
+    if (btn) {
+      var ready = n >= 4;
+      btn.classList.toggle('is-ready', ready);
+      btn.setAttribute('data-v48bgo', ready ? 'ready' : 'wait');
+      btn.setAttribute('aria-disabled', ready ? 'false' : 'true');
+    }
     if (!el) return n;
     if (n >= 4) {
-      el.textContent = '✅ 조건을 다 골랐어요 — 9단계 코스가 만들어졌고, 지역·동행·취향을 더하거나 빼면 바로 바뀝니다!';
+      el.textContent = pickT('✅ 4가지 조건을 다 골랐어요 (4/4) — 아래 [✨ 완료 · 코스 만들기]를 누르면 바로 코스가 만들어져요');
       el.classList.add('is-done');
     } else {
       var left = [];
       if (!pick.where.length) left.push('어디?');
       if (!pick.days) left.push('며칠?');
       if (!pick.who.length) left.push('누구랑?');
-      if (!(pick.what && pick.what.length)) left.push('무엇을?');
-      el.textContent = '4가지만 누르면 바로 코스가 만들어져요 (' + n + '/4) — 다음: ' + left[0] + ' · 지역·동행·취향은 여러 개 고를 수 있어요';
+      if (!(pick.what && pick.what.length) && !left.length) left.push('무엇을?');
+      el.textContent = pickT('4가지 중 {n}가지를 골랐어요 ({n}/4) — 다음: {left} · 다 고르셨으면 아래 [✨ 완료 · 코스 만들기]를 눌러 주세요', { n: n, left: pickT(left[0] || '무엇을?') });
       el.classList.remove('is-done');
     }
     return n;
@@ -23749,7 +23772,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     }
   }
   function buildSentence() {
-    if (!pick.where.length || !pick.days || !pick.who.length || !(pick.what && pick.what.length)) return '';
+    if (!pick.where.length || !pick.days || !pick.who.length) return ''; /* v48b: 무엇을? 기본 '전체'도 문장 생성 */
     var places = [];
     pick.where.forEach(function (v) {
       (PLACE[v] || [v]).forEach(function (nm) { if (places.indexOf(nm) < 0) places.push(nm); });
@@ -23762,7 +23785,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       var last = wn[wn.length - 1];
       whoTxt = wn.join('·') + (hasJong(last) ? '과' : '와') + ' 함께';
     }
-    var ws = pick.what.filter(function (w) { return w !== 'any'; });
+    var ws = (pick.what || []).filter(function (w) { return w !== 'any'; });
     var tail = ws.length ? (ws.map(function (w) { return WHATK[w] || w; }).join(', ') + ' 위주로 짜줘.') : '취향은 상관없어.';
     return '서울에서 출발해서 ' + placeTxt + (hasJong(placeTxt) ? '을 ' : '를 ') + DAYS[pick.days] + ' ' +
       whoTxt + ' 여행하고 싶어. ' + tail;
@@ -23793,9 +23816,9 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     syncPickBtns();
     var n = pickStatus();
     try { document.dispatchEvent(new CustomEvent('gw48:pickchange', { detail: pickState() })); } catch (e0) {}
-    if (n >= 4) schedulePick();
-    else {
-      clearTimeout(runT); runT = null;
+    /* v48b: 복수 선택 도중 자동 생성하지 않고, 4단계 아래 [✨ 완료 · 코스 만들기] 버튼으로 확정한다 */
+    clearTimeout(runT); runT = null;
+    if (n < 4) {
       var out = $('v30AiOut'); if (out) { out.hidden = true; out.innerHTML = ''; }
       lastSentence = '';
     }
@@ -30370,6 +30393,14 @@ window.__GW48_PH = {" — KTX-이음(강릉선·중앙선·동해선), ITX-청�
   window.__GW36_PH = A;
   try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e48) {}
 })();
+
+/* ══ 강원도착 v48b — 간편 4단계 완료 버튼 문구 사전(EN/日/中) — v48 사전에 병합 ══ */
+window.__GW48B_PH = {"01 출발지 → 02 여행 지역 → 03 여행 날짜 → 04 교통수단 → 05 동행자 → 06 여행 취향 → 07 예산 → 08 관광지 자동 추천 → 09 지도 기반 최종 일정. AI 코스와 상세 입력은 하나의 조건을 함께 씁니다.":["01 Departure → 02 Region → 03 Date → 04 Transport → 05 Companions → 06 Interests → 07 Budget → 08 Auto-recommended attractions → 09 Map-based final itinerary. The AI course and detailed input share the same conditions.","01 出発地 → 02 旅行地域 → 03 旅行日 → 04 交通手段 → 05 同行者 → 06 旅行の好み → 07 予算 → 08 観光地の自動推薦 → 09 地図ベースの最終日程。AIコースと詳細入力は同じ条件を共有します。","01 出发地 → 02 旅行地区 → 03 旅行日期 → 04 交通方式 → 05 同行者 → 06 旅行偏好 → 07 预算 → 08 景点自动推荐 → 09 基于地图的最终行程。AI 路线与详细输入共用同一条件。"],"4가지 조건을 골라 주세요":["Please choose the four conditions","4つの条件を選んでください","请选择4项条件"],"4가지 조건을 다 고르면 버튼이 켜지고, 누르면 09 지도 기반 최종 일정으로 내려갑니다.":["The button lights up once all four conditions are set; tap it to go to 09 Map-based final itinerary.","4つの条件がそろうとボタンが点灯し、押すと09 地図ベースの最終日程へ移動します。","4项条件全部选好后按钮会亮起，点击即可前往09 基于地图的最终行程。"],"4가지 조건을 확인하고 코스 만들기":["Check the four conditions and build a course","4つの条件を確認してコースを作成","确认4项条件并生成路线"],"4가지 중 1가지를 골랐어요 (1/4) — 다음: 어디? · 다 고르셨으면 아래 [✨ 완료 · 코스 만들기]를 눌러 주세요":["1 of 4 conditions selected (1/4) — Next: Where? · When done, tap [✨ Done · Build course] below","4つのうち1つを選びました（1/4）— 次：どこ？・選び終えたら下の［✨ 完了 · コース作成］を押してください","已选 1/4 项（1/4）— 下一步：去哪？ · 选好后请点击下方［✨ 完成 · 生成路线］"],"4가지 중 {n}가지를 골랐어요 ({n}/4) — 다음: {left} · 다 고르셨으면 아래 [✨ 완료 · 코스 만들기]를 눌러 주세요":["{n} of 4 conditions selected ({n}/4) — Next: {left} · When done, tap [✨ Done · Build course] below","4つのうち{n}つを選びました（{n}/4）— 次：{left}・選び終えたら下の［✨ 完了 · コース作成］を押してください","已选 {n}/4 项（{n}/4）— 下一步：{left} · 选好后请点击下方［✨ 完成 · 生成路线］"],"AI 여행 코스":["AI travel course","AI旅行コース","AI 旅行路线"],"AI 코스":["AI course","AIコース","AI 路线"],"AI 코스 — 문장·4버튼":["AI course — sentence · 4 buttons","AIコース — 文章・4ボタン","AI 路线 — 一句话·4按钮"],"✅ 4가지 조건을 다 골랐어요 (4/4) — 아래 [✨ 완료 · 코스 만들기]를 누르면 바로 코스가 만들어져요":["✅ All four conditions are set (4/4) — tap [✨ Done · Build course] below to build your course right away","✅ 4つの条件がそろいました（4/4）— 下の［✨ 完了 · コース作成］を押すとすぐにコースが作られます","✅ 4项条件已选好（4/4）— 点击下方［✨ 完成 · 生成路线］即可立即生成路线"],"✨ 코스를 만들었어요 — 09 지도 기반 최종 일정으로 내려갑니다":["✨ Course built — moving down to 09 Map-based final itinerary","✨ コースを作りました — 09 地図ベースの最終日程へ移動します","✨ 路线已生成 — 正在前往09 基于地图的最终行程"],"누구랑?":["With whom?","誰と？","和谁？"],"맛집·카페 · 숙소 · 액티비티 · 렌터카":["Food & cafés · Stays · Activities · Rent-a-car","グルメ・カフェ · 宿泊 · アクティビティ · レンタカー","美食·咖啡 · 住宿 · 体验活动 · 租车"],"며칠?":["How many days?","何日？","几天？"],"무엇을?":["What for?","何を？","做什么？"],"문장 한 줄 또는 버튼 4번 + [✨ 완료 · 코스 만들기]를 누르면 01~07 조건이 채워지고 08 추천·09 일정까지 완성":["One sentence, or four taps plus [✨ Done · Build course], fills steps 01–07 and completes 08 recommendations and 09 itinerary","一文、または4回のタップ＋［✨ 完了 · コース作成］で01〜07の条件が入り、08おすすめ・09日程まで完成","一句话，或点击4次再加［✨ 完成 · 生成路线］，即可填好01~07条件并完成08推荐·09行程"],"아직 {left} 단계를 고르지 않았어요 — 먼저 골라 주세요":["You haven't picked {left} yet — please choose it first","まだ{left}を選んでいません — 先に選んでください","还没有选择{left} — 请先选择"],"어디?":["Where?","どこ？","去哪？"],"어디? → 며칠? → 누구랑? → 무엇을? · 4가지를 고른 뒤 아래 [✨ 완료 · 코스 만들기]를 눌러 주세요 (지역·동행·취향은 복수 선택)":["Where? → How many days? → With whom? → What for? · Pick all four, then tap [✨ Done · Build course] below (region, companions and interests allow multiple picks)","どこ？ → 何日？ → 誰と？ → 何を？・4つ選んだら下の［✨ 完了 · コース作成］を押してください（地域・同行・好みは複数選択可）","去哪？ → 几天？ → 和谁？ → 做什么？· 选好4项后请点击下方［✨ 完成 · 生成路线］（地区、同行者、偏好可多选）"],"완료 · 코스 만들기":["Done · Build course","完了 · コース作成","完成 · 生成路线"],"입력 방식 — AI 코스 · 상세 입력":["Input mode — AI course · detailed input","入力方式 — AIコース・詳細入力","输入方式 — AI 路线 · 详细输入"],"편의 카테고리로 거르고, 내 주변 기준 가격·리뷰·가성비로 정렬합니다. 편의 메뉴 24개 허브에서도 바로 열립니다.":["Filter by category and sort by price, reviews and value near you. You can also open them right from the 24-icon convenience menu.","便利カテゴリで絞り込み、現在地基準の価格・レビュー・コスパで並べ替えます。便利メニュー24個のハブからもすぐに開けます。","按便利分类筛选，并按当前位置的价格、评价和性价比排序。也可以从24项便利菜单快捷打开。"],"현재 규칙 기반 추천 · 실제 AI(LLM) 연동 예정":["Rule-based recommendations for now · real AI (LLM) integration planned","現在はルールベース推薦・実際のAI(LLM)連携は予定","目前为基于规则的推荐 · 实际 AI(LLM) 接入计划中"],"현재는 규칙 기반 추천이며 실제 AI(LLM) 연동은 예정입니다":["Currently rule-based recommendations; real AI (LLM) integration is planned","現在はルールベース推薦で、実際のAI(LLM)連携は予定です","目前为基于规则的推荐，实际 AI(LLM) 接入计划中"],"🤖 AI 여행 코스":["🤖 AI travel course","🤖 AI旅行コース","🤖 AI 旅行路线"],"🤖 AI 코스 — 문장·4버튼":["🤖 AI course — sentence · 4 buttons","🤖 AIコース — 文章・4ボタン","🤖 AI 路线 — 一句话·4按钮"]};
+; (function () { var A = window.__GW48_PH || {}, B = window.__GW48B_PH || {}, C = window.__GW36_PH || {}, k;
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k)) { A[k] = B[k]; C[k] = B[k]; }
+  window.__GW48_PH = A; window.__GW36_PH = C;
+  try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e48b) {}
+})();
 })();
 /* ══ 강원도착 v46b — 18개 시·군 '겉바속초' 네이밍 (한국어 별칭 단독 · EN/日/中 공식지명 포함) + 메인 히어로 사진 랜덤 ══
    ① 첫 화면(#v46Naming · 🧭 여행 시작하기 바로 아래) 가로 스크롤 18개 시·군 네이밍 칩 바
@@ -31139,10 +31170,7 @@ window.__GW48_PH = {" — KTX-이음(강릉선·중앙선·동해선), ITX-청�
           try {
             if (window.__gw34 && window.__gw34.pick && window.__gw34.pick.set) {
               window.__gw34.pick.set({ where: S.cities.slice(), days: budgetTouched ? (BUDGET_PICK[S.budget] || '') : '', who: who.slice(), what: whatSel.slice() });
-              var st = window.__gw34.pick.state();
-              var n = (st.where.length ? 1 : 0) + (st.days ? 1 : 0) + (st.who.length ? 1 : 0) + (st.what.length ? 1 : 0);
-              var pst = $('v33PickStatus');
-              if (pst && n >= 4) pst.textContent = t48('4가지 조건을 다 골랐어요 — ✨ 맞춤 여행 코스 만들기를 누르면 바로 코스가 만들어져요');
+              /* v48b: 상태 문구는 pickStatus() 가 담당 — 여기서 덮어쓰지 않는다 */
             }
           } catch (e1) {}
         }
@@ -31424,3 +31452,97 @@ window.__GW48_PH = {" — KTX-이음(강릉선·중앙선·동해선), ITX-청�
   };
 })();
 /* v48:built */
+
+/* ══ 강원도착 v48b 추가분 ══ */
+/* ══ 강원도착 v48b — 간편 입력 4단계: '전체' 기본 선택 인정 · 명시적 [✨ 완료 · 코스 만들기] 버튼 ══
+   - 4️⃣ 무엇을? 의 '전체'는 기본 선택 상태 → 화면 표시와 카운트 일치(1~3단계를 고르면 4/4)
+   - 4개를 다 고르면(전체 포함) 버튼이 청록색으로 켜지고, 누르면 코스 생성 후 09 지도 기반 최종 일정으로 스크롤
+   - 미완료 상태에서 누르면 비어 있는 단계를 토스트로 안내하고 그 단계로 이동해 반짝임 표시 */
+(function () {
+  'use strict';
+  if (window.__gw48b) return;
+  var LI = { en: 0, ja: 1, zh: 2 };
+  function $(id) { return document.getElementById(id); }
+  function lang() {
+    try { if (window.__GW23 && window.__GW23.lang) { var l = window.__GW23.lang(); if (l) return l.indexOf('zh') === 0 ? 'zh' : l; } } catch (e) {}
+    try { var s = localStorage.getItem('gw.lang.v23'); if (s === 'en' || s === 'ja' || s === 'zh') return s; } catch (e2) {}
+    var d = String(document.documentElement.getAttribute('lang') || 'ko');
+    if (d.indexOf('zh') === 0) return 'zh';
+    return (d === 'en' || d === 'ja') ? d : 'ko';
+  }
+  function t(ko, rep) {
+    var l = lang(), s = ko;
+    if (l !== 'ko') {
+      var d = window.__GW48_PH || window.__GW48B_PH || {};
+      var v = d[ko];
+      if (v && v[LI[l]] != null) s = v[LI[l]];
+    }
+    for (var k in (rep || {})) if (Object.prototype.hasOwnProperty.call(rep, k)) s = s.split('{' + k + '}').join(String(rep[k] == null ? '' : rep[k]));
+    return s;
+  }
+  function toast(msg) { try { if (window.__GWP && window.__GWP.toast) { window.__GWP.toast(msg); return; } } catch (e) {} }
+  function pickApi() { try { return (window.__gw34 && window.__gw34.pick) ? window.__gw34.pick : null; } catch (e) { return null; } }
+  function stNow() { var p = pickApi(); try { return (p && p.state) ? p.state() : null; } catch (e) { return null; } }
+  function leftKeys() {
+    var st = stNow() || {}, out = [];
+    if (!st.where || !st.where.length) out.push('어디?');
+    if (!st.days) out.push('며칠?');
+    if (!st.who || !st.who.length) out.push('누구랑?');
+    return out;
+  }
+  function flashTo(sel) {
+    var n = document.querySelector(sel); if (!n) return;
+    n.style.scrollMarginTop = '96px';
+    try { n.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { n.scrollIntoView(); } catch (e2) {} }
+    try { n.classList.remove('v22-flash'); void n.offsetWidth; n.classList.add('v22-flash'); setTimeout(function () { try { n.classList.remove('v22-flash'); } catch (e3) {} }, 1400); } catch (e4) {}
+  }
+  function scrollToStep9() {
+    var n = $('v48Step9') || $('v30AiOut'); if (!n) return;
+    n.style.scrollMarginTop = '92px';
+    try { n.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { n.scrollIntoView(); } catch (e2) {} }
+    try { n.classList.remove('v22-flash'); void n.offsetWidth; n.classList.add('v22-flash'); setTimeout(function () { try { n.classList.remove('v22-flash'); } catch (e3) {} }, 1500); } catch (e4) {}
+  }
+  function go() {
+    var p = pickApi(); if (!p) return false;
+    var left = leftKeys();
+    if (left.length) {
+      toast(t('아직 {left} 단계를 고르지 않았어요 — 먼저 골라 주세요', { left: t(left[0]) }));
+      var sel = left[0] === '어디?' ? '#v33PickWhere' : (left[0] === '며칠?' ? '#v33PickDays' : '#v33PickWho');
+      flashTo(sel);
+      try { if (p.set) p.set({}); } catch (e0) {}
+      return false;
+    }
+    var res = null;
+    try { res = p.run(true); } catch (e1) { res = null; }
+    try { if (p.set) p.set({}); } catch (e2) {}
+    toast(t('✨ 코스를 만들었어요 — 09 지도 기반 최종 일정으로 내려갑니다'));
+    setTimeout(scrollToStep9, 280);
+    return !!res;
+  }
+  function refresh() { try { var p = pickApi(); if (p && p.set) p.set({}); } catch (e) {} }
+  function goAi() {
+    try { if (window.__gw48 && window.__gw48.allMenu && window.__gw48.allMenu.go) window.__gw48.allMenu.go('ai'); } catch (e0) {}
+    setTimeout(function () {
+      try { var tab = $('v39TabSimple'); if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click(); } catch (e1) {}
+      var hub = $('v39PlanHub') || $('v30Ai');
+      if (hub) {
+        hub.style.scrollMarginTop = '92px';
+        try { hub.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) { try { hub.scrollIntoView(); } catch (e3) {} }
+        try { hub.classList.remove('v22-flash'); void hub.offsetWidth; hub.classList.add('v22-flash'); setTimeout(function () { try { hub.classList.remove('v22-flash'); } catch (e4) {} }, 1400); } catch (e5) {}
+      }
+    }, 90);
+    return true;
+  }
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    if (el.closest('#v48bGo')) { ev.preventDefault(); go(); return; }
+    if (el.closest('[data-v48amgo="ai"]')) { ev.preventDefault(); goAi(); return; }
+  }, false);
+  try { new MutationObserver(function () { setTimeout(refresh, 30); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e5) {}
+  window.addEventListener('DOMContentLoaded', function () { setTimeout(refresh, 60); });
+  window.addEventListener('load', function () { setTimeout(refresh, 200); });
+  setTimeout(refresh, 0);
+  window.__gw48b = { version: 'v48b', go: go, ai: goAi, left: leftKeys, refresh: refresh, t: t };
+})();
+/* v48b:built */
