@@ -30394,6 +30394,14 @@ window.__GW48_PH = {" — KTX-이음(강릉선·중앙선·동해선), ITX-청�
   try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e48) {}
 })();
 
+/* ══ 강원도착 v49 — 커뮤니티·분실물·로그인 문구 사전(EN/日/中) — v48 사전에 병합 ══ */
+window.__GW49_PH = {"⚠️ 불러오지 못했어요":["⚠️ Couldn't load","⚠️ 読み込めませんでした","⚠️ 加载失败"],"↻ 다시 시도":["↻ Try again","↻ もう一度","↻ 重试"],"⏳ 불러오는 중…":["⏳ Loading…","⏳ 読み込み中…","⏳ 加载中…"],"전체":["All","全体","全部"],"분실 신고":["Lost report","紛失届","失物申报"],"습득 신고":["Found report","拾得届","拾物申报"],"찾는 중·보관 중":["Looking · Holding","捜索中・保管中","寻找中·保管中"],"해결 완료":["Resolved","解決済み","已解决"],"⚠️ 로그인 서버에 연결할 수 없어요 — 인터넷 연결을 확인하고 다시 시도해 주세요.":["⚠️ Can't reach the sign-in server — check your internet connection and try again.","⚠️ ログインサーバーに接続できません — インターネット接続を確認してもう一度お試しください。","⚠️ 无法连接登录服务器 — 请检查网络连接后重试。"],"👤 {nick}님 로그인됨":["👤 Signed in as {nick}","👤 {nick} さんでログイン中","👤 已登录：{nick}"],"🛡 관리자":["🛡 Admin","🛡 管理者","🛡 管理员"],"닉네임 변경":["Change nickname","ニックネーム変更","修改昵称"],"로그아웃":["Sign out","ログアウト","退出登录"],"로그인하면 글쓰기·댓글·분실물 신고를 할 수 있어요.":["Sign in to post, comment and report lost or found items.","ログインすると投稿・コメント・紛失物の届け出ができます。","登录后即可发帖、评论和发布失物招领。"],"로그인 / 회원가입":["Sign in / Sign up","ログイン / 会員登録","登录 / 注册"],"숨김":["Hidden","非表示","已隐藏"],"찾는 중":["Looking","捜索中","寻找中"],"보관 중":["Holding","保管中","保管中"],"👤 회원가입":["👤 Sign up","👤 会員登録","👤 注册"],"👤 로그인 · 회원가입":["👤 Sign in · Sign up","👤 ログイン・会員登録","👤 登录 · 注册"],"이메일 또는 비밀번호가 올바르지 않아요.":["The email or password is incorrect.","メールアドレスまたはパスワードが正しくありません。","邮箱或密码不正确。"],"이메일 확인이 아직 안 됐어요 — 받은 메일함의 확인 링크를 눌러 주세요.":["Your email isn't confirmed yet — tap the confirmation link in your inbox.","メール確認がまだです — 受信箱の確認リンクを押してください。","邮箱尚未验证 — 请点击收件箱中的验证链接。"],"이미 가입된 이메일이에요 — 로그인하거나 비밀번호 재설정을 해 보세요.":["This email is already registered — sign in or reset your password.","すでに登録済みのメールです — ログインかパスワード再設定をお試しください。","该邮箱已注册 — 请登录或重置密码。"],"비밀번호는 8자 이상으로 정해 주세요.":["Please use a password of at least 8 characters.","パスワードは8文字以上で設定してください。","请设置至少 8 位密码。"],"요청이 너무 잦아요 — 잠시 후 다시 시도해 주세요.":["Too many requests — please try again in a moment.","リクエストが多すぎます — 少し待ってからもう一度お試しください。","请求过于频繁 — 请稍后再试。"],"이메일 형식이 올바르지 않아요.":["That email address isn't valid.","メールアドレスの形式が正しくありません。","邮箱格式不正确。"],"저장하지 못했어요 — 잠시 후 다시 시도해 주세요.":["Couldn't save — please try again in a moment.","保存できませんでした — 少し待ってからもう一度お試しください。","保存失败 — 请稍后再试。"],"이메일을 입력해 주세요.":["Please enter your email.","メールアドレスを入力してください。","请输入邮箱。"],"비밀번호를 입력해 주세요.":["Please enter your password.","パスワードを入力してください。","请输入密码。"],"로그인하는 중…":["Signing in…","ログイン中…","登录中…"],"로그인":["Sign in","ログイン","登录"],"로그인했어요 — {nick}님 환영합니다!":["Signed in — welcome, {nick}!","ログインしました — {nick} さん、ようこそ！","已登录 — 欢迎 {nick}！"],"닉네임은 1~20자로 정해 주세요.":["Nickname must be 1–20 characters.","ニックネームは1〜20文字で入力してください。","昵称请设置为 1~20 个字符。"],"비밀번호가 서로 달라요.":["The passwords don't match.","パスワードが一致しません。","两次输入的密码不一致。"],"가입하는 중…":["Signing up…","登録中…","注册中…"],"회원가입":["Sign up","会員登録","注册"],"✉️ 가입 확인 이메일을 보냈어요 — 메일의 확인 링크를 누르면 가입이 완료되고 로그인돼요.":["✉️ We sent a confirmation email — tap the link in it to finish signing up and sign in.","✉️ 確認メールを送りました — メール内のリンクを押すと登録が完了しログインされます。","✉️ 已发送验证邮件 — 点击邮件中的链接即可完成注册并登录。"],"✉️ 비밀번호 재설정 메일을 보냈어요 — 메일의 링크를 눌러 새 비밀번호를 정해 주세요.":["✉️ We sent a password reset email — open the link to set a new password.","✉️ パスワード再設定メールを送りました — メール内のリンクから新しいパスワードを設定してください。","✉️ 已发送重置密码邮件 — 请点击邮件中的链接设置新密码。"],"로그아웃했어요.":["Signed out.","ログアウトしました。","已退出登录。"],"닉네임을 바꿨어요: {nick}":["Nickname changed: {nick}","ニックネームを変更しました: {nick}","昵称已修改：{nick}"],"로그인이 필요해요 — 로그인 후 다시 눌러 주세요.":["Sign-in required — please sign in and try again.","ログインが必要です — ログイン後にもう一度押してください。","需要登录 — 请登录后再点击。"],"분실·습득 글 수정":["Edit lost & found post","紛失・拾得の投稿を編集","编辑失物招领帖"],"커뮤니티 글 수정":["Edit community post","コミュニティ投稿を編集","编辑社区帖子"],"분실·습득 글쓰기":["Write lost & found post","紛失・拾得の投稿を書く","发布失物招领"],"커뮤니티 글쓰기":["Write community post","コミュニティ投稿を書く","发布社区帖子"],"수정 저장":["Save changes","変更を保存","保存修改"],"등록":["Post","投稿","发布"],"작성자로 표시될 닉네임: {nick}":["Author nickname: {nick}","投稿者として表示されるニックネーム: {nick}","显示的作者昵称：{nick}"],"저장 중…":["Saving…","保存中…","保存中…"],"제목을 입력해 주세요 (1~120자)":["Please enter a title (1–120 characters).","タイトルを入力してください（1〜120文字）。","请输入标题（1~120 字）。"],"내용을 입력해 주세요 (1~5000자)":["Please enter the content (1–5000 characters).","内容を入力してください（1〜5000文字）。","请输入内容（1~5000 字）。"],"글을 수정했어요":["Post updated.","投稿を編集しました。","帖子已修改。"],"글을 저장했어요":["Post saved.","投稿を保存しました。","帖子已发布。"],"장소를 입력해 주세요 (1~120자)":["Please enter a place (1–120 characters).","場所を入力してください（1〜120文字）。","请输入地点（1~120 字）。"],"물건 이름을 입력해 주세요":["Please enter the item name.","品物の名前を入力してください。","请输入物品名称。"],"상세 설명을 입력해 주세요":["Please enter a description.","詳細を入力してください。","请输入详细说明。"],"⚠️ 글을 찾지 못했어요":["⚠️ Couldn't find that post.","⚠️ 投稿が見つかりません。","⚠️ 找不到该帖子。"],"분실·습득 글 상세":["Lost & found details","紛失・拾得の詳細","失物招领详情"],"커뮤니티 글 상세":["Community post","コミュニティ投稿の詳細","社区帖子详情"],"수정됨":["Edited","編集済み","已编辑"],"장소":["Place","場所","地点"],"날짜":["Date","日付","日期"],"연락 힌트":["Contact hint","連絡のヒント","联系方式提示"],"해결 완료로 표시":["Mark as resolved","解決済みにする","标记为已解决"],"찾는 중·보관 중으로 되돌리기":["Reopen (looking / holding)","捜索中・保管中に戻す","恢复为寻找中·保管中"],"수정":["Edit","編集","修改"],"삭제":["Delete","削除","删除"],"복원":["Restore","復元","恢复"],"댓글":["Comments","コメント","评论"],"댓글을 입력해 주세요":["Please enter a comment.","コメントを入力してください。","请输入评论。"],"댓글 입력":["Write a comment","コメント入力","输入评论"],"댓글 달기":["Post comment","コメントする","发表评论"],"댓글은 로그인한 방문자만 달 수 있어요.":["Only signed-in visitors can comment.","コメントはログインした訪問者のみ可能です。","只有登录的访客才能评论。"],"아직 댓글이 없어요 — 첫 댓글을 남겨 보세요.":["No comments yet — be the first to comment.","まだコメントはありません — 最初のコメントを書いてみましょう。","还没有评论 — 来抢沙发吧。"],"댓글을 등록했어요":["Comment posted.","コメントを投稿しました。","评论已发布。"],"정말 삭제할까요? 되돌릴 수 없어요.":["Delete? This can't be undone.","本当に削除しますか？元に戻せません。","确定删除吗？无法恢复。"],"댓글을 삭제했어요":["Comment deleted.","コメントを削除しました。","评论已删除。"],"글을 삭제했어요":["Post deleted.","投稿を削除しました。","帖子已删除。"],"💬 방문자 커뮤니티 · 🧳 분실물 신고·습득":["💬 Visitor community · 🧳 Lost & found","💬 訪問者コミュニティ・🧳 紛失物の届け出・拾得","💬 访客社区 · 🧳 失物招领"],"로그인한 방문자가 강원 여행 후기·질문·동행을 나누고, 잃어버린 물건과 주운 물건을 신고하는 게시판입니다.":["A board where signed-in visitors share Gangwon trip reviews, questions and meetups, and report lost or found items.","ログインした訪問者が江原旅行の口コミ・質問・同行を分かち合い、落とし物と拾い物を届け出る掲示板です。","登录访客分享江原旅行后记、提问、结伴，并发布失物与拾得信息的公告板。"],"실제 운영":["Live","実際に運営中","实际运营"],"Supabase 회원 로그인 · 커뮤니티 · 분실물 게시판 (이메일 로그인 운영 중 · 소셜 로그인 추가 예정)":["Supabase member sign-in · community · lost & found (email sign-in live · social sign-in coming)","Supabase 会員ログイン・コミュニティ・紛失物掲示板（メールログイン運営中・ソーシャルログイン追加予定）","Supabase 会员登录 · 社区 · 失物招领（邮箱登录已上线 · 社交登录即将推出）"],"커뮤니티 게시판 탭":["Community board tabs","コミュニティ掲示板タブ","社区公告板标签"],"💬 방문자 커뮤니티":["💬 Visitor community","💬 訪問者コミュニティ","💬 访客社区"],"🧳 분실물 신고·습득":["🧳 Lost & found","🧳 紛失物の届け出・拾得","🧳 失物招领"],"시·군 거르기":["Filter by city/county","市・郡で絞り込み","按市·郡筛选"],"시·군":["City·County","市・郡","市·郡"],"카테고리 거르기":["Filter by category","カテゴリで絞り込み","按分类筛选"],"카테고리":["Category","カテゴリ","分类"],"제목·내용·닉네임 검색":["Search title, text, nickname","タイトル・本文・ニックネーム検索","搜索标题·内容·昵称"],"커뮤니티 글 검색":["Search community posts","コミュニティ投稿を検索","搜索社区帖子"],"검색":["Search","検索","搜索"],"✏️ 글쓰기":["✏️ Write","✏️ 投稿する","✏️ 发帖"],"분실·습득 구분 거르기":["Filter by lost/found","紛失・拾得で絞り込み","按失物/拾得筛选"],"구분":["Type","区分","类别"],"해결 상태 거르기":["Filter by status","解決状態で絞り込み","按状态筛选"],"상태":["Status","状態","状态"],"✏️ 분실·습득 글쓰기":["✏️ Post lost or found","✏️ 紛失・拾得の投稿","✏️ 发布失物招领"],"🔒 전화번호·주민번호 등 민감한 개인정보는 글에 직접 적지 마세요. 연락은 오픈채팅·이메일 힌트처럼 공개해도 되는 방법만 적어 주세요.":["🔒 Don't write phone numbers, ID numbers or other sensitive personal data in your post. Share only contact hints that are safe to make public, like an open chat or email hint.","🔒 電話番号・住民登録番号などの機密な個人情報は投稿に直接書かないでください。連絡先はオープンチャット・メールのヒントなど、公開してもよい方法だけを書いてください。","🔒 请勿在帖子中直接填写电话号码、身份证号等敏感个人信息。联系方式只写开放聊天、邮箱提示等可公开的方式。"],"닫기":["Close","閉じる","关闭"],"로그인 또는 회원가입":["Sign in or sign up","ログインまたは会員登録","登录或注册"],"이메일":["Email","メールアドレス","邮箱"],"비밀번호":["Password","パスワード","密码"],"8자 이상":["8+ characters","8文字以上","8 位以上"],"비밀번호 재설정 메일 보내기":["Send password reset email","パスワード再設定メールを送る","发送重置密码邮件"],"닉네임 (1~20자)":["Nickname (1–20 chars)","ニックネーム（1〜20文字）","昵称（1~20 字）"],"게시판에 표시될 이름":["Name shown on the board","掲示板に表示される名前","在公告板显示的名称"],"비밀번호 (8자 이상)":["Password (8+ characters)","パスワード（8文字以上）","密码（8 位以上）"],"비밀번호 확인":["Confirm password","パスワード確認","确认密码"],"가입 확인 이메일이 발송됩니다 — 메일의 링크를 누르면 가입이 완료돼요.":["A confirmation email will be sent — tap its link to finish signing up.","確認メールが送信されます — メール内のリンクを押すと登録が完了します。","将向您发送验证邮件 — 点击邮件中的链接即可完成注册。"],"새 닉네임 (1~20자)":["New nickname (1–20 chars)","新しいニックネーム（1〜20文字）","新昵称（1~20 字）"],"저장":["Save","保存","保存"],"이메일 로그인 운영 중 · 소셜 로그인(Google·카카오) 추가 예정":["Email sign-in is live · social sign-in (Google · Kakao) coming soon","メールログイン運営中・ソーシャルログイン（Google・カカオ）追加予定","邮箱登录已上线 · 社交登录（Google·Kakao）即将推出"],"제목":["Title","タイトル","标题"],"내용":["Content","内容","内容"],"예: 안목해변 벤치":["e.g. Anmok Beach bench","例: 安木海辺のベンチ","例：安木海边长椅"],"물건 이름":["Item name","品物の名前","物品名称"],"예: 검은색 지갑":["e.g. Black wallet","例: 黒い財布","例：黑色钱包"],"날짜 (선택)":["Date (optional)","日付（任意）","日期（可选）"],"상세 설명":["Description","詳細説明","详细说明"],"잃어버린·주운 상황을 적어 주세요":["Describe how it was lost or found","失くした・拾った状況を書いてください","请描述遗失或拾到的经过"],"연락 힌트 (선택 · 오픈채팅·이메일 등)":["Contact hint (optional · open chat, email, etc.)","連絡のヒント（任意・オープンチャット・メールなど）","联系方式提示（可选 · 开放聊天·邮箱等）"],"예: 오픈채팅 '속초 분실물' 검색":["e.g. search open chat 'Sokcho lost & found'","例: オープンチャット「束草 落とし物」を検索","例：搜索开放聊天“束草 失物”"],"🔒 전화번호·주민번호 등 민감한 개인정보는 직접 적지 말고 오픈채팅·이메일 힌트 등 공개해도 되는 방법만 적어 주세요.":["🔒 Don't write phone numbers or ID numbers — only safe public contact hints like open chat or email.","🔒 電話番号・住民登録番号などは書かず、オープンチャット・メールのヒントなど公開してよい方法だけを書いてください。","🔒 请勿填写电话号码、身份证号等，只写开放聊天、邮箱提示等可公开的方式。"],"취소":["Cancel","キャンセル","取消"],"조건에 맞는 글이 없어요 — 필터를 바꿔 보세요.":["No posts match — try changing the filters.","条件に合う投稿がありません — フィルターを変えてみてください。","没有符合条件的帖子 — 请更换筛选条件。"],"조건에 맞는 분실물 글이 없어요 — 필터를 바꿔 보세요.":["No lost & found posts match — try changing the filters.","条件に合う紛失物の投稿がありません — フィルターを変えてみてください。","没有符合条件的失物招领 — 请更换筛选条件。"],"글을 숨김 처리했어요":["Post hidden.","投稿を非表示にしました。","帖子已隐藏。"],"해결 완료로 표시했어요":["Marked as resolved.","解決済みにしました。","已标记为已解决。"],"아직 글이 없어요 — 첫 글을 남겨 보세요.":["No posts yet — write the first one.","まだ投稿がありません — 最初の投稿をどうぞ。","还没有帖子 — 来发第一帖吧。"],"아직 분실물 글이 없어요 — 분실·습득 신고를 남겨 보세요.":["No lost & found posts yet — report a lost or found item.","まだ紛失物の投稿がありません — 紛失・拾得の届け出をどうぞ。","还没有失物招领 — 快来发布吧。"],"글을 복원했어요":["Post restored.","投稿を復元しました。","帖子已恢复。"],"찾는 중·보관 중으로 되돌렸어요":["Set back to looking / holding.","捜索中・保管中に戻しました。","已恢复为寻找中·保管中。"],"속초":["Sokcho","束草","束草"],"인제":["Inje","麟蹄","麟蹄"],"고성":["Goseong","高城","高城"],"양양":["Yangyang","襄陽","襄阳"],"동해":["Donghae","東海","东海"],"정선":["Jeongseon","旌善","旌善"],"삼척":["Samcheok","三陟","三陟"],"원주":["Wonju","原州","原州"],"강릉":["Gangneung","江陵","江陵"],"춘천":["Chuncheon","春川","春川"],"평창":["Pyeongchang","平昌","平昌"],"태백":["Taebaek","太白","太白"],"홍천":["Hongcheon","洪川","洪川"],"횡성":["Hoengseong","横城","横城"],"영월":["Yeongwol","寧越","宁越"],"철원":["Cheorwon","鉄原","铁原"],"화천":["Hwacheon","華川","华川"],"양구":["Yanggu","楊口","杨口"],"후기":["Review","レビュー","后记"],"질문":["Question","質問","提问"],"동행":["Meetup","同行","结伴"],"꿀팁":["Tips","お得情報","攻略"],"자유":["Free talk","雑談","闲聊"]};
+; (function () { var A = window.__GW48_PH || {}, B = window.__GW49_PH || {}, C = window.__GW36_PH || {}, k;
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k)) { A[k] = B[k]; C[k] = B[k]; }
+  window.__GW48_PH = A; window.__GW36_PH = C;
+  try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e49) {}
+})();
+
 /* ══ 강원도착 v48b — 간편 4단계 완료 버튼 문구 사전(EN/日/中) — v48 사전에 병합 ══ */
 window.__GW48B_PH = {"01 출발지 → 02 여행 지역 → 03 여행 날짜 → 04 교통수단 → 05 동행자 → 06 여행 취향 → 07 예산 → 08 관광지 자동 추천 → 09 지도 기반 최종 일정. AI 코스와 상세 입력은 하나의 조건을 함께 씁니다.":["01 Departure → 02 Region → 03 Date → 04 Transport → 05 Companions → 06 Interests → 07 Budget → 08 Auto-recommended attractions → 09 Map-based final itinerary. The AI course and detailed input share the same conditions.","01 出発地 → 02 旅行地域 → 03 旅行日 → 04 交通手段 → 05 同行者 → 06 旅行の好み → 07 予算 → 08 観光地の自動推薦 → 09 地図ベースの最終日程。AIコースと詳細入力は同じ条件を共有します。","01 出发地 → 02 旅行地区 → 03 旅行日期 → 04 交通方式 → 05 同行者 → 06 旅行偏好 → 07 预算 → 08 景点自动推荐 → 09 基于地图的最终行程。AI 路线与详细输入共用同一条件。"],"4가지 조건을 골라 주세요":["Please choose the four conditions","4つの条件を選んでください","请选择4项条件"],"4가지 조건을 다 고르면 버튼이 켜지고, 누르면 09 지도 기반 최종 일정으로 내려갑니다.":["The button lights up once all four conditions are set; tap it to go to 09 Map-based final itinerary.","4つの条件がそろうとボタンが点灯し、押すと09 地図ベースの最終日程へ移動します。","4项条件全部选好后按钮会亮起，点击即可前往09 基于地图的最终行程。"],"4가지 조건을 확인하고 코스 만들기":["Check the four conditions and build a course","4つの条件を確認してコースを作成","确认4项条件并生成路线"],"4가지 중 1가지를 골랐어요 (1/4) — 다음: 어디? · 다 고르셨으면 아래 [✨ 완료 · 코스 만들기]를 눌러 주세요":["1 of 4 conditions selected (1/4) — Next: Where? · When done, tap [✨ Done · Build course] below","4つのうち1つを選びました（1/4）— 次：どこ？・選び終えたら下の［✨ 完了 · コース作成］を押してください","已选 1/4 项（1/4）— 下一步：去哪？ · 选好后请点击下方［✨ 完成 · 生成路线］"],"4가지 중 {n}가지를 골랐어요 ({n}/4) — 다음: {left} · 다 고르셨으면 아래 [✨ 완료 · 코스 만들기]를 눌러 주세요":["{n} of 4 conditions selected ({n}/4) — Next: {left} · When done, tap [✨ Done · Build course] below","4つのうち{n}つを選びました（{n}/4）— 次：{left}・選び終えたら下の［✨ 完了 · コース作成］を押してください","已选 {n}/4 项（{n}/4）— 下一步：{left} · 选好后请点击下方［✨ 完成 · 生成路线］"],"AI 여행 코스":["AI travel course","AI旅行コース","AI 旅行路线"],"AI 코스":["AI course","AIコース","AI 路线"],"AI 코스 — 문장·4버튼":["AI course — sentence · 4 buttons","AIコース — 文章・4ボタン","AI 路线 — 一句话·4按钮"],"✅ 4가지 조건을 다 골랐어요 (4/4) — 아래 [✨ 완료 · 코스 만들기]를 누르면 바로 코스가 만들어져요":["✅ All four conditions are set (4/4) — tap [✨ Done · Build course] below to build your course right away","✅ 4つの条件がそろいました（4/4）— 下の［✨ 完了 · コース作成］を押すとすぐにコースが作られます","✅ 4项条件已选好（4/4）— 点击下方［✨ 完成 · 生成路线］即可立即生成路线"],"✨ 코스를 만들었어요 — 09 지도 기반 최종 일정으로 내려갑니다":["✨ Course built — moving down to 09 Map-based final itinerary","✨ コースを作りました — 09 地図ベースの最終日程へ移動します","✨ 路线已生成 — 正在前往09 基于地图的最终行程"],"누구랑?":["With whom?","誰と？","和谁？"],"맛집·카페 · 숙소 · 액티비티 · 렌터카":["Food & cafés · Stays · Activities · Rent-a-car","グルメ・カフェ · 宿泊 · アクティビティ · レンタカー","美食·咖啡 · 住宿 · 体验活动 · 租车"],"며칠?":["How many days?","何日？","几天？"],"무엇을?":["What for?","何を？","做什么？"],"문장 한 줄 또는 버튼 4번 + [✨ 완료 · 코스 만들기]를 누르면 01~07 조건이 채워지고 08 추천·09 일정까지 완성":["One sentence, or four taps plus [✨ Done · Build course], fills steps 01–07 and completes 08 recommendations and 09 itinerary","一文、または4回のタップ＋［✨ 完了 · コース作成］で01〜07の条件が入り、08おすすめ・09日程まで完成","一句话，或点击4次再加［✨ 完成 · 生成路线］，即可填好01~07条件并完成08推荐·09行程"],"아직 {left} 단계를 고르지 않았어요 — 먼저 골라 주세요":["You haven't picked {left} yet — please choose it first","まだ{left}を選んでいません — 先に選んでください","还没有选择{left} — 请先选择"],"어디?":["Where?","どこ？","去哪？"],"어디? → 며칠? → 누구랑? → 무엇을? · 4가지를 고른 뒤 아래 [✨ 완료 · 코스 만들기]를 눌러 주세요 (지역·동행·취향은 복수 선택)":["Where? → How many days? → With whom? → What for? · Pick all four, then tap [✨ Done · Build course] below (region, companions and interests allow multiple picks)","どこ？ → 何日？ → 誰と？ → 何を？・4つ選んだら下の［✨ 完了 · コース作成］を押してください（地域・同行・好みは複数選択可）","去哪？ → 几天？ → 和谁？ → 做什么？· 选好4项后请点击下方［✨ 完成 · 生成路线］（地区、同行者、偏好可多选）"],"완료 · 코스 만들기":["Done · Build course","完了 · コース作成","完成 · 生成路线"],"입력 방식 — AI 코스 · 상세 입력":["Input mode — AI course · detailed input","入力方式 — AIコース・詳細入力","输入方式 — AI 路线 · 详细输入"],"편의 카테고리로 거르고, 내 주변 기준 가격·리뷰·가성비로 정렬합니다. 편의 메뉴 24개 허브에서도 바로 열립니다.":["Filter by category and sort by price, reviews and value near you. You can also open them right from the 24-icon convenience menu.","便利カテゴリで絞り込み、現在地基準の価格・レビュー・コスパで並べ替えます。便利メニュー24個のハブからもすぐに開けます。","按便利分类筛选，并按当前位置的价格、评价和性价比排序。也可以从24项便利菜单快捷打开。"],"현재 규칙 기반 추천 · 실제 AI(LLM) 연동 예정":["Rule-based recommendations for now · real AI (LLM) integration planned","現在はルールベース推薦・実際のAI(LLM)連携は予定","目前为基于规则的推荐 · 实际 AI(LLM) 接入计划中"],"현재는 규칙 기반 추천이며 실제 AI(LLM) 연동은 예정입니다":["Currently rule-based recommendations; real AI (LLM) integration is planned","現在はルールベース推薦で、実際のAI(LLM)連携は予定です","目前为基于规则的推荐，实际 AI(LLM) 接入计划中"],"🤖 AI 여행 코스":["🤖 AI travel course","🤖 AI旅行コース","🤖 AI 旅行路线"],"🤖 AI 코스 — 문장·4버튼":["🤖 AI course — sentence · 4 buttons","🤖 AIコース — 文章・4ボタン","🤖 AI 路线 — 一句话·4按钮"]};
 ; (function () { var A = window.__GW48_PH || {}, B = window.__GW48B_PH || {}, C = window.__GW36_PH || {}, k;
@@ -31548,3 +31556,715 @@ window.__GW48B_PH = {"01 출발지 → 02 여행 지역 → 03 여행 날짜 →
   window.__gw48b = { version: 'v48b', go: go, ai: goAi, left: leftKeys, refresh: refresh, t: t };
 })();
 /* v48b:built */
+
+/* ══ 강원도착 v49 추가분 ══ */
+/* ══ 강원도착 v49 — Supabase 회원 로그인 · 방문자 커뮤니티 · 분실물 신고·습득 ══
+   - 로그인/회원가입/비밀번호 재설정(이메일) · 닉네임 변경 · 로그아웃
+   - 방문자 커뮤니티: 시·군/카테고리/검색, 글쓰기, 수정·삭제, 댓글, 관리자 숨김/복원
+   - 분실물 신고·습득: 구분(분실/습득)·상태(찾는 중·보관 중 / 해결 완료)·시·군 필터, 글쓰기, 해결 완료 토글, 수정·삭제
+   - 불러오는 중 / 오류 / 빈 상태 구분, 모든 문구 EN·JA·ZH 사전(__GW49_PH) 번역 */
+(function () {
+  'use strict';
+  if (window.__gw49) return;
+  var SB_URL = 'https://qbgoifxacvricbonvoig.supabase.co';
+  var SB_KEY = 'sb_publishable_jafD5sY4rOoqDQFog45hzA_xPyI5biZ';
+  var CITIES = ['속초', '인제', '고성', '양양', '동해', '정선', '삼척', '원주', '강릉', '춘천', '평창', '태백', '홍천', '횡성', '영월', '철원', '화천', '양구'];
+  var CATS = ['후기', '질문', '동행', '꿀팁', '자유'];
+  var LI = { en: 0, ja: 1, zh: 2 };
+  var S = {
+    sb: null, sbErr: false, user: null, profile: null, authBusy: false,
+    tab: 'comm',
+    comm: { city: '전체', cat: '전체', q: '', on: false, loading: false, err: '', list: [] },
+    lost: { kind: '전체', status: '전체', city: '전체', on: false, loading: false, err: '', list: [] },
+    detail: null, comments: [], cState: '', write: null, authMode: 'login'
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function lang() {
+    try { if (window.__GW23 && window.__GW23.lang) { var l = window.__GW23.lang(); if (l) return String(l).indexOf('zh') === 0 ? 'zh' : l; } } catch (e) {}
+    try { var s = localStorage.getItem('gw.lang.v23'); if (s === 'en' || s === 'ja' || s === 'zh') return s; } catch (e2) {}
+    var d = String(document.documentElement.getAttribute('lang') || 'ko');
+    if (d.indexOf('zh') === 0) return 'zh';
+    return (d === 'en' || d === 'ja') ? d : 'ko';
+  }
+  function T(ko, rep) {
+    var l = lang(), s = ko;
+    if (l !== 'ko') {
+      var d = window.__GW49_PH || window.__GW48_PH || window.__GW36_PH || {};
+      var v = d[ko];
+      if (v && v[LI[l]] != null) s = v[LI[l]];
+    }
+    if (rep) for (var k in rep) if (Object.prototype.hasOwnProperty.call(rep, k)) s = s.split('{' + k + '}').join(String(rep[k] == null ? '' : rep[k]));
+    return s;
+  }
+  function toast(k) { try { if (window.__GWP && window.__GWP.toast) { window.__GWP.toast(k); return; } } catch (e) {} }
+  function fmtDate(s) {
+    if (!s) return '';
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return String(s).slice(0, 10).replace(/-/g, '.');
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+  }
+  function fmtDay(s) { return s ? String(s).replace(/-/g, '.') : ''; }
+  function cut(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n) + '…' : s; }
+  function nickOf() {
+    if (S.profile && S.profile.nickname) return S.profile.nickname;
+    if (S.user) { var m = S.user.user_metadata || {}; return m.nickname || String(S.user.email || '').split('@')[0]; }
+    return '';
+  }
+  function isAdmin() { return !!(S.profile && S.profile.role === 'admin'); }
+  function uid() { return S.user ? S.user.id : ''; }
+
+  /* ── Supabase 클라이언트 ── */
+  function sb() {
+    if (S.sb) return S.sb;
+    try { if (window.supabase && window.supabase.createClient) S.sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }); } catch (e) { S.sb = null; }
+    return S.sb;
+  }
+  function initAuth() {
+    var c = sb();
+    if (!c) {
+      S.sbErr = true; renderAuthBar();
+      if (!S.comm.on) { S.comm.on = true; S.comm.loading = false; S.comm.err = 'sdk'; renderComm(); }
+      if (!S.lost.on) { S.lost.on = true; S.lost.loading = false; S.lost.err = 'sdk'; renderLost(); }
+      return;
+    }
+    S.sbErr = false;
+    c.auth.getSession().then(function (r) {
+      setSession(r && r.data ? r.data.session : null);
+      try { c.auth.onAuthStateChange(function (ev, s2) { setTimeout(function () { setSession(s2); }, 0); }); } catch (e) {}
+    }).catch(function () { S.sbErr = true; renderAuthBar(); S.comm.err = 'sdk'; S.lost.err = 'sdk'; renderComm(); renderLost(); });
+  }
+  function setSession(sess) {
+    if (!sess || !sess.user) { S.user = null; S.profile = null; renderAuthBar(); rerenderLists(); return; }
+    if (S.user && S.user.id === sess.user.id && S.profile) { renderAuthBar(); return; }
+    S.user = sess.user; S.profile = null;
+    var c = sb();
+    c.from('profiles').select('id,nickname,role').eq('id', S.user.id).maybeSingle().then(function (r) {
+      if (r && r.data) S.profile = r.data;
+      else { var m = S.user.user_metadata || {}; S.profile = { id: S.user.id, nickname: m.nickname || String(S.user.email || '').split('@')[0] || 'user', role: 'user' }; }
+      renderAuthBar(); rerenderLists();
+    }).catch(function () {
+      S.profile = { id: S.user.id, nickname: String(S.user.email || '').split('@')[0] || 'user', role: 'user' };
+      renderAuthBar(); rerenderLists();
+    });
+  }
+
+  /* ── 목록 불러오기 ── */
+  function loadComm() {
+    var c = sb(); S.comm.on = true;
+    if (!c) { S.comm.err = 'sdk'; renderComm(); return; }
+    S.comm.loading = true; S.comm.err = ''; renderComm();
+    c.from('community_posts').select('id,author_id,author_nick,city,category,title,body,hidden,created_at,updated_at')
+      .order('created_at', { ascending: false }).limit(200)
+      .then(function (r) {
+        S.comm.loading = false;
+        if (r.error) S.comm.err = r.error.message || 'error';
+        else S.comm.list = r.data || [];
+        renderComm();
+      }).catch(function (e) { S.comm.loading = false; S.comm.err = String(e && e.message || e); renderComm(); });
+  }
+  function loadLost() {
+    var c = sb(); S.lost.on = true;
+    if (!c) { S.lost.err = 'sdk'; renderLost(); return; }
+    S.lost.loading = true; S.lost.err = ''; renderLost();
+    c.from('lost_found_posts').select('id,author_id,author_nick,kind,status,city,place,item_name,event_date,description,contact_hint,hidden,created_at,updated_at')
+      .order('created_at', { ascending: false }).limit(200)
+      .then(function (r) {
+        S.lost.loading = false;
+        if (r.error) S.lost.err = r.error.message || 'error';
+        else S.lost.list = r.data || [];
+        renderLost();
+      }).catch(function (e) { S.lost.loading = false; S.lost.err = String(e && e.message || e); renderLost(); });
+  }
+  function rerenderLists() {
+    if (S.comm.on) renderComm();
+    if (S.lost.on) renderLost();
+    if (S.detail) { var b = $('v49DetailBody'); if (b) renderDetail(); }
+  }
+
+  /* ── 상태 문구 ── */
+  function errBlock(msg, retry) {
+    return '<div class="v49-err" data-v49state="error"><span>' + esc(T('⚠️ 불러오지 못했어요')) + (msg && msg !== 'sdk' ? ' <small>(' + esc(cut(msg, 80)) + ')</small>' : '') + '</span>' +
+      '<button type="button" class="v49-btn" data-v49act="' + retry + '">' + esc(T('↻ 다시 시도')) + '</button></div>';
+  }
+  function loadingBlock() { return '<p class="v49-status" data-v49state="loading">' + esc(T('⏳ 불러오는 중…')) + '</p>'; }
+
+  /* ── 필터 칩 ── */
+  function chip(group, val, on, label) {
+    return '<button type="button" class="v49-chip" aria-pressed="' + (on ? 'true' : 'false') + '" data-v49chip="' + esc(group) + ':' + esc(val) + '">' + esc(label) + '</button>';
+  }
+  function renderChips() {
+    var e;
+    if ((e = $('v49CommCity'))) e.innerHTML = ['전체'].concat(CITIES).map(function (c) { return chip('commcity', c, S.comm.city === c, T(c)); }).join('');
+    if ((e = $('v49CommCat'))) e.innerHTML = ['전체'].concat(CATS).map(function (c) { return chip('commcat', c, S.comm.cat === c, T(c)); }).join('');
+    if ((e = $('v49LostKind'))) {
+      e.innerHTML = chip('lostkind', '전체', S.lost.kind === '전체', T('전체')) + chip('lostkind', 'lost', S.lost.kind === 'lost', T('분실 신고')) + chip('lostkind', 'found', S.lost.kind === 'found', T('습득 신고'));
+    }
+    if ((e = $('v49LostStatus'))) {
+      e.innerHTML = chip('loststatus', '전체', S.lost.status === '전체', T('전체')) + chip('loststatus', 'open', S.lost.status === 'open', T('찾는 중·보관 중')) + chip('loststatus', 'resolved', S.lost.status === 'resolved', T('해결 완료'));
+    }
+    if ((e = $('v49LostCity'))) e.innerHTML = ['전체'].concat(CITIES).map(function (c) { return chip('lostcity', c, S.lost.city === c, T(c)); }).join('');
+  }
+  function filled(sel, val) {
+    var el = $(sel); if (!el) return;
+    var n = 0; for (var i = 0; i < el.options.length; i++) if (el.options[i].value === val) { el.selectedIndex = i; n++; }
+    if (!n && el.options.length) el.selectedIndex = 0;
+  }
+  function fillSelects() {
+    var cs = $('v49WCity'), ls = $('v49WLostCity'), ct = $('v49WCat');
+    var opts = ['전체'].concat(CITIES).map(function (c) { return '<option value="' + esc(c) + '">' + esc(T(c)) + '</option>'; }).join('');
+    if (cs) { var v = cs.value || '전체'; cs.innerHTML = opts; filled('v49WCity', v); }
+    if (ls) { var v2 = ls.value || '전체'; ls.innerHTML = opts; filled('v49WLostCity', v2); }
+    if (ct) { var v3 = ct.value || '자유'; ct.innerHTML = CATS.map(function (c) { return '<option value="' + esc(c) + '">' + esc(T(c)) + '</option>'; }).join(''); filled('v49WCat', v3); }
+  }
+
+  /* ── 로그인 바 ── */
+  function renderAuthBar() {
+    var tx = $('v49AuthTx'), btns = $('v49AuthBtns'); if (!tx || !btns) return;
+    if (S.sbErr) {
+      tx.textContent = T('⚠️ 로그인 서버에 연결할 수 없어요 — 인터넷 연결을 확인하고 다시 시도해 주세요.');
+      btns.innerHTML = '<button type="button" class="v49-btn" data-v49act="retry">' + esc(T('↻ 다시 시도')) + '</button>';
+      return;
+    }
+    if (S.user) {
+      tx.innerHTML = '<span>' + esc(T('👤 {nick}님 로그인됨', { nick: nickOf() })) + '</span>' + (isAdmin() ? ' <span class="v49-badge" data-v49admin="1">' + esc(T('🛡 관리자')) + '</span>' : '');
+      btns.innerHTML = '<button type="button" class="v49-btn" data-v49act="nick">' + esc(T('닉네임 변경')) + '</button>' +
+        '<button type="button" class="v49-btn" data-v49act="logout">' + esc(T('로그아웃')) + '</button>';
+    } else {
+      tx.textContent = T('로그인하면 글쓰기·댓글·분실물 신고를 할 수 있어요.');
+      btns.innerHTML = '<button type="button" class="v49-btn v49-btn-p" id="v49LoginBtn" data-v49act="login">' + esc(T('로그인 / 회원가입')) + '</button>';
+    }
+  }
+
+  /* ── 커뮤니티 렌더 ── */
+  function commFiltered() {
+    var f = S.comm, q = (f.q || '').trim().toLowerCase();
+    return (f.list || []).filter(function (p) {
+      if (f.city !== '전체' && p.city !== f.city) return false;
+      if (f.cat !== '전체' && p.category !== f.cat) return false;
+      if (q && (String(p.title) + ' ' + String(p.body) + ' ' + String(p.author_nick)).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function renderComm() {
+    var st = $('v49CommStatus'), list = $('v49CommList'); if (!list) return;
+    if (S.comm.err) {
+      st.textContent = ''; list.innerHTML = errBlock(S.comm.err === 'sdk' ? '' : S.comm.err, 'retrycomm'); list.setAttribute('data-v49state', 'error'); return;
+    }
+    if (S.comm.loading && !S.comm.list.length) { st.textContent = ''; list.innerHTML = loadingBlock(); list.setAttribute('data-v49state', 'loading'); return; }
+    var arr = commFiltered();
+    st.textContent = S.comm.loading ? T('⏳ 불러오는 중…') : '';
+    if (!arr.length) {
+      list.setAttribute('data-v49state', 'empty');
+      list.innerHTML = '<div class="v49-empty" data-v49state="empty"><span>' + esc(T(S.comm.list.length ? '조건에 맞는 글이 없어요 — 필터를 바꿔 보세요.' : '아직 글이 없어요 — 첫 글을 남겨 보세요.')) + '</span></div>';
+      return;
+    }
+    list.setAttribute('data-v49state', 'ok');
+    list.innerHTML = arr.map(function (p) {
+      return '<button type="button" class="v49-card" data-v49open="comm:' + esc(p.id) + '">' +
+        '<span class="v49-card-hd"><span class="v49-tag v49-tag-cat">' + esc(T(p.category)) + '</span>' +
+        '<span class="v49-tag">' + esc(T(p.city)) + '</span>' +
+        (p.hidden ? '<span class="v49-tag v49-tag-hid">' + esc(T('숨김')) + '</span>' : '') + '</span>' +
+        '<span class="v49-card-t">' + esc(p.title) + '</span>' +
+        '<span class="v49-card-b">' + esc(cut(p.body, 90)) + '</span>' +
+        '<span class="v49-card-m">' + esc(p.author_nick) + ' · ' + esc(fmtDate(p.created_at)) + '</span></button>';
+    }).join('');
+  }
+
+  /* ── 분실물 렌더 ── */
+  function lostFiltered() {
+    var f = S.lost;
+    return (f.list || []).filter(function (p) {
+      if (f.kind !== '전체' && p.kind !== f.kind) return false;
+      if (f.status !== '전체' && p.status !== f.status) return false;
+      if (f.city !== '전체' && p.city !== f.city) return false;
+      return true;
+    });
+  }
+  function kindLabel(k) { return k === 'lost' ? T('분실 신고') : T('습득 신고'); }
+  function stateLabel(p) { return p.status === 'resolved' ? T('해결 완료') : (p.kind === 'lost' ? T('찾는 중') : T('보관 중')); }
+  function renderLost() {
+    var st = $('v49LostStatusTx'), list = $('v49LostList'); if (!list) return;
+    if (S.lost.err) {
+      st.textContent = ''; list.innerHTML = errBlock(S.lost.err === 'sdk' ? '' : S.lost.err, 'retrylost'); list.setAttribute('data-v49state', 'error'); return;
+    }
+    if (S.lost.loading && !S.lost.list.length) { st.textContent = ''; list.innerHTML = loadingBlock(); list.setAttribute('data-v49state', 'loading'); return; }
+    var arr = lostFiltered();
+    st.textContent = S.lost.loading ? T('⏳ 불러오는 중…') : '';
+    if (!arr.length) {
+      list.setAttribute('data-v49state', 'empty');
+      list.innerHTML = '<div class="v49-empty" data-v49state="empty"><span>' + esc(T(S.lost.list.length ? '조건에 맞는 분실물 글이 없어요 — 필터를 바꿔 보세요.' : '아직 분실물 글이 없어요 — 분실·습득 신고를 남겨 보세요.')) + '</span></div>';
+      return;
+    }
+    list.setAttribute('data-v49state', 'ok');
+    list.innerHTML = arr.map(function (p) {
+      return '<button type="button" class="v49-card" data-v49open="lost:' + esc(p.id) + '">' +
+        '<span class="v49-card-hd"><span class="v49-tag ' + (p.kind === 'lost' ? 'v49-tag-lost' : 'v49-tag-found') + '">' + esc(kindLabel(p.kind)) + '</span>' +
+        '<span class="v49-tag ' + (p.status === 'resolved' ? 'v49-tag-done' : 'v49-tag-open') + '">' + esc(stateLabel(p)) + '</span>' +
+        '<span class="v49-tag">' + esc(T(p.city)) + '</span>' +
+        (p.hidden ? '<span class="v49-tag v49-tag-hid">' + esc(T('숨김')) + '</span>' : '') + '</span>' +
+        '<span class="v49-card-t">' + esc(p.item_name) + '</span>' +
+        '<span class="v49-card-b">' + esc([p.place, fmtDay(p.event_date)].filter(Boolean).join(' · ') || cut(p.description, 80)) + '</span>' +
+        '<span class="v49-card-m">' + esc(p.author_nick) + ' · ' + esc(fmtDate(p.created_at)) + '</span></button>';
+    }).join('');
+  }
+
+  /* ── 탭 ── */
+  function switchTab(tab) {
+    S.tab = tab === 'lost' ? 'lost' : 'comm';
+    var tc = $('v49TabComm'), tl = $('v49TabLost'), pc = $('v49PaneComm'), pl = $('v49PaneLost');
+    var onC = S.tab === 'comm';
+    if (tc) { tc.setAttribute('aria-selected', onC ? 'true' : 'false'); tc.classList.toggle('is-active', onC); tc.tabIndex = onC ? 0 : -1; }
+    if (tl) { tl.setAttribute('aria-selected', onC ? 'false' : 'true'); tl.classList.toggle('is-active', !onC); tl.tabIndex = onC ? -1 : 0; }
+    if (pc) pc.hidden = !onC;
+    if (pl) pl.hidden = onC;
+    if (S.tab === 'comm' && !S.comm.on) loadComm();
+    if (S.tab === 'lost' && !S.lost.on) loadLost();
+  }
+  function goSection(tab) {
+    switchTab(tab || 'comm');
+    var sec = $('v49CommSec'); if (!sec) return;
+    sec.style.scrollMarginTop = '84px';
+    try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { sec.scrollIntoView(); } catch (e2) {} }
+    try { sec.classList.remove('v22-flash'); void sec.offsetWidth; sec.classList.add('v22-flash'); setTimeout(function () { try { sec.classList.remove('v22-flash'); } catch (e3) {} }, 1400); } catch (e4) {}
+    try { var d = $('gw20Drawer'); if (d) { var x = d.querySelector('.gw20-dr-x'); if (x) x.click(); } } catch (e5) {}
+  }
+
+  /* ── 모달 ── */
+  function showModal(id) { var m = $(id); if (!m) return; m.hidden = false; }
+  function hideModal(id) { var m = $(id); if (!m) return; m.hidden = true; }
+  function closeAllModals() { ['v49AuthModal', 'v49WriteModal', 'v49DetailModal'].forEach(hideModal); }
+
+  function authMsg(k, isErr) { var e = $('v49AuthMsg'); if (!e) return; e.textContent = k || ''; e.classList.toggle('is-err', !!isErr); }
+  function setAuthMode(mode) {
+    S.authMode = mode;
+    var lg = mode !== 'signup' && mode !== 'profile';
+    var ml = $('v49ModeLogin'), ms = $('v49ModeSignup'), modeWrap = lg || mode === 'signup' ? $('v49AuthModes') : $('v49AuthModes');
+    var lf = $('v49LoginForm'), sf = $('v49SignupForm'), pf = $('v49ProfileForm');
+    if (lf) lf.hidden = !(mode === 'login');
+    if (sf) sf.hidden = !(mode === 'signup');
+    if (pf) pf.hidden = !(mode === 'profile');
+    if (ml) { ml.classList.toggle('is-active', mode === 'login'); ml.setAttribute('aria-selected', mode === 'login' ? 'true' : 'false'); }
+    if (ms) { ms.classList.toggle('is-active', mode === 'signup'); ms.setAttribute('aria-selected', mode === 'signup' ? 'true' : 'false'); }
+    if (modeWrap) modeWrap.hidden = (mode === 'profile');
+    var ti = $('v49AuthTitle');
+    if (ti) ti.textContent = mode === 'signup' ? T('👤 회원가입') : (mode === 'profile' ? T('닉네임 변경') : T('👤 로그인 · 회원가입'));
+    authMsg('');
+    if (mode === 'profile') { var pn = $('v49ProfNick'); if (pn) pn.value = nickOf(); }
+  }
+  function openAuth(mode) { showModal('v49AuthModal'); setAuthMode(mode || 'login'); var f = mode === 'signup' ? $('v49SignEmail') : $('v49LoginEmail'); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} } }
+
+  function validEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || '').trim()); }
+  function authErr(err) {
+    var m = String(err && (err.message || err.error_description || err.msg) || err || '');
+    var c = String(err && err.code || '');
+    if (/invalid login credentials|invalid_credentials/i.test(m + ' ' + c)) return T('이메일 또는 비밀번호가 올바르지 않아요.');
+    if (/email not confirmed/i.test(m)) return T('이메일 확인이 아직 안 됐어요 — 받은 메일함의 확인 링크를 눌러 주세요.');
+    if (/already registered|user_already_exists|already been registered/i.test(m + ' ' + c)) return T('이미 가입된 이메일이에요 — 로그인하거나 비밀번호 재설정을 해 보세요.');
+    if (/password should be|weak_password/i.test(m + ' ' + c)) return T('비밀번호는 8자 이상으로 정해 주세요.');
+    if (/rate limit|too many|over_email|over_request/i.test(m + ' ' + c)) return T('요청이 너무 잦아요 — 잠시 후 다시 시도해 주세요.');
+    if (/unable to validate email|invalid email/i.test(m)) return T('이메일 형식이 올바르지 않아요.');
+    return T('저장하지 못했어요 — 잠시 후 다시 시도해 주세요.');
+  }
+  function doLogin() {
+    var c = sb(); if (!c) { initAuth(); return; }
+    var email = String(($('v49LoginEmail') || {}).value || '').trim(), pw = String(($('v49LoginPw') || {}).value || '');
+    if (!email) return authMsg(T('이메일을 입력해 주세요.'), true);
+    if (!validEmail(email)) return authMsg(T('이메일 형식이 올바르지 않아요.'), true);
+    if (!pw) return authMsg(T('비밀번호를 입력해 주세요.'), true);
+    var btn = $('v49LoginSubmit'); if (btn) { btn.disabled = true; btn.textContent = T('로그인하는 중…'); }
+    c.auth.signInWithPassword({ email: email, password: pw }).then(function (r) {
+      if (btn) { btn.disabled = false; btn.textContent = T('로그인'); }
+      if (r.error) return authMsg(authErr(r.error), true);
+      var u = r.data && r.data.user; var nm = (u && u.user_metadata && u.user_metadata.nickname) || email.split('@')[0];
+      hideModal('v49AuthModal');
+      toast(T('로그인했어요 — {nick}님 환영합니다!', { nick: nm }));
+    }).catch(function () { if (btn) { btn.disabled = false; btn.textContent = T('로그인'); } authMsg(T('요청이 너무 잦아요 — 잠시 후 다시 시도해 주세요.'), true); });
+  }
+  function doSignup() {
+    var c = sb(); if (!c) { initAuth(); return; }
+    var email = String(($('v49SignEmail') || {}).value || '').trim(), nick = String(($('v49SignNick') || {}).value || '').trim();
+    var pw = String(($('v49SignPw') || {}).value || ''), pw2 = String(($('v49SignPw2') || {}).value || '');
+    if (!email) return authMsg(T('이메일을 입력해 주세요.'), true);
+    if (!validEmail(email)) return authMsg(T('이메일 형식이 올바르지 않아요.'), true);
+    if (nick.length < 1 || nick.length > 20) return authMsg(T('닉네임은 1~20자로 정해 주세요.'), true);
+    if (pw.length < 8) return authMsg(T('비밀번호는 8자 이상으로 정해 주세요.'), true);
+    if (pw !== pw2) return authMsg(T('비밀번호가 서로 달라요.'), true);
+    var btn = $('v49SignupSubmit'); if (btn) { btn.disabled = true; btn.textContent = T('가입하는 중…'); }
+    var redirect = location.origin + location.pathname;
+    c.auth.signUp({ email: email, password: pw, options: { data: { nickname: nick }, emailRedirectTo: redirect } }).then(function (r) {
+      if (btn) { btn.disabled = false; btn.textContent = T('회원가입'); }
+      if (r.error) return authMsg(authErr(r.error), true);
+      var u = r.data && r.data.user; var sess = r.data && r.data.session;
+      if (u && u.identities && u.identities.length === 0) return authMsg(T('이미 가입된 이메일이에요 — 로그인하거나 비밀번호 재설정을 해 보세요.'), true);
+      if (sess) {
+        hideModal('v49AuthModal');
+        toast(T('로그인했어요 — {nick}님 환영합니다!', { nick: nick }));
+        return;
+      }
+      authMsg(T('✉️ 가입 확인 이메일을 보냈어요 — 메일의 확인 링크를 누르면 가입이 완료되고 로그인돼요.'));
+    }).catch(function () { if (btn) { btn.disabled = false; btn.textContent = T('회원가입'); } authMsg(T('요청이 너무 잦아요 — 잠시 후 다시 시도해 주세요.'), true); });
+  }
+  function doForgot() {
+    var c = sb(); if (!c) return;
+    var email = String(($('v49LoginEmail') || {}).value || '').trim();
+    if (!email) return authMsg(T('이메일을 입력해 주세요.'), true);
+    if (!validEmail(email)) return authMsg(T('이메일 형식이 올바르지 않아요.'), true);
+    var redirect = location.origin + location.pathname;
+    c.auth.resetPasswordForEmail(email, { redirectTo: redirect }).then(function (r) {
+      if (r.error) return authMsg(authErr(r.error), true);
+      authMsg(T('✉️ 비밀번호 재설정 메일을 보냈어요 — 메일의 링크를 눌러 새 비밀번호를 정해 주세요.'));
+    }).catch(function () { authMsg(T('요청이 너무 잦아요 — 잠시 후 다시 시도해 주세요.'), true); });
+  }
+  function doLogout() {
+    var c = sb(); if (!c) return;
+    c.auth.signOut().then(function () { hideModal('v49DetailModal'); hideModal('v49WriteModal'); toast(T('로그아웃했어요.')); })
+      .catch(function () { toast(T('저장하지 못했어요 — 잠시 후 다시 시도해 주세요.')); });
+  }
+  function doNick() {
+    var c = sb(); if (!c || !S.user) return;
+    var n = String(($('v49ProfNick') || {}).value || '').trim();
+    if (n.length < 1 || n.length > 20) return authMsg(T('닉네임은 1~20자로 정해 주세요.'), true);
+    c.from('profiles').update({ nickname: n }).eq('id', uid()).select('id,nickname,role').single().then(function (r) {
+      if (r.error) return authMsg(authErr(r.error), true);
+      if (S.profile && r.data) S.profile.nickname = r.data.nickname;
+      hideModal('v49AuthModal'); renderAuthBar(); rerenderLists(); toast(T('닉네임을 바꿨어요: {nick}', { nick: n }));
+    }).catch(function () { authMsg(T('저장하지 못했어요 — 잠시 후 다시 시도해 주세요.'), true); });
+  }
+
+  /* ── 글쓰기 모달 ── */
+  function writeMsg(k, err) { var e = $('v49WriteMsg'); if (!e) return; e.textContent = k || ''; e.classList.toggle('is-err', !!err); }
+  function setWriteKind(k) {
+    var wrap = $('v49WKind'); if (wrap) {
+      var bs = wrap.querySelectorAll('[data-v49kind]');
+      for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-v49kind') === k ? 'true' : 'false');
+    }
+    var hid = $('v49WKindVal'); if (hid) hid.value = k;
+  }
+  function openWrite(type, edit) {
+    if (!S.user) { toast(T('로그인이 필요해요 — 로그인 후 다시 눌러 주세요.')); openAuth('login'); return; }
+    var t = type === 'lost' ? 'lost' : 'comm';
+    S.write = { type: t, edit: edit || null };
+    fillSelects();
+    var ti = $('v49WriteTitle');
+    if (ti) ti.textContent = edit ? (t === 'lost' ? T('분실·습득 글 수정') : T('커뮤니티 글 수정')) : (t === 'lost' ? T('분실·습득 글쓰기') : T('커뮤니티 글쓰기'));
+    var wc = $('v49WComm'), wl = $('v49WLost');
+    if (wc) wc.hidden = t !== 'comm';
+    if (wl) wl.hidden = t !== 'lost';
+    var sav = $('v49WriteSave'); if (sav) sav.textContent = edit ? T('수정 저장') : T('등록');
+    writeMsg('');
+    var nick = $('v49WriteNick'); if (nick) nick.textContent = T('작성자로 표시될 닉네임: {nick}', { nick: nickOf() });
+    if (t === 'comm') {
+      filled('v49WCity', edit ? edit.city : (S.comm.city !== '전체' ? S.comm.city : '전체'));
+      filled('v49WCat', edit ? edit.category : (S.comm.cat !== '전체' ? S.comm.cat : '자유'));
+      if ($('v49WTitle')) $('v49WTitle').value = edit ? edit.title : '';
+      if ($('v49WBody')) $('v49WBody').value = edit ? edit.body : '';
+    } else {
+      setWriteKind(edit ? edit.kind : (S.lost.kind !== '전체' ? S.lost.kind : 'lost'));
+      filled('v49WLostCity', edit ? edit.city : (S.lost.city !== '전체' ? S.lost.city : '전체'));
+      if ($('v49WPlace')) $('v49WPlace').value = edit ? edit.place : '';
+      if ($('v49WItem')) $('v49WItem').value = edit ? edit.item_name : '';
+      if ($('v49WDate')) $('v49WDate').value = edit && edit.event_date ? String(edit.event_date).slice(0, 10) : '';
+      if ($('v49WDesc')) $('v49WDesc').value = edit ? edit.description : '';
+      if ($('v49WContact')) $('v49WContact').value = edit && edit.contact_hint ? edit.contact_hint : '';
+    }
+    showModal('v49WriteModal');
+  }
+  function saveWrite() {
+    var c = sb(); if (!c || !S.user || !S.write) return;
+    var w = S.write, uidv = uid(), nick = nickOf();
+    var btn = $('v49WriteSave');
+    function lock(on) { if (btn) { btn.disabled = on; btn.textContent = on ? T('저장 중…') : (w.edit ? T('수정 저장') : T('등록')); } }
+    if (w.type === 'comm') {
+      var city = ($('v49WCity') || {}).value || '전체', cat = ($('v49WCat') || {}).value || '자유';
+      var title = String(($('v49WTitle') || {}).value || '').trim(), body = String(($('v49WBody') || {}).value || '').trim();
+      if (title.length < 1 || title.length > 120) return writeMsg(T('제목을 입력해 주세요 (1~120자)'), true);
+      if (body.length < 1 || body.length > 5000) return writeMsg(T('내용을 입력해 주세요 (1~5000자)'), true);
+      lock(true);
+      var q;
+      if (w.edit) q = c.from('community_posts').update({ city: city, category: cat, title: title, body: body }).eq('id', w.edit.id).select('id').single();
+      else q = c.from('community_posts').insert({ author_id: uidv, author_nick: nick, city: city, category: cat, title: title, body: body }).select('id').single();
+      q.then(function (r) {
+        lock(false);
+        if (r.error) return writeMsg(authErr(r.error), true);
+        var id = r.data && r.data.id;
+        hideModal('v49WriteModal');
+        toast(w.edit ? T('글을 수정했어요') : T('글을 저장했어요'));
+        S.write = null; loadComm();
+        /* 뒤로가기 기록 정리(history.go(-1))와 겹치지 않게 잠시 뒤 상세를 연다 */
+        if (id && !w.edit) setTimeout(function () { waitOpen('comm', id); }, 650);
+      }).catch(function () { lock(false); writeMsg(T('저장하지 못했어요 — 잠시 후 다시 시도해 주세요.'), true); });
+    } else {
+      var kind = String(($('v49WKindVal') || {}).value || 'lost'); if (kind !== 'lost' && kind !== 'found') kind = 'lost';
+      var lcity = ($('v49WLostCity') || {}).value || '전체';
+      var place = String(($('v49WPlace') || {}).value || '').trim(), item = String(($('v49WItem') || {}).value || '').trim();
+      var day = String(($('v49WDate') || {}).value || '').trim();
+      var desc = String(($('v49WDesc') || {}).value || '').trim(), hint = String(($('v49WContact') || {}).value || '').trim();
+      if (!place) return writeMsg(T('장소를 입력해 주세요 (1~120자)'), true);
+      if (!item) return writeMsg(T('물건 이름을 입력해 주세요'), true);
+      if (!desc) return writeMsg(T('상세 설명을 입력해 주세요'), true);
+      lock(true);
+      var row = { kind: kind, city: lcity, place: place, item_name: item, event_date: day || null, description: desc, contact_hint: hint || null };
+      var q2;
+      if (w.edit) q2 = c.from('lost_found_posts').update(row).eq('id', w.edit.id).select('id').single();
+      else { row.author_id = uidv; row.author_nick = nick; row.status = 'open'; q2 = c.from('lost_found_posts').insert(row).select('id').single(); }
+      q2.then(function (r) {
+        lock(false);
+        if (r.error) return writeMsg(authErr(r.error), true);
+        var id2 = r.data && r.data.id;
+        hideModal('v49WriteModal');
+        toast(w.edit ? T('글을 수정했어요') : T('글을 저장했어요'));
+        S.write = null; loadLost();
+        if (id2 && !w.edit) setTimeout(function () { waitOpen('lost', id2); }, 650);
+      }).catch(function () { lock(false); writeMsg(T('저장하지 못했어요 — 잠시 후 다시 시도해 주세요.'), true); });
+    }
+  }
+
+  /* ── 상세 모달 ── */
+  function waitOpen(type, id) {
+    var n = 0;
+    (function tick() { if (findPost(type, id)) { openDetail(type, id); return; } if (++n < 60) setTimeout(tick, 100); })();
+  }
+  function findPost(type, id) {
+    var arr = type === 'lost' ? S.lost.list : S.comm.list;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return null;
+  }
+  function openDetail(type, id) {
+    var p = findPost(type, id);
+    if (!p) { toast(T('⚠️ 글을 찾지 못했어요')); return; }
+    S.detail = { type: type, id: id }; S.comments = []; S.cState = type === 'comm' ? 'loading' : '';
+    var ti = $('v49DetailTitle'); if (ti) ti.textContent = type === 'lost' ? T('분실·습득 글 상세') : T('커뮤니티 글 상세');
+    renderDetail(); showModal('v49DetailModal');
+    if (type === 'comm') loadComments(id);
+  }
+  function renderDetail() {
+    var box = $('v49DetailBody'); if (!box || !S.detail) return;
+    var p = findPost(S.detail.type, S.detail.id);
+    if (!p) { box.innerHTML = '<p class="v49-cnote">' + esc(T('⚠️ 글을 찾지 못했어요')) + '</p>'; return; }
+    var mine = S.user && p.author_id === uid(), admin = isAdmin(), h = '';
+    if (S.detail.type === 'comm') {
+      h += '<div class="v49-mrow"><span class="v49-tag v49-tag-cat">' + esc(T(p.category)) + '</span><span class="v49-tag">' + esc(T(p.city)) + '</span>' +
+        (p.hidden ? '<span class="v49-tag v49-tag-hid">' + esc(T('숨김')) + '</span>' : '') + '</div>';
+      h += '<h3 class="v49-dtitle">' + esc(p.title) + '</h3>';
+      h += '<p class="v49-dmeta">' + esc(p.author_nick) + ' · ' + esc(fmtDate(p.created_at)) + (p.updated_at && p.updated_at !== p.created_at ? ' · ' + esc(T('수정됨')) : '') + '</p>';
+      h += '<div class="v49-dbody">' + esc(p.body) + '</div>';
+    } else {
+      h += '<div class="v49-mrow"><span class="v49-tag ' + (p.kind === 'lost' ? 'v49-tag-lost' : 'v49-tag-found') + '">' + esc(kindLabel(p.kind)) + '</span>' +
+        '<span class="v49-tag ' + (p.status === 'resolved' ? 'v49-tag-done' : 'v49-tag-open') + '">' + esc(stateLabel(p)) + '</span>' +
+        '<span class="v49-tag">' + esc(T(p.city)) + '</span>' +
+        (p.hidden ? '<span class="v49-tag v49-tag-hid">' + esc(T('숨김')) + '</span>' : '') + '</div>';
+      h += '<h3 class="v49-dtitle">' + esc(p.item_name) + '</h3>';
+      h += '<p class="v49-dmeta">' + esc(p.author_nick) + ' · ' + esc(fmtDate(p.created_at)) + '</p>';
+      h += '<div class="v49-kv">' +
+        '<div><b>' + esc(T('장소')) + '</b><span>' + esc(p.place) + '</span></div>' +
+        (p.event_date ? '<div><b>' + esc(T('날짜')) + '</b><span>' + esc(fmtDay(p.event_date)) + '</span></div>' : '') +
+        (p.contact_hint ? '<div><b>' + esc(T('연락 힌트')) + '</b><span>' + esc(p.contact_hint) + '</span></div>' : '') +
+        '</div>';
+      h += '<div class="v49-dbody">' + esc(p.description) + '</div>';
+    }
+    var acts = [];
+    if (S.detail.type === 'lost' && mine) acts.push('<button type="button" class="v49-btn v49-btn-p" data-v49dact="' + (p.status === 'open' ? 'resolve' : 'reopen') + '" data-id="' + esc(p.id) + '">' + esc(p.status === 'open' ? T('해결 완료로 표시') : T('찾는 중·보관 중으로 되돌리기')) + '</button>');
+    if (mine) acts.push('<button type="button" class="v49-btn" data-v49dact="edit" data-id="' + esc(p.id) + '">' + esc(T('수정')) + '</button>');
+    if (mine || admin) acts.push('<button type="button" class="v49-btn v49-btn-danger" data-v49dact="del" data-id="' + esc(p.id) + '">' + esc(T('삭제')) + '</button>');
+    if (admin) acts.push('<button type="button" class="v49-btn" data-v49dact="' + (p.hidden ? 'restore' : 'hide') + '" data-id="' + esc(p.id) + '">' + esc(p.hidden ? T('복원') : T('숨김')) + '</button>');
+    if (acts.length) h += '<div class="v49-dact">' + acts.join('') + '</div>';
+    if (S.detail.type === 'comm') {
+      h += '<div class="v49-cbox"><h4>' + esc(T('댓글')) + '</h4><div id="v49CList"></div>';
+      if (S.user) h += '<div class="v49-cform"><textarea class="v49-input v49-textarea" id="v49CInput" rows="2" maxlength="2000" placeholder="' + esc(T('댓글을 입력해 주세요')) + '" aria-label="' + esc(T('댓글 입력')) + '"></textarea>' +
+        '<button type="button" class="v49-btn v49-btn-p" id="v49CSend" data-v49dact="cadd" data-id="' + esc(p.id) + '">' + esc(T('댓글 달기')) + '</button></div>';
+      else h += '<p class="v49-cnote">' + esc(T('댓글은 로그인한 방문자만 달 수 있어요.')) + '</p>';
+      h += '</div>';
+    }
+    box.innerHTML = h;
+    if (S.detail.type === 'comm') paintComments();
+  }
+  function paintComments() {
+    var box = $('v49CList'); if (!box) return;
+    if (S.cState === 'loading') { box.innerHTML = loadingBlock(); return; }
+    if (S.cState === 'error') { box.innerHTML = errBlock('', 'creload'); return; }
+    if (!S.comments.length) { box.innerHTML = '<p class="v49-cnote">' + esc(T('아직 댓글이 없어요 — 첫 댓글을 남겨 보세요.')) + '</p>'; return; }
+    var admin = isAdmin();
+    box.innerHTML = '<div class="v49-clist">' + S.comments.map(function (c) {
+      var mine = S.user && c.author_id === uid();
+      return '<div class="v49-c" data-v49cid="' + esc(c.id) + '"><div class="v49-c-h"><b>' + esc(c.author_nick) + '</b><span>' + esc(fmtDate(c.created_at)) + '</span>' +
+        (c.hidden ? '<span class="v49-tag v49-tag-hid">' + esc(T('숨김')) + '</span>' : '') +
+        ((mine || admin) ? '<button type="button" class="v49-linkbtn" data-v49dact="cdel" data-id="' + esc(c.id) + '" data-pid="' + esc(c.post_id) + '">' + esc(T('삭제')) + '</button>' : '') +
+        '</div><div class="v49-c-b">' + esc(c.body) + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function loadComments(pid) {
+    var c = sb(); if (!c) return;
+    S.cState = 'loading'; paintComments();
+    c.from('community_comments').select('id,post_id,author_id,author_nick,body,hidden,created_at').eq('post_id', pid).order('created_at', { ascending: true }).then(function (r) {
+      if (r.error) { S.cState = 'error'; }
+      else { S.comments = r.data || []; S.cState = 'ok'; }
+      paintComments();
+    }).catch(function () { S.cState = 'error'; paintComments(); });
+  }
+  function addComment(pid) {
+    var c = sb(); if (!c || !S.user) { openAuth('login'); return; }
+    var inp = $('v49CInput'); var body = String(inp ? inp.value : '').trim();
+    if (!body) { toast(T('댓글을 입력해 주세요')); if (inp) try { inp.focus(); } catch (e) {} return; }
+    var btn = $('v49CSend'); if (btn) btn.disabled = true;
+    c.from('community_comments').insert({ post_id: pid, author_id: uid(), author_nick: nickOf(), body: body }).select('id,post_id,author_id,author_nick,body,hidden,created_at').single().then(function (r) {
+      if (btn) btn.disabled = false;
+      if (r.error) { toast(authErr(r.error)); return; }
+      S.comments.push(r.data); if (inp) inp.value = ''; S.cState = 'ok'; paintComments();
+      toast(T('댓글을 등록했어요'));
+    }).catch(function () { if (btn) btn.disabled = false; toast(T('저장하지 못했어요 — 잠시 후 다시 시도해 주세요.')); });
+  }
+  function delComment(cid, pid) {
+    var c = sb(); if (!c) return;
+    if (!window.confirm(T('정말 삭제할까요? 되돌릴 수 없어요.'))) return;
+    c.from('community_comments').delete().eq('id', cid).then(function (r) {
+      if (r.error) { toast(authErr(r.error)); return; }
+      S.comments = S.comments.filter(function (x) { return x.id !== cid; });
+      paintComments(); toast(T('댓글을 삭제했어요'));
+    }).catch(function () { toast(T('저장하지 못했어요 — 잠시 후 다시 시도해 주세요.')); });
+  }
+  function detailAct(kind, id, pid) {
+    var c = sb(); if (!c || !S.detail) return;
+    var p = findPost(S.detail.type, id); if (!p) return;
+    if (kind === 'edit') {
+      /* 상세 → 수정 전환: 상세를 닫아 뒤로가기 기록이 정리된 뒤(≈260ms) 수정 창을 연다.
+         (닫힘+열림을 같은 순간에 하면 앱의 뒤로가기 기록 관리와 겹쳐 기록이 어긋난다) */
+      var et = S.detail.type;
+      hideModal('v49DetailModal');
+      setTimeout(function () { openWrite(et, p); }, 260);
+      return;
+    }
+    if (kind === 'del') {
+      if (!window.confirm(T('정말 삭제할까요? 되돌릴 수 없어요.'))) return;
+      var tb = S.detail.type === 'lost' ? 'lost_found_posts' : 'community_posts';
+      c.from(tb).delete().eq('id', id).then(function (r) {
+        if (r.error) { toast(authErr(r.error)); return; }
+        hideModal('v49DetailModal'); toast(T('글을 삭제했어요'));
+        if (S.detail.type === 'lost') loadLost(); else loadComm();
+      }).catch(function () { toast(T('저장하지 못했어요 — 잠시 후 다시 시도해 주세요.')); });
+      return;
+    }
+    if (kind === 'hide' || kind === 'restore') {
+      c.from('community_posts').update({ hidden: kind === 'hide' }).eq('id', id).select('id').then(function (r) {
+        if (r.error) { toast(authErr(r.error)); return; }
+        p.hidden = kind === 'hide'; renderDetail(); renderComm(); toast(T(kind === 'hide' ? '글을 숨김 처리했어요' : '글을 복원했어요'));
+      });
+      return;
+    }
+    if (kind === 'resolve' || kind === 'reopen') {
+      var st = kind === 'resolve' ? 'resolved' : 'open';
+      c.from('lost_found_posts').update({ status: st }).eq('id', id).select('id').then(function (r) {
+        if (r.error) { toast(authErr(r.error)); return; }
+        p.status = st; renderDetail(); renderLost(); toast(T(st === 'resolved' ? '해결 완료로 표시했어요' : '찾는 중·보관 중으로 되돌렸어요'));
+      });
+      return;
+    }
+    if (kind === 'cadd') { addComment(id); return; }
+    if (kind === 'cdel') { delComment(id, pid); return; }
+  }
+  function lostAdminToggle(kind, id) {
+    var c = sb(); if (!c) return;
+    var p = findPost('lost', id); if (!p) return;
+    c.from('lost_found_posts').update({ hidden: kind === 'hide' }).eq('id', id).select('id').then(function (r) {
+      if (r.error) { toast(authErr(r.error)); return; }
+      p.hidden = kind === 'hide'; renderDetail(); renderLost(); toast(T(kind === 'hide' ? '글을 숨김 처리했어요' : '글을 복원했어요'));
+    });
+  }
+
+  /* ── 정적 문구 번역 ── */
+  function localizeStatic() {
+    var els = document.querySelectorAll('[data-v49t]'), i;
+    for (i = 0; i < els.length; i++) { var k = els[i].getAttribute('data-v49t'); if (k) els[i].textContent = T(k); }
+    var phs = document.querySelectorAll('[data-v49ph]');
+    for (i = 0; i < phs.length; i++) { var k2 = phs[i].getAttribute('data-v49ph'); if (k2) phs[i].setAttribute('placeholder', T(k2)); }
+    var als = document.querySelectorAll('[data-v49al]');
+    for (i = 0; i < als.length; i++) { var k3 = als[i].getAttribute('data-v49al'); if (k3) als[i].setAttribute('aria-label', T(k3)); }
+  }
+  function onLang() { localizeStatic(); renderAuthBar(); renderChips(); fillSelects(); renderComm(); renderLost(); if (S.detail) renderDetail(); }
+
+  /* ── 이벤트 ── */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!t || !t.closest) return;
+    var e;
+    if ((e = t.closest('[data-v49tab]'))) { ev.preventDefault(); switchTab(e.getAttribute('data-v49tab')); return; }
+    if ((e = t.closest('[data-v49chip]'))) {
+      ev.preventDefault(); var kv = String(e.getAttribute('data-v49chip')).split(':'); var g = kv[0], v = kv.slice(1).join(':');
+      if (g === 'commcity') S.comm.city = v; else if (g === 'commcat') S.comm.cat = v;
+      else if (g === 'lostkind') S.lost.kind = v; else if (g === 'loststatus') S.lost.status = v; else if (g === 'lostcity') S.lost.city = v;
+      renderChips(); renderComm(); renderLost(); return;
+    }
+    if ((e = t.closest('[data-v49write]'))) { ev.preventDefault(); openWrite(e.getAttribute('data-v49write'), null); return; }
+    if ((e = t.closest('[data-v49kind]'))) { ev.preventDefault(); setWriteKind(e.getAttribute('data-v49kind')); return; }
+    if ((e = t.closest('[data-v49authtab]'))) { ev.preventDefault(); setAuthMode(e.getAttribute('data-v49authtab')); return; }
+    if ((e = t.closest('[data-v49mclose]'))) { ev.preventDefault(); var md = e.closest('.v33-modal'); if (md) md.hidden = true; return; }
+    if ((e = t.closest('[data-v49open]'))) { ev.preventDefault(); var o = String(e.getAttribute('data-v49open')).split(':'); openDetail(o[0], o.slice(1).join(':')); return; }
+    if ((e = t.closest('[data-v49dact]'))) {
+      ev.preventDefault(); var k = e.getAttribute('data-v49dact'), id = e.getAttribute('data-id') || '', pid = e.getAttribute('data-pid') || '';
+      if (k === 'cdel') delComment(id, pid);
+      else if (k === 'cadd') addComment(id);
+      else if ((k === 'hide' || k === 'restore') && S.detail && S.detail.type === 'lost') lostAdminToggle(k, id);
+      else detailAct(k, id);
+      return;
+    }
+    if ((e = t.closest('[data-v49act]'))) {
+      ev.preventDefault(); var a = e.getAttribute('data-v49act');
+      if (a === 'login') openAuth('login');
+      else if (a === 'signup') openAuth('signup');
+      else if (a === 'nick') { if (S.user) openAuth('profile'); else openAuth('login'); }
+      else if (a === 'logout') doLogout();
+      else if (a === 'retry') { S.sbErr = false; initAuth(); if (!S.comm.on) loadComm(); if (!S.lost.on) loadLost(); }
+      else if (a === 'retrycomm') loadComm();
+      else if (a === 'retrylost') loadLost();
+      else if (a === 'creload' && S.detail) loadComments(S.detail.id);
+      return;
+    }
+    if ((e = t.closest('[data-v49go]'))) {
+      ev.preventDefault(); var go = e.getAttribute('data-v49go');
+      if (go === 'community') goSection('comm');
+      else if (go === 'lostfound') goSection('lost');
+      else if (go === 'account') { goSection(S.tab); if (S.user) openAuth('profile'); else openAuth('login'); }
+      return;
+    }
+  }, false);
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { ['v49AuthModal', 'v49WriteModal', 'v49DetailModal'].forEach(function (id) { var m = $(id); if (m && !m.hidden) m.hidden = true; }); }
+  });
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target; if (!f || !f.id) return;
+    if (f.id === 'v49LoginForm') { ev.preventDefault(); if (!S.authBusy) doLogin(); }
+    else if (f.id === 'v49SignupForm') { ev.preventDefault(); if (!S.authBusy) doSignup(); }
+    else if (f.id === 'v49ProfileForm') { ev.preventDefault(); doNick(); }
+    else if (f.id === 'v49WriteForm') { ev.preventDefault(); saveWrite(); }
+  }, false);
+  document.addEventListener('input', function (ev) {
+    var t = ev.target; if (t && t.id === 'v49CommQ') { S.comm.q = t.value || ''; renderComm(); }
+  }, false);
+  document.addEventListener('blur', function (ev) {
+    var t = ev.target; if (t && t.id === 'v49CommQ') { S.comm.q = t.value || ''; renderComm(); }
+  }, true);
+
+  function bindButtons() {
+    var fb = $('v49ForgotBtn'); if (fb) fb.addEventListener('click', function (ev) { ev.preventDefault(); doForgot(); });
+    var cs = $('v49CommSearchBtn'); if (cs) cs.addEventListener('click', function (ev) { ev.preventDefault(); var q = $('v49CommQ'); S.comm.q = q ? q.value : ''; renderComm(); });
+  }
+
+  function boot() {
+    fillSelects();
+    localizeStatic();
+    renderChips();
+    renderAuthBar();
+    bindButtons();
+    switchTab('comm');
+    initAuth();
+    loadComm();
+    try { new MutationObserver(function () { setTimeout(onLang, 40); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
+    window.addEventListener('load', function () { setTimeout(onLang, 250); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+  window.__gw49 = { version: 'v49', state: S, reload: function () { loadComm(); loadLost(); }, go: goSection, t: T, openAuth: openAuth, openWrite: openWrite, openDetail: openDetail, switchTab: switchTab };
+})();
+/* v49:built */

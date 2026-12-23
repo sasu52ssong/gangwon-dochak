@@ -927,6 +927,49 @@
     <p class="hub-foot">거점 정보는 2026.12.16에 지도에서 확인한 이름·주소이고, 가격대·리뷰 수는 같은 날 조사값입니다. 주차요금·운영시간·충전기 상태·실시간 유가는 현장과 지도·오피넷에서 바뀔 수 있습니다. 관광주민증·강원상품권 같은 혜택은 공식 안내가 우선입니다.</p>
   </div>
 </section><!--/v20c:hub-->
+<!--v49:comm-->
+<section class="v49-sec" id="v49CommSec" aria-labelledby="v49CommT">
+  <div class="v49-in">
+    <div class="v49-head">
+      <h2 id="v49CommT" data-v49t="💬 방문자 커뮤니티 · 🧳 분실물 신고·습득">💬 방문자 커뮤니티 · 🧳 분실물 신고·습득</h2>
+      <p class="v49-sub" data-v49t="로그인한 방문자가 강원 여행 후기·질문·동행을 나누고, 잃어버린 물건과 주운 물건을 신고하는 게시판입니다.">로그인한 방문자가 강원 여행 후기·질문·동행을 나누고, 잃어버린 물건과 주운 물건을 신고하는 게시판입니다.</p>
+      <p class="v49-stline"><span class="v48-st v48-st-live" data-v49t="실제 운영">실제 운영</span> <span class="v49-sttx" data-v49t="Supabase 회원 로그인 · 커뮤니티 · 분실물 게시판 (이메일 로그인 운영 중 · 소셜 로그인 추가 예정)">Supabase 회원 로그인 · 커뮤니티 · 분실물 게시판 (이메일 로그인 운영 중 · 소셜 로그인 추가 예정)</span></p>
+    </div>
+    <div class="v49-tabs" role="tablist" aria-label="커뮤니티 게시판 탭" data-v49al="커뮤니티 게시판 탭">
+      <button type="button" class="v49-tab is-active" id="v49TabComm" role="tab" aria-selected="true" aria-controls="v49PaneComm" data-v49tab="comm" data-v49t="💬 방문자 커뮤니티">💬 방문자 커뮤니티</button>
+      <button type="button" class="v49-tab" id="v49TabLost" role="tab" aria-selected="false" aria-controls="v49PaneLost" tabindex="-1" data-v49tab="lost" data-v49t="🧳 분실물 신고·습득">🧳 분실물 신고·습득</button>
+    </div>
+    <div class="v49-authbar" id="v49AuthBar" aria-live="polite">
+      <span class="v49-auth-tx" id="v49AuthTx">로그인하면 글쓰기·댓글·분실물 신고를 할 수 있어요.</span>
+      <span class="v49-auth-btns" id="v49AuthBtns"><button type="button" class="v49-btn v49-btn-p" id="v49LoginBtn" data-v49act="login" data-v49t="로그인 / 회원가입">로그인 / 회원가입</button></span>
+    </div>
+    <div class="v49-pane" id="v49PaneComm" role="tabpanel" aria-labelledby="v49TabComm">
+      <div class="v49-tool">
+        <div class="v49-row" role="group" aria-label="시·군 거르기" data-v49al="시·군 거르기"><span class="v49-rowl" data-v49t="시·군">시·군</span><div class="v49-chips" id="v49CommCity"></div></div>
+        <div class="v49-row" role="group" aria-label="카테고리 거르기" data-v49al="카테고리 거르기"><span class="v49-rowl" data-v49t="카테고리">카테고리</span><div class="v49-chips" id="v49CommCat"></div></div>
+        <div class="v49-search">
+          <input type="search" id="v49CommQ" class="v49-input v49-q" placeholder="제목·내용·닉네임 검색" aria-label="커뮤니티 글 검색" autocomplete="off" data-v49ph="제목·내용·닉네임 검색" data-v49al="커뮤니티 글 검색">
+          <button type="button" class="v49-btn" id="v49CommSearchBtn" data-v49t="검색">검색</button>
+          <button type="button" class="v49-btn v49-btn-p" id="v49CommWrite" data-v49write="comm" data-v49t="✏️ 글쓰기">✏️ 글쓰기</button>
+        </div>
+      </div>
+      <p class="v49-status" id="v49CommStatus" role="status" aria-live="polite"></p>
+      <div class="v49-list" id="v49CommList"></div>
+    </div>
+    <div class="v49-pane" id="v49PaneLost" role="tabpanel" aria-labelledby="v49TabLost" hidden>
+      <div class="v49-tool">
+        <div class="v49-row" role="group" aria-label="분실·습득 구분 거르기" data-v49al="분실·습득 구분 거르기"><span class="v49-rowl" data-v49t="구분">구분</span><div class="v49-chips" id="v49LostKind"></div></div>
+        <div class="v49-row" role="group" aria-label="해결 상태 거르기" data-v49al="해결 상태 거르기"><span class="v49-rowl" data-v49t="상태">상태</span><div class="v49-chips" id="v49LostStatus"></div></div>
+        <div class="v49-row" role="group" aria-label="시·군 거르기" data-v49al="시·군 거르기"><span class="v49-rowl" data-v49t="시·군">시·군</span><div class="v49-chips" id="v49LostCity"></div></div>
+        <div class="v49-search"><button type="button" class="v49-btn v49-btn-p" id="v49LostWrite" data-v49write="lost" data-v49t="✏️ 분실·습득 글쓰기">✏️ 분실·습득 글쓰기</button></div>
+      </div>
+      <p class="v49-note" data-v49t="🔒 전화번호·주민번호 등 민감한 개인정보는 글에 직접 적지 마세요. 연락은 오픈채팅·이메일 힌트처럼 공개해도 되는 방법만 적어 주세요.">🔒 전화번호·주민번호 등 민감한 개인정보는 글에 직접 적지 마세요. 연락은 오픈채팅·이메일 힌트처럼 공개해도 되는 방법만 적어 주세요.</p>
+      <p class="v49-status" id="v49LostStatusTx" role="status" aria-live="polite"></p>
+      <div class="v49-list" id="v49LostList"></div>
+    </div>
+  </div>
+</section>
+<!--/v49:comm-->
 <!--v42:fold:5-->
 <section class="v42-fold" id="v42Fold5" data-v42fold="5" data-v42-open="false" aria-labelledby="v42Fold5T">
   <div class="v42-fold-head">
@@ -5549,6 +5592,101 @@
 <div class="v29-footrow" role="group" aria-label="내 계정 · 쿠폰함 · 업체 관리 대시보드"><button type="button" class="gw18-pill" data-v29open="auth"><span data-v29usertx data-v29anon="👤 로그인·회원가입">👤 로그인·회원가입</span></button><button type="button" class="gw18-pill" data-v29open="coupons">🎁 내 쿠폰함 <b data-v29cpn>0</b></button><button type="button" class="gw18-pill" data-v29open="code">🗂 일정 코드</button><button type="button" class="gw18-pill" data-v29open="biz">🏢 업체 관리 대시보드</button></div>
 </footer>
 </main>
+<!--v49:modals-->
+<div class="v33-modal v49-modal" id="v49AuthModal" role="dialog" aria-modal="true" aria-labelledby="v49AuthTitle" hidden data-v23-notr>
+  <div class="v33-modal-back" data-v49mclose></div>
+  <div class="v33-modal-in" role="document">
+    <div class="v33-modal-h"><b id="v49AuthTitle">👤 로그인 · 회원가입</b><button type="button" class="v33-modal-x" data-v49mclose aria-label="닫기" data-v49al="닫기">✕</button></div>
+    <div class="v33-modal-b">
+      <div class="v49-authmode" id="v49AuthModes" role="tablist" aria-label="로그인 또는 회원가입" data-v49al="로그인 또는 회원가입">
+        <button type="button" class="v49-authmtab is-active" id="v49ModeLogin" role="tab" aria-selected="true" data-v49authtab="login" data-v49t="로그인">로그인</button>
+        <button type="button" class="v49-authmtab" id="v49ModeSignup" role="tab" aria-selected="false" data-v49authtab="signup" data-v49t="회원가입">회원가입</button>
+      </div>
+      <form id="v49LoginForm" class="v49-form" novalidate>
+        <label class="v49-fl" for="v49LoginEmail" data-v49t="이메일">이메일</label>
+        <input class="v49-input" type="email" id="v49LoginEmail" autocomplete="email" inputmode="email" placeholder="you@example.com">
+        <label class="v49-fl" for="v49LoginPw" data-v49t="비밀번호">비밀번호</label>
+        <input class="v49-input" type="password" id="v49LoginPw" autocomplete="current-password" placeholder="8자 이상" data-v49ph="8자 이상">
+        <button class="v49-btn v49-btn-p v49-btn-wide" type="submit" id="v49LoginSubmit" data-v49t="로그인">로그인</button>
+        <button class="v49-linkbtn" type="button" id="v49ForgotBtn" data-v49t="비밀번호 재설정 메일 보내기">비밀번호 재설정 메일 보내기</button>
+      </form>
+      <form id="v49SignupForm" class="v49-form" novalidate hidden>
+        <label class="v49-fl" for="v49SignEmail" data-v49t="이메일">이메일</label>
+        <input class="v49-input" type="email" id="v49SignEmail" autocomplete="email" inputmode="email" placeholder="you@example.com">
+        <label class="v49-fl" for="v49SignNick" data-v49t="닉네임 (1~20자)">닉네임 (1~20자)</label>
+        <input class="v49-input" type="text" id="v49SignNick" autocomplete="nickname" maxlength="20" placeholder="게시판에 표시될 이름" data-v49ph="게시판에 표시될 이름">
+        <label class="v49-fl" for="v49SignPw" data-v49t="비밀번호 (8자 이상)">비밀번호 (8자 이상)</label>
+        <input class="v49-input" type="password" id="v49SignPw" autocomplete="new-password" placeholder="8자 이상" data-v49ph="8자 이상">
+        <label class="v49-fl" for="v49SignPw2" data-v49t="비밀번호 확인">비밀번호 확인</label>
+        <input class="v49-input" type="password" id="v49SignPw2" autocomplete="new-password">
+        <button class="v49-btn v49-btn-p v49-btn-wide" type="submit" id="v49SignupSubmit" data-v49t="회원가입">회원가입</button>
+        <p class="v49-formhint" data-v49t="가입 확인 이메일이 발송됩니다 — 메일의 링크를 누르면 가입이 완료돼요.">가입 확인 이메일이 발송됩니다 — 메일의 링크를 누르면 가입이 완료돼요.</p>
+      </form>
+      <form id="v49ProfileForm" class="v49-form" novalidate hidden>
+        <label class="v49-fl" for="v49ProfNick" data-v49t="새 닉네임 (1~20자)">새 닉네임 (1~20자)</label>
+        <input class="v49-input" type="text" id="v49ProfNick" maxlength="20" autocomplete="nickname" placeholder="게시판에 표시될 이름" data-v49ph="게시판에 표시될 이름">
+        <button class="v49-btn v49-btn-p v49-btn-wide" type="submit" id="v49ProfSave" data-v49t="저장">저장</button>
+      </form>
+      <p class="v49-authmsg" id="v49AuthMsg" role="status" aria-live="polite"></p>
+      <p class="v49-authnote" data-v49t="이메일 로그인 운영 중 · 소셜 로그인(Google·카카오) 추가 예정">이메일 로그인 운영 중 · 소셜 로그인(Google·카카오) 추가 예정</p>
+    </div>
+  </div>
+</div>
+<div class="v33-modal v49-modal" id="v49WriteModal" role="dialog" aria-modal="true" aria-labelledby="v49WriteTitle" hidden data-v23-notr>
+  <div class="v33-modal-back" data-v49mclose></div>
+  <div class="v33-modal-in" role="document">
+    <div class="v33-modal-h"><b id="v49WriteTitle">커뮤니티 글쓰기</b><button type="button" class="v33-modal-x" data-v49mclose aria-label="닫기" data-v49al="닫기">✕</button></div>
+    <div class="v33-modal-b">
+      <form id="v49WriteForm" class="v49-form" novalidate>
+        <p class="v49-formhint" id="v49WriteNick"></p>
+        <div id="v49WComm">
+          <label class="v49-fl" for="v49WCity" data-v49t="시·군">시·군</label>
+          <select class="v49-input" id="v49WCity"></select>
+          <label class="v49-fl" for="v49WCat" data-v49t="카테고리">카테고리</label>
+          <select class="v49-input" id="v49WCat"></select>
+          <label class="v49-fl" for="v49WTitle" data-v49t="제목">제목</label>
+          <input class="v49-input" type="text" id="v49WTitle" maxlength="120" placeholder="제목을 입력해 주세요 (1~120자)" data-v49ph="제목을 입력해 주세요 (1~120자)">
+          <label class="v49-fl" for="v49WBody" data-v49t="내용">내용</label>
+          <textarea class="v49-input v49-textarea" id="v49WBody" rows="5" maxlength="5000" placeholder="내용을 입력해 주세요 (1~5000자)" data-v49ph="내용을 입력해 주세요 (1~5000자)"></textarea>
+        </div>
+        <div id="v49WLost" hidden>
+          <span class="v49-fl" data-v49t="구분">구분</span>
+          <div class="v49-wkind" id="v49WKind">
+            <button type="button" class="v49-chip" aria-pressed="true" data-v49kind="lost" data-v49t="분실 신고">분실 신고</button>
+            <button type="button" class="v49-chip" aria-pressed="false" data-v49kind="found" data-v49t="습득 신고">습득 신고</button>
+          </div>
+          <input type="hidden" id="v49WKindVal" value="lost">
+          <label class="v49-fl" for="v49WLostCity" data-v49t="시·군">시·군</label>
+          <select class="v49-input" id="v49WLostCity"></select>
+          <label class="v49-fl" for="v49WPlace" data-v49t="장소">장소</label>
+          <input class="v49-input" type="text" id="v49WPlace" maxlength="120" placeholder="예: 안목해변 벤치" data-v49ph="예: 안목해변 벤치">
+          <label class="v49-fl" for="v49WItem" data-v49t="물건 이름">물건 이름</label>
+          <input class="v49-input" type="text" id="v49WItem" maxlength="80" placeholder="예: 검은색 지갑" data-v49ph="예: 검은색 지갑">
+          <label class="v49-fl" for="v49WDate" data-v49t="날짜 (선택)">날짜 (선택)</label>
+          <input class="v49-input" type="date" id="v49WDate">
+          <label class="v49-fl" for="v49WDesc" data-v49t="상세 설명">상세 설명</label>
+          <textarea class="v49-input v49-textarea" id="v49WDesc" rows="4" maxlength="3000" placeholder="잃어버린·주운 상황을 적어 주세요" data-v49ph="잃어버린·주운 상황을 적어 주세요"></textarea>
+          <label class="v49-fl" for="v49WContact" data-v49t="연락 힌트 (선택 · 오픈채팅·이메일 등)">연락 힌트 (선택 · 오픈채팅·이메일 등)</label>
+          <input class="v49-input" type="text" id="v49WContact" maxlength="200" placeholder="예: 오픈채팅 '속초 분실물' 검색" data-v49ph="예: 오픈채팅 '속초 분실물' 검색">
+          <p class="v49-note" data-v49t="🔒 전화번호·주민번호 등 민감한 개인정보는 직접 적지 말고 오픈채팅·이메일 힌트 등 공개해도 되는 방법만 적어 주세요.">🔒 전화번호·주민번호 등 민감한 개인정보는 직접 적지 말고 오픈채팅·이메일 힌트 등 공개해도 되는 방법만 적어 주세요.</p>
+        </div>
+        <p class="v49-authmsg" id="v49WriteMsg" role="status" aria-live="polite"></p>
+        <div class="v49-search">
+          <button class="v49-btn v49-btn-p" type="submit" id="v49WriteSave" data-v49t="등록">등록</button>
+          <button class="v49-btn" type="button" data-v49mclose data-v49t="취소">취소</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="v33-modal v49-modal" id="v49DetailModal" role="dialog" aria-modal="true" aria-labelledby="v49DetailTitle" hidden data-v23-notr>
+  <div class="v33-modal-back" data-v49mclose></div>
+  <div class="v33-modal-in" role="document">
+    <div class="v33-modal-h"><b id="v49DetailTitle">커뮤니티 글 상세</b><button type="button" class="v33-modal-x" data-v49mclose aria-label="닫기" data-v49al="닫기">✕</button></div>
+    <div class="v33-modal-b" id="v49DetailBody"></div>
+  </div>
+</div>
+<!--/v49:modals-->
 <!--v30:modals-->
 <div class="v29-modal v30-modal" id="v30TransitModal" role="dialog" aria-modal="true" aria-labelledby="v30TransitTitle" hidden>
   <div class="v29-mbd" data-v30mclose></div>
@@ -5667,7 +5805,7 @@
     <span class="v48-am-ic" aria-hidden="true">▦</span> <span class="v48-am-tx">전체메뉴 — 모든 기능 한눈에</span> <span class="v48-am-caret" aria-hidden="true">▾</span>
   </button>
   <div class="v48-am-body" id="v48AmBody">
-<div class="v48-am-g"><h4 class="v48-am-gh">여행 준비</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile v48b-ai-tile" data-v48amgo="ai"><span class="v48-am-t-ic" aria-hidden="true">🤖</span><span class="v48-am-t-tx">AI 코스</span></button><button type="button" class="v48-am-tile" data-v25act="map"><span class="v48-am-t-ic" aria-hidden="true">🗺️</span><span class="v48-am-t-tx">지도에서 코스 그리기</span></button><button type="button" class="v48-am-tile" data-v31go="planner"><span class="v48-am-t-ic" aria-hidden="true">🧭</span><span class="v48-am-t-tx">맞춤 일정 만들기</span></button><button type="button" class="v48-am-tile" data-v48amgo="route"><span class="v48-am-t-ic" aria-hidden="true">🛣️</span><span class="v48-am-t-tx">내 동선</span></button><button type="button" class="v48-am-tile" data-v48amgo="eta"><span class="v48-am-t-ic" aria-hidden="true">📍</span><span class="v48-am-t-tx">내 위치 도착시간</span></button><button type="button" class="v48-am-tile" data-v39go="budget"><span class="v48-am-t-ic" aria-hidden="true">🧮</span><span class="v48-am-t-tx">여행 경비 계산기</span></button></div></div><div class="v48-am-g"><h4 class="v48-am-gh">여행 정보</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile" data-v22q="cities"><span class="v48-am-t-ic" aria-hidden="true">🏞️</span><span class="v48-am-t-tx">18개 시·군</span></button><button type="button" class="v48-am-tile" data-gw20cat="spot"><span class="v48-am-t-ic" aria-hidden="true">✨</span><span class="v48-am-t-tx">명소</span></button><button type="button" class="v48-am-tile" data-v22q="eat"><span class="v48-am-t-ic" aria-hidden="true">🍽️</span><span class="v48-am-t-tx">맛집·카페</span></button><button type="button" class="v48-am-tile" data-v22q="stay"><span class="v48-am-t-ic" aria-hidden="true">🏨</span><span class="v48-am-t-tx">숙소·예약</span></button><button type="button" class="v48-am-tile" data-v22q="activity"><span class="v48-am-t-ic" aria-hidden="true">🏂</span><span class="v48-am-t-tx">액티비티·스포츠</span></button><button type="button" class="v48-am-tile" data-gw20tool="festival"><span class="v48-am-t-ic" aria-hidden="true">🎉</span><span class="v48-am-t-tx">축제·지역화폐</span></button><button type="button" class="v48-am-tile" data-v31go="pethub"><span class="v48-am-t-ic" aria-hidden="true">🐶</span><span class="v48-am-t-tx">테마·반려견</span></button></div></div><div class="v48-am-g"><h4 class="v48-am-gh">편의·혜택</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile" data-gw20tool="treasure"><span class="v48-am-t-ic" aria-hidden="true">🏴‍☠️</span><span class="v48-am-t-tx">보물찾기</span></button><button type="button" class="v48-am-tile" data-gw20tool="reward"><span class="v48-am-t-ic" aria-hidden="true">🎁</span><span class="v48-am-t-tx">쿠폰·지역화폐</span></button><button type="button" class="v48-am-tile" data-v48amgo="lang"><span class="v48-am-t-ic" aria-hidden="true">🌐</span><span class="v48-am-t-tx">언어 바꾸기</span></button><button type="button" class="v48-am-tile" data-v48amgo="size"><span class="v48-am-t-ic" aria-hidden="true">🔍</span><span class="v48-am-t-tx">글씨 크기</span></button><button type="button" class="v48-am-tile" data-v29open="code"><span class="v48-am-t-ic" aria-hidden="true">🗂</span><span class="v48-am-t-tx">내 계정·일정 코드</span></button><button type="button" class="v48-am-tile" data-v30go="partner"><span class="v48-am-t-ic" aria-hidden="true">🏢</span><span class="v48-am-t-tx">업체 입점·제휴 문의</span></button></div></div><div class="v48-am-g"><h4 class="v48-am-gh">기타</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile" data-v48amgo="news"><span class="v48-am-t-ic" aria-hidden="true">📣</span><span class="v48-am-t-tx">공지·업데이트</span></button><button type="button" class="v48-am-tile" data-v48amgo="info"><span class="v48-am-t-ic" aria-hidden="true">ⓘ</span><span class="v48-am-t-tx">ⓘ 안내</span></button><button type="button" class="v48-am-tile" data-v48amgo="admin" data-v48admin="1" hidden><span class="v48-am-t-ic" aria-hidden="true">🔒</span><span class="v48-am-t-tx">관리자</span></button></div></div>  </div>
+<div class="v48-am-g"><h4 class="v48-am-gh">여행 준비</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile v48b-ai-tile" data-v48amgo="ai"><span class="v48-am-t-ic" aria-hidden="true">🤖</span><span class="v48-am-t-tx">AI 코스</span></button><button type="button" class="v48-am-tile" data-v25act="map"><span class="v48-am-t-ic" aria-hidden="true">🗺️</span><span class="v48-am-t-tx">지도에서 코스 그리기</span></button><button type="button" class="v48-am-tile" data-v31go="planner"><span class="v48-am-t-ic" aria-hidden="true">🧭</span><span class="v48-am-t-tx">맞춤 일정 만들기</span></button><button type="button" class="v48-am-tile" data-v48amgo="route"><span class="v48-am-t-ic" aria-hidden="true">🛣️</span><span class="v48-am-t-tx">내 동선</span></button><button type="button" class="v48-am-tile" data-v48amgo="eta"><span class="v48-am-t-ic" aria-hidden="true">📍</span><span class="v48-am-t-tx">내 위치 도착시간</span></button><button type="button" class="v48-am-tile" data-v39go="budget"><span class="v48-am-t-ic" aria-hidden="true">🧮</span><span class="v48-am-t-tx">여행 경비 계산기</span></button></div></div><div class="v48-am-g"><h4 class="v48-am-gh">여행 정보</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile" data-v22q="cities"><span class="v48-am-t-ic" aria-hidden="true">🏞️</span><span class="v48-am-t-tx">18개 시·군</span></button><button type="button" class="v48-am-tile" data-gw20cat="spot"><span class="v48-am-t-ic" aria-hidden="true">✨</span><span class="v48-am-t-tx">명소</span></button><button type="button" class="v48-am-tile" data-v22q="eat"><span class="v48-am-t-ic" aria-hidden="true">🍽️</span><span class="v48-am-t-tx">맛집·카페</span></button><button type="button" class="v48-am-tile" data-v22q="stay"><span class="v48-am-t-ic" aria-hidden="true">🏨</span><span class="v48-am-t-tx">숙소·예약</span></button><button type="button" class="v48-am-tile" data-v22q="activity"><span class="v48-am-t-ic" aria-hidden="true">🏂</span><span class="v48-am-t-tx">액티비티·스포츠</span></button><button type="button" class="v48-am-tile" data-gw20tool="festival"><span class="v48-am-t-ic" aria-hidden="true">🎉</span><span class="v48-am-t-tx">축제·지역화폐</span></button><button type="button" class="v48-am-tile" data-v31go="pethub"><span class="v48-am-t-ic" aria-hidden="true">🐶</span><span class="v48-am-t-tx">테마·반려견</span></button></div></div><div class="v48-am-g"><h4 class="v48-am-gh">편의·혜택</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile" data-gw20tool="treasure"><span class="v48-am-t-ic" aria-hidden="true">🏴‍☠️</span><span class="v48-am-t-tx">보물찾기</span></button><button type="button" class="v48-am-tile" data-gw20tool="reward"><span class="v48-am-t-ic" aria-hidden="true">🎁</span><span class="v48-am-t-tx">쿠폰·지역화폐</span></button><button type="button" class="v48-am-tile" data-v48amgo="lang"><span class="v48-am-t-ic" aria-hidden="true">🌐</span><span class="v48-am-t-tx">언어 바꾸기</span></button><button type="button" class="v48-am-tile" data-v48amgo="size"><span class="v48-am-t-ic" aria-hidden="true">🔍</span><span class="v48-am-t-tx">글씨 크기</span></button><button type="button" class="v48-am-tile" data-v29open="code"><span class="v48-am-t-ic" aria-hidden="true">🗂</span><span class="v48-am-t-tx">내 계정·일정 코드</span></button><button type="button" class="v48-am-tile" data-v30go="partner"><span class="v48-am-t-ic" aria-hidden="true">🏢</span><span class="v48-am-t-tx">업체 입점·제휴 문의</span></button></div></div><div class="v48-am-g"><h4 class="v48-am-gh">커뮤니티</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile v49-comm-tile" data-v49go="community"><span class="v48-am-t-ic" aria-hidden="true">💬</span><span class="v48-am-t-tx">커뮤니티</span></button><button type="button" class="v48-am-tile v49-comm-tile" data-v49go="lostfound"><span class="v48-am-t-ic" aria-hidden="true">🧳</span><span class="v48-am-t-tx">분실물 신고·습득</span></button><button type="button" class="v48-am-tile v49-comm-tile" data-v49go="account"><span class="v48-am-t-ic" aria-hidden="true">👤</span><span class="v48-am-t-tx">로그인·내 계정</span></button></div></div><div class="v48-am-g"><h4 class="v48-am-gh">기타</h4><div class="v48-am-grid"><button type="button" class="v48-am-tile" data-v48amgo="news"><span class="v48-am-t-ic" aria-hidden="true">📣</span><span class="v48-am-t-tx">공지·업데이트</span></button><button type="button" class="v48-am-tile" data-v48amgo="info"><span class="v48-am-t-ic" aria-hidden="true">ⓘ</span><span class="v48-am-t-tx">ⓘ 안내</span></button><button type="button" class="v48-am-tile" data-v48amgo="admin" data-v48admin="1" hidden><span class="v48-am-t-ic" aria-hidden="true">🔒</span><span class="v48-am-t-tx">관리자</span></button></div></div>  </div>
 </div><section class="gw20-sec v39-drgroup" id="v39DrMap"><h3><span aria-hidden="true">🗺️</span> 지도·코스</h3><p class="gw20-sec-n">지도에 동선을 그리고, 조건을 고르면 최단 코스를 자동으로 짜 줍니다.</p><div class="v27-acts" id="v25Acts" role="group" aria-label="핵심 행동 2가지 — 바로 코스 추천받기 · 지도에서 동선 찍기" data-v23-notr><button type="button" class="v27-act v27-act-course" data-v25act="ai" id="v25ActAi"><span class="v27-act-ic" aria-hidden="true">🧭</span><span class="v27-act-tx"><b>바로 코스 추천받기</b><span>출발지·취향만 고르면 최단 코스를 자동 편성</span></span><span class="v27-act-go" aria-hidden="true">→</span></button><button type="button" class="v27-act v27-act-map" data-v25act="map" id="v25ActMap"><span class="v27-act-ic" aria-hidden="true">🗺️</span><span class="v27-act-tx"><b>지도에서 동선 찍기</b><span>시·군 핀을 눌러 순서대로 경유지 담기</span></span><span class="v27-act-go" aria-hidden="true">→</span></button></div><div class="gw20-tools"><button type="button" class="gw20-tool" data-v31go="planner">🎨 조건으로 코스 맞춤 설정</button><button type="button" class="gw20-tool" data-gw20tool="routeMap">🗺️ 지도에서 동선 그리기</button><button type="button" class="gw20-tool" data-v31go="pethub">🐶 반려견 여행 전문관</button></div></section><section class="gw20-sec v39-drgroup" id="v39DrExplore"><h3><span aria-hidden="true">🧭</span> 장소 탐색</h3><p class="gw20-sec-n">지역·시·군·맛집 메뉴별로 장소를 빠르게 찾아봅니다.</p><div class="v22-quick" role="group" aria-label="빠른 메뉴 5가지">
       <button type="button" class="v22-q" data-v22q="cities"><span class="v22-q-ic" aria-hidden="true">🗺️</span><b>지역별 여행</b><span class="v22-q-sub">18개 시·군 둘러보기</span></button>
       <button type="button" class="v22-q" data-v22q="eat"><span class="v22-q-ic" aria-hidden="true">🍽️</span><b>맛집·카페</b><span class="v22-q-sub">현지 인기 장소</span></button>
@@ -5745,6 +5883,7 @@
 
 
 <!--v33:built-->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script id="gw-v35-boot">
 /* v35 부트 — data/*.json(fetch) → assets/app.js 실행. fetch 불가(미니앱·file://)면 data/*.js 스크립트 폴백 */
 (function () {
@@ -5802,6 +5941,7 @@
 <!--v47:built-->
 <!--v48:built-->
 <!--v48b:built-->
+<!--v49:built-->
 <!--v34:built-->
 
 <script>
