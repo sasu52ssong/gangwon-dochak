@@ -31823,13 +31823,19 @@ window.__GW48B_PH = {"01 출발지 → 02 여행 지역 → 03 여행 날짜 →
     if (S.tab === 'comm' && !S.comm.on) loadComm();
     if (S.tab === 'lost' && !S.lost.on) loadLost();
   }
-  function goSection(tab) {
-    switchTab(tab || 'comm');
+  function scrollSec() {
     var sec = $('v49CommSec'); if (!sec) return;
     sec.style.scrollMarginTop = '84px';
     try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { sec.scrollIntoView(); } catch (e2) {} }
     try { sec.classList.remove('v22-flash'); void sec.offsetWidth; sec.classList.add('v22-flash'); setTimeout(function () { try { sec.classList.remove('v22-flash'); } catch (e3) {} }, 1400); } catch (e4) {}
+  }
+  function goSection(tab) {
+    switchTab(tab || 'comm');
+    scrollSec();
     try { var d = $('gw20Drawer'); if (d) { var x = d.querySelector('.gw20-dr-x'); if (x) x.click(); } } catch (e5) {}
+    /* 서랍 닫힘·스크롤 잠금 해제 뒤 다시 한 번 맞춰 어떤 타이밍에도 섹션으로 이동 */
+    setTimeout(scrollSec, 160);
+    setTimeout(scrollSec, 480);
   }
 
   /* ── 모달 ── */
