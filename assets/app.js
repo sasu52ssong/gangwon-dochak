@@ -31520,17 +31520,19 @@ window.__GW48B_PH = {"01 출발지 → 02 여행 지역 → 03 여행 날짜 →
     return !!res;
   }
   function refresh() { try { var p = pickApi(); if (p && p.set) p.set({}); } catch (e) {} }
+  function scrollToHub48b() {
+    var hub = $('v39PlanHub') || $('v30Ai');
+    if (!hub) return;
+    hub.style.scrollMarginTop = '92px';
+    try { hub.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) { try { hub.scrollIntoView(); } catch (e3) {} }
+    try { hub.classList.remove('v22-flash'); void hub.offsetWidth; hub.classList.add('v22-flash'); setTimeout(function () { try { hub.classList.remove('v22-flash'); } catch (e4) {} }, 1400); } catch (e5) {}
+  }
   function goAi() {
     try { if (window.__gw48 && window.__gw48.allMenu && window.__gw48.allMenu.go) window.__gw48.allMenu.go('ai'); } catch (e0) {}
-    setTimeout(function () {
-      try { var tab = $('v39TabSimple'); if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click(); } catch (e1) {}
-      var hub = $('v39PlanHub') || $('v30Ai');
-      if (hub) {
-        hub.style.scrollMarginTop = '92px';
-        try { hub.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) { try { hub.scrollIntoView(); } catch (e3) {} }
-        try { hub.classList.remove('v22-flash'); void hub.offsetWidth; hub.classList.add('v22-flash'); setTimeout(function () { try { hub.classList.remove('v22-flash'); } catch (e4) {} }, 1400); } catch (e5) {}
-      }
-    }, 90);
+    setTimeout(function () { try { var tab = $('v39TabSimple'); if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click(); } catch (e1) {} }, 30);
+    /* 서랍 닫힘(스크롤 잠금 해제 ~300ms) 뒤까지 두 번 스크롤해 어느 뷰포트·타이밍에서도 허브로 이동 */
+    setTimeout(scrollToHub48b, 140);
+    setTimeout(scrollToHub48b, 430);
     return true;
   }
   document.addEventListener('click', function (ev) {
