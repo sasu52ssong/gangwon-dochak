@@ -560,14 +560,15 @@
       <div class="ch"><b>일정을 평문으로</b><span class="copy-hint">일정을 길게 눌러 복사 → 카카오톡에 붙여넣기</span></div>
       <pre class="copybox" id="routeCopy" tabindex="0" aria-label="내 동선 평문"></pre>
     </div>
-    <div class="v30-share-row" id="v30ShareRow" role="group" aria-label="일정 공유 — 카톡 공유 · 요약 카드 복사">
-      <button type="button" class="v30-sh-btn kakao" id="v30KakaoShare">💬 카톡 공유</button>
-      <button type="button" class="v30-sh-btn" id="v30KakaoCopy">📋 요약 카드 복사</button>
+    <div class="v30-share-row" id="v30ShareRow" role="group" aria-label="일정 공유 — 공유하기 · 일정 전체 복사 · 일정 URL 복사">
+      <button type="button" class="v30-sh-btn kakao" id="v49cShare">📤 공유하기</button>
+      <button type="button" class="v30-sh-btn" id="v49cCopyAll">📋 일정 전체 복사</button>
+      <button type="button" class="v30-sh-btn" id="v49cCopyUrl">🔗 일정 URL 복사</button>
     </div>
     <div class="v30-sh-card" id="v30ShareCard" hidden>
-      <h4>💬 카카오톡 공유용 요약 카드</h4>
+      <h4>📤 일정 공유 · 복사 미리보기</h4>
       <pre id="v30ShareText"></pre>
-      <p class="v30-sh-note">💬 카톡 공유 = 휴대폰 공유 시트(카카오톡·문자). 공유 시트가 없는 기기에서는 요약 카드를 복사해 붙여넣습니다.</p>
+      <p class="v30-sh-note">카톡·문자·메모·노션·SNS 어디서든 붙여넣기 · 링크를 열면 같은 일정이 바로 보입니다</p>
     </div>
     <p class="route-winter" id="v27RouteNote">🌅 일몰 계산 중…</p>
     <div class="v37-jumpwrap" id="v37BudgetJump">
@@ -623,32 +624,45 @@
     <button type="button" class="v30-ai-clr" id="v30AiClear" aria-label="입력 지우기">↺ 지우기</button>
   </div>
 <div class="v33-pick" id="v33Pick" role="group" aria-labelledby="v33PickT">
-  <div class="v33-pick-h"><b id="v33PickT">👆 버튼으로 쉽게 고르기</b><span>어디? → 며칠? → 누구랑? → 무엇을? · 4가지를 고른 뒤 아래 [✨ 완료 · 코스 만들기]를 눌러 주세요 (지역·동행·취향은 복수 선택)</span><button type="button" class="v33-pick-reset" id="v33PickReset">↺ 다시 고르기</button></div>
+  <div class="v33-pick-h"><b id="v33PickT">👆 버튼으로 쉽게 고르기</b><span>출발(기본 📍 내 현위치) → 어디? → 며칠? → 누구랑? → 무엇을? · 4가지를 고른 뒤 아래 [✨ 완료 · 코스 만들기]를 눌러 주세요 (지역·동행·취향은 복수 선택)</span><button type="button" class="v33-pick-reset" id="v33PickReset">↺ 다시 고르기</button></div>
+  <div class="v33-pick-step" id="v33PickFrom" data-v33group="from" role="group" aria-label="어디서 출발?">
+    <span class="v33-pick-lab">1️⃣ 어디서 출발? <small class="v48-pick-sm">기본 · 📍 내 현위치</small></span>
+    <div class="v33-pick-opts v49c-from">
+      <button type="button" class="v33-pick-btn" data-v33val="my" aria-pressed="true">📍 내 현위치</button>
+      <button type="button" class="v33-pick-btn" data-v33val="서울" aria-pressed="false">서울</button>
+      <button type="button" class="v33-pick-btn" data-v33val="부산" aria-pressed="false">부산</button>
+      <button type="button" class="v33-pick-btn" data-v33val="대전" aria-pressed="false">대전</button>
+      <button type="button" class="v33-pick-btn" data-v33val="대구" aria-pressed="false">대구</button>
+      <button type="button" class="v33-pick-btn" data-v33val="인천" aria-pressed="false">인천</button>
+      <button type="button" class="v33-pick-btn" data-v33val="수원" aria-pressed="false">수원</button>
+      <button type="button" class="v33-pick-btn" data-v33val="광주" aria-pressed="false">광주</button>
+    </div>
+  </div>
   <div class="v33-pick-step" id="v33PickWhere" data-v33group="where" role="group" aria-label="어디로 갈까요">
-    <span class="v33-pick-lab">1️⃣ 어디로 갈까요? <small class="v48-pick-sm">18개 시·군 · 여러 개 선택</small></span>
+    <span class="v33-pick-lab">2️⃣ 어디로 갈까요? <small class="v48-pick-sm">18개 시·군 · 여러 개 선택</small></span>
     <div class="v33-pick-opts v48-pick18">
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="sokcho" aria-pressed="false">🦑 속초</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="inje" aria-pressed="false">🌲 인제</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="goseong" aria-pressed="false">🌊 고성</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="yangyang" aria-pressed="false">🏄 양양</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="donghae" aria-pressed="false">🌅 동해</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="jeongseon" aria-pressed="false">🎵 정선</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="samcheok" aria-pressed="false">🕳️ 삼척</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="wonju" aria-pressed="false">🎨 원주</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="gangneung" aria-pressed="false">☕ 강릉</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="chuncheon" aria-pressed="false">🍗 춘천</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="pyeongchang" aria-pressed="false">🐑 평창</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="taebaek" aria-pressed="false">⛰️ 태백</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="hongcheon" aria-pressed="false">🌽 홍천</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="hoengseong" aria-pressed="false">🐄 횡성</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="yeongwol" aria-pressed="false">⭐ 영월</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="cheorwon" aria-pressed="false">🕊️ 철원</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="hwacheon" aria-pressed="false">🐟 화천</button>
-      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="yanggu" aria-pressed="false">🎯 양구</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="sokcho" aria-pressed="false">🦑 겉바속초</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="inje" aria-pressed="false">🌲 인제가자</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="goseong" aria-pressed="false">🌊 고성방가</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="yangyang" aria-pressed="false">🏄 의기양양</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="donghae" aria-pressed="false">🌅 동해번쩍</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="jeongseon" aria-pressed="false">🎵 정선넘네</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="samcheok" aria-pressed="false">🕳️ 삼척동자</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="wonju" aria-pressed="false">🎨 원주율</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="gangneung" aria-pressed="false">☕ 강릉해</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="chuncheon" aria-pressed="false">🍗 춘천천히</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="pyeongchang" aria-pressed="false">🐑 앞날평창</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="taebaek" aria-pressed="false">⛰️ 태백점</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="hongcheon" aria-pressed="false">🌽 홍천만별</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="hoengseong" aria-pressed="false">🐄 횡성수설</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="yeongwol" aria-pressed="false">⭐ 세월영월</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="cheorwon" aria-pressed="false">🕊️ 철두철원</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="hwacheon" aria-pressed="false">🐟 화천만개</button>
+      <button type="button" class="v33-pick-btn v48-pick-city" data-v33val="yanggu" aria-pressed="false">🎯 양구만족</button>
     </div>
   </div>
   <div class="v33-pick-step" id="v33PickDays" data-v33group="days" role="group" aria-label="며칠 동안?">
-    <span class="v33-pick-lab">2️⃣ 며칠 동안?</span>
+    <span class="v33-pick-lab">3️⃣ 며칠 동안?</span>
     <div class="v33-pick-opts">
       <button type="button" class="v33-pick-btn" data-v33val="day" aria-pressed="false">☀️ 당일</button>
       <button type="button" class="v33-pick-btn" data-v33val="two" aria-pressed="false">🌙 1박 2일</button>
@@ -656,7 +670,7 @@
     </div>
   </div>
   <div class="v33-pick-step" id="v33PickWho" data-v33group="who" role="group" aria-label="누구랑?">
-    <span class="v33-pick-lab">3️⃣ 누구랑?</span>
+    <span class="v33-pick-lab">4️⃣ 누구랑?</span>
     <div class="v33-pick-opts">
       <button type="button" class="v33-pick-btn" data-v33val="family" aria-pressed="false">👨‍👩‍👧 가족·아이</button>
       <button type="button" class="v33-pick-btn" data-v33val="parents" aria-pressed="false">👴 어르신·부모님</button>
@@ -666,7 +680,7 @@
     </div>
   </div>
   <div class="v33-pick-step" id="v33PickWhat" data-v33group="what" role="group" aria-label="무엇을 할까요 — 취향·테마 복수 선택">
-    <span class="v33-pick-lab">4️⃣ 무엇을? <small class="v48-pick-sm">취향·테마 · 여러 개 선택</small></span>
+    <span class="v33-pick-lab">5️⃣ 무엇을? <small class="v48-pick-sm">취향·테마 · 여러 개 선택</small></span>
     <div class="v33-pick-opts v48-pickwhat">
       <button type="button" class="v33-pick-btn v48-pick-any" data-v33val="any" aria-pressed="true">전체</button>
       <button type="button" class="v33-pick-btn" data-v33val="eat" aria-pressed="false">🍽️ 맛집·카페</button>
@@ -5944,6 +5958,7 @@
 <!--v48b:built-->
 <!--v49:built-->
 <!--v49b:built-->
+<!--v49c:built-->
 <!--v34:built-->
 
 <script>

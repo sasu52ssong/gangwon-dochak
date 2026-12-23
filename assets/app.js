@@ -3878,7 +3878,12 @@
   }
   function originPoint() {
     if (S.org === 'route') S.org = 'my'; /* v23f: 그린 동선은 출발지가 아니다 — 경유지 토글(S.via)로 분리 */
-    if (S.org === 'my') return S.my || myFromSaved();
+    if (S.org === 'my') {
+      var mp = S.my || myFromSaved();
+      if (mp) return mp;
+      if (window.__gw49c && window.__gw49c.fallbackPoint) return window.__gw49c.fallbackPoint();
+      return null;
+    }
     if (S.org.indexOf('h:') === 0) {
       var c = S.org.slice(2), h = D.hubs[c];
       return h ? { la: h[0], lo: h[1], name: h[2] } : null;
@@ -16481,6 +16486,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       explicit = true;
       var frag = text.slice(Math.max(0, m.index - 24), m.index);
       frag = frag.replace(/[,.!?~]\s*$/, '');
+      if (/현위치|현재\s*위치|내\s*위치/.test(frag)) return { gps: true, entry: null, name: '내 위치', label: '내 위치', la: null, ln: null, pid: '' };
       hit = matchEntryIn(frag);
     }
     if (!hit) {
@@ -16493,6 +16499,10 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       }
       if (!hit && !explicit) hit = fallbackHit;
       if (!hit && fallbackHit && explicit) hit = null;
+    }
+    if (!hit) {
+      var ar = /→|->/.exec(text);
+      if (ar) { var af = text.slice(Math.max(0, ar.index - 16), ar.index).replace(/[,.!?~]\s*$/, ''); hit = matchEntryIn(af); }
     }
     if (!hit) return null;
     var e = hit.e;
@@ -16619,6 +16629,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
   function clickChip(sel) { var b = qs(sel); if (b) b.click(); }
   function setOriginSelect(origin) {
     var sel = el('gwpOrg'); if (!sel || !origin) return '';
+    if (origin.gps) { sel.value = 'my'; sel.dispatchEvent(new Event('change', { bubbles: true })); return 'my'; }
     var val = '', opts = qsa('option', sel);
     function hasVal(v) { return !!(v && sel.querySelector('option[value="' + String(v).replace(/"/g, '\\"') + '"]')); }
     if (origin.pid && hasVal('o:' + origin.pid)) val = 'o:' + origin.pid;
@@ -16697,7 +16708,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
         if (!has) state.relaxCity[cid] = 1;
       });
     }
-    if (p.origin) setOriginSelect(p.origin);
+    if (p.origin) setOriginSelect(p.origin); else setOriginSelect({ gps: true });
     if (p.cities && p.cities.length) {
       try {
         if (window.__GW17) {
@@ -18016,7 +18027,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       var raw = n.nodeValue;
       if (!raw || raw.length < 3) continue;
       var out = cleanString(raw, false);
-      if (out !== raw) hits.push([n, out]);
+      if (out !== raw) { var ld = (/^\s/.test(raw) && out) ? ' ' : '', tr = (/\s$/.test(raw) && out) ? ' ' : ''; hits.push([n, ld + out + tr]); }
     }
     hits.forEach(function (h) { h[0].nodeValue = h[1]; });
   }
@@ -21266,6 +21277,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
      💬 카톡 공유 — 모바일 공유 시트(navigator.share) + 요약 카드 복사
      ══════════════════════════════════════════════════════════════════════ */
   function routeSummaryText() {
+    try { if (window.__gw49c && window.__gw49c.shareText) return window.__gw49c.shareText(); } catch (e49c) {}
     var ids = []; try { ids = (window.__GW17 && window.__GW17.ids) ? (window.__GW17.ids() || []) : []; } catch (e) {}
     var url = '';
     try { url = (window.__GW20 && window.__GW20.link) ? window.__GW20.link() : location.href.split('#')[0]; } catch (e2) { url = location.href; }
@@ -21601,7 +21613,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     var html = '';
 
     /* 1) 출발지·도착지 분석 */
-    var orgTxt = p.origin ? (p.origin.label || p.origin.name) : '';
+    var orgTxt = p.origin ? (p.origin.label || p.origin.name) : ((window.__gw49c && window.__gw49c.originLabel) ? window.__gw49c.originLabel() : '');
     var routeTxt = (orgTxt || '출발지 미정') + ' → ' + (cnames.length ? cnames.join(' · ') : '도착지 미정');
     var tags = [];
     tags.push('<span class="v30-tag">🕒 ' + esc(BD_LB[p.budget] || '당일') + '</span>');
@@ -21902,8 +21914,9 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       }
 
       /* 카톡 공유 */
-      if (t.closest('#v30KakaoShare') || t.closest('[data-v30sh="kakao"]')) { ev.preventDefault(); doKakaoShare(); return; }
-      if (t.closest('#v30KakaoCopy') || t.closest('[data-v30sh="card"]')) { ev.preventDefault(); copySummaryCard(); return; }
+      if (t.closest('#v49cShare') || t.closest('#v30KakaoShare') || t.closest('[data-v30sh="kakao"]')) { ev.preventDefault(); if (window.__gw49c) window.__gw49c.doShare(); return; }
+      if (t.closest('#v49cCopyAll') || t.closest('#v30KakaoCopy') || t.closest('[data-v30sh="card"]')) { ev.preventDefault(); if (window.__gw49c) window.__gw49c.copyAll(); return; }
+      if (t.closest('#v49cCopyUrl')) { ev.preventDefault(); if (window.__gw49c) window.__gw49c.copyUrl(); return; }
 
       /* 렌터카 */
       var rc = t.closest('[data-v30rentcity]');
@@ -22955,7 +22968,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
   }
 
   function petOneClick() {
-    var txt = '서울에서 출발해서 강릉과 양양을 여행하고 싶어. 반려견과 함께하는 1박 2일 여행이고 맛집도 포함해 줘.';
+    var txt = '현위치에서 출발해서 강릉과 양양을 여행하고 싶어. 반려견과 함께하는 1박 2일 여행이고 맛집도 포함해 줘.';
     var inp = el('v30AiInput'); if (inp) inp.value = txt;
     aiState.txt = txt; aiState.rebuilds = 0; aiState.note = ''; aiState.skipSpot = {}; aiState.skipEat = {};
     var chipC = qs('#gwpForm [data-gwp-w="clear"]');
@@ -23509,7 +23522,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
 
   function buildPickSentence() {
     if (!pick.where || !pick.days || !pick.who) return '';
-    return '서울에서 출발해서 ' + PLACES[pick.where] + ' ' + DAYS[pick.days] + ', ' + WHO[pick.who] +
+    return '현위치에서 출발해서 ' + PLACES[pick.where] + ' ' + DAYS[pick.days] + ', ' + WHO[pick.who] +
       ' 여행하고 싶어. 맛집도 포함해 줘.';
   }
 
@@ -23765,7 +23778,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
   };
   var DAYS = { day: '당일치기로', two: '1박 2일로', three: '2박 3일로' };
   var WHO = { family: '가족·아이', parents: '부모님', dog: '반려견', couple: '연인', solo: '혼자' };
-  var pick = { where: [], days: '', who: [], what: [] };
+  var pick = { from: 'my', where: [], days: '', who: [], what: [] };
   var WHATK = { eat: '맛집·카페', culture: '문화·역사', nature: '자연·등산', active: '액티비티', heal: '힐링·휴양', shop: '시장·쇼핑' };
   var lastSentence = '';
   var runT = null;
@@ -23815,14 +23828,15 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     return n;
   }
   function syncPickBtns() {
-    var groups = [['v33PickWhere', 'where'], ['v33PickDays', 'days'], ['v33PickWho', 'who'], ['v33PickWhat', 'what']];
+    var groups = [['v33PickFrom', 'from'], ['v33PickWhere', 'where'], ['v33PickDays', 'days'], ['v33PickWho', 'who'], ['v33PickWhat', 'what']];
     for (var g = 0; g < groups.length; g++) {
       var root = $(groups[g][0]), key = groups[g][1];
       if (!root) continue;
       var bs = root.querySelectorAll('[data-v33val]');
       for (var i = 0; i < bs.length; i++) {
         var v = bs[i].getAttribute('data-v33val'), on = false;
-        if (key === 'days') on = (pick.days === v);
+        if (key === 'from') on = (pick.from === v);
+        else if (key === 'days') on = (pick.days === v);
         else if (key === 'what') on = (v === 'any') ? (!pick.what.length || pick.what.indexOf('any') >= 0) : (pick.what.indexOf(v) >= 0);
         else on = pick[key].indexOf(v) >= 0;
         bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -23845,7 +23859,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     }
     var ws = (pick.what || []).filter(function (w) { return w !== 'any'; });
     var tail = ws.length ? (ws.map(function (w) { return WHATK[w] || w; }).join(', ') + ' 위주로 짜줘.') : '취향은 상관없어.';
-    return '서울에서 출발해서 ' + placeTxt + (hasJong(placeTxt) ? '을 ' : '를 ') + DAYS[pick.days] + ' ' +
+    return ((pick.from && pick.from !== 'my') ? (pick.from + '에서 출발해서 ') : '현위치에서 출발해서 ') + placeTxt + (hasJong(placeTxt) ? '을 ' : '를 ') + DAYS[pick.days] + ' ' +
       whoTxt + ' 여행하고 싶어. ' + tail;
   }
   function runPick() {
@@ -23882,17 +23896,18 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
     }
   }
   function resetPick() {
-    pick.where = []; pick.days = ''; pick.who = []; pick.what = [];
+    pick.from = 'my'; pick.where = []; pick.days = ''; pick.who = []; pick.what = [];
     lastSentence = '';
     clearTimeout(runT); runT = null;
     syncPickBtns(); pickStatus();
     var out = $('v30AiOut'); if (out) { out.hidden = true; out.innerHTML = ''; }
   }
   function pickState() {
-    return { where: pick.where.slice(), days: pick.days, who: pick.who.slice(), what: (pick.what || []).slice(), sentence: lastSentence };
+    return { from: pick.from, where: pick.where.slice(), days: pick.days, who: pick.who.slice(), what: (pick.what || []).slice(), sentence: lastSentence };
   }
   function pickSet(o) {
     o = o || {};
+    if (o.from) pick.from = o.from;
     if (o.where) pick.where = o.where.slice();
     if (o.days != null) pick.days = o.days;
     if (o.who) pick.who = o.who.slice();
@@ -23912,7 +23927,14 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       var gw = pb.closest('[data-v33group]');
       var grp = gw ? gw.getAttribute('data-v33group') : '';
       var val = pb.getAttribute('data-v33val');
-      if (grp === 'days') {
+      if (grp === 'from') {
+        pick.from = val || 'my';
+        syncPickBtns();
+        pickStatus();
+        try { document.dispatchEvent(new CustomEvent('gw48:pickchange', { detail: pickState() })); } catch (eF) {}
+        if (pick.where.length && pick.days && pick.who.length) runPick();
+        return;
+      } else if (grp === 'days') {
         pick.days = (pick.days === val ? '' : val);
       } else if (grp === 'where') {
         var iw = pick.where.indexOf(val);
@@ -32584,3 +32606,15 @@ window.__GW49B_PH = {"하나의 여행 일정 엔진 — 🤖 간편 입력(AI �
   window.__gw49b = { version: 'v49b', apply: applyAll, destOf: destOf, nDir: nDir, kDir: kDir, t: T, legal: LEGAL };
 })();
 /* v49b:built */
+
+/* ══ 강원도착 v49c 사전(EN/日/中) — v48·v36 사전에 병합 ══ */
+window.__GW49C_PH = {"1️⃣ 어디서 출발?":["1️⃣ Where do you start?","1️⃣ どこから出発？","1️⃣ 从哪里出发？"],"기본 · 📍 내 현위치":["Default · 📍 My location","既定 · 📍 現在地","默认 · 📍 我的位置"],"2️⃣ 어디로 갈까요?":["2️⃣ Where shall we go?","2️⃣ どこへ行きますか？","2️⃣ 要去哪里？"],"3️⃣ 며칠 동안?":["3️⃣ For how many days?","3️⃣ 何日間？","3️⃣ 玩几天？"],"4️⃣ 누구랑?":["4️⃣ With whom?","4️⃣ 誰と？","4️⃣ 和谁一起？"],"5️⃣ 무엇을?":["5️⃣ What do you want to do?","5️⃣ 何を？","5️⃣ 想做什么？"],"출발(기본 📍 내 현위치) → 어디? → 며칠? → 누구랑? → 무엇을? · 4가지를 고른 뒤 아래 [✨ 완료 · 코스 만들기]를 눌러 주세요 (지역·동행·취향은 복수 선택)":["Start (default 📍 My location) → Where? → How many days? → With whom? → What? · Pick 4 and tap [✨ Done · Build course] below (multiple regions·companions·themes allowed)","出発（既定 📍 現在地）→ どこ？ → 何日？ → 誰と？ → 何を？ · 4つ選んで下の [✨ 完了 · コース作成] を押してください（地域・同行者・好みは複数選択可）","出发（默认 📍 我的位置）→ 去哪里？ → 玩几天？ → 和谁？ → 做什么？ · 选好4项后点击下方 [✨ 完成 · 生成路线]（地区·同行·偏好可多选）"],"📍 내 현위치":["📍 My location","📍 現在地","📍 我的位置"],"🦑 겉바속초":["🦑 Sokcho","🦑 束草","🦑 束草"],"🌲 인제가자":["🌲 Inje","🌲 インジェ","🌲 仁济"],"🌊 고성방가":["🌊 Goseong","🌊 ゴソン","🌊 高城"],"🏄 의기양양":["🏄 Yangyang","🏄 ヤンヤン","🏄 杨阳"],"🌅 동해번쩍":["🌅 East Sea","🌅 東海","🌅 东海"],"🎵 정선넘네":["🎵 Jeongseon","🎵 ジョンソン","🎵 正善"],"🕳️ 삼척동자":["🕳️ Samcheok","🕳️ サムチョク","🕳️ 三陟"],"🎨 원주율":["🎨 Wonju","🎨 原州","🎨 原州"],"☕ 강릉해":["☕ Gangneung","☕ 江陵","☕ 江陵"],"🍗 춘천천히":["🍗 Chuncheon","🍗 春川","🍗 春川"],"🐑 앞날평창":["🐑 Pyeongchang","🐑 平昌","🐑 平昌"],"⛰️ 태백점":["⛰️ Taebaek","⛰️ 太白","⛰️ 泰白"],"🌽 홍천만별":["🌽 Hongcheon","🌽 ホンチョン","🌽 洪川"],"🐄 횡성수설":["🐄 Hoengseong","🐄 ホンソン","🐄 横城"],"⭐ 세월영월":["⭐ Yeongwol","⭐ 永州","⭐ 英月"],"🕊️ 철두철원":["🕊️ Cheorwon","🕊️ チョルウォン","🕊️ Cheorwon"],"🐟 화천만개":["🐟 Hwacheon","🐟 華川","🐟 华川"],"🎯 양구만족":["🎯 Yanggu","🎯 楊谷","🎯 杨谷"],"📤 공유하기":["📤 Share","📤 共有","📤 分享"],"📋 일정 전체 복사":["📋 Copy full itinerary","📋 日程全文コピー","📋 复制完整行程"],"🔗 일정 URL 복사":["🔗 Copy itinerary URL","🔗 日程URLコピー","🔗 复制行程链接"],"일정 공유 — 공유하기 · 일정 전체 복사 · 일정 URL 복사":["Share itinerary — Share · Copy full itinerary · Copy itinerary URL","日程共有 — 共有 · 日程全文コピー · 日程URLコピー","行程分享 — 分享 · 复制完整行程 · 复制行程链接"],"📤 일정 공유 · 복사 미리보기":["📤 Itinerary share · copy preview","📤 日程共有・コピー プレビュー","📤 行程分享 · 复制预览"],"카톡·문자·메모·노션·SNS 어디서든 붙여넣기 · 링크를 열면 같은 일정이 바로 보입니다":["Paste into KakaoTalk, text, notes, Notion or SNS — open the link to see the same itinerary","KakaoTalk・SMS・メモ・Notion・SNSどこにでも貼り付け · リンクを開くと同じ日程がすぐ表示されます","可粘贴到 KakaoTalk·短信·备忘录·Notion·SNS · 打开链接即可看到同一行程"],"위치 확인 불가로 서울역 기준 · 변경 가능":["Location unavailable — using Seoul Station as start · changeable","位置情報を取得できないためソウル駅基準 · 変更可能","无法确认位置，按首尔站出发 · 可更改"],"위치 확인 중이에요 — 잠시 후 현위치 기준으로 자동 변경됩니다":["Checking your location — will switch to your current location shortly","位置を確認中 — まもなく現在地基準に自動で切り替わります","正在确认位置 — 稍后将自动切换为当前位置"],"📍 내 위치 다시 잡기":["📍 Find my location again","📍 現在地を再取得","📍 重新获取我的位置"],"위치를 못 받았어요 — 서울역 기준 그대로":["Couldn't get your location — still using Seoul Station","位置を取得できませんでした — ソウル駅基準のまま","无法获取位置 — 继续按首尔站出发"],"현위치를 출발지로 잡았어요 — 일정을 다시 계산했어요":["Set your current location as the start — recalculated the itinerary","現在地を出発地に設定しました — 日程を再計算しました","已将当前位置设为出发地 — 已重新计算行程"],"공유 창을 열었어요 — 카톡·문자 등 원하는 앱으로 보내세요":["Share sheet opened — send via KakaoTalk, SMS or any app","共有シートを開きました — KakaoTalkやSMSなどお好みのアプリで送信してください","已打开分享面板 — 可通过 KakaoTalk、短信等任意应用发送"],"공유 창을 열지 못해 일정을 복사했어요 — 붙여넣어 공유해 주세요":["Couldn't open the share sheet — copied the itinerary, paste it to share","共有シートを開けなかったため日程をコピーしました — 貼り付けて共有してください","无法打开分享面板，已复制行程 — 请粘贴分享"],"이 기기는 공유 시트를 지원하지 않아 일정을 복사했어요 — 붙여넣어 공유해 주세요":["This device doesn't support the share sheet — copied the itinerary, paste it to share","この端末は共有シートに対応していないため日程をコピーしました — 貼り付けて共有してください","此设备不支持分享面板，已复制行程 — 请粘贴分享"],"복사가 막혀 있어요 — 미리보기를 길게 눌러 복사해 주세요":["Copy is blocked — long-press the preview to copy","コピーがブロックされています — プレビューを長押ししてコピーしてください","复制被阻止 — 请长按预览进行复制"],"일정 전체를 복사했어요 — 어디든 붙여넣기":["Copied the full itinerary — paste anywhere","日程全文をコピーしました — どこにでも貼り付け","已复制完整行程 — 可粘贴到任何地方"],"일정 URL을 복사했어요 — 열면 같은 일정이 그대로 복원됩니다":["Copied the itinerary URL — opening it restores the same itinerary","日程URLをコピーしました — 開くと同じ日程がそのまま復元されます","已复制行程链接 — 打开即可完整恢复同一行程"],"공유된 일정을 불러왔어요":["Loaded the shared itinerary","共有された日程を読み込みました","已加载分享的行程"],"아직 만든 일정이 없어요 — 맞춤 일정에서 코스를 먼저 만들어 주세요":["No itinerary yet — build a course in the planner first","まだ日程がありません — プランナーでコースを先に作成してください","还没有行程 — 请先在定制日程中生成路线"],"🧭 강원도착 맞춤 일정":["🧭 Gangwon Dochak custom itinerary","🧭 江原到着 カスタム日程","🧭 江原到达 定制行程"],"📋 시간표":["📋 Timetable","📋 タイムテーブル","📋 时间表"],"💰 예상 여행경비":["💰 Estimated travel cost","💰 旅行費用目安","💰 预计旅行费用"],"약":["approx. ","約","约"]};
+;(function () { var A = window.__GW48_PH || {}, B = window.__GW49C_PH || {}, C = window.__GW36_PH || {}, k;
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k)) { A[k] = B[k]; C[k] = B[k]; }
+  window.__GW48_PH = A; window.__GW36_PH = C;
+  try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e49c) {}
+})();
+
+/* ══ 강원도착 v49c 추가분 ══ */
+(function(){'use strict';if(window.__gw49c)return;var LI={en:0,ja:1,zh:2},HANG=/[\uac00-\ud7a3]/;function $(id){return document.getElementById(id);}function qsa(s,r){try{return Array.prototype.slice.call((r||document).querySelectorAll(s));}catch(e){return[];}}function lang(){try{if(window.__GW23&&window.__GW23.lang){var l=window.__GW23.lang();if(l)return String(l).indexOf('zh')===0?'zh':l;}}catch(e){}try{var s=localStorage.getItem('gw.lang.v23');if(s==='en'||s==='ja'||s==='zh')return s;}catch(e2){}var d=String(document.documentElement.getAttribute('lang')||'ko');if(d.indexOf('zh')===0)return'zh';return(d==='en'||d==='ja')?d:'ko';}function T(ko){var l=lang();if(l==='ko')return ko;var d=window.__GW49C_PH||window.__GW49B_PH||window.__GW48_PH||window.__GW36_PH||{};var v=d[ko];if(v&&v[LI[l]]!=null)return v[LI[l]];try{var x=window.__gwTranslateApi&&window.__gwTranslateApi.dictLookup?window.__gwTranslateApi.dictLookup(ko,l):null;if(x&&!HANG.test(x))return x;}catch(e){}return ko;}function loc(s){s=String(s==null?'':s);if(!s||lang()==='ko'||!HANG.test(s))return s;try{var x=window.__gwTranslateApi&&window.__gwTranslateApi.dictLookup?window.__gwTranslateApi.dictLookup(s,lang()):null;if(x&&!HANG.test(x))return x;}catch(e){}return s;}function safe(s){s=String(s==null?'':s).replace(/\s+/g,' ').trim();var r=loc(s);return(lang()!=='ko'&&HANG.test(r))?'':r;}function nf(v){return String(Math.round(Number(v)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}function enc(s){return encodeURIComponent(String(s==null?'':s));}function toast(m){try{if(window.__GWP&&window.__GWP.toast){window.__GWP.toast(m);return;}}catch(e){}}function el(id){return document.getElementById(id);}function l9info(){try{return window.__gw30&&window.__gw30.last9?window.__gw30.last9():null;}catch(e){return null;}}var LAST='gw.lastLoc.v1',SE={lat:37.5547,lng:126.9707};function addrOf(o){var l=lang();try{if(o&&o.addrs&&o.addrs[l])return String(o.addrs[l]);}catch(e){}return(o&&o.addr)?String(o.addr):'';}function readLast(){try{var o=JSON.parse(localStorage.getItem(LAST)||'null');if(o&&o.la!=null&&(o.ln!=null||o.lo!=null))return{la:+o.la,ln:+(o.ln!=null?o.ln:o.lo),addr:addrOf(o)};}catch(e){}return null;}var gs={state:readLast()?'ok':'idle'},fallbackShown=false;function fallbackPoint(){return{la:SE.lat,lo:SE.lng,name:'서울 (서울역/시청 일대)',fb:true};}function originLabel(){var l=readLast(),l2=lang();if(l){var ad=l.addr||'';if(l2!=='ko'&&ad&&HANG.test(ad)){ad=loc(ad);if(HANG.test(ad))ad='';}var b=T('내 위치');return ad?b+' ('+ad+')':b;}return T('서울 (서울역/시청 일대)');}function curOrigin(){var l=readLast();if(l){var lb=originLabel();return{gps:true,name:lb,label:lb,la:l.la,ln:l.ln};}var se=T('서울 (서울역/시청 일대)');return{pid:'n_seoul',name:se,label:se,la:SE.lat,ln:SE.lng,fallback:true,pending:gs.state!=='fail'};}function applyGps(la,ln,quiet){gs.state='ok';try{if(window.__GWP&&window.__GWP.setMyPoint)window.__GWP.setMyPoint(la,ln);}catch(e){}try{if(window.__gwEtaSetLoc)window.__gwEtaSetLoc({la:la,ln:ln});}catch(e2){}try{if(window.__GW23b&&window.__GW23b.setMy)window.__GW23b.setMy(la,ln);}catch(e3){}if(!quiet)afterGps();}var gpsBusy=false;function requestGps(force){if(!navigator.geolocation){gs.state='fail';afterGps();return;}if(gpsBusy)return;if(!force&&gs.state!=='idle')return;gpsBusy=true;var done=false,to=0;function fin(){if(done)return false;done=true;gpsBusy=false;clearTimeout(to);return true;}gs.state='pending';to=setTimeout(function(){if(!fin())return;if(readLast()){gs.state='ok';}else{gs.state='fail';}if(force)toast(T('위치를 못 받았어요 — 서울역 기준 그대로'));afterGps();},force?8500:3200);try{navigator.geolocation.getCurrentPosition(function(pos){if(!fin())return;applyGps(pos.coords.latitude,pos.coords.longitude,true);if(force)toast(T('현위치를 출발지로 잡았어요 — 일정을 다시 계산했어요'));afterGps();},function(){if(!fin())return;if(readLast()){gs.state='ok';}else{gs.state='fail';}if(force)toast(T('위치를 못 받았어요 — 서울역 기준 그대로'));afterGps();},{enableHighAccuracy:false,timeout:force?8000:3000,maximumAge:300000});}catch(e4){if(fin()){gs.state=readLast()?'ok':'fail';afterGps();}}}function afterGps(){if(gs.state==='ok'&&fallbackShown){var l9=l9info();if(l9&&l9.text&&window.__gw30&&window.__gw30.runAi){try{window.__gw30.runAi(l9.text);}catch(e){}}else{try{if(window.__GWP&&window.__GWP.plan)window.__GWP.plan();}catch(e2){}}}scheduleDeco(40);}document.addEventListener('gw:lastloc',function(){if(readLast()&&gs.state!=='ok'){gs.state='ok';afterGps();}else scheduleDeco(40);});function wrapParse(){if(!window.__gw26||window.__gw26.__v49cParse)return;var op=window.__gw26.parseNl;window.__gw26.parseNl=function(txt){var p=op.apply(this,arguments);if(p&&(!p.origin||p.origin.gps))p.origin=curOrigin();return p;};window.__gw26.__v49cParse=1;}function planRows(){var out=$('gwpOut');if(!out)return null;if(!out.querySelector('.gwp-tl'))return null;var rows=qsa('.gwp-tl .gwp-stop',out).map(function(li){var tEl=li.querySelector('.gwp-t'),time='',small='';if(tEl){if(tEl.firstChild&&tEl.firstChild.nodeType===3)time=String(tEl.firstChild.nodeValue||'').trim();var sm=tEl.querySelector('small');if(sm)small=String(sm.innerText||sm.textContent||'').replace(/\s+/g,' ').trim();}var nb=li.querySelector('.gwp-body > b'),name=nb?nb.textContent.trim():'';var nav=li.querySelector('.v42-nav[data-v42place]'),pid=nav?nav.getAttribute('data-v42place'):'';return{time:time,small:small,name:name,pid:pid,ret:li.classList.contains('gwp-return')};});if(!rows.length)return null;var hb=out.querySelector('.gwp-outhead b');var sub=out.querySelector('.gwp-outhead span');var stats=qsa('.gwp-stats > span',out).map(function(x){return String(x.textContent||'').replace(/\s+/g,' ').trim();}).filter(Boolean).join(' · ');return{rows:rows,org:hb?(hb.getAttribute('data-gwp23b-org')||''):'',bud:hb?(hb.getAttribute('data-gwp23b-bud')||''):'',via:hb?(hb.getAttribute('data-gwp23f-via')||''):'',sub:sub?sub.textContent.replace(/\s+/g,' ').trim():'',stats:stats,ids:(out.getAttribute('data-ids')||'').split(',').filter(Boolean)};}function orgLoc(s){s=String(s||'');if(lang()==='ko')return s;var m=/^내 위치\((.+)\)$/.exec(s);if(m){var a=loc(m[1]);return T('내 위치')+(HANG.test(a)?'':' ('+a+')');}return loc(s);}function placeName(pid,koName){if(lang()==='ko')return koName;try{var L=window.__gwPL||window.PL||[];for(var i=0;i<L.length;i++){var p=L[i];if(p&&p.i===pid&&p.tr&&p.tr[lang()]&&p.tr[lang()].n)return p.tr[lang()].n;}}catch(e){}return safe(koName);}function costLine(){var l=lang(),won=function(n){return l==='ko'?nf(n)+'원':'₩'+nf(n);};try{if(window.__GW23&&window.__GW23.calc){var c=window.__GW23.calc('planner');if(c&&c.active){var it=c.items||{},sum=(it.trans||0)+(it.food||0)+(it.lodge||0)+(it.fee||0);var s=T('💰 예상 여행경비')+' '+T('약')+' '+won(sum);if(c.split>1)s+=(l==='ko'?' ('+c.split+'인 분담 시 1인 '+won(sum/c.split)+')':' ('+c.split+': '+won(sum/c.split)+')');return s;}}}catch(e){}var l9=l9info();if(l9&&l9.cost)return T('💰 예상 여행경비')+' '+T('약')+' '+won(l9.cost);return'';}function dateTx(){var d=new Date(),p2=function(n){return(n<10?'0':'')+n;};if(lang()==='ko'){var wd=['일','월','화','수','목','금','토'][d.getDay()];return d.getFullYear()+'.'+p2(d.getMonth()+1)+'.'+p2(d.getDate())+' ('+wd+')';}return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}function budgetTx(b){return T(b==='2day'?'1박 2일':(b==='3day'?'2박 3일':(b==='half'?'반나절 5시간':(b==='2h'?'2~3시간':(b==='dawn'?'🌅 새벽출발~밤도착':'당일 8시간')))));}function shareText(){var l=lang(),url=planUrl(),P=planRows();if(!P){var ids=[];try{ids=window.__GW17&&window.__GW17.ids?(window.__GW17.ids()||[]):[];}catch(e){}if(ids.length){var legs=[];try{legs=window.__GW17.legs()||[];}catch(e2){}var tot={};try{tot=window.__GW17.total()||{};}catch(e3){}var from=(legs[0]&&legs[0].from)||T('내 위치');var L0=[T('🧭 강원도착 맞춤 일정'),from+' → '+legs.map(function(x){return x.to;}).join(' → ')];legs.forEach(function(x,i){L0.push((i+1)+'. '+x.to+' · '+Math.round(x.km)+'km · '+Math.round(x.min)+'min');});L0.push('📊 '+Math.round(tot.km||0)+'km · '+Math.round(tot.min||0)+'min');L0.push('🔗 '+url);if(l!=='ko')L0=L0.filter(function(x){return!HANG.test(x);});return L0.join('\n');}return T('아직 만든 일정이 없어요 — 맞춤 일정에서 코스를 먼저 만들어 주세요')+'\n🔗 '+url;}var L=[];L.push(T('🧭 강원도착 맞춤 일정')+(P.via?' · '+loc(P.via):''));var orgTx=orgLoc(P.org);L.push('📍 '+(orgTx?orgTx+' '+T('출발'):T('출발지 미정'))+(P.via?' → '+loc(P.via):''));L.push('📅 '+dateTx()+' · '+loc(P.bud||budgetTx('day')));if(P.sub){var stx=safe(P.sub);if(stx)L.push('🌦️ '+stx);}L.push('');L.push(T('📋 시간표'));var ord=0;P.rows.forEach(function(r){var nm=r.pid?placeName(r.pid,r.name):(r.ret?loc(r.name):safe(r.name));if(l!=='ko'&&HANG.test(nm))nm='';if(!nm)return;var sm=safe(r.small);if(r.ret){L.push('• '+(r.time?r.time+' ':'')+nm+(sm?' ('+sm+')':''));return;}ord++;L.push(ord+'. '+(r.time?r.time+' ':'')+nm+(sm?' — '+sm:''));});var stx2=safe(P.stats);if(stx2)L.push('📊 '+stx2);var c=costLine();if(c)L.push(c);L.push('🔗 '+url);if(l!=='ko')L=L.filter(function(x){return!HANG.test(x);});return L.join('\n');}function b64e(s){try{return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}catch(e){return'';}}function b64d(s){try{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)));}catch(e){return'';}}function encState(){var out=$('gwpOut');if(!out||!out.querySelector('.gwp-tl'))return'';var st=window.__GWP&&window.__GWP.getState?window.__GWP.getState():null;if(!st)return'';var o={v:1,g:'o:n_seoul',b:st.budget,m:st.move,w:st.weather,p:st.people,c:st.cost,t:(st.themes||[]).slice(),o:st.opt?1:0,a:st.alt?1:0};if(st.org==='my'){var l=readLast();if(gs.state==='ok'&&l){o.g='my';o.ml=[Math.round(l.la*10000)/10000,Math.round(l.ln*10000)/10000];}}else if(st.org)o.g=st.org;if(st.routeIds&&st.routeIds.length)o.r=st.routeIds.slice(0,18);var ids=(out.getAttribute('data-ids')||'').split(',').filter(Boolean);if(ids.length)o.s=ids;var b=b64e(JSON.stringify(o));if(b.length>1400&&o.s){delete o.s;b=b64e(JSON.stringify(o));}return b;}function planUrl(){var base=location.href.split('#')[0];var e=encState();return e?base+'#plan='+e:base;}function legacyCopy(txt){try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return!!ok;}catch(e){return false;}}function copyTxt(txt){try{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(txt).then(function(){return true;},function(){return legacyCopy(txt);});}catch(e){}return Promise.resolve(legacyCopy(txt));}function showCard(txt){var card=$('v30ShareCard'),pre=$('v30ShareText');if(pre&&pre.textContent!==txt)pre.textContent=txt;if(card)card.hidden=false;}function refreshPreview(){var card=$('v30ShareCard'),pre=$('v30ShareText');if(!pre||!card||card.hidden)return;var t=shareText();if(pre.textContent!==t)pre.textContent=t;}var COPYFAIL='복사가 막혀 있어요 — 미리보기를 길게 눌러 복사해 주세요';function doShare(){var txt=shareText();showCard(txt);if(navigator.share){try{navigator.share({title:T('🧭 강원도착 맞춤 일정'),text:txt}).then(function(){toast(T('공유 창을 열었어요 — 카톡·문자 등 원하는 앱으로 보내세요'));}).catch(function(err){if(err&&(err.name==='AbortError'||err.name==='NotAllowedError'))return;copyTxt(txt).then(function(ok){toast(ok?T('공유 창을 열지 못해 일정을 복사했어요 — 붙여넣어 공유해 주세요'):T(COPYFAIL));});});return;}catch(e){}}copyTxt(txt).then(function(ok){toast(ok?T('이 기기는 공유 시트를 지원하지 않아 일정을 복사했어요 — 붙여넣어 공유해 주세요'):T(COPYFAIL));});}function doCopyAll(){var txt=shareText();showCard(txt);copyTxt(txt).then(function(ok){toast(ok?T('일정 전체를 복사했어요 — 어디든 붙여넣기'):T(COPYFAIL));});}function doCopyUrl(){var txt=shareText();showCard(txt);var url=planUrl();copyTxt(url).then(function(ok){toast(ok?T('일정 URL을 복사했어요 — 열면 같은 일정이 그대로 복원됩니다'):T(COPYFAIL));});}function restore(o){var sel=$('gwpOrg');if(!sel)return;var rst=$('gwpReset');if(rst)rst.click();setTimeout(function(){applyRestore(o,sel);},170);}function applyRestore(o,sel){function clk(q){var b=document.querySelector(q);if(b)b.click();}if(o.b)clk('[data-gwp-b="'+o.b+'"]');if(o.w)clk('[data-gwp-w="'+o.w+'"]');if(o.m)clk('[data-gwp-m="'+o.m+'"]');if(o.p)clk('[data-gwp-p="'+o.p+'"]');if(o.c)clk('[data-gwp-c="'+o.c+'"]');if(o.t&&o.t.length)o.t.forEach(function(t){var b=document.querySelector('[data-gwp-t="'+t+'"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();});if(o.r&&o.r.length&&window.__GW17&&window.__GW17.setIds){window.__GW17.setIds(o.r);try{var vb=$('gwpRouteVia');if(vb&&vb.getAttribute('aria-pressed')!=='true')vb.click();}catch(eV){}}if(o.g==='my'&&o.ml&&o.ml.length===2){gs.state='ok';try{if(window.__GWP&&window.__GWP.setMyPoint)window.__GWP.setMyPoint(o.ml[0],o.ml[1]);}catch(e){}sel.value='my';try{sel.dispatchEvent(new Event('change',{bubbles:true}));}catch(e2){}try{if(window.__gwEtaSetLoc)window.__gwEtaSetLoc({la:o.ml[0],ln:o.ml[1]});}catch(e3){}try{if(window.__gwEta&&window.__gwEta.setOrg)window.__gwEta.setOrg('my');}catch(e4){}}else if(o.g&&sel.querySelector('option[value="'+o.g+'"]')){sel.value=o.g;try{sel.dispatchEvent(new Event('change',{bubbles:true}));}catch(e5){}}try{window.__GWP.plan();}catch(e6){}if(o.o===0){var tg=$('gwpOptToggle');if(tg){try{tg.click();}catch(e7){}}}if(o.a===1){var pb=$('gwpPlanB');if(pb){try{pb.click();}catch(e8){}}}setTimeout(function(){var out=$('gwpOut');if(out){try{out.style.scrollMarginTop='70px';out.scrollIntoView({block:'start',behavior:'instant'});}catch(e9){}}toast(T('공유된 일정을 불러왔어요'));scheduleDeco(40);},180);}function tryHash(){var m=/[#&]plan=([A-Za-z0-9_\-]+)/.exec(location.hash||'');if(!m)return false;var js=b64d(m[1]);if(!js)return false;var o=null;try{o=JSON.parse(js);}catch(e){return false;}if(!o||o.v!==1)return false;restore(o);return true;}function usingFallback(){if(gs.state==='ok')return false;var st=window.__GWP&&window.__GWP.getState?window.__GWP.getState():null;if(!st||st.org!=='my')return false;var b=document.querySelector('#gwpOut .gwp-outhead b[data-gwp23b-org]');if(b&&/^서울 \(서울역\/시청 일대\)/.test(b.getAttribute('data-gwp23b-org')||''))return true;var l9=l9info();return!!(l9&&l9.parsed&&l9.parsed.origin&&l9.parsed.origin.fallback);}function decoFb(){var fb=usingFallback();[['gwpOut','.gwp-outhead'],['v30AiOut','.v30-res-head']].forEach(function(pr){var c=$(pr[0]);if(!c)return;if(!fb||(pr[0]==='v30AiOut'&&(c.hidden||!c.querySelector('.v30-res-head')))){var old=c.querySelector('[data-v49cfb]');if(old)old.remove();return;}var box=c.querySelector('[data-v49cfb]'),anchor=c.querySelector(pr[1]);if(!box){box=document.createElement('div');box.className='v49c-fb';box.setAttribute('data-v49cfb','1');box.innerHTML='<span class="v49c-fbtx"></span> <button type="button" class="v49c-fbbtn" data-v49cRetry="1"></button>';if(anchor&&anchor.parentNode===c)anchor.insertAdjacentElement('afterend',box);else c.insertBefore(box,c.firstChild);}var tx=box.querySelector('.v49c-fbtx'),bt=box.querySelector('.v49c-fbbtn');var want=gs.state==='pending'?T('위치 확인 중이에요 — 잠시 후 현위치 기준으로 자동 변경됩니다'):T('위치 확인 불가로 서울역 기준 · 변경 가능');var wb=T('📍 내 위치 다시 잡기');if(tx.textContent!==want)tx.textContent=want;if(bt.textContent!==wb)bt.textContent=wb;var fl=gs.state==='pending'?'p':'f';if(box.getAttribute('data-v49cfb')!==fl)box.setAttribute('data-v49cfb',fl);});if(fb)fallbackShown=true;}function firstOrigin(){try{var o=window.__gwEta&&window.__gwEta.origin?window.__gwEta.origin():null;if(o&&o.la!=null&&o.ln!=null)return{la:o.la,ln:o.ln,name:o.name||''};}catch(e){}var l=readLast();if(l)return{la:l.la,ln:l.ln,name:originLabel()};return{la:SE.lat,ln:SE.lng,name:T('서울 (서울역/시청 일대)')};}function decoNav(){var out=$('gwpOut');if(!out)return;var stops=qsa('.gwp-tl .gwp-stop',out),first=null;for(var i=0;i<stops.length;i++){if(!stops[i].classList.contains('gwp-return')){first=stops[i];break;}}if(!first)return;var o=firstOrigin();if(o.la==null)return;var mode='car';try{if(window.__gw25&&window.__gw25.mode)mode=window.__gw25.mode()||'car';}catch(e){}var md=mode==='bus'?'transit':(mode==='walk'?'walk':'car');var nav=first.querySelector('.v42-nav[data-v42place]'),p=null,d=null;if(nav){var id=nav.getAttribute('data-v42place'),L=window.__gwPL||window.PL||[];for(var j=0;j<L.length;j++){if(L[j]&&L[j].i===id){p=L[j];break;}}if(p&&window.__gw49b&&window.__gw49b.destOf)d=window.__gw49b.destOf(p,mode);}if(!d){var la=parseFloat(first.getAttribute('data-gw26-la')),ln=parseFloat(first.getAttribute('data-gw26-ln'));var nb=first.querySelector('.gwp-body > b');if(isFinite(la)&&isFinite(ln))d={la:la,ln:ln,name:nb?nb.textContent.trim():''};}if(!d||d.la==null||d.ln==null)return;var on=o.name||T('출발');var nurl='https://map.naver.com/p/directions/'+Number(o.ln).toFixed(6)+','+Number(o.la).toFixed(6)+','+enc(on)+'/'+Number(d.ln).toFixed(6)+','+Number(d.la).toFixed(6)+','+enc(d.name)+'/-/'+md;var kurl='https://map.kakao.com/link/from/'+enc(on)+','+Number(o.la).toFixed(6)+','+Number(o.ln).toFixed(6)+'/to/'+enc(d.name)+','+Number(d.la).toFixed(6)+','+Number(d.ln).toFixed(6);qsa('.v42-nav .v42-na, .gwp-lnk a.na',first).forEach(function(a){if(a.getAttribute('href')!==nurl)a.setAttribute('href',nurl);});qsa('.v42-nav .v42-ka, .gwp-lnk a.ka',first).forEach(function(a){if(a.getAttribute('href')!==kurl)a.setAttribute('href',kurl);});}var decoT=0;function scheduleDeco(ms){if(decoT)return;decoT=setTimeout(function(){decoT=0;try{decoNav();}catch(e1){}try{decoFb();}catch(e2){}try{refreshPreview();}catch(e3){}},ms==null?140:ms);}function initShare(){[['v49cShare',doShare],['v49cCopyAll',doCopyAll],['v49cCopyUrl',doCopyUrl]].forEach(function(it){var b=$(it[0]);if(!b||b.__v49c)return;b.__v49c=1;b.addEventListener('click',function(ev){ev.preventDefault();it[1]();});});try{if(window.__gw30){if(!window.__gw30.share)window.__gw30.share={};window.__gw30.share.text=shareText;window.__gw30.share.kakao=doShare;window.__gw30.share.copy=doCopyAll;window.__gw30.share.refresh=refreshPreview;window.__gw30.share.url=planUrl;window.__gw30.share.copyUrl=doCopyUrl;}}catch(e){}}document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;if(t.closest('[data-v49cRetry]')){ev.preventDefault();requestGps(true);return;}if(t.closest('[data-v25modal]')||t.closest('[data-gw23lang]'))scheduleDeco(320);},true);window.__gw49c={version:'v49c',gpsState:function(){return gs.state;},originLabel:originLabel,curOrigin:curOrigin,fallbackPoint:fallbackPoint,shareText:shareText,planUrl:planUrl,doShare:doShare,copyAll:doCopyAll,copyUrl:doCopyUrl,restoreFromHash:tryHash,encode:encState,decode:b64d,deco:function(){decoNav();decoFb();refreshPreview();}};function boot(){wrapParse();initShare();try{if(window.__GW42&&window.__GW42.decorate&&!window.__GW42.__v49cH){var od=window.__GW42.decorate;window.__GW42.decorate=function(){var r=od.apply(this,arguments);scheduleDeco(40);return r;};window.__GW42.__v49cH=1;}}catch(e){}try{if(window.__gw25&&window.__gw25.setMode&&!window.__gw25.__v49cM){var om=window.__gw25.setMode;window.__gw25.setMode=function(){var r=om.apply(this,arguments);scheduleDeco(120);setTimeout(function(){scheduleDeco(0);},260);return r;};window.__gw25.__v49cM=1;}}catch(e2){}try{if(window.__gw26&&window.__gw26.runNl&&!window.__gw26.__v49cR){var orn=window.__gw26.runNl;window.__gw26.runNl=function(){var r=orn.apply(this,arguments);scheduleDeco(50);return r;};window.__gw26.__v49cR=1;}}catch(e3){}try{new MutationObserver(function(){scheduleDeco(140);}).observe(document.body,{childList:true,subtree:true});}catch(e4){}try{new MutationObserver(function(){scheduleDeco(80);setTimeout(function(){scheduleDeco(0);},340);setTimeout(function(){var l9=l9info();if(l9&&l9.text&&window.__gw30&&window.__gw30.runAi&&l9.parsed&&l9.parsed.origin&&(l9.parsed.origin.gps||l9.parsed.origin.fallback)){try{window.__gw30.runAi(l9.text);}catch(e5){}}},280);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(e6){}if(gs.state==='idle')requestGps(false);scheduleDeco(60);setTimeout(function(){tryHash();scheduleDeco(220);},600);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();})();
+/* v49c:built */
