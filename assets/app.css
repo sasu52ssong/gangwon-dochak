@@ -9077,7 +9077,7 @@ body.v33-large-text .gwp-kicker b { flex: none !important; width: auto !importan
 /* ══ 강원도착 v34 CSS ══════════════════════════════════════════════════════
    ① 검색 결과 필터 칩(시·군 · 📍 가까운 거리순 · 테마) — v19 결과 패널 내부
    ② 사진 출처 표기(아바이마을 · 미시령옛길)
-   ③ 이동시간 상태(⏳ 계산 대기 / ⚠️ 도로 계산 지연) 색 구분
+   ③ 이동시간 상태(⏳ 이동거리 계산 중 / ⚠️ 도로 계산 지연) 색 구분
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ── ① 검색 결과 필터 바 ─────────────────────────────────────────────── */
@@ -11149,3 +11149,49 @@ html[data-theme="dark"] .v49i-over { color: #fca5a5; border-color: #b91c1c; }
   100% { box-shadow: 0 0 0 16px rgba(0, 196, 180, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .v49i-flash { animation: none; } }
+/* v49j:css */
+/* ══ 강원도착 v49j CSS — ① 9번 여행 혜택 및 업체 제휴 ② 거리 4단계 상태 ③ 교통수단 3종 ══ */
+.v49j-ffold .v42-fold-body, #v42Fold10 .v42-fold-body { min-width: 0; }
+.v49j-benefits { margin: 0 0 6px; }
+.v49j-bgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+@media (min-width: 900px) { .v49j-bgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.v49j-bcard {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; min-height: 76px;
+  padding: 10px 11px; border-radius: 14px; border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--paper-2) 55%, var(--card)); color: var(--ink);
+  text-align: left; cursor: pointer; font-family: var(--round); -webkit-tap-highlight-color: transparent;
+  transition: border-color .15s ease, transform .12s ease, background .15s ease;
+}
+.v49j-bcard:hover, .v49j-bcard:focus-visible { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--card)); }
+.v49j-bcard:active { transform: scale(.985); }
+.v49j-bic { font-size: 20px; line-height: 1; }
+.v49j-bcard b { font-weight: 400; font-size: 13px; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+.v49j-bcard small { font-size: 10.8px; line-height: 1.4; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.v49j-bgo { margin-top: auto; font-size: 11px; color: var(--gold); font-weight: 700; }
+
+/* ② 관광지 카드 거리 4단계 상태 */
+.xs-eta[data-eta-state="unset"], .spot-leg[data-eta-state="unset"] { color: var(--muted); }
+.xs-eta[data-eta-state="pending"], .spot-leg[data-eta-state="pending"] { color: var(--gold); }
+.xs-eta[data-eta-state="fail"], .spot-leg[data-eta-state="fail"] { color: #b45309; }
+.xs-eta[data-eta-state="done"] .lg-lbl { font-family: var(--round); }
+.xs-eta .lg-sub { font-style: normal; color: var(--muted); }
+
+/* ③ 교통수단 3종 선택 (간편 일정 · 내 동선 자동 일정 공통) */
+.v49j-mode-step { margin-top: 6px; }
+.v49j-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.v49j-mbtn { min-width: 0; }
+.v49j-mbtn.on { border-color: #00B3A5; background: color-mix(in srgb, #00C4B4 18%, var(--card)); color: var(--ink); font-weight: 700; }
+.v49j-mnote, .v49j-ptarget, .v49j-plnote2 {
+  margin: 6px 0 0; padding: 6px 9px; border-radius: 10px; border: 1px dashed var(--line-2);
+  background: color-mix(in srgb, var(--paper-2) 50%, var(--card)); color: var(--ink-2);
+  font-size: 11.3px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere;
+}
+.v49j-mnote[hidden], .v49j-plnote2[hidden] { display: none !important; }
+.v49j-ptarget { margin: 4px 0 0; border-style: solid; font-size: 11px; }
+.pl-mode { flex-wrap: wrap; }
+.pl-mode button { min-height: 38px; }
+.lg-meta em.on { font-style: normal; font-weight: 700; color: var(--ink); }
+.v49j-pnav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; }
+.v49j-na { display: inline-flex; align-items: center; min-height: 30px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font-size: 11px; text-decoration: none; font-family: var(--round); }
+.v49j-na:hover, .v49j-na:focus-visible { border-color: var(--gold); }
+.v49j-dest { font-size: 10.8px; color: var(--muted); word-break: keep-all; }
