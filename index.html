@@ -529,10 +529,10 @@
     <p class="route-demo"><b>임시 저장됨</b> 이 기기에만 저장 <button type="button" class="v27-info" data-v27info="route" aria-label="이동시간·저장 방식 기준 안내">ⓘ</button></p>
 
     <div class="planner v21-rplanner" id="planner">
-      <span class="pl-kicker">⚡ 내 동선 자동 일정</span>
+      <span class="pl-kicker">⚡ 내 동선 자동 일정 · 같은 여행 일정 엔진</span>
       <button type="button" class="v21-more v21-rplanner-more" id="v21RPlannerMore" data-v21-more="rplanner" aria-expanded="false">⚡ 내 동선 자동 일정 — 일정표 뽑기 ▾</button>
-      <h3>담은 곳을 지리 순서로 줄 세워 일정표를 뽑습니다</h3>
-      <p class="pl-sub">담아 둔 스팟을 북→남·근접 순서로 다시 정렬하고, 구간마다 <b>자가용·대중교통 이동시간</b>과 체류시간을 계산해 오전·점심·오후·저녁 타임라인으로 만듭니다. 담은 곳이 없으면 지금 보고 있는 시·군 추천 4곳으로 만듭니다.</p>
+      <h3>같은 여행 일정 엔진으로 담은 곳을 지리 순서로 줄 세워 일정표를 뽑습니다</h3>
+      <p class="pl-sub">맞춤 여행 일정 만들기와 같은 엔진의 빠른 시간표 — 담아 둔 스팟을 북→남·근접 순서로 다시 정렬하고, 구간마다 <b>자가용·대중교통 이동시간</b>과 체류시간을 계산해 오전·점심·오후·저녁 타임라인으로 만듭니다. 담은 곳이 없으면 지금 보고 있는 시·군 추천 4곳으로 만듭니다.</p>
       <div class="pl-ctrl">
         <div class="pl-group">
           <span class="pl-lbl">이동수단</span>
@@ -594,7 +594,7 @@
   <div class="v39-hub-head v48-hub-head">
     <p class="v22-kicker v39-kicker"><span class="v30-stepn" aria-hidden="true">④</span> <span aria-hidden="true">✨</span> 여행 코스 만들기 — 9단계 통합</p>
     <h2 class="v39-hub-t" id="v39HubT">맞춤 여행 일정 만들기</h2>
-    <p class="v39-hub-sub">01 출발지 → 02 여행 지역 → 03 여행 날짜 → 04 교통수단 → 05 동행자 → 06 여행 취향 → 07 예산 → 08 관광지 자동 추천 → 09 지도 기반 최종 일정. AI 코스와 상세 입력은 하나의 조건을 함께 씁니다.</p>
+    <p class="v39-hub-sub">하나의 여행 일정 엔진 — 🤖 간편 입력(AI 코스·4버튼)과 ⚙️ 상세 입력(01~07), ⚡ 내 동선 자동 일정이 같은 엔진을 씁니다. 01 출발지 → 02 여행 지역 → 03 여행 날짜 → 04 교통수단 → 05 동행자 → 06 여행 취향 → 07 예산 → 08 관광지 자동 추천 → 09 지도 기반 최종 일정.</p>
     <p class="v48-stline"><span class="v48-st v48-st-beta" data-v48st="beta">베타 테스트</span> <span class="v48-st-tx">규칙 기반 맞춤 일정</span> <button type="button" class="v48-legend-btn" data-v33info="legend" aria-label="상태 표시 — 실제 운영 · 베타 테스트 · 개발 예정 안내">ⓘ 상태 안내</button></p>
     <div class="v39-tabs v48-modes" role="tablist" aria-label="입력 방식 — AI 코스 · 상세 입력">
       <button type="button" class="v39-tab v48-mode" id="v39TabSimple" role="tab" aria-selected="true" aria-controls="v39PaneSimple" tabindex="0" data-v48mode="simple">🤖 AI 코스 — 문장·4버튼</button>
@@ -609,7 +609,7 @@
     <span class="v30-ai-badge" title="현재는 규칙 기반 추천이며 실제 AI(LLM) 연동은 예정입니다"><span class="v48-st v48-st-beta">베타 테스트</span> 현재 규칙 기반 추천 · 실제 AI(LLM) 연동 예정</span>
   </div>
   <h2 class="v30-ai-t" id="v30AiT">🤖 AI 여행 코스</h2>
-  <p class="v30-ai-sub">문장 한 줄 또는 버튼 4번 + [✨ 완료 · 코스 만들기]를 누르면 01~07 조건이 채워지고 08 추천·09 일정까지 완성 <button type="button" class="v33-info-btn" data-v33info="beta" aria-label="규칙 기반·현장 확인 안내 자세히">ⓘ 안내</button></p>
+  <p class="v30-ai-sub">같은 여행 일정 엔진의 간편 입력 — 문장 한 줄 또는 버튼 4번 + [✨ 완료 · 코스 만들기]를 누르면 01~07 조건이 채워지고 08 추천·09 일정까지 완성 <button type="button" class="v33-info-btn" data-v33info="beta" aria-label="규칙 기반·현장 확인 안내 자세히">ⓘ 안내</button></p>
   <label class="v30-ai-lab" for="v30AiInput">여행 문장 <span>(직접 쓰거나 🎙️ 말로 입력)</span></label>
   <div class="v33-inrow"><textarea class="v30-ai-in" id="v30AiInput" rows="2" maxlength="300" aria-label="여행 문장 입력 — 맞춤 여행 코스 9단계" placeholder="예: 서울에서 출발해서 강릉과 양양을 여행하고 싶어. 반려견과 함께하는 1박 2일 여행이고 맛집도 포함해 줘."></textarea><button type="button" class="v33-mic" id="v33Mic" aria-pressed="false" aria-label="말로 입력 — 음성으로 여행 문장 채우기"><span class="v33-mic-ic" aria-hidden="true">🎙️</span><span class="v33-mic-tx" id="v33MicTx">말로 입력</span></button></div>
   <p class="v33-mic-note" id="v33MicNote" role="status" aria-live="polite" hidden></p>
@@ -695,10 +695,10 @@
 <!--v21:top-->
 <section class="region gwp v21-planner v48-planner" id="r-planner" role="region" aria-label="맞춤 코스 자동 추천 — 오늘 어디 가지?" data-v21-sec="planner" style="--d:#12362B;--l:#E0A63B">
 <div class="gwp-hero v48-hero">
-    <p class="v21-step v21-step-dark">상세 입력 — 01 출발지 · 02 여행 지역 · 03 여행 날짜 · 04 교통수단 · 05 동행자 · 06 여행 취향 · 07 예산</p>
-    <p class="gwp-kicker"><b aria-hidden="true">🧭</b> · GANGWON PLANNER · 맞춤 코스 자동 추천</p>
+    <p class="v21-step v21-step-dark">상세 입력 — 같은 여행 일정 엔진 · 01 출발지 · 02 여행 지역 · 03 여행 날짜 · 04 교통수단 · 05 동행자 · 06 여행 취향 · 07 예산</p>
+    <p class="gwp-kicker"><b aria-hidden="true">🧭</b> · GANGWON PLANNER · 같은 여행 일정 엔진 — 상세 입력 01~07</p>
     <h2 class="gwp-title" data-v23h="planTitle">오늘 <em>어디</em> 가지?</h2>
-    <p class="gwp-tag">01~07 조건을 고르면 08 관광지 추천 → 09 지도 기반 최종 일정까지 한 번에 만듭니다. 지도에 그린 동선이 있으면 그 순서대로 짭니다.</p>
+    <p class="gwp-tag">같은 여행 일정 엔진의 상세 입력 — 01~07 조건을 고르면 08 관광지 추천 → 09 지도 기반 최종 일정까지 한 번에 만듭니다. 지도에 그린 동선이 있으면 그 순서대로 짭니다.</p>
     <p class="gwp-sub">명소·맛집·주차를 묶어 이동·체류 시간을 계산합니다. <button type="button" class="v27-info" data-v27info="planner" aria-label="맞춤 코스 추천 기준 안내">ⓘ</button></p>
     <div class="gwp-meta v48-meta"><span>거점 892</span><span>명소 362</span><span>맛집·카페 271</span><span>숙소 65</span><span>공영주차 55</span><span>액티비티 53</span><span>축제·시장·마트·주유소 86</span></div>
   </div>
@@ -5126,7 +5126,7 @@
     <div class="v23-cost" id="gwpCost" data-v23cost="planner" hidden></div>
   <h3 class="v37-budget-sub" data-v37budsub="route">🗺️ 내 동선 기준</h3>
     <div class="v23-cost" id="routeCost" data-v23cost="route"></div>
-  <div class="v29-routebox" id="v29RouteBox" role="group" aria-label="간편 로그인 · 여행 일정 코드"><p class="v29-rb-tx"><b>👤 내 계정 · 🗂 일정 코드</b> — 로그인하면 일정을 계정에 보관하고, 일정 코드로 다른 기기에 그대로 옮길 수 있어요. 클라우드 자동 동기화는 정식 서버 오픈 시 연동됩니다.</p><button type="button" class="v29-rbtn pri" data-v29open="auth"><span data-v29usertx data-v29anon="👤 로그인·회원가입">👤 로그인·회원가입</span></button><button type="button" class="v29-rbtn" data-v29open="code">🗂 일정 코드 백업·불러오기</button></div>
+  <div class="v29-routebox" id="v29RouteBox" role="group" aria-label="데모 계정 · 여행 일정 코드"><p class="v29-rb-tx"><b>👤 내 계정 · 🗂 일정 코드</b> — 이메일 회원 로그인·커뮤니티는 커뮤니티 섹션에서 운영 중입니다. 일정 코드로 담은 곳·지도 동선을 다른 기기에 그대로 옮길 수 있고, 클라우드 일정 동기화는 준비 중입니다.</p><button type="button" class="v29-rbtn pri" data-v29open="auth"><span data-v29usertx data-v29anon="🧪 데모 계정">🧪 데모 계정</span></button><button type="button" class="v29-rbtn" data-v29open="code">🗂 일정 코드 백업·불러오기</button></div>
 </section>
 <!--/v37:budget-->
 <!--v23c:ad-mid-->
@@ -5416,9 +5416,9 @@
 <section class="v22-sec v30-partner" id="v30Partner" aria-labelledby="v30PartnerT">
   <div class="v22-sec-h">
     <p class="v22-kicker">업체 입점·제휴 — 광고·입점·홍보 신청</p>
-    <p class="v48-stline"><span class="v48-st v48-st-live">실제 운영</span> <span class="v48-st-tx">입점·제휴 접수</span> <span class="v48-st-tx">Google 시트 저장</span> · <span class="v48-st v48-st-plan">개발 예정</span> <span class="v48-st-tx">회원 서버·온라인 예약·결제</span></p>
+    <p class="v48-stline"><span class="v48-st v48-st-live">실제 운영</span> <span class="v48-st-tx">입점·제휴 접수</span> <span class="v48-st-tx">Google 시트 실시간 저장</span> · <span class="v48-st v48-st-live">실제 운영</span> <span class="v48-st-tx">이메일 회원 로그인·커뮤니티(Supabase)</span> · <span class="v48-st v48-st-plan">개발 예정</span> <span class="v48-st-tx">직접 예약·결제·취소·정산 (3.0 정식 제휴 후)</span></p>
     <h2 id="v30PartnerT">🏢 업체 입점 · 제휴 — 6대 수익 구조</h2>
-    <p class="v22-sub">숙박 · 맛집·카페 · 관광 체험 · 렌터카 · 지자체 · 지역 축제 — 강원도착의 6대 수익 모델입니다. 입점·제휴 신청은 아래 접수 폼으로 받으며, 접수 내용은 Google 시트에 저장됩니다. 광고·제휴 업체는 <b>제휴·광고(예정)</b> 배지로 일반 관광정보(<b>일반 정보</b>)와 엄격히 구분합니다.</p>
+    <p class="v22-sub">숙박 · 맛집·카페 · 관광 체험 · 렌터카 · 지자체 · 지역 축제 — 강원도착의 6대 수익 모델입니다. 입점·제휴 신청은 아래 접수 폼으로 받으며, 접수 내용은 Google 시트(업체입점접수 탭)로 실시간 전송됩니다. 전송 실패 시에만 이 브라우저에 임시 저장합니다. 광고·제휴 업체는 <b>제휴·광고(예정)</b> 배지로 일반 관광정보(<b>일반 정보</b>)와 엄격히 구분합니다.</p>
   </div>
   <div class="v30-rev-grid" id="v30RevGrid" role="list" aria-label="6대 수익 모델">
     <article class="v30-rev" role="listitem" data-v30rev="stay">
@@ -5478,10 +5478,10 @@
       <label class="v30-fld" for="v45ReqProduct"><span data-v45t="희망상품">희망상품</span><input id="v45ReqProduct" type="text" maxlength="80" autocomplete="off" data-v45ph="예: 반려견 동반 1박 패키지 · 추천 입점" placeholder="예: 반려견 동반 1박 패키지 · 추천 입점"></label>
       <label class="v30-fld" for="v30ReqMsg"><span>내용</span><textarea id="v30ReqMsg" rows="3" maxlength="600" placeholder="예: 애견동반 펜션입니다. 예약 제휴·입점을 문의드립니다."></textarea></label>
       <div class="v30-reqform-acts">
-        <button type="submit" class="v30-req-submit" id="v30ReqSubmit">📨 접수하기 (접수함 저장 + 메일 초안)</button>
+        <button type="submit" class="v30-req-submit" id="v30ReqSubmit">📨 접수하기 (Google 시트로 실시간 전송)</button>
         <a class="v30-req-mail" id="v30ReqMail" href="mailto:">✉️ 메일 초안 열기</a>
       </div>
-      <p class="v30-req-note" id="v45ReqNote">관리자 시트 연동 대기 모드 — 접수 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 메일 초안으로도 보낼 수 있습니다.</p>
+      <p class="v30-req-note" id="v45ReqNote">접수 내용은 관리자 Google 시트의 업체입점접수 탭으로 실시간 전송됩니다. 접수번호를 꼭 보관해 주세요.</p>
     </form>
     <div class="v30-req-done" id="v30ReqDone" hidden aria-live="polite"></div>
     <div class="v30-req-mini"><span>접수함 <b id="v30ReqCount">0</b>건</span><button type="button" class="v30-mini" id="v30AdminJump">🔒 관리자 화면에서 접수 내역 보기</button></div>
@@ -5509,12 +5509,12 @@
       <ul class="soon-list">
         <li><b>일정 저장 · 여러 기기 동기화</b><span>지금은 이 기기 저장(데모) · 정식 출시 시 계정 클라우드 동기화, 링크로 같은 일정 공유</span></li>
         <li><b>친구 초대 · 동행 랠리 팀 집계</b><span>지금은 로컬 시안 데모 · 서버 DB·인증 연동 시 4명 점수 실시간 합산·정산</span></li>
-        <li><b>방문자 후기 · 별점</b><span>서버 연동 시 방문 인증 후기, 별점·사진 후기, 지역별 평점 요약</span></li>
+        <li><b>방문자 후기 · 별점</b><span>후기글은 방문자 커뮤니티에서 운영 중 · 방문 인증 후기·별점·사진 후기는 준비 중</span></li>
         <li><b>실시간 지도 · 주차 잔여</b><span>지금은 주소·지도 링크만 · 서버 연동 시 실시간 길안내·혼잡도</span></li>
       </ul>
     </div>
-<p class="foot">정보 검증일: <b>2026.12.15 기준</b> · 주소·지도 링크·운영시간·이용료는 2026년 12월 15일에 확인한 값입니다. 요금·운영시간·주차요금은 현장 사정으로 바뀔 수 있으니 출발 전에 시설 안내나 지도 앱에서 한 번 더 확인하세요. 카드·명소 타일·맛집·카페 사진은 Google Maps 장소 사진(2026년 12월 17~20일 확인)과 공개 자료이며, 그 장소의 대표 모습입니다. 메뉴판 사진은 가격이 바뀔 수 있어 참고용입니다. 아바이마을(사진: Wikimedia Commons · Marie · CC BY-SA 2.0)과 미시령옛길(사진: Wikimedia Commons · Misiryeong · CC BY-SA 4.0)은 위키미디어 공용 실사진으로 원 저작자·라이선스를 함께 적었습니다. 여행 일정 저장·친구 초대·동행 랠리 팀 집계는 아직 서버·DB 없이 이 기기에서만 도는 로컬 시안 데모입니다. 이 앱은 브랜드 시안이자 여행 도구입니다.</p>
-<div class="gw18-legal" id="gw18Legal"><h3>서비스 안내 · 법적 고지</h3><p class="gw18-stage"><b>지금 단계: 예비창업 시안(베타)</b> — 강원도착은 사업화 전 시제품입니다. 회원가입이 없고, 입력한 동선·통계·문의 초안은 <b>이 기기(브라우저) 안에만</b> 저장되며 서버로 보내지 않습니다. 브라우저 저장소를 지우면 함께 사라집니다.</p><dl><dt>개인정보</dt><dd>서버 수집 없음 · 기기 로컬 저장만(동선 · 이용 통계 · 문의 초안) · 제3자 제공·분석 도구 전송 없음</dd><dt>이용약관</dt><dd class="todo">정식 출시 전 준비 중 — 게시 전까지 이 화면은 정보 제공용 시안입니다</dd><dt>개인정보처리방침</dt><dd class="todo">정식 출시 시 게시 — 현재 수집하는 개인정보가 없습니다</dd><dt>사업자 정보</dt><dd class="todo">정식 출시 시 게시 — 상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호 · 주소 · 고객센터. 아직 등록 전이라 <b>번호를 적지 않습니다</b>(임의 표기 없음)</dd><dt>정보 출처</dt><dd>장소 정보 2026.12.15 확인 · 사진 Google Maps(2026.12.17 확인) · 요금·운영시간은 현장 확인 필요</dd></dl></div>
+<p class="foot">정보 검증일: <b>2026.12.15 기준</b> · 주소·지도 링크·운영시간·이용료는 2026년 12월 15일에 확인한 값이며 현장 사정으로 바뀔 수 있으니 출발 전에 시설 안내나 지도 앱에서 한 번 더 확인하세요. 카드·명소 타일·맛집·카페 사진은 Google Maps 장소 사진(2026년 12월 17~20일 확인)과 공개 자료입니다. 아바이마을·미시령옛길 사진은 위키미디어 공용 실사진(CC BY-SA · 원 저작자 표기)입니다. 동행 랠리 팀 집계·쿠폰·일정 코드는 이 기기(localStorage) 로컬 데모이고, 회원·커뮤니티·분실물 게시판은 Supabase(서울 리전), 업체 입점·제휴 접수는 Google 시트에 저장됩니다.</p>
+<div class="gw18-legal" id="gw18Legal"><h3>서비스 안내 · 법적 고지</h3><p class="gw18-stage"><b>지금 단계: 베타 운영(정식 사업자 등록 전)</b> — 강원도착은 정식 사업자 등록 전 베타로 운영 중입니다. 이메일 회원가입·로그인, 방문자 커뮤니티, 분실물 신고·습득 게시판은 Supabase(서울 리전)에 저장되고, 업체 입점·제휴 접수는 Google 시트로 실시간 전송됩니다. 일정·설정·사진 등 나머지는 이 기기(브라우저)에만 저장됩니다.</p><dl><dt>개인정보</dt><dd>Supabase(서울 리전) 회원·게시판: 이메일(인증·로그인), 닉네임, 게시글·댓글·분실·습득 내용, 선택 연락 힌트 · Google 시트 입점 접수: 업체명, 담당자, 이메일, 연락처(입력 시), 희망상품, 문의 내용 · 이 기기 저장: 동선·설정·임시 접수. 전화번호·주민번호 등 민감정보 입력 금지. 제3자 판매·광고 분석 도구 전송 없음</dd><dt>이용약관</dt><dd>베타 운영 기준 초안 — 위 [이용약관] 버튼에서 전체 보기</dd><dt>개인정보처리방침</dt><dd>베타 운영 기준 초안 — 위 [개인정보처리방침] 버튼에서 전체 보기</dd><dt>사업자 정보</dt><dd>정식 사업자 등록 후 게시 예정 — 상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호 · 주소 · 고객센터. 아직 등록 전이라 번호를 적지 않습니다(임의 표기 없음)</dd><dt>정보 출처</dt><dd>장소 정보 2026.12.15 확인 · 사진 Google Maps(2026.12.17~20 확인) · 요금·운영시간은 현장 확인 필요</dd></dl></div>
 </div>
 <div class="gw18-news" id="gw18News" data-v18-update-card="1" hidden>
 <div class="gw36-api" id="gw36ApiSec" data-v36-notr="1" role="region" aria-label="실시간 번역 API 연동 설정">
@@ -5542,7 +5542,7 @@
   <div id="v31AdmBody"></div>
 </section>
 <section class="v30-admreq" id="v30AdminReq" hidden aria-label="입점·제휴 접수 내역 (관리자)">
-  <div class="v30-admreq-h"><b>📥 입점·제휴 접수 내역</b><small>관리자 잠금 해제 시 표시 · 이 브라우저 접수함 · <b id="v30AdminReqCount">0</b>건</small></div>
+  <div class="v30-admreq-h"><b>📥 입점·제휴 접수 내역</b><small>관리자 잠금 해제 시 표시 · Google 시트 실시간 접수 · 이 브라우저 임시 접수함 <b id="v30AdminReqCount">0</b>건</small></div>
   <div class="v30-admreq-list" id="v30AdminReqList"></div>
   <div class="v30-admreq-foot"><button type="button" class="v30-mini" data-v30go="partner">📝 입점·제휴 접수 열기</button><button type="button" class="v30-mini" data-v30reqsee="1">🔓 관리자 비밀번호 입력</button></div>
 </section>
@@ -5589,7 +5589,7 @@
 </section>
 <!--/v45:webhook-->
 
-<div class="v29-footrow" role="group" aria-label="내 계정 · 쿠폰함 · 업체 관리 대시보드"><button type="button" class="gw18-pill" data-v29open="auth"><span data-v29usertx data-v29anon="👤 로그인·회원가입">👤 로그인·회원가입</span></button><button type="button" class="gw18-pill" data-v29open="coupons">🎁 내 쿠폰함 <b data-v29cpn>0</b></button><button type="button" class="gw18-pill" data-v29open="code">🗂 일정 코드</button><button type="button" class="gw18-pill" data-v29open="biz">🏢 업체 관리 대시보드</button></div>
+<div class="v29-footrow" role="group" aria-label="내 계정 · 쿠폰함 · 업체 관리 대시보드"><button type="button" class="gw18-pill" data-v29open="auth"><span data-v29usertx data-v29anon="🧪 데모 계정">🧪 데모 계정</span></button><button type="button" class="gw18-pill" data-v29open="coupons">🎁 내 쿠폰함 <b data-v29cpn>0</b></button><button type="button" class="gw18-pill" data-v29open="code">🗂 일정 코드</button><button type="button" class="gw18-pill" data-v29open="biz">🏢 업체 관리 대시보드</button></div>
 </footer>
 </main>
 <!--v49:modals-->
@@ -5717,7 +5717,7 @@
       <button type="button" class="v21-pt-x" data-v21-partner-close aria-label="닫기">✕</button>
     </div>
     <div class="v21-pt-body">
-      <p class="v21-pt-lead">강원도착은 강원 18개 시·군의 관광 정보를 한곳에 담은 여행 도구입니다. 지역 업체·기관이 강원도착에 소개되고 협업하는 방법을 안내합니다. <b>지금은 예비창업 시안(베타) 단계</b>로, 아래 수익 모델은 정식 운영 때 열리는 구조입니다.</p>
+      <p class="v21-pt-lead">강원도착은 강원 18개 시·군의 관광 정보를 한곳에 담은 여행 도구입니다. 지역 업체·기관이 강원도착에 소개되고 협업하는 방법을 안내합니다. <b>베타 운영 중</b>. 입점·제휴 접수는 Google 시트로 실시간 접수 중이며, 직접 예약·결제·취소·정산은 3.0 정식 제휴 후 제공합니다.</p>
 
       <section class="v21-pt-sec">
         <h3>💼 상업적 운영을 고려한 수익 구조</h3>
@@ -5743,9 +5743,9 @@
 
       <section class="v21-pt-sec">
         <h3>🤝 입점·제휴·정보 수정 문의 창구</h3>
-        <div class="v21-pt-inq" id="gw21Inq"><p class="gw18-lead">지역 업체 정보 정정, 제휴·광고 노출, 지자체·캠페인 협업 문의를 받습니다. 적은 내용은 <b>서버로 보내지 않고</b> 이 기기에서 보낼 문구만 만들어 드립니다.</p><div class="gw18-seg" role="group" aria-label="문의 구분"><button type="button" data-gw18-kind="fix" aria-pressed="true">① 업체 정보 수정</button><button type="button" data-gw18-kind="ads" aria-pressed="false">② 제휴·광고 노출</button><button type="button" data-gw18-kind="gov" aria-pressed="false">③ 지자체·캠페인</button></div><label class="gw18-f"><span>가게 · 기관명</span><input id="gw18Name" type="text" maxlength="60" autocomplete="off" placeholder="예: 속초 중앙시장 ○○닭강정"></label><label class="gw18-f"><span>연락처 (선택)</span><input id="gw18Contact" type="text" maxlength="60" autocomplete="off" placeholder="전화 · 메일 — 보낼 문구에만 들어갑니다"></label><label class="gw18-f"><span>문의 내용</span><textarea id="gw18Body" rows="3" maxlength="600" placeholder="예: 주차 정보가 바뀌었습니다. 영업시간 09:00~20:00 → 10:00~21:00"></textarea></label><div class="gw18-gen"><div class="gw18-gh"><b>보낼 문구</b><span>복사해서 메일·문자로 보내 주세요</span></div><pre class="gw18-mail" id="gw18Mail" tabindex="0" aria-label="보낼 문의 문구"></pre><div class="gw18-acts"><button type="button" class="pri" id="gw18Copy">📋 문구 복사</button><a id="gw18Send" href="prompt:강원도착 제휴·정보 수정 문의 — 접수함(gw.inquiry.v1)에 남긴 내용 확인해서 처리해 줘">🗂 Pickle에 문의 남기기</a></div><p class="gw18-note">받는 메일 주소는 정식 오픈 때 이 창구에 게시합니다. 지금은 위 문구를 복사해 두면 그대로 보낼 수 있어요. 복사가 안 되는 화면에서는 <b>보낼 문구를 길게 눌러</b> 직접 복사해 주세요. <b>적은 내용은 이 기기에만</b> 저장되고 서버로 전송되지 않습니다.</p></div></div>
+        <div class="v21-pt-inq" id="gw21Inq"><p class="gw18-lead">지역 업체 정보 정정, 제휴·광고 노출, 지자체·캠페인 협업 문의를 받습니다. 실제 입점·제휴 접수는 이 페이지의 [🏢 업체 입점·제휴 — 6대 수익 구조] 섹션 [📥 입점·제휴 접수] 폼에서 Google 시트로 실시간 접수됩니다. 아래 칸은 메일·문자로 보낼 문의 문구를 만들어 주는 보조 도구입니다.</p><div class="gw18-seg" role="group" aria-label="문의 구분"><button type="button" data-gw18-kind="fix" aria-pressed="true">① 업체 정보 수정</button><button type="button" data-gw18-kind="ads" aria-pressed="false">② 제휴·광고 노출</button><button type="button" data-gw18-kind="gov" aria-pressed="false">③ 지자체·캠페인</button></div><label class="gw18-f"><span>가게 · 기관명</span><input id="gw18Name" type="text" maxlength="60" autocomplete="off" placeholder="예: 속초 중앙시장 ○○닭강정"></label><label class="gw18-f"><span>연락처 (선택)</span><input id="gw18Contact" type="text" maxlength="60" autocomplete="off" placeholder="전화 · 메일 — 보낼 문구에만 들어갑니다"></label><label class="gw18-f"><span>문의 내용</span><textarea id="gw18Body" rows="3" maxlength="600" placeholder="예: 주차 정보가 바뀌었습니다. 영업시간 09:00~20:00 → 10:00~21:00"></textarea></label><div class="gw18-gen"><div class="gw18-gh"><b>보낼 문구</b><span>복사해서 메일·문자로 보내 주세요</span></div><pre class="gw18-mail" id="gw18Mail" tabindex="0" aria-label="보낼 문의 문구"></pre><div class="gw18-acts"><button type="button" class="pri" id="gw18Copy">📋 문구 복사</button><a id="gw18Send" href="prompt:강원도착 제휴·정보 수정 문의 — 접수함(gw.inquiry.v1)에 남긴 내용 확인해서 처리해 줘">🗂 Pickle에 문의 남기기</a></div><p class="gw18-note">받는 메일 주소는 정식 오픈 때 이 창구에 게시합니다. 위 문구를 복사해 메일·문자로 보내면 됩니다. 복사가 안 되는 화면에서는 보낼 문구를 길게 눌러 직접 복사해 주세요. 이 보조 도구의 문구는 이 기기에만 임시 저장되며, 실제 접수는 입점·제휴 접수 폼(Google 시트 실시간 접수)을 이용해 주세요.</p></div></div>
       </section>
-      <p class="v21-pt-note">적은 내용은 서버로 보내지 않고 이 기기에서 보낼 문구만 만들어 드립니다. 받는 메일 주소는 정식 오픈 때 이 창구에 게시하며, 지금은 만든 문구를 복사해 두면 그대로 보낼 수 있습니다.</p>
+      <p class="v21-pt-note">이 칸은 문의 문구를 만들어 복사·메일로 보내는 보조 도구입니다. 실제 입점·제휴 접수는 이 페이지의 [📥 입점·제휴 접수] 폼에서 Google 시트로 실시간 접수됩니다.</p>
     </div>
   </div>
 </div>
@@ -5861,10 +5861,11 @@
       <h3>상태 표시 — 실제 운영 · 베타 테스트 · 개발 예정</h3>
       <p>이 사이트의 기능은 세 가지 상태 중 하나로 표시합니다.</p>
       <ul class="v48-legend">
-        <li><span class="v48-st v48-st-live">실제 운영</span><span>지금 실제로 동작하는 기능입니다. 장소 정보(892곳)·지도 동선·도로 경로 계산(OSRM), 구글 시트 장소 반영, 업체 입점 접수(Google 시트 저장), 이 기기에 저장되는 일정 코드.</span></li>
+        <li><span class="v48-st v48-st-live">실제 운영</span><span>지금 실제로 동작하는 기능입니다. 장소 정보(892곳)·지도 동선·도로 경로 계산(OSRM), 구글 시트 장소 반영, 업체 입점 접수(Google 시트 저장), 이 기기에 저장되는 일정 코드, Supabase(서울 리전) 이메일 회원 로그인·방문자 커뮤니티·분실물 게시판, 다중 좌표(대표·입구·주차장) 길찾기.</span></li>
         <li><span class="v48-st v48-st-beta">베타 테스트</span><span>규칙 기반으로 먼저 동작을 제공하는 기능입니다. 맞춤 일정 추천, 문장 해석, 버튼 선택, 대중교통 노선 안내, 경비 추정 계산.</span></li>
-        <li><span class="v48-st v48-st-plan">개발 예정</span><span>아직 준비 중이며, 서버·계정 연동 후 열리는 기능입니다. 실시간 교통 반영, 실시간 대중교통 배차·환승 조회, AI 대화형 추천, 온라인 예약·결제, 회원 로그인·기기 간 동기화, 광고 게재.</span></li>
+        <li><span class="v48-st v48-st-plan">개발 예정</span><span>아직 준비 중이며, 서버·계정 연동 후 열리는 기능입니다. 실시간 교통 반영, 실시간 대중교통 배차·환승 조회, AI 대화형 추천, 직접 온라인 예약·결제·취소·정산(3.0 정식 제휴 후), 소셜 로그인, 기기 간 일정 동기화, 광고 게재.</span></li>
       </ul>
+      <p class="v49b-mcnote" id="v49bMcNote">🧭 관광지 다중 좌표 등록 현황 — 장소 892곳 모두 대표 좌표 보유 · 주차장 좌표 425곳 · 입구 좌표 12곳 · 대중교통 하차 좌표 0곳. 자가용은 주차장 →(없으면) 대표, 대중교통은 하차지 → 입구 → 대표, 도보는 입구 → 대표 순으로 도착지를 정하며, 미등록 좌표는 '현장 확인'으로 표시합니다.</p>
       <h3>규칙 기반(베타) 추천이란?</h3>
       <p>출발지 분석부터 지도 동선·시간대별 일정까지 9단계로 코스를 만듭니다. 실제 AI(LLM) API 연동 전이라 문장의 출발지·시·군·기간·취향을 규칙으로 읽어 계산합니다.</p>
       <h3>현장 확인 필수</h3>
@@ -5942,6 +5943,7 @@
 <!--v48:built-->
 <!--v48b:built-->
 <!--v49:built-->
+<!--v49b:built-->
 <!--v34:built-->
 
 <script>

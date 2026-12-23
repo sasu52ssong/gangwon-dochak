@@ -8447,7 +8447,7 @@ window.GW17_DATA = {"cities":[["sokcho","속초",38.1918,128.5946],["inje","인�
       '· 보낸 곳: 강원도착 (강원 18개 시·군 여행 시안)\n' +
       '· 작성 시각: ' + stamp() + '\n\n' +
       '문의 내용:\n' + (bd || '(내용을 적어 주세요)') + '\n\n' +
-      '---\n이 문구는 강원도착 화면이 기기 안에서 자동으로 만들었습니다. 서버로 전송되지 않았습니다.';
+      '---\n이 문구는 강원도착 화면이 기기 안에서 자동으로 만들었습니다.';
   }
   function paintMail() {
     var m = el('gw18Mail');
@@ -15944,62 +15944,120 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
   function modalHtml(kind) {
     var lg = lang();
     if (lg === 'en') {
-      if (kind === 'terms') return '<p><span class="v25-beta">Beta prototype</span></p>' +
-        '<h4>1. Purpose</h4><p>These terms cover use of Gangwon Dochak (the “Service”), a Gangwon Province travel guide, map, route and Custom itinerary tool.</p>' +
-        '<h4>2. Beta stage</h4><p>The Service is a pre-launch prototype provided free of charge. There is no sign-up, payment or booking. Features marked demo or sample are not live services.</p>' +
-        '<h4>3. Nature of information</h4><p>Places, opening hours, fees and travel times are compiled from public data and map listings (Google Maps, local government notices, checked 2026.12) for reference. Live traffic, parking availability and reservations are not guaranteed — confirm with the venue or a map app before visiting.</p>' +
-        '<h4>4. Your responsibility</h4><p>Itineraries, walking/transit times and cost estimates are estimates and may differ from reality. Safe driving and obeying on-site rules are the user’s responsibility.</p>' +
-        '<h4>5. Content & partnerships</h4><p>Design, database and content belong to Gangwon Dochak. Ads and partnerships are always labelled.</p>' +
-        '<h4>6. Changes</h4><p>Formal terms will be posted at launch. Until then this screen is an information notice.</p>' +
-        '<p class="v25-meta">Effective: December 2026 (Beta prototype)</p>';
-      if (kind === 'privacy') return '<p><span class="v25-beta">No server collection</span></p>' +
-        '<h4>What is stored</h4><ul><li>Only in this device’s browser storage: my route, conditions, themes, date, expense inputs, inquiry draft, language/theme settings.</li>' +
-        '<li>Location: requested once only when you tap [📍 My location] and stored on the device. Never sent to a server.</li></ul>' +
-        '<h4>What is not done</h4><ul><li>No account, no server collection, no third-party sharing, no analytics or ad pixels.</li>' +
-        '<li>Ad slots are placeholders and empty; a separate notice will cover them before real ads run.</li></ul>' +
-        '<h4>Retention & rights</h4><p>Clearing browser storage deletes everything immediately. There is no server copy.</p>' +
-        '<h4>Contact</h4><p>Use the in-app inquiry window (footer · 🏢 Business & partnership inquiries). During beta, inquiries are drafted on your device only and not sent to a server.</p>' +
-        '<p class="v25-meta">Effective: December 2026 (Beta prototype)</p>';
-      return '<p><span class="v25-beta">Pre-launch prototype — not yet a registered business</span></p>' +
-        '<h4>Service</h4><p>Gangwon Dochak — Gangwon travel map, route, Custom itinerary (Beta prototype, free).</p>' +
-        '<h4>Business information</h4><p>This is a pre-launch prototype, so no business registration has been filed yet. Company name, representative, business registration number, e-commerce registration number and address will be posted after registration. <b>We do not display placeholder numbers.</b></p>' +
-        '<h4>Customer support</h4><p>During beta there is no phone support line. Use the in-app inquiry window (footer · 🏢 Business & partnership inquiries) to prepare a message. The receiving email address and phone number will be posted at official launch.</p>' +
+      if (kind === 'terms') return '<p><span class="v25-beta">Beta operation (before business registration) · free</span></p>' +
+        '<h4>1. Purpose</h4><p>These terms cover use of Gangwon Dochak (the “Service”), a Gangwon Province travel guide, map, route and custom itinerary tool with a visitor community and lost &amp; found boards.</p>' +
+        '<h4>2. Beta stage</h4><p>The Service is a free beta before formal business registration. Email sign-up and login operate the visitor community and lost &amp; found boards for real, and partner listing requests are received through a Google Sheet. Direct online booking, payment, cancellation and settlement will be offered after official partnerships in version 3.0; for now we only link to external search and booking channels. Features marked demo or sample are not live services.</p>' +
+        '<h4>3. Members &amp; boards</h4><p>Members sign up and log in with their own email and are responsible for what they post. Do not post sensitive personal data such as phone or resident registration numbers. False, illegal or rights-infringing posts may be hidden or deleted by the administrator.</p>' +
+        '<h4>4. Nature of information</h4><p>Places, opening hours, fees and travel times are compiled from public data and map listings (Google Maps, local government notices, checked 2026.12) for reference. Live traffic, parking availability and reservations are not guaranteed — confirm with the venue or a map app before visiting.</p>' +
+        '<h4>5. Your responsibility</h4><p>Itineraries, walking/transit times and cost estimates are estimates and may differ from reality. Safe driving and obeying on-site rules are the user’s responsibility.</p>' +
+        '<h4>6. Content &amp; partnerships</h4><p>Design, database and content belong to Gangwon Dochak. Ads and partnerships are always labelled.</p>' +
+        '<h4>7. Changes</h4><p>Formal terms will be posted at official business launch. Until then this screen is a beta information draft.</p>' +
+        '<p class="v25-meta">Effective: December 2026 (Beta operation draft)</p>';
+      if (kind === 'privacy') return '<p><span class="v25-beta">Beta operation · actual collection and use reflected</span></p>' +
+        '<h4>1. What we collect and process</h4><ul>' +
+        '<li><b>Supabase (Seoul region, ap-northeast-2) member, community and lost &amp; found:</b> email (verification, login), nickname, posts, comments and lost/found details, optional contact hint — purpose: member identification and running the boards — kept until the account is closed or the post is deleted on request. Do not enter sensitive data such as phone or resident registration numbers.</li>' +
+        '<li><b>Partner listing inquiry (Google Sheet):</b> business name, contact person, email, phone (if given), desired product, inquiry text — purpose: listing and partnership consultation.</li>' +
+        '<li><b>Local browser storage:</b> text size, language, my route, temporary itinerary saves — not sent to a server.</li>' +
+        '<li><b>Location:</b> used only inside your browser for directions, distance and reverse geocoding when you allow it (not stored in a separate database).</li></ul>' +
+        '<h4>2. Purpose</h4><p>Member identification, board operation, partnership consultation and service improvement.</p>' +
+        '<h4>3. Retention &amp; deletion</h4><p>Member and post data is deleted without delay when you close your account or ask for deletion. Google Sheet inquiries are deleted after consultation. Browser storage is removed immediately when you clear browser storage.</p>' +
+        '<h4>4. Third parties</h4><p>Data is stored in Supabase (Seoul region). We do not sell it or send it to third-party ad or analytics tools.</p>' +
+        '<h4>5. Your rights</h4><p>You may change your nickname, delete posts, close your account, or request access to and deletion of your data at any time.</p>' +
+        '<h4>6. Contact</h4><p>Use the in-app inquiry window (footer · 🏢 Business &amp; partnership inquiries). A privacy officer and contact number will be posted after business registration.</p>' +
+        '<p class="v25-meta">Effective: December 2026 (Beta operation)</p>';
+      return '<p><span class="v25-beta">Beta operation — before business registration</span></p>' +
+        '<h4>Service</h4><p>Gangwon Dochak — Gangwon travel map, route, custom itinerary and community (beta operation, free).</p>' +
+        '<h4>Business information</h4><p>This service is in beta before formal business registration. Company name, representative, business registration number, e-commerce registration number and address will be posted after registration. <b>We do not display placeholder numbers.</b></p>' +
+        '<h4>Customer support</h4><p>During beta there is no phone support line. Use the in-app inquiry window (footer · 🏢 Business &amp; partnership inquiries) for listings, partnerships and corrections. The receiving email address and phone number will be posted at official launch.</p>' +
         '<h4>Information sources</h4><p>Google Maps · local government official notices · public data (checked 2026.12). If you find an error, please tell us through the inquiry window.</p>' +
-        '<p class="v25-meta">Effective: December 2026 (Beta prototype)</p>';
+        '<p class="v25-meta">Effective: December 2026 (Beta operation)</p>';
     }
     if (lg === 'ja') {
-      if (kind === 'terms') return '<p><span class="v25-beta">ベータ版</span></p><h4>1. 目的</h4><p>本規約は江原道観光ガイド・地図・ルート・日程ツール「江原ドチャク（강원도착）」の利用条件を定めます。</p><h4>2. ベータ段階</h4><p>本サービスは正式リリース前のプロトタイプで無料です。会員登録・決済・予約機能はありません。</p><h4>3. 情報の性質</h4><p>場所・営業時間・料金・移動時間は公開データと地図情報（Google Maps・自治体公式案内・2026.12確認）を整理した参考情報です。リアルタイム交通・駐車空き・予約可否は保証しません。</p><h4>4. 利用者の責任</h4><p>日程・時間・費用の計算は推計であり実際と異なる場合があります。安全運転と現地ルールの遵守は利用者の責任です。</p><h4>5. 権利・提携</h4><p>デザイン・データ・コンテンツは江原ドチャクに帰属します。広告・提携は必ず表示します。</p><p class="v25-meta">施行日：2026年12月（ベータ版）</p>';
-      if (kind === 'privacy') return '<p><span class="v25-beta">サーバー収集なし</span></p><h4>保存する情報</h4><ul><li>この端末のブラウザ保存のみ：ルート・条件・テーマ・日付・費用入力・問い合わせ下書き・言語/テーマ設定。</li><li>位置情報：「📍 現在地」を押した時のみ一度取得し端末に保存。サーバー送信はありません。</li></ul><h4>しないこと</h4><ul><li>アカウントなし・サーバー収集なし・第三者提供なし・解析/広告ピクセルなし。</li></ul><h4>保管と権利</h4><p>ブラウザの保存領域を消すと即時削除されます。</p><h4>お問い合わせ</h4><p>アプリ内の問い合わせ窓口（フッター 🏢 事業者・提携のお問い合わせ）をご利用ください。</p><p class="v25-meta">施行日：2026年12月（ベータ版）</p>';
-      return '<p><span class="v25-beta">正式な事業者登録前のベータ版です</span></p><h4>サービス</h4><p>江原ドチャク — 江原の旅行地図・ルート・日程（ベータ版・無料）。</p><h4>事業者情報</h4><p>正式登録前のため、商号・代表者・事業者登録番号・通信販売登録番号・住所は登録後に掲載します。番号を仮に記載することはありません。</p><h4>窓口</h4><p>ベータ期間は電話窓口がありません。アプリ内の問い合わせ窓口（フッター）で文面を作成できます。受信用メール・電話番号は正式オープン時に掲載します。</p><h4>情報出典</h4><p>Google Maps・自治体公式案内・公共データ（2026.12確認）。誤りがあれば窓口からお知らせください。</p><p class="v25-meta">施行日：2026年12月（ベータ版）</p>';
+      if (kind === 'terms') return '<p><span class="v25-beta">ベータ運用（事業者登録前）・無料</span></p>' +
+        '<h4>第1条（目的）</h4><p>本規約は、江原道観光ガイド・地図・ルート・日程ツールおよび訪問者コミュニティ・落とし物掲示板「江原ドチャク（강원도착）」の利用条件を定めます。</p>' +
+        '<h4>第2条（ベータ運用段階）</h4><p>本サービスは正式な事業者登録前のベータ版として無料で提供されます。メール会員登録・ログインで訪問者コミュニティと落とし物の届出・拾得掲示板を実際に運用し、事業者の掲載・提携受付はGoogleシートで受け付けます。直接のオンライン予約・決済・キャンセル・精算は3.0の正式提携後に提供し、現在は外部検索・予約サイトへのリンクのみです。『デモ・試作』と表示された機能は実際のサービスではありません。</p>' +
+        '<h4>第3条（会員・掲示板）</h4><p>会員は本人のメールで登録・ログインし、投稿内容に責任を持ちます。電話番号・住民番号などの機微な個人情報を投稿してはなりません。虚偽・違法・他者の権利を侵害する投稿は管理者が非表示・削除できます。</p>' +
+        '<h4>第4条（情報の性質）</h4><p>場所・営業時間・料金・移動時間は公開データと地図情報（Google Maps・自治体公式案内・2026.12確認）を整理した参考情報です。リアルタイム交通・駐車空き・予約可否は保証しません。</p>' +
+        '<h4>第5条（利用者の責任）</h4><p>日程・時間・費用の計算は推計であり実際と異なる場合があります。安全運転と現地ルールの遵守は利用者の責任です。</p>' +
+        '<h4>第6条（権利・提携）</h4><p>デザイン・データ・コンテンツは江原ドチャクに帰属します。広告・提携は必ず表示します。</p>' +
+        '<h4>第7条（変更）</h4><p>正式な事業者公開時に正式規約を掲載・告知します。それまではベータ運用基準の案内用ドラフトです。</p>' +
+        '<p class="v25-meta">施行日：2026年12月（ベータ運用ドラフト）</p>';
+      if (kind === 'privacy') return '<p><span class="v25-beta">ベータ運用・実際の収集・処理項目を反映</span></p>' +
+        '<h4>1. 収集・処理する項目</h4><ul>' +
+        '<li><b>Supabase（ソウル地域 ap-northeast-2）会員・コミュニティ・落とし物：</b>メール（認証・ログイン）、ニックネーム、投稿・コメント・落とし物・拾得物の内容、任意の連絡ヒント — 目的：会員識別・掲示板運営 — 保管：退会・削除依頼まで。電話番号・住民番号などの機微情報は入力禁止。</li>' +
+        '<li><b>事業者掲載・提携の問い合わせ（Googleシート）：</b>事業者名、担当者、メール、連絡先（入力時）、希望商品、問い合わせ内容 — 目的：掲載・提携相談。</li>' +
+        '<li><b>ブラウザのローカル保存：</b>文字サイズ、言語、ルート、一時保存の日程など — サーバー送信なし。</li>' +
+        '<li><b>位置情報：</b>許可時のみブラウザ内の経路案内・距離計算・逆ジオコーディングに使用（別DB保存なし）。</li></ul>' +
+        '<h4>2. 利用目的</h4><p>会員識別と掲示板運営、掲載・提携相談、サービス品質の改善。</p>' +
+        '<h4>3. 保管・破棄</h4><p>会員・投稿情報は退会または削除依頼時に遅滞なく破棄。Googleシートの受付は相談終了後に破棄。ブラウザ保存値はブラウザの保存領域を消すと即時削除されます。</p>' +
+        '<h4>4. 第三者提供</h4><p>Supabase（ソウル地域）に保管し、第三者への販売や広告解析ツールへの送信は行いません。</p>' +
+        '<h4>5. 利用者の権利</h4><p>いつでもニックネーム変更・投稿削除・退会・個人情報の閲覧・削除を請求できます。</p>' +
+        '<h4>6. お問い合わせ</h4><p>アプリ内の問い合わせ窓口（フッター 🏢 事業者・提携のお問い合わせ）をご利用ください。正式な事業者登録後に個人情報保護責任者・連絡先を掲載します。</p>' +
+        '<p class="v25-meta">施行日：2026年12月（ベータ運用）</p>';
+      return '<p><span class="v25-beta">ベータ運用 — 正式な事業者登録前</span></p>' +
+        '<h4>サービス</h4><p>江原ドチャク — 江原の旅行地図・ルート・日程・コミュニティ（ベータ運用・無料）。</p>' +
+        '<h4>事業者情報</h4><p>正式登録前のベータです。商号・代表者・事業者登録番号・通信販売登録番号・住所は登録後に掲載します。番号を仮に記載することはありません。</p>' +
+        '<h4>窓口</h4><p>ベータ期間は電話窓口がありません。アプリ内の問い合わせ窓口（フッター 🏢 事業者・提携のお問い合わせ）から掲載・提携・訂正のご相談を受け付けます。受信用メール・電話番号は正式オープン時に掲載します。</p>' +
+        '<h4>情報出典</h4><p>Google Maps・自治体公式案内・公共データ（2026.12確認）。誤りがあれば窓口からお知らせください。</p>' +
+        '<p class="v25-meta">施行日：2026年12月（ベータ運用）</p>';
     }
     if (lg === 'zh') {
-      if (kind === 'terms') return '<p><span class="v25-beta">测试版原型</span></p><h4>1. 目的</h4><p>本条款规定江原道旅游指南、地图、路线与行程工具「江原到达」的使用条件。</p><h4>2. 测试阶段</h4><p>本服务为正式上线前的原型，免费提供。没有注册、支付或预订功能。</p><h4>3. 信息性质</h4><p>场所、营业时间、费用和移动时间整理自公开资料与地图信息（Google Maps、地方政府官方公告，2026.12核验），仅供参考。不保证实时交通、停车位与预订情况。</p><h4>4. 用户责任</h4><p>行程、时间和费用均为估算，可能与实际不同。安全驾驶与遵守现场规定由用户负责。</p><h4>5. 权利与合作</h4><p>设计、数据和内容归江原到达所有。广告与合作均会标注。</p><p class="v25-meta">施行日：2026年12月（测试版）</p>';
-      if (kind === 'privacy') return '<p><span class="v25-beta">不收集到服务器</span></p><h4>保存的信息</h4><ul><li>仅保存在本设备浏览器：我的路线、条件、主题、日期、费用输入、咨询草稿、语言/主题设置。</li><li>位置：仅点击[📍 我的位置]时获取一次并保存在设备，不发送到服务器。</li></ul><h4>不会做的事</h4><ul><li>无账号、无服务器收集、不向第三方提供、无分析或广告像素。</li></ul><h4>保存与权利</h4><p>清除浏览器存储即立即删除，服务器无副本。</p><h4>联系我们</h4><p>请使用应用内咨询窗口（页脚 🏢 商家·合作咨询）。</p><p class="v25-meta">施行日：2026年12月（测试版）</p>';
-      return '<p><span class="v25-beta">正式商家登记前的测试版</span></p><h4>服务</h4><p>江原到达 — 江原旅行地图·路线·行程（测试版，免费）。</p><h4>商家信息</h4><p>正式登记前，商号、代表、营业执照号、电商登记号与地址将在登记后公布。我们不会填写虚假号码。</p><h4>客服</h4><p>测试期间没有电话客服。可在应用内咨询窗口（页脚）生成咨询内容。接收邮箱和电话将在正式上线时公布。</p><h4>信息来源</h4><p>Google Maps · 地方政府官方公告 · 公共数据（2026.12核验）。如发现错误请通过咨询窗口告知。</p><p class="v25-meta">施行日：2026年12月（测试版）</p>';
+      if (kind === 'terms') return '<p><span class="v25-beta">测试运营（商家注册前）· 免费</span></p>' +
+        '<h4>第1条（目的）</h4><p>本条款规定江原道旅游指南、地图、路线、行程工具及访客社区、失物招领板块「江原到达」的使用条件。</p>' +
+        '<h4>第2条（测试运营阶段）</h4><p>本服务为正式商家注册前的免费测试版。通过邮箱注册与登录实际运营访客社区及失物申报·拾得公告板，商家入驻·合作申请通过 Google 表格受理。直接在线预订、支付、取消、结算将在 3.0 正式合作后提供，目前仅提供外部搜索·预订渠道链接。标注“演示·示例”的功能并非实际服务。</p>' +
+        '<h4>第3条（会员·板块）</h4><p>会员以本人邮箱注册登录，并对发布内容负责。不得发布电话号码、身份证号等敏感个人信息。虚假、违法或侵犯他人权利的内容，管理员可隐藏或删除。</p>' +
+        '<h4>第4条（信息性质）</h4><p>场所、营业时间、费用和移动时间整理自公开资料与地图信息（Google Maps、地方政府官方公告，2026.12核验），仅供参考。不保证实时交通、停车位与预订情况。</p>' +
+        '<h4>第5条（用户责任）</h4><p>行程、时间和费用均为估算，可能与实际不同。安全驾驶与遵守现场规定由用户负责。</p>' +
+        '<h4>第6条（权利与合作）</h4><p>设计、数据和内容归江原到达所有。广告与合作均会标注。</p>' +
+        '<h4>第7条（变更）</h4><p>正式商家上线时将公布正式条款。此前本页面为测试运营标准的信息说明草稿。</p>' +
+        '<p class="v25-meta">施行日：2026年12月（测试运营草稿）</p>';
+      if (kind === 'privacy') return '<p><span class="v25-beta">测试运营 · 反映实际收集·处理项目</span></p>' +
+        '<h4>1. 收集·处理的信息</h4><ul>' +
+        '<li><b>Supabase（首尔区域 ap-northeast-2）会员·社区·失物：</b>邮箱（验证·登录）、昵称、帖子·评论·失物·拾得内容、可选联系提示 — 目的：会员识别与板块运营 — 保留：至注销或请求删除帖子时。禁止输入电话号码、身份证号等敏感信息。</li>' +
+        '<li><b>商家入驻·合作咨询（Google 表格）：</b>商家名、负责人、邮箱、联系电话（填写时）、希望商品、咨询内容 — 目的：入驻·合作洽谈。</li>' +
+        '<li><b>浏览器本地保存：</b>字体大小、语言、我的路线、临时保存行程等 — 不向服务器发送。</li>' +
+        '<li><b>位置信息：</b>仅在用户允许时用于浏览器内路线指引、距离计算与逆地理编码（不另存数据库）。</li></ul>' +
+        '<h4>2. 利用目的</h4><p>会员识别与板块运营、入驻·合作咨询、服务改进。</p>' +
+        '<h4>3. 保留与销毁</h4><p>会员与帖子信息在注销或请求删除时立即销毁。Google 表格受理在咨询结束后销毁。清除浏览器存储即立即删除浏览器保存值。</p>' +
+        '<h4>4. 第三方提供</h4><p>数据保存在 Supabase（首尔区域），不向第三方出售，也不发送至广告分析工具。</p>' +
+        '<h4>5. 用户权利</h4><p>可随时更改昵称、删除帖子、注销会员、请求查阅或删除个人信息。</p>' +
+        '<h4>6. 联系我们</h4><p>请使用应用内咨询窗口（页脚 🏢 商家·合作咨询）。正式商家注册后将公布个人信息保护负责人与联系方式。</p>' +
+        '<p class="v25-meta">施行日：2026年12月（测试运营）</p>';
+      return '<p><span class="v25-beta">测试运营 — 正式商家注册前</span></p>' +
+        '<h4>服务</h4><p>江原到达 — 江原旅行地图·路线·行程·社区（测试运营，免费）。</p>' +
+        '<h4>商家信息</h4><p>本服务为正式注册前的测试运营。商号、代表、营业执照号、电商登记号与地址将在注册后公布。我们不会填写虚假号码。</p>' +
+        '<h4>客服</h4><p>测试期间没有电话客服。请通过应用内咨询窗口（页脚 🏢 商家·合作咨询）提交入驻、合作与更正咨询。接收邮箱和电话将在正式上线时公布。</p>' +
+        '<h4>信息来源</h4><p>Google Maps · 地方政府官方公告 · 公共数据（2026.12核验）。如发现错误请通过咨询窗口告知。</p>' +
+        '<p class="v25-meta">施行日：2026年12月（测试运营）</p>';
     }
     /* ko */
-    if (kind === 'terms') return '<p><span class="v25-beta">예비창업 시안(베타) · 무료</span></p>' +
-      '<h4>제1조 (목적)</h4><p>본 약관은 강원도착(이하 “서비스”)이 제공하는 강원도 여행 정보·지도·동선·맞춤 일정 기능의 이용 조건을 정합니다.</p>' +
-      '<h4>제2조 (베타 시안 단계)</h4><p>서비스는 정식 출시 전 예비창업 시안(베타)이며 무료로 제공됩니다. 회원가입·결제·예약 기능은 없으며, ‘시안·데모’로 표시된 기능은 실제 서비스가 아닙니다.</p>' +
-      '<h4>제3조 (정보의 성격)</h4><p>수록된 장소·운영시간·요금·이동시간은 공개 자료와 지도 정보(Google Maps · 지자체 공식 안내, 2026.12 확인)를 정리한 참고용 정보입니다. 실시간 교통·주차 잔여·예약 가능 여부를 보장하지 않으며, 방문 전 시설 안내나 지도 앱에서 확인해야 합니다.</p>' +
-      '<h4>제4조 (이용자의 책임)</h4><p>여행 일정·도보·대중교통 시간·경비 계산 결과는 추정치로 실제와 다를 수 있습니다. 안전운전과 현장 규정 준수는 이용자의 책임입니다.</p>' +
-      '<h4>제5조 (지식재산권 및 제휴)</h4><p>앱의 디자인·데이터베이스·콘텐츠는 강원도착에 귀속되며 무단 복제·재배포를 금합니다. 광고·제휴 업체는 ‘광고’·‘제휴’ 배지로 구분 표시합니다.</p>' +
-      '<h4>제6조 (약관 변경)</h4><p>정식 출시 시 약관을 게시·고지합니다. 게시 전까지 본 화면은 정보 제공용 시안입니다.</p>' +
-      '<p class="v25-meta">시행일: 2026년 12월 (베타 시안)</p>';
-    if (kind === 'privacy') return '<p><span class="v25-beta">서버 수집 없음 · 기기 로컬 저장만</span></p>' +
-      '<h4>1. 저장하는 정보</h4><ul><li>이 기기(브라우저)에만 저장: 내 동선, 조건, 테마, 여행 날짜, 경비 입력, 문의 초안, 언어·테마 설정.</li>' +
-      '<li>위치정보: [📍 내 위치]를 눌렀을 때만 한 번 받아 이 기기에 저장하며 서버로 보내지 않습니다.</li></ul>' +
-      '<h4>2. 하지 않는 것</h4><ul><li>회원가입·서버 수집·제3자 제공·분석 도구 전송이 없습니다.</li><li>광고 자리는 정식 게시 전까지 비어 있으며, 실제 광고 게시 시 별도 고지합니다.</li></ul>' +
-      '<h4>3. 보관·파기</h4><p>브라우저 저장소를 지우면 즉시 삭제됩니다. 서버 보관본은 없습니다.</p>' +
-      '<h4>4. 이용자 권리</h4><p>언제든 브라우저 설정에서 저장값을 삭제할 수 있습니다.</p>' +
-      '<h4>5. 문의</h4><p>앱 푸터의 🏢 업체 입점·제휴·문의 창구를 이용해 주세요. 베타 기간에는 서버 접수 없이 기기에서 문구만 만듭니다.</p>' +
-      '<p class="v25-meta">시행일: 2026년 12월 (베타 시안)</p>';
-    return '<p><span class="v25-beta">예비창업 시안(베타) — 사업자 등록 전</span></p>' +
-      '<h4>서비스</h4><p>강원도착 — 강원 18개 시·군 여행 지도·동선·맞춤 일정 (베타 시안, 무료).</p>' +
-      '<h4>사업자 정보</h4><p>아직 정식 사업자 등록 전인 예비창업 시안입니다. 상호·대표자·사업자등록번호·통신판매업 신고번호·사업장 주소는 등록 후 게시하며, <b>등록 전에는 임의로 번호를 적지 않습니다.</b></p>' +
-      '<h4>고객센터</h4><p>베타 기간에는 전화 상담 창구가 없습니다. 앱 푸터의 <b>🏢 업체 입점·제휴·문의</b> 창구에서 문의 문구를 만들어 접수해 주세요. 받는 메일 주소·전화번호는 정식 오픈 때 게시합니다.</p>' +
+    if (kind === 'terms') return '<p><span class="v25-beta">베타 운영(정식 사업자 등록 전) · 무료</span></p>' +
+      '<h4>제1조 (목적)</h4><p>본 약관은 강원도착(이하 “서비스”)이 제공하는 강원도 여행 정보·지도·동선·맞춤 일정 및 방문자 커뮤니티·분실물 게시판 기능의 이용 조건을 정합니다.</p>' +
+      '<h4>제2조 (베타 운영 단계)</h4><p>서비스는 정식 사업자 등록 전 베타로 무료 제공됩니다. 이메일 회원가입·로그인으로 방문자 커뮤니티와 분실물 신고·습득 게시판을 실제로 운영하며, 업체 입점·제휴 접수는 Google 시트로 접수합니다. 직접 온라인 예약·결제·취소·정산은 3.0 정식 제휴 후 제공하며, 지금은 외부 검색·예약처 연결만 제공합니다. ‘시안·데모’로 표시된 기능은 실제 서비스가 아닙니다.</p>' +
+      '<h4>제3조 (회원·게시판 이용)</h4><p>회원은 본인 이메일로 가입·로그인하며, 게시글·댓글·분실물 신고 내용에 대해 책임을 집니다. 전화번호·주민번호 등 민감한 개인정보를 게시하지 않아야 하며, 허위·불법·타인의 권리를 침해하는 글은 관리자가 숨김·삭제할 수 있습니다.</p>' +
+      '<h4>제4조 (정보의 성격)</h4><p>수록된 장소·운영시간·요금·이동시간은 공개 자료와 지도 정보(Google Maps · 지자체 공식 안내, 2026.12 확인)를 정리한 참고용 정보입니다. 실시간 교통·주차 잔여·예약 가능 여부를 보장하지 않으며, 방문 전 시설 안내나 지도 앱에서 확인해야 합니다.</p>' +
+      '<h4>제5조 (이용자의 책임)</h4><p>여행 일정·도보·대중교통 시간·경비 계산 결과는 추정치로 실제와 다를 수 있습니다. 안전운전과 현장 규정 준수는 이용자의 책임입니다.</p>' +
+      '<h4>제6조 (지식재산권 및 제휴)</h4><p>앱의 디자인·데이터베이스·콘텐츠는 강원도착에 귀속되며 무단 복제·재배포를 금합니다. 광고·제휴 업체는 ‘광고’·‘제휴’ 배지로 구분 표시합니다.</p>' +
+      '<h4>제7조 (약관 변경)</h4><p>정식 사업자 출시 시 정식 약관을 게시·고지합니다. 게시 전까지 본 화면은 베타 운영 기준의 정보 제공용 초안입니다.</p>' +
+      '<p class="v25-meta">시행일: 2026년 12월 (베타 운영 초안)</p>';
+    if (kind === 'privacy') return '<p><span class="v25-beta">베타 운영 · 실제 수집·처리 항목 반영</span></p>' +
+      '<h4>1. 수집·처리 항목</h4><ul>' +
+      '<li><b>Supabase(서울 리전 ap-northeast-2) 회원·커뮤니티·분실물:</b> 이메일(인증·로그인), 닉네임, 게시글·댓글·분실·습득 내용, 선택 연락 힌트 — 목적: 회원 식별·게시판 운영 — 보유: 회원 탈퇴·글 삭제 요청 시까지. 전화번호·주민번호 등 민감정보 입력 금지.</li>' +
+      '<li><b>업체 입점·제휴 문의(Google 시트):</b> 업체명, 담당자, 이메일, 연락처(입력 시), 희망상품, 문의 내용 — 목적: 입점·제휴 상담.</li>' +
+      '<li><b>이 기기(브라우저) 로컬 저장:</b> 글씨 크기, 언어, 내 동선, 임시 저장 일정 등(서버 미전송).</li>' +
+      '<li><b>위치정보:</b> 사용자가 허용할 때만 브라우저 안 길찾기·거리 계산·역지오코딩에 사용(별도 DB 저장 없음).</li></ul>' +
+      '<h4>2. 이용 목적</h4><p>회원 식별과 게시판 운영, 입점·제휴 상담, 서비스 품질 개선.</p>' +
+      '<h4>3. 보관·파기</h4><p>회원·게시글 정보는 회원 탈퇴 또는 삭제 요청 시 지체 없이 파기합니다. Google 시트 접수는 상담 종료 후 파기합니다. 브라우저 저장값은 브라우저 저장소를 지우면 즉시 삭제됩니다.</p>' +
+      '<h4>4. 제3자 제공·처리위탁</h4><p>Supabase(서울 리전)에 저장하며, 제3자 판매·광고 분석 도구로 전송하지 않습니다.</p>' +
+      '<h4>5. 이용자 권리</h4><p>언제든 닉네임 변경·글 삭제·회원 탈퇴·개인정보 열람·삭제를 요청할 수 있습니다.</p>' +
+      '<h4>6. 문의</h4><p>앱 푸터의 🏢 업체 입점·제휴·문의 창구를 이용해 주세요. 정식 사업자 등록 후 개인정보 보호책임자·연락처를 게시합니다.</p>' +
+      '<p class="v25-meta">시행일: 2026년 12월 (베타 운영)</p>';
+    return '<p><span class="v25-beta">베타 운영 — 정식 사업자 등록 전</span></p>' +
+      '<h4>서비스</h4><p>강원도착 — 강원 18개 시·군 여행 지도·동선·맞춤 일정·커뮤니티 (베타 운영, 무료).</p>' +
+      '<h4>사업자 정보</h4><p>아직 정식 사업자 등록 전인 베타 단계입니다. 상호·대표자·사업자등록번호·통신판매업 신고번호·사업장 주소는 정식 사업자 등록 후 게시 예정이며, 등록 전에는 임의로 번호를 적지 않습니다.</p>' +
+      '<h4>고객센터</h4><p>베타 기간에는 전화 상담 창구가 없습니다. 앱 푸터의 <b>🏢 업체 입점·제휴·문의</b> 창구에서 입점·제휴·정정 문의를 접수해 주세요. 받는 메일 주소·전화번호는 정식 오픈 때 게시합니다.</p>' +
       '<h4>정보 출처</h4><p>Google Maps · 지자체 공식 안내 · 공공데이터(2026.12 확인). 오류를 발견하면 문의 창구로 알려 주세요.</p>' +
-      '<p class="v25-meta">시행일: 2026년 12월 (베타 시안)</p>';
+      '<p class="v25-meta">시행일: 2026년 12월 (베타 운영)</p>';
   }
   var modalLast = null;
   function openModal(kind) {
@@ -18720,7 +18778,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
       '<b>🏷️ 카드 배지 구분 — 광고·제휴는 반드시 구분 표시</b>' +
       '<div class="v28-bdglegend-row"><span class="v28-bdg v28-bdg-info">일반 정보</span> 광고비·제휴 없이 수록한 일반 관광정보 (지금 모든 카드)</div>' +
       '<div class="v28-bdglegend-row"><span class="v28-bdg v28-bdg-ad">제휴·광고(예정)</span> 제휴·광고 계약 업체에만 붙는 배지 — 정식 운영 시 적용, 현재 해당 카드 없음</div>' +
-      '<div class="v28-bdglegend-row">🏢 숙소·체험·맛집 카드의 <b>예약/문의 확인</b>은 지금은 네이버 검색·예약 채널로 연결되며, 정식 서비스에서 제휴 예약·문의 접수로 잇습니다.</div>' +
+      '<div class="v28-bdglegend-row">🏢 숙소·체험·맛집 카드의 <b>예약/문의 확인</b>은 외부 검색·예약처로 연결되며, 직접 예약·결제·취소·정산은 3.0 정식 제휴 후 제공합니다.</div>' +
       '</div>';
   }
   function decoratePartnerLegend() {
@@ -20328,7 +20386,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
   function renderAuth() {
     var body = el('v29AuthBody'); if (!body) return;
     var u = getUser();
-    var note = '<p class="v29-note">간편 로그인·회원가입 <b>데모</b> — 계정은 <b>이 브라우저(localStorage)</b>에만 저장되며 서버로 전송되지 않습니다. 정식 서버 오픈 시 <b>회원 DB · 클라우드 자동 동기화</b>와 연동 예정입니다.</p>';
+    var note = '<p class="v29-note">이 화면은 <b>이 기기(localStorage)</b>에만 저장되는 데모 계정(일정 코드 보관용)입니다. 정식 회원 로그인·커뮤니티·분실물 게시판은 커뮤니티 섹션의 <b>로그인 / 회원가입</b>(이메일 · Supabase 서울 리전)을 이용해 주세요. 클라우드 일정 동기화는 준비 중입니다.</p>';
     if (u) {
       body.innerHTML =
         '<div class="v29-userbox"><span class="v29-avatar" aria-hidden="true">👤</span><div><b data-v29username>' + esc(u.name) + '</b><span>' + esc(u.email || '이메일 미입력') + ' · 가입 ' + esc(fmtDT(u.at)) + ' (데모 계정)</span></div></div>' +
@@ -20697,7 +20755,7 @@ window.__GW_ADSENSE = { enabled: true, clientId: '', slotIds: ['', ''] };
   }
   function initModals() {
     if (!el('v29Coupons')) { modalShell('v29Coupons', '🎁 내 쿠폰함'); }
-    if (!el('v29Auth')) { modalShell('v29Auth', '👤 간편 로그인 · 회원가입 (데모)'); bindAuthModal(); }
+    if (!el('v29Auth')) { modalShell('v29Auth', '🧪 데모 계정 (이 기기 전용) · 일정 코드 보관'); bindAuthModal(); }
     if (!el('v29Code')) { modalShell('v29Code', '🗂 내 여행 일정 코드 — 내보내기 · 불러오기'); bindCodeModal(); }
     if (!el('v29Biz')) { modalShell('v29Biz', '🏢 업체 관리 대시보드 (데모)', true); bindBizModal(); }
   }
@@ -27372,11 +27430,11 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
       if (aok) { var aj = aouts.join(' → '); if (!HANG.test(aj)) return aj; }
     }
     /* 문의 메일 본문 초안 (작성 시각 동적) */
-    if ((m = /^\[강원도착\] 지역 업체 정보 수정 문의 · 구분: (.+?) · 가게·기관명: (.+?) · 연락처: (.+?) · 보낸 곳: 강원도착 \(강원 18개 시·군 여행 시안\) · 작성 시각: (.+?) 문의 내용: (.+?) --- 이 문구는 강원도착 화면이 기기 안에서 자동으로 만들었습니다\. 서버로 전송되지 않았습니다\.$/.exec(s))) {
+    if ((m = /^\[강원도착\] 지역 업체 정보 수정 문의 · 구분: (.+?) · 가게·기관명: (.+?) · 연락처: (.+?) · 보낸 곳: 강원도착 \(강원 18개 시·군 여행 시안\) · 작성 시각: (.+?) 문의 내용: (.+?) --- 이 문구는 강원도착 화면이 기기 안에서 자동으로 만들었습니다\.$/.exec(s))) {
       var c1 = anyTr(m[1], li, ln) || m[1], c4 = anyTr(m[4], li, ln) || m[4], c5 = anyTr(m[5], li, ln) || m[5];
-      if (li === 0) return '[Gangwon Dochak] Local business info correction inquiry · Type: ' + c1 + ' · Business/institution: ' + m[2] + ' · Contact: ' + m[3] + ' · Sent from: Gangwon Dochak (18 Gangwon cities & counties travel preview) · Created: ' + m[4] + ' Inquiry: ' + m[5] + ' --- This text was generated automatically inside the Gangwon Dochak screen on this device. It was not sent to any server.';
-      if (li === 1) return '[江原到着] 地域業者情報修正の問い合わせ · 区分: ' + c1 + ' · 店舗・機関名: ' + m[2] + ' · 連絡先: ' + m[3] + ' · 送信元: 江原到着（江原18市・郡旅行案） · 作成日時: ' + m[4] + ' 問い合わせ内容: ' + m[5] + ' --- この文言は江原到着画面が端末内で自動生成しました。サーバーには送信されていません。';
-      return '[江原到达] 地区商家信息修改咨询 · 分类: ' + c1 + ' · 店铺·机构名: ' + m[2] + ' · 联系方式: ' + m[3] + ' · 发送地: 江原到达（江原18个市·郡旅游方案） · 写作时间: ' + m[4] + ' 咨询内容: ' + m[5] + ' --- 本文字由江原到达页面在设备内自动生成，未发送至服务器。';
+      if (li === 0) return '[Gangwon Dochak] Local business info correction inquiry · Type: ' + c1 + ' · Business/institution: ' + m[2] + ' · Contact: ' + m[3] + ' · Sent from: Gangwon Dochak (18 Gangwon cities & counties travel preview) · Created: ' + m[4] + ' Inquiry: ' + m[5] + ' --- This text was generated automatically inside the Gangwon Dochak screen on this device.';
+      if (li === 1) return '[江原到着] 地域業者情報修正の問い合わせ · 区分: ' + c1 + ' · 店舗・機関名: ' + m[2] + ' · 連絡先: ' + m[3] + ' · 送信元: 江原到着（江原18市・郡旅行案） · 作成日時: ' + m[4] + ' 問い合わせ内容: ' + m[5] + ' --- この文言は江原到着画面が端末内で自動生成しました。';
+      return '[江原到达] 地区商家信息修改咨询 · 分类: ' + c1 + ' · 店铺·机构名: ' + m[2] + ' · 联系方式: ' + m[3] + ' · 发送地: 江原到达（江原18个市·郡旅游方案） · 写作时间: ' + m[4] + ' 咨询内容: ' + m[5] + ' --- 本文字由江原到达页面在设备内自动生成。';
     }
     return null;
   }
@@ -28577,7 +28635,7 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
     var acts = pickCat('act', cities, dog, 2);
     var cityHtml = cities.map(function (c) { return '<span class="v41-bk-city">' + esc(cityTr(c, l)) + '</span>'; }).join(' · ');
     var dogHtml = dog ? ' <span class="v41-book-dog">' + esc(T('🐶 반려견 동반 우선', l)) + '</span>' : '';
-    var head = T('🛒 이 일정에 맞춰 바로 예약하기', l);
+    var head = T('🛒 이 일정에 맞는 숙소·렌터카 예약처 확인 (외부 연결)', l);
     return '<section class="v41-book" id="' + id + '" data-v41book="' + src + '" data-v41cond="' + esc(cities.join(',')) + '" aria-label="' + esc(head) + '">' +
       '<div class="v41-book-h"><b>' + esc(head) + '</b>' +
       '<span class="v41-book-cond"><span class="v41-book-cities">' + cityHtml + '</span>' + dogHtml + '</span></div>' +
@@ -28588,7 +28646,7 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
       cardHtml('act', '🪂 액티비티·체험', itemsHtml(acts, 'act', cities, l), l) +
       festCardHtml(cities, l) +
       '</div>' +
-      '<p class="v41-book-note"><span class="v48-st v48-st-live">실제 운영</span> <span>' + esc(T('예약·요금 확인 링크는 외부 검색·예약처로 연결되며 수수료를 받지 않는 일반 정보입니다. 제휴·입점 문의는 입점·제휴 창구로 이어집니다.', l)) + '</span> <span class="v48-st v48-st-plan">개발 예정</span> <span>' + esc(t48book(l, '온라인 예약·결제')) + '</span></p>' +
+      '<p class="v41-book-note"><span class="v48-st v48-st-live">실제 운영</span> <span>' + esc(T('예약·요금 확인 링크는 외부 검색·예약처로 연결되며 수수료를 받지 않는 일반 정보입니다. 제휴·입점 문의는 입점·제휴 창구로 이어집니다. 직접 예약·결제·취소·정산은 3.0 정식 제휴 후 제공합니다.', l)) + '</span> <span class="v48-st v48-st-plan">개발 예정</span> <span>' + esc(t48book(l, '온라인 예약·결제')) + '</span></p>' +
       '</section>';
   }
 
@@ -29100,7 +29158,7 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
     { n: '8', icon: '🎉', title: '축제·지역화폐', stat: '축제 9곳 · 지역화폐 18곳', aria: '축제·지역화폐 열기' },
     { n: '9', icon: '🧮', title: '경비·내 여행·입점', stat: '경비 계산기 · 내 계정 · 입점', aria: '경비·내 여행·입점 열기' }
   ];
-  var BOOK_CAP = '일반 정보 · 외부 예약처로 연결 · 수수료 없음';
+  var BOOK_CAP = '일반 정보 · 외부 예약처로 연결 · 수수료 없음 · 직접 예약·결제·취소·정산은 3.0 정식 제휴 후';
   function foldEl(n) { return el('v42Fold' + n); }
   function isOpen(n) { var f = foldEl(n); return !!f && f.getAttribute('data-v42-open') === 'true'; }
 
@@ -29172,7 +29230,7 @@ window.__GW42_T = function (ko) { var l = 'ko'; try { if (window.__GW23 && windo
       if (sn) {
         var rows = qsa('.v28-sn', sn);
         for (var r = 0; r < rows.length; r++) {
-          if (rows[r].getAttribute('data-v28coord') !== 'parking') {
+          if (rows[r].getAttribute('data-v28coord') !== 'parking' && rows[r].getAttribute('data-v28coord') !== 'entrance') {
             if (rows[r].parentNode) { rows[r].parentNode.removeChild(rows[r]); changed++; }
           }
         }
@@ -29792,7 +29850,7 @@ window.__GW45_CODE_GS = "/**\n * 강원도착 v45 — 업체 입점·제휴 실�
 /* ══ 강원도착 v45 — 업체 입점·제휴 실시간 접수 (Google 시트 업체입점접수 탭 웹훅) ══
    - 관리자 전용 #v45WebhookPanel: 웹앱 URL 저장(localStorage gw.partnerWebhook.v45) · 연결 테스트 · Code.gs 원클릭 복사 · 3줄 개통 안내
    - #v30ReqForm 제출: 웹앱 URL 설정 시 fetch(url, {method:'POST', mode:'no-cors'}) 로 Apps Script 전송 + 접수번호 GW-P-YYYYMMDD-XXXX 발급
-     미설정 시 브라우저 접수함(localStorage) + mailto 안내 + '관리자 시트 연동 대기 모드' 정직 표시
+     미설정 시 브라우저 접수함(localStorage) + mailto 안내 + '시트 실시간 연결 꺼짐' 정직 표시
    - v45b 기본 웹훅: localStorage['gw.partnerWebhook.v45'] 에 값이 없으면 DEFAULT_HOOK(현진님 배포 Apps Script 웹앱)을
      자동 사용해 모든 방문자가 기본 실시간 시트 연동 모드로 동작한다. 관리자가 다른 URL로 저장하면 덮어쓰고,
      빈 문자열을 저장하면 [저장됨=''] 로 기록되어 연동 대기 모드(local)로 돌아간다.
@@ -29874,21 +29932,21 @@ window.__GW45_CODE_GS = "/**\n * 강원도착 v45 — 업체 입점·제휴 실�
     if (mode) {
       mode.setAttribute('data-mode', on ? 'webhook' : 'local');
       mode.textContent = T(on
-        ? '🟢 실시간 시트 연동 중 — 접수하면 관리자 Google 시트(업체입점접수 탭)로 바로 전송됩니다.'
-        : '⚪ 관리자 시트 연동 대기 모드 — 지금은 이 브라우저 접수함(localStorage)에만 저장되고 메일 초안(mailto)으로 보낼 수 있어요. 관리자가 웹훅 URL을 연결하면 Google 시트로 바로 접수됩니다.', l);
+        ? '🟢 실시간 시트 연동 중 — 접수하면 관리자 Google 시트(업체입점접수 탭)로 바로 전송됩니다. (전송 실패 시에만 이 브라우저에 임시 저장)'
+        : '⚪ 시트 실시간 연결이 꺼져 있어 이 브라우저 접수함(localStorage)에만 임시 저장됩니다. 메일 초안(mailto)으로 보낼 수 있어요.', l);
     }
     var btn = el('v30ReqSubmit');
     if (btn) btn.textContent = T(on
       ? '📨 접수하기 (Google 시트로 실시간 전송)'
-      : '📨 접수하기 (접수함 저장 + 메일 초안)', l);
+      : '📨 접수하기 (브라우저 임시 저장 + 메일 초안)', l);
     var note = el('v45ReqNote');
     if (note) note.textContent = T(on
       ? '접수 내용은 관리자 Google 시트의 업체입점접수 탭으로 실시간 전송됩니다. 접수번호를 꼭 보관해 주세요.'
-      : '관리자 시트 연동 대기 모드 — 접수 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 메일 초안으로도 보낼 수 있습니다.', l);
+      : '시트 실시간 연결이 꺼져 있어 접수 내용은 이 브라우저(localStorage)에만 임시 저장됩니다. 메일 초안으로도 보낼 수 있습니다.', l);
     var st = el('v45HookStatus');
     if (st) st.textContent = T(on
       ? (isDefaultHook() ? '기본 웹앱 연결됨 — 실시간 시트 연동 중' : '웹앱 URL 저장됨 — 실시간 시트 연동 중')
-      : '미설정 — 관리자 시트 연동 대기 모드', l);
+      : '미설정 — 시트 실시간 연결 꺼짐', l);
     var inp = el('v45HookUrl');
     if (inp && document.activeElement !== inp && inp.value !== url) inp.value = url;
     var cur = el('v45HookUrlCur');
@@ -29926,10 +29984,10 @@ window.__GW45_CODE_GS = "/**\n * 강원도착 v45 — 업체 입점·제휴 실�
         '<p class="v45-done-st" data-v45st="' + esc(ST_WAIT) + '">' + esc(T('처리상태: 접수대기', l)) + '</p>' + actsHtml(l);
     } else if (st === 'error') {
       html = '<div class="v45-done-h">⚠️ <b>' + esc(T('시트 전송 요청을 보내지 못했어요 — 접수번호', l)) + ' <span class="v45-no" data-v45no="1">' + esc(r.no) + '</span></b></div>' +
-        '<p class="v45-done-p">' + esc(T('브라우저 접수함에는 저장됐습니다. 메일 초안이나 문구 복사로 보내 주세요. 관리자가 시트 연동을 마치면 다시 접수해 주세요.', l)) + '</p>' + actsHtml(l);
+        '<p class="v45-done-p">' + esc(T('브라우저 접수함에 임시 저장했습니다 — 시트 전송에 실패했을 때만 쓰는 임시 보관입니다. 메일 초안이나 문구 복사로 보내 주세요. 잠시 후 다시 접수하면 Google 시트로 전송됩니다.', l)) + '</p>' + actsHtml(l);
     } else {
       html = '<div class="v45-done-h">✅ <b>' + esc(T('접수함에 저장했어요 — 접수번호', l)) + ' <span class="v45-no" data-v45no="1">' + esc(r.no) + '</span></b></div>' +
-        '<p class="v45-done-p">' + esc(T('관리자 시트 연동 대기 모드 — 지금은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 메일 초안으로 보내거나 접수 문구를 복사해 둘 수 있어요.', l)) + '</p>' + actsHtml(l);
+        '<p class="v45-done-p">' + esc(T('시트 실시간 연결이 꺼져 있어 이 브라우저(localStorage)에만 임시 저장됐습니다. 메일 초안으로 보내거나 접수 문구를 복사해 둘 수 있어요.', l)) + '</p>' + actsHtml(l);
     }
     done.innerHTML = html;
     done.hidden = false;
@@ -30038,7 +30096,7 @@ window.__GW45_CODE_GS = "/**\n * 강원도착 v45 — 업체 입점·제휴 실�
     var url = inp ? String(inp.value || '').trim() : '';
     if (url && !validUrl(url)) { setHookMsg('URL 형식이 올바르지 않아요 — https://script.google.com/macros/s/…/exec', 'err'); return; }
     setHookUrl(url);
-    setHookMsg(url ? '웹앱 URL을 저장했어요 — 실시간 시트 연동 중' : '저장된 URL을 지웠어요 — 관리자 시트 연동 대기 모드', url ? 'ok' : 'info');
+    setHookMsg(url ? '웹앱 URL을 저장했어요 — 실시간 시트 연동 중' : '저장된 URL을 지웠어요 — 시트 실시간 연결 꺼짐', url ? 'ok' : 'info');
     applyMode();
   }
   function testConnection() {
@@ -32274,3 +32332,247 @@ window.__GW48B_PH = {"01 출발지 → 02 여행 지역 → 03 여행 날짜 →
   window.__gw49 = { version: 'v49', state: S, reload: function () { loadComm(); loadLost(); }, go: goSection, t: T, openAuth: openAuth, openWrite: openWrite, openDetail: openDetail, switchTab: switchTab };
 })();
 /* v49:built */
+
+/* ══ 강원도착 v49b — 문구·법적 안내·다중 좌표 사전(EN/日/中) — v48·v36 사전에 병합 ══ */
+window.__GW49B_PH = {"하나의 여행 일정 엔진 — 🤖 간편 입력(AI 코스·4버튼)과 ⚙️ 상세 입력(01~07), ⚡ 내 동선 자동 일정이 같은 엔진을 씁니다. 01 출발지 → 02 여행 지역 → 03 여행 날짜 → 04 교통수단 → 05 동행자 → 06 여행 취향 → 07 예산 → 08 관광지 자동 추천 → 09 지도 기반 최종 일정.":["One itinerary engine — 🤖 simple input (AI course · 4 buttons), ⚙️ detailed input (01–07) and ⚡ auto plan for my route all share the same engine. 01 Departure → 02 Region → 03 Date → 04 Transport → 05 Companions → 06 Interests → 07 Budget → 08 Auto-recommended attractions → 09 Map-based final itinerary.","ひとつの旅行日程エンジン — 🤖 かんたん入力（AIコース・4ボタン）、⚙️ 詳細入力（01〜07）、⚡ ルート自動日程が同じエンジンを使います。01 出発地 → 02 旅行地域 → 03 旅行日 → 04 交通手段 → 05 同行者 → 06 旅行の好み → 07 予算 → 08 観光地自動おすすめ → 09 地図ベースの最終日程。","一个旅行行程引擎 — 🤖 简易输入（AI 路线·4 按钮）、⚙️ 详细输入（01~07）、⚡ 我的路线自动行程共用同一个引擎。01 出发地 → 02 旅行地区 → 03 旅行日期 → 04 交通方式 → 05 同行者 → 06 旅行偏好 → 07 预算 → 08 观光地自动推荐 → 09 基于地图的最终行程。"],"같은 여행 일정 엔진의 간편 입력 — 문장 한 줄 또는 버튼 4번 + [✨ 완료 · 코스 만들기]를 누르면 01~07 조건이 채워지고 08 추천·09 일정까지 완성":["Simple input of the same itinerary engine — one sentence or 4 buttons + [✨ Done · Build course] fills conditions 01–07 and completes recommendations 08 and itinerary 09","同じ旅行日程エンジンのかんたん入力 — 文章ひとつ、またはボタン4回 + [✨ 完了・コース作成] で 01〜07 の条件が埋まり、08 おすすめ・09 日程まで完成","同一旅行行程引擎的简易输入 — 一句话或点击 4 次按钮 + [✨ 完成 · 生成路线] 即可填好 01~07 条件，完成 08 推荐·09 行程"],"상세 입력 — 같은 여행 일정 엔진 · 01 출발지 · 02 여행 지역 · 03 여행 날짜 · 04 교통수단 · 05 동행자 · 06 여행 취향 · 07 예산":["Detailed input — same itinerary engine · 01 Departure · 02 Region · 03 Date · 04 Transport · 05 Companions · 06 Interests · 07 Budget","詳細入力 — 同じ旅行日程エンジン · 01 出発地 · 02 旅行地域 · 03 旅行日 · 04 交通手段 · 05 同行者 · 06 旅行の好み · 07 予算","详细输入 — 同一旅行行程引擎 · 01 出发地 · 02 旅行地区 · 03 旅行日期 · 04 交通方式 · 05 同行者 · 06 旅行偏好 · 07 预算"],"· GANGWON PLANNER · 같은 여행 일정 엔진 — 상세 입력 01~07":["· GANGWON PLANNER · same itinerary engine — detailed input 01–07","· GANGWON PLANNER · 同じ旅行日程エンジン — 詳細入力 01〜07","· GANGWON PLANNER · 同一旅行行程引擎 — 详细输入 01~07"],"같은 여행 일정 엔진의 상세 입력 — 01~07 조건을 고르면 08 관광지 추천 → 09 지도 기반 최종 일정까지 한 번에 만듭니다. 지도에 그린 동선이 있으면 그 순서대로 짭니다.":["Detailed input of the same itinerary engine — pick conditions 01–07 and it builds recommended attractions 08 and a map-based final itinerary 09 at once. If you drew a route on the map, it follows that order.","同じ旅行日程エンジンの詳細入力 — 01〜07 の条件を選ぶと 08 観光地おすすめ → 09 地図ベースの最終日程まで一度に作ります。地図に描いたルートがあればその順に組みます。","同一旅行行程引擎的详细输入 — 选好 01~07 条件，即可一次生成 08 观光地推荐 → 09 基于地图的最终行程。地图上画有路线时按该顺序编排。"],"⚡ 내 동선 자동 일정 · 같은 여행 일정 엔진":["⚡ Auto plan for my route · same itinerary engine","⚡ ルート自動日程 · 同じ旅行日程エンジン","⚡ 我的路线自动行程 · 同一旅行行程引擎"],"같은 여행 일정 엔진으로 담은 곳을 지리 순서로 줄 세워 일정표를 뽑습니다":["With the same itinerary engine, line up saved places in geographic order and make a timetable","同じ旅行日程エンジンで、保存した場所を地理的な順に並べて日程表を作ります","用同一旅行行程引擎把已保存地点按地理顺序排好，生成行程表"],"맞춤 여행 일정 만들기와 같은 엔진의 빠른 시간표 — 담아 둔 스팟을 북→남·근접 순서로 다시 정렬하고, 구간마다 ":["Quick timetable on the same engine as Build your custom itinerary — re-sort saved spots north→south / nearest first, and for each leg calculate ","「カスタム旅行プランを作る」と同じエンジンのクイック日程 — 保存したスポットを北→南・近い順に並べ直し、区間ごとに ","与“定制旅行行程”同一引擎的快速时间表 — 将已保存地点按北→南·最近顺序重排，并逐段计算 "],"Google 시트 실시간 저장":["Google Sheet live save","Googleシートへリアルタイム保存","Google 表格实时保存"],"이메일 회원 로그인·커뮤니티(Supabase)":["Email member login & community (Supabase)","メール会員ログイン・コミュニティ（Supabase）","邮箱会员登录·社区（Supabase）"],"직접 예약·결제·취소·정산 (3.0 정식 제휴 후)":["Direct booking · payment · cancellation · settlement (after 3.0 official partnership)","直接予約・決済・キャンセル・精算（3.0 正式提携後）","直接预订·支付·取消·结算（3.0 正式合作后）"],"숙박 · 맛집·카페 · 관광 체험 · 렌터카 · 지자체 · 지역 축제 — 강원도착의 6대 수익 모델입니다. 입점·제휴 신청은 아래 접수 폼으로 받으며, 접수 내용은 Google 시트(업체입점접수 탭)로 실시간 전송됩니다. 전송 실패 시에만 이 브라우저에 임시 저장합니다. 광고·제휴 업체는":["Accommodation · Restaurants & Cafes · Activities · Rental cars · Local governments · Local festivals — Gangwon Dochak’s six revenue models. Listing and partnership requests are received through the form below, and the details are sent to the Google Sheet (partner intake tab) in real time. They are saved temporarily in this browser only if sending fails. Ads and partner businesses are","宿泊 · グルメ・カフェ · 観光体験 · レンタカー · 自治体 · 地域祭り — 江原ドチャクの6大収益モデルです。掲載・提携の申込みは下の受付フォームで受け付け、内容は Google シート（提携受付タブ）へリアルタイムに送信されます。送信に失敗した場合のみ、このブラウザに一時保存します。広告・提携の事業者は","住宿 · 美食·咖啡 · 观光体验 · 租车 · 地方政府 · 地区庆典 — 江原到达的六大收益模式。入驻·合作申请通过下方表单受理，内容实时发送到 Google 表格（合作受理标签）。仅在发送失败时临时保存在本浏览器。广告·合作商家"],"관리자 잠금 해제 시 표시 · Google 시트 실시간 접수 · 이 브라우저 임시 접수함":["Shown after admin unlock · Google Sheet live intake · this browser temporary inbox","管理者ロック解除時に表示 · Googleシートへリアルタイム受付 · このブラウザの一時受付","管理员解锁后显示 · Google 表格实时受理 · 本浏览器临时收件"],"베타 운영 중":["Beta operation","ベータ運用中","测试运营中"],". 입점·제휴 접수는 Google 시트로 실시간 접수 중이며, 직접 예약·결제·취소·정산은 3.0 정식 제휴 후 제공합니다.":[". Listing and partnership requests are received on the Google Sheet in real time, and direct booking, payment, cancellation and settlement come after official partnerships in 3.0.","。掲載・提携の受付は Google シートへリアルタイムに受け付けており、直接の予約・決済・キャンセル・精算は 3.0 の正式提携後に提供します。","。入驻·合作申请正通过 Google 表格实时受理，直接预订·支付·取消·结算在 3.0 正式合作后提供。"],"지역 업체 정보 정정, 제휴·광고 노출, 지자체·캠페인 협업 문의를 받습니다. 실제 입점·제휴 접수는 이 페이지의 [🏢 업체 입점·제휴 — 6대 수익 구조] 섹션 [📥 입점·제휴 접수] 폼에서 Google 시트로 실시간 접수됩니다. 아래 칸은 메일·문자로 보낼 문의 문구를 만들어 주는 보조 도구입니다.":["We receive corrections of local business info, partnership/advertising exposure and local government campaign inquiries. Actual listing and partnership requests are received in real time on the Google Sheet through the [📥 Listing · Partnership intake] form in the [🏢 Business listing · Partnership — 6 revenue models] section of this page. The box below is a helper that drafts inquiry text for email or SMS.","地域事業者の情報訂正、提携・広告の露出、自治体・キャンペーンの連携のご相談を受け付けます。実際の掲載・提携の受付は、このページの［🏢 事業者掲載・提携 — 6大収益構造］セクションの［📥 掲載・提携受付］フォームから Google シートへリアルタイムに受け付けます。下の欄はメール・SMS で送る問い合わせ文面を作る補助ツールです。","受理地区商家信息更正、合作·广告展示、地方政府·活动合作咨询。实际入驻·合作申请请在本页面的［🏢 商家入驻·合作 — 六大收益结构］区块的［📥 入驻·合作受理］表单中提交，实时发送到 Google 表格。下方栏目只是生成通过邮件·短信发送的咨询文案的辅助工具。"],"받는 메일 주소는 정식 오픈 때 이 창구에 게시합니다. 위 문구를 복사해 메일·문자로 보내면 됩니다. 복사가 안 되는 화면에서는 보낼 문구를 길게 눌러 직접 복사해 주세요. 이 보조 도구의 문구는 이 기기에만 임시 저장되며, 실제 접수는 입점·제휴 접수 폼(Google 시트 실시간 접수)을 이용해 주세요.":["The receiving email address will be posted here at official launch. Copy the text above and send it by email or SMS. On screens where copying is not available, press and hold the text to copy it yourself. Text in this helper is stored only temporarily on this device; for actual intake, use the listing · partnership form (Google Sheet live intake).","受信用メールアドレスは正式オープン時にこの窓口へ掲載します。上の文面をコピーしてメール・SMS で送ってください。コピーできない画面では文面を長押しして直接コピーしてください。この補助ツールの文面はこの端末に一時保存されるだけで、実際の受付は掲載・提携受付フォーム（Google シートへリアルタイム受付）をご利用ください。","接收邮箱将在正式上线时公布于本窗口。请复制上方文案通过邮件·短信发送。无法复制的画面请长按文案直接复制。此辅助工具的文案仅临时保存在本设备，实际申请请使用入驻·合作受理表单（Google 表格实时受理）。"],"이 칸은 문의 문구를 만들어 복사·메일로 보내는 보조 도구입니다. 실제 입점·제휴 접수는 이 페이지의 [📥 입점·제휴 접수] 폼에서 Google 시트로 실시간 접수됩니다.":["This box is a helper that drafts inquiry text to copy or send by email. Actual listing and partnership requests are received in real time on the Google Sheet through the [📥 Listing · Partnership intake] form on this page.","この欄は問い合わせ文面を作り、コピーやメールで送る補助ツールです。実際の掲載・提携の受付は、このページの［📥 掲載・提携受付］フォームから Google シートへリアルタイムに受け付けます。","本栏目是生成可复制或用邮件发送的咨询文案的辅助工具。实际入驻·合作申请请通过本页面的［📥 入驻·合作受理］表单实时发送到 Google 表格。"],"은 외부 검색·예약처로 연결되며, 직접 예약·결제·취소·정산은 3.0 정식 제휴 후 제공합니다.":["links to external search and booking channels, and direct booking, payment, cancellation and settlement are provided after official partnerships in 3.0.","外部の検索・予約サイトへつながり、直接の予約・決済・キャンセル・精算は 3.0 の正式提携後に提供します。","链接至外部搜索·预订渠道，直接预订·支付·取消·结算在 3.0 正式合作后提供。"],"후기글은 방문자 커뮤니티에서 운영 중 · 방문 인증 후기·별점·사진 후기는 준비 중":["Review posts are running in the visitor community · verified-visit reviews, ratings and photo reviews are in preparation","レビュー投稿は訪問者コミュニティで運用中 · 訪問認証レビュー・評価・写真レビューは準備中","后记帖子正在访客社区运营 · 到访认证评价·评分·照片后记正在准备"],"· 주소·지도 링크·운영시간·이용료는 2026년 12월 15일에 확인한 값이며 현장 사정으로 바뀔 수 있으니 출발 전에 시설 안내나 지도 앱에서 한 번 더 확인하세요. 카드·명소 타일·맛집·카페 사진은 Google Maps 장소 사진(2026년 12월 17~20일 확인)과 공개 자료입니다. 아바이마을·미시령옛길 사진은 위키미디어 공용 실사진(CC BY-SA · 원 저작자 표기)입니다. 동행 랠리 팀 집계·쿠폰·일정 코드는 이 기기(localStorage) 로컬 데모이고, 회원·커뮤니티·분실물 게시판은 Supabase(서울 리전), 업체 입점·제휴 접수는 Google 시트에 저장됩니다.":["· Address, map links, opening hours and fees are as checked on December 15, 2026, and may change on site — confirm once more with the venue or a map app before you go. Card and attraction tile photos, restaurant and cafe photos are Google Maps place photos (checked Dec 17–20, 2026) or public material. Abai Village and Misiryeong Old Road photos are Wikimedia Commons photos (CC BY-SA · original author credited). Group rally scoring, coupons and itinerary codes are local demos on this device (localStorage); member accounts, community and lost & found boards are stored in Supabase (Seoul region), and partner listing requests in Google Sheets.","· 住所・地図リンク・営業時間・利用料は 2026年12月15日時点の確認値で、現地の事情で変わる場合があります。出発前に施設案内や地図アプリでもう一度ご確認ください。カード・観光地タイル・グルメ・カフェの写真は Google Maps の場所写真（2026年12月17〜20日確認）と公開資料です。アバイ村・ミシリョン古道の写真はウィキメディア・コモンズの実写（CC BY-SA · 原著者表示）です。同行ラリーのチーム集計・クーポン・日程コードはこの端末（localStorage）のローカルデモで、会員・コミュニティ・落とし物掲示板は Supabase（ソウル地域）、事業者の掲載・提携受付は Google シートに保存されます。","· 地址·地图链接·营业时间·利用费为 2026年12月15日 确认值，可能因现场情况变化，出发前请在设施指引或地图应用中再次确认。卡片·景点图块·美食·咖啡照片为 Google Maps 场所照片（2026年12月17~20日核验）与公开资料。阿爸村·弥矢岭古道照片为维基共享资源实拍（CC BY-SA · 标注原作者）。同行拉力团队计分·优惠券·行程代码为本设备（localStorage）本地演示，会员·社区·失物招领板块保存在 Supabase（首尔区域），商家入驻·合作申请保存在 Google 表格。"],"🧭 관광지 다중 좌표 등록 현황 — 장소 892곳 모두 대표 좌표 보유 · 주차장 좌표 425곳 · 입구 좌표 12곳 · 대중교통 하차 좌표 0곳. 자가용은 주차장 →(없으면) 대표, 대중교통은 하차지 → 입구 → 대표, 도보는 입구 → 대표 순으로 도착지를 정하며, 미등록 좌표는 '현장 확인'으로 표시합니다.":["🧭 Multi-coordinate registry — all 892 places have main coordinates · parking coordinates for 425 places · entrance coordinates for 12 places · transit stop coordinates for 0 places. By car we use parking →(if none) main, by transit stop → entrance → main, on foot entrance → main as the destination, and unregistered coordinates are shown as “check on site”.","🧭 観光地の多重座標 登録状況 — 場所 892 か所すべてに代表座標あり · 駐車場座標 425 か所 · 入口座標 12 か所 · 公共交通 降車座標 0 か所。車は駐車場 →（なければ）代表、公共交通は降車地 → 入口 → 代表、徒歩は入口 → 代表の順に目的地を決め、未登録の座標は「現地確認」と表示します。","🧭 观光地多坐标登记现状 — 892 处场所均有代表坐标 · 停车场坐标 425 处 · 入口坐标 12 处 · 公共交通下车坐标 0 处。自驾按停车场 →（无则）代表，公共交通按下车点 → 入口 → 代表，步行按入口 → 代表 确定目的地，未登记坐标显示为“现场确认”。"],"— 이메일 회원 로그인·커뮤니티는 커뮤니티 섹션에서 운영 중입니다. 일정 코드로 담은 곳·지도 동선을 다른 기기에 그대로 옮길 수 있고, 클라우드 일정 동기화는 준비 중입니다.":["— Email member login and the community are running in the community section below. Itinerary codes carry saved places and map routes to another device, and cloud itinerary sync is in preparation.","— メール会員ログイン・コミュニティは下のコミュニティセクションで運用中です。日程コードで保存した場所・地図ルートを別の端末へそのまま移せ、クラウド日程同期は準備中です。","— 邮箱会员登录·社区正在下方社区区块运营。通过行程代码可将保存地点·地图路线原样迁移到其他设备，云端行程同步正在准备。"],"🧪 데모 계정":["🧪 demo account","🧪 デモアカウント","🧪 演示账号"],"🧪 데모 계정 (이 기기 전용) · 일정 코드 보관":["🧪 Demo account (this device only) · itinerary code storage","🧪 デモアカウント（この端末のみ）· 日程コード保管","🧪 演示账号（仅本设备）· 行程代码保管"],"이 화면은 ":["This screen is ","この画面は ","本画面是 "],"이 기기(localStorage)":["this device (localStorage)","この端末(localStorage)","本设备(localStorage)"],"에만 저장되는 데모 계정(일정 코드 보관용)입니다. 정식 회원 로그인·커뮤니티·분실물 게시판은 커뮤니티 섹션의 ":[" only — a demo account for itinerary code storage. For official member login, community and lost & found boards, use the "," にのみ保存されるデモアカウント（日程コード保管用）です。正式な会員ログイン・コミュニティ・落とし物掲示板はコミュニティセクションの "," 中保存的演示账号（用于保管行程代码）。正式会员登录·社区·失物招领板块请使用社区区块的 "],"(이메일 · Supabase 서울 리전)을 이용해 주세요. 클라우드 일정 동기화는 준비 중입니다.":[" (email · Supabase Seoul region). Cloud itinerary sync is in preparation.","（メール · Supabase ソウル地域）をご利用ください。クラウド日程同期は準備中です。","（邮箱 · Supabase 首尔区域）。云端行程同步正在准备。"],"일반 정보 · 외부 예약처로 연결 · 수수료 없음 · 직접 예약·결제·취소·정산은 3.0 정식 제휴 후":["General info · links to external booking sites · no fees · direct booking/payment/cancellation/settlement after 3.0 official partnership","一般情報 · 外部予約サイトへリンク · 手数料なし · 直接の予約・決済・キャンセル・精算は 3.0 正式提携後","一般信息 · 链接至外部预订渠道 · 无手续费 · 直接预订·支付·取消·结算在 3.0 正式合作后"],"예약·요금 확인 링크는 외부 검색·예약처로 연결되며 수수료를 받지 않는 일반 정보입니다. 제휴·입점 문의는 입점·제휴 창구로 이어집니다. 직접 예약·결제·취소·정산은 3.0 정식 제휴 후 제공합니다.":["Booking and rate links go to external search and booking sites and are general information with no fees. Partnership and listing inquiries go to the listing · partnership window. Direct booking, payment, cancellation and settlement are provided after official partnerships in 3.0.","予約・料金確認リンクは外部の検索・予約サイトへつながり、手数料を受け取らない一般情報です。提携・掲載のお問い合わせは掲載・提携窓口へ。直接の予約・決済・キャンセル・精算は 3.0 の正式提携後に提供します。","预订·费用确认链接连接至外部搜索·预订渠道，属于不收手续费的一般信息。合作·入驻咨询请前往入驻·合作窗口。直接预订·支付·取消·结算在 3.0 正式合作后提供。"],"🛒 이 일정에 맞는 숙소·렌터카 예약처 확인 (외부 연결)":["🛒 Check stays & rental-car booking sites for this itinerary (external links)","🛒 この日程に合う宿泊・レンタカーの予約サイトを確認（外部リンク）","🛒 查看适合本行程的住宿·租车预订渠道（外部链接）"],"🟢 실시간 시트 연동 중 — 접수하면 관리자 Google 시트(업체입점접수 탭)로 바로 전송됩니다. (전송 실패 시에만 이 브라우저에 임시 저장)":["🟢 Google Sheet live — submissions go straight to the admin Google Sheet (partner intake tab). (Saved temporarily in this browser only if sending fails)","🟢 Googleシートへリアルタイム連携中 — 受付すると管理者 Google シート（提携受付タブ）へすぐ送信されます。（送信失敗時のみこのブラウザに一時保存）","🟢 Google 表格实时联动中 — 提交后直接发送到管理员 Google 表格（合作受理标签）。（仅在发送失败时临时保存在本浏览器）"],"⚪ 시트 실시간 연결이 꺼져 있어 이 브라우저 접수함(localStorage)에만 임시 저장됩니다. 메일 초안(mailto)으로 보낼 수 있어요.":["⚪ Live sheet link is off — saved temporarily only in this browser inbox (localStorage). You can also send it via email draft (mailto).","⚪ シートのリアルタイム連携がオフのため、このブラウザの受付ボックス（localStorage）に一時保存のみとなります。メール下書き（mailto）でも送れます。","⚪ 表格实时联动已关闭 — 仅临时保存在本浏览器收件箱（localStorage）。也可通过邮件草稿（mailto）发送。"],"시트 실시간 연결이 꺼져 있어 접수 내용은 이 브라우저(localStorage)에만 임시 저장됩니다. 메일 초안으로도 보낼 수 있습니다.":["Live sheet link is off — submissions are saved temporarily only in this browser (localStorage). You can also send via email draft.","シートのリアルタイム連携がオフのため、受付内容はこのブラウザ（localStorage）に一時保存のみとなります。メール下書きでも送れます。","表格实时联动已关闭 — 受理内容仅临时保存在本浏览器（localStorage）。也可通过邮件草稿发送。"],"브라우저 접수함에 임시 저장했습니다 — 시트 전송에 실패했을 때만 쓰는 임시 보관입니다. 메일 초안이나 문구 복사로 보내 주세요. 잠시 후 다시 접수하면 Google 시트로 전송됩니다.":["Saved temporarily in the browser inbox — this is a temporary store used only when sending to the sheet failed. Send it via email draft or copy the text. Submitting again in a moment will send it to the Google Sheet.","ブラウザの受付ボックスに一時保存しました — シート送信に失敗したときだけ使う一時保管です。メール下書きか文面コピーで送ってください。しばらくして再受付すると Google シートへ送信されます。","已临时保存在浏览器收件箱 — 仅在向表格发送失败时使用的临时保管。请通过邮件草稿或复制文案发送。稍后重新提交将发送到 Google 表格。"],"시트 실시간 연결이 꺼져 있어 이 브라우저(localStorage)에만 임시 저장됐습니다. 메일 초안으로 보내거나 접수 문구를 복사해 둘 수 있어요.":["Live sheet link is off — saved temporarily only in this browser (localStorage). You can send it via email draft or copy the text.","シートのリアルタイム連携がオフのため、このブラウザ（localStorage）に一時保存されました。メール下書きで送るか、受付文面をコピーしておけます。","表格实时联动已关闭 — 已临时保存在本浏览器（localStorage）。可通过邮件草稿发送或复制受理文案。"],"📍 좌표 없음":["📍 No coordinates","📍 座標なし","📍 无坐标"],"🅿️ 주차장 도착":["🅿️ To parking","🅿️ 駐車場へ","🅿️ 到停车场"],"🚌 하차지 도착":["🚌 To transit stop","🚌 降車地へ","🚌 到下车点"],"🚪 입구 도착":["🚪 To entrance","🚪 入口へ","🚪 到入口"],"📍 대표 좌표(주차장 미확인)":["📍 Main coordinates (parking not confirmed)","📍 代表座標（駐車場未確認）","📍 代表坐标（停车场未确认）"],"📍 대표 좌표(입구 미확인)":["📍 Main coordinates (entrance not confirmed)","📍 代表座標（入口未確認）","📍 代表坐标（入口未确认）"],"네이버 길찾기":["Naver directions","Naver 経路","Naver 路线"],"카카오 길찾기":["Kakao directions","Kakao 経路","Kakao 路线"],"🎯 수단별 추천 도착지":["🎯 Destination by travel mode","🎯 交通手段別のおすすめ目的地","🎯 按交通方式的推荐目的地"],"다중 좌표(대표·입구·주차장)에서 수단별로 자동 선택합니다":["Automatically chosen from multi-coordinates (main · entrance · parking) for each mode","多重座標（代表・入口・駐車場）から交通手段別に自動選択します","从多坐标（代表·入口·停车场）中按交通方式自动选择"],"🚗 자가용":["🚗 Car","🚗 車","🚗 自驾"],"🚌 대중교통":["🚌 Public transit","🚌 公共交通","🚌 公共交通"],"🚶 도보":["🚶 On foot","🚶 徒歩","🚶 步行"],"네이버 지도":["Naver Map","Naver 地図","Naver 地图"],"카카오맵":["KakaoMap","Kakaoマップ","KakaoMap"],"좌표 미등록 · 현장 확인":["No coordinates on file · check on site","座標未登録 · 現地確認","坐标未登记 · 现场确认"],"자가용은 주차장 →(없으면) 대표, 대중교통은 하차지 → 입구 → 대표, 도보는 입구 → 대표 순으로 도착지를 정합니다.":["Destinations: by car parking →(if none) main; by transit stop → entrance → main; on foot entrance → main.","目的地は、車は駐車場 →（なければ）代表、公共交通は降車地 → 入口 → 代表、徒歩は入口 → 代表 の順に決めます。","目的地按以下顺序确定：自驾 停车场 →（无则）代表；公共交通 下车点 → 入口 → 代表；步行 入口 → 代表。"],"지금 실제로 동작하는 기능입니다. 장소 정보(892곳)·지도 동선·도로 경로 계산(OSRM), 구글 시트 장소 반영, 업체 입점 접수(Google 시트 저장), 이 기기에 저장되는 일정 코드, Supabase(서울 리전) 이메일 회원 로그인·방문자 커뮤니티·분실물 게시판, 다중 좌표(대표·입구·주차장) 길찾기.":["Features actually working now. Place data (892), map route, road route calculation (OSRM), Google Sheet place sync, Supabase (Seoul region) email member login, visitor community, lost & found boards, partner listing intake (Google Sheet live save), multi-coordinate directions (main · entrance · parking), and itinerary codes saved on this device.","いま実際に動いている機能です。場所情報（892か所）・地図ルート・道路経路計算（OSRM）、Google シートの場所反映、Supabase（ソウル地域）のメール会員ログイン・訪問者コミュニティ・落とし物届出・拾得掲示板、事業者掲載受付（Google シートへリアルタイム保存）、多重座標（代表・入口・駐車場）の経路案内、この端末に保存される日程コード。","现在实际运行的功能。场所信息（892 处）、地图路线、道路路径计算（OSRM）、Google 表格场所同步、Supabase（首尔区域）邮箱会员登录、访客社区、失物申报·拾得公告板、商家入驻受理（Google 表格实时保存）、多坐标（代表·入口·停车场）路线指引、保存在本设备的行程代码。"],"아직 준비 중이며, 서버·계정 연동 후 열리는 기능입니다. 실시간 교통 반영, 실시간 대중교통 배차·환승 조회, AI 대화형 추천, 직접 온라인 예약·결제·취소·정산(3.0 정식 제휴 후), 소셜 로그인, 기기 간 일정 동기화, 광고 게재.":["Still in preparation, opening after server and account linkage. Live traffic, live public transit arrivals/transfers, conversational AI recommendations, direct online booking/payment/cancellation/settlement (after 3.0 official partnership), social login, itinerary sync across devices, ad display.","まだ準備中で、サーバー・アカウント連携後に開く機能です。リアルタイム交通、リアルタイム公共交通の運行・乗換照会、AI 対話型おすすめ、直接のオンライン予約・決済・キャンセル・精算（3.0 正式提携後）、ソーシャルログイン、端末間の日程同期、広告掲載。","仍在准备中，服务器·账户联动后开放。实时交通、实时公共交通班次·换乘查询、AI 对话式推荐、直接在线预订·支付·取消·结算（3.0 正式合作后）、社交登录、跨设备行程同步、广告投放。"],"📨 접수하기 (브라우저 임시 저장 + 메일 초안)":["📨 Submit (temporary browser save + email draft)","📨 受付する（ブラウザに一時保存＋メール下書き）","📨 提交（浏览器临时保存 + 邮件草稿）"],"미설정 — 시트 실시간 연결 꺼짐":["Not set — live sheet link off","未設定 — シートのリアルタイム連携オフ","未设置 — 表格实时联动关闭"],"저장된 URL을 지웠어요 — 시트 실시간 연결 꺼짐":["Cleared the saved URL — live sheet link off","保存した URL を削除しました — シートのリアルタイム連携オフ","已清除保存的 URL — 表格实时联动关闭"]};
+;(function () { var A = window.__GW48_PH || {}, B = window.__GW49B_PH || {}, C = window.__GW36_PH || {}, k;
+  for (k in B) if (Object.prototype.hasOwnProperty.call(B, k)) { A[k] = B[k]; C[k] = B[k]; }
+  window.__GW48_PH = A; window.__GW36_PH = C;
+  try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e49b) {}
+})();
+
+/* ══ 강원도착 v49b 추가분 ══ */
+/* ══ 강원도착 v49b — 운영 상태 문구 통일 · 법적 안내 정합 · 관광지 다중 좌표(대표/입구/주차장) 수단별 길찾기 ══
+   - #gw18Legal(서비스 안내·법적 고지)을 실제 운영 상태(베타 운영 · Supabase 서울 리전 · Google 시트 입점 접수)로 4개 언어 렌더
+   - 다중 좌표(coords: rep/entrance/parking/transit) 절대 삭제·단일화하지 않고 보존:
+       자가용 → 주차장 →(없으면) 대표 / 대중교통 → 하차지 → 입구 → 대표 / 도보 → 입구 → 대표
+       .v42-nav 길찾기 링크 + 카드 상세 수단별 추천 도착지 + .v28-stopnav(주차장·입구) 에 반영
+   - 문구 사전은 ph49b(__GW49B_PH)로 병합(EN/日/中) */
+(function () {
+  'use strict';
+  if (window.__gw49b) return;
+  var LI = { en: 0, ja: 1, zh: 2 };
+  var HANG = /[\uac00-\ud7a3]/;
+  function $(id) { return document.getElementById(id); }
+  function qsa(sel, r) { try { return Array.prototype.slice.call((r || document).querySelectorAll(sel)); } catch (e) { return []; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function enc(s) { return encodeURIComponent(String(s == null ? '' : s)); }
+  function lang() {
+    try { if (window.__GW23 && window.__GW23.lang) { var l = window.__GW23.lang(); if (l) return String(l).indexOf('zh') === 0 ? 'zh' : l; } } catch (e) {}
+    try { var s = localStorage.getItem('gw.lang.v23'); if (s === 'en' || s === 'ja' || s === 'zh') return s; } catch (e2) {}
+    var d = String(document.documentElement.getAttribute('lang') || 'ko');
+    if (d.indexOf('zh') === 0) return 'zh';
+    return (d === 'en' || d === 'ja') ? d : 'ko';
+  }
+  function T(ko) {
+    var l = lang();
+    if (l === 'ko') return ko;
+    var d = window.__GW49B_PH || window.__GW48_PH || window.__GW36_PH || {};
+    var v = d[ko];
+    if (v && v[LI[l]] != null) return v[LI[l]];
+    try { var x = window.__gwTranslateApi && window.__gwTranslateApi.dictLookup ? window.__gwTranslateApi.dictLookup(ko, l) : null; if (x && !HANG.test(x)) return x; } catch (e) {}
+    return ko;
+  }
+  function trAny(s) {
+    if (!s) return '';
+    var l = lang(); if (l === 'ko') return s;
+    try { var x = window.__gwTranslateApi && window.__gwTranslateApi.dictLookup ? window.__gwTranslateApi.dictLookup(String(s), l) : null; if (x && !HANG.test(x)) return x; } catch (e) {}
+    return String(s);
+  }
+
+  /* ══════════ ① 서비스 안내 · 법적 고지 (#gw18Legal) — 4개 언어 직접 렌더 ══════════ */
+  var LEGAL = {
+    ko: '<h3>서비스 안내 · 법적 고지</h3><p class="gw18-stage"><b>지금 단계: 베타 운영(정식 사업자 등록 전)</b> — 강원도착은 정식 사업자 등록 전 베타로 운영 중입니다. 이메일 회원가입·로그인, 방문자 커뮤니티, 분실물 신고·습득 게시판은 Supabase(서울 리전)에 저장되고, 업체 입점·제휴 접수는 Google 시트로 실시간 전송됩니다. 일정·설정·사진 등 나머지는 이 기기(브라우저)에만 저장됩니다.</p>' +
+      '<dl><dt>개인정보</dt><dd>Supabase(서울 리전) 회원·게시판: 이메일(인증·로그인), 닉네임, 게시글·댓글·분실·습득 내용, 선택 연락 힌트 · Google 시트 입점 접수: 업체명, 담당자, 이메일, 연락처(입력 시), 희망상품, 문의 내용 · 이 기기 저장: 동선·설정·임시 접수. 전화번호·주민번호 등 민감정보 입력 금지. 제3자 판매·광고 분석 도구 전송 없음</dd>' +
+      '<dt>이용약관</dt><dd>베타 운영 기준 초안 — 위 [이용약관] 버튼에서 전체 보기</dd>' +
+      '<dt>개인정보처리방침</dt><dd>베타 운영 기준 초안 — 위 [개인정보처리방침] 버튼에서 전체 보기</dd>' +
+      '<dt>사업자 정보</dt><dd>정식 사업자 등록 후 게시 예정 — 상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호 · 주소 · 고객센터. 아직 등록 전이라 번호를 적지 않습니다(임의 표기 없음)</dd>' +
+      '<dt>정보 출처</dt><dd>장소 정보 2026.12.15 확인 · 사진 Google Maps(2026.12.17~20 확인) · 요금·운영시간은 현장 확인 필요</dd></dl>',
+    en: '<h3>Service notice · Legal information</h3><p class="gw18-stage"><b>Current stage: beta operation (before business registration)</b> — Gangwon Dochak is running as a beta before formal business registration. Email sign-up and login, the visitor community and the lost &amp; found boards are stored in Supabase (Seoul region), and partner listing requests are sent to a Google Sheet in real time. Routes, settings and photos stay only on this device (browser).</p>' +
+      '<dl><dt>Personal data</dt><dd>Supabase (Seoul region) member &amp; boards: email (verification·login), nickname, posts, comments and lost/found details, optional contact hint · Google Sheet listing intake: business name, contact person, email, phone (if given), desired product, inquiry text · Device storage: route, settings, temporary intake. Never enter phone or resident registration numbers. No selling to third parties or sending to ad analytics.</dd>' +
+      '<dt>Terms of Use</dt><dd>Beta operation draft — open the full text with the [Terms of Use] button above</dd>' +
+      '<dt>Privacy Policy</dt><dd>Beta operation draft — open the full text with the [Privacy Policy] button above</dd>' +
+      '<dt>Business information</dt><dd>To be posted after formal business registration — company name, representative, business registration number, e-commerce registration number, address, support. Numbers are not shown before registration (no placeholders).</dd>' +
+      '<dt>Information sources</dt><dd>Places checked 2026.12.15 · photos Google Maps (checked 2026.12.17~20) · check fees and hours on site</dd></dl>',
+    ja: '<h3>サービス案内・法的告知</h3><p class="gw18-stage"><b>現在の段階：ベータ運用（正式な事業者登録前）</b> — 江原ドチャクは正式な事業者登録前のベータとして運用しています。メール会員登録・ログイン、訪問者コミュニティ、落とし物届出・拾得掲示板はSupabase（ソウル地域）に保存され、事業者の掲載・提携受付はGoogleシートへリアルタイム送信されます。ルート・設定・写真などはこの端末（ブラウザ）にのみ保存されます。</p>' +
+      '<dl><dt>個人情報</dt><dd>Supabase（ソウル地域）会員・掲示板：メール（認証・ログイン）、ニックネーム、投稿・コメント・落とし物・拾得物の内容、任意の連絡ヒント · Googleシート掲載受付：事業者名、担当者、メール、連絡先（入力時）、希望商品、問い合わせ内容 · この端末：ルート・設定・一時受付。電話番号・住民番号などの機微情報は入力禁止。第三者への販売・広告解析ツールへの送信なし</dd>' +
+      '<dt>利用規約</dt><dd>ベータ運用基準のドラフト — 上の［利用規約］ボタンから全文</dd>' +
+      '<dt>個人情報保護方針</dt><dd>ベータ運用基準のドラフト — 上の［個人情報保護方針］ボタンから全文</dd>' +
+      '<dt>事業者情報</dt><dd>正式な事業者登録後に掲載予定 — 商号・代表者・事業者登録番号・通信販売登録番号・住所・窓口。登録前は番号を記載しません（仮記載なし）</dd>' +
+      '<dt>情報出典</dt><dd>場所情報 2026.12.15確認 · 写真 Google Maps（2026.12.17~20確認） · 料金・営業時間は現地確認が必要</dd></dl>',
+    zh: '<h3>服务说明 · 法律告知</h3><p class="gw18-stage"><b>当前阶段：测试运营（正式商家注册前）</b> — 江原到达正在正式商家注册前以测试版运营。邮箱注册与登录、访客社区、失物申报·拾得公告板保存在 Supabase（首尔区域），商家入驻·合作申请实时发送到 Google 表格。路线、设置、照片等仅保存在本设备（浏览器）。</p>' +
+      '<dl><dt>个人信息</dt><dd>Supabase（首尔区域）会员·板块：邮箱（验证·登录）、昵称、帖子·评论·失物·拾得内容、可选联系提示 · Google 表格入驻受理：商家名、负责人、邮箱、联系电话（填写时）、希望商品、咨询内容 · 本设备：路线·设置·临时受理。禁止输入电话号码、身份证号等敏感信息。不向第三方出售，不发送至广告分析工具</dd>' +
+      '<dt>使用条款</dt><dd>测试运营标准草稿 — 点击上方［使用条款］按钮查看全文</dd>' +
+      '<dt>个人信息处理方针</dt><dd>测试运营标准草稿 — 点击上方［个人信息处理方针］按钮查看全文</dd>' +
+      '<dt>商家信息</dt><dd>正式商家注册后公布 — 商号·代表·营业执照号·电商登记号·地址·客服。注册前不填写号码（无占位符）</dd>' +
+      '<dt>信息来源</dt><dd>场所信息 2026.12.15 核验 · 照片 Google Maps（2026.12.17~20 核验） · 费用·营业时间需现场确认</dd></dl>'
+  };
+  function renderLegal() {
+    var box = $('gw18Legal'); if (!box) return;
+    var h = LEGAL[lang()] || LEGAL.ko;
+    if (box.getAttribute('data-v49bL') === lang()) return;
+    box.innerHTML = h;
+    box.setAttribute('data-v49bL', lang());
+  }
+
+  /* ══════════ ② 관광지 다중 좌표(대표 / 입구 / 주차장) 수단별 길찾기 ══════════ */
+  function PLARR() { return window.__gwPL || window.PL || []; }
+  var BYI = null, BYSRC = null;
+  function idx() { var a = PLARR(); if (BYI && BYSRC === a) return BYI; BYI = {}; BYSRC = a; for (var i = 0; i < a.length; i++) { var p = a[i]; if (p && p.i && !BYI[p.i]) BYI[p.i] = p; } return BYI; }
+  function placeOfNav(nav) {
+    var m = idx(), id = nav.getAttribute('data-v42place');
+    if (id && m[id]) return m[id];
+    var nm = nav.getAttribute('data-v42nm'); if (!nm) return null;
+    var a = PLARR(); for (var i = 0; i < a.length; i++) if (a[i] && a[i].n === nm) return a[i];
+    return null;
+  }
+  function repOf(p) { var c = (p && p.coords) || {}; if (c.rep && c.rep.la != null) return c.rep; if (p && p.la != null) return { la: p.la, ln: p.ln }; return null; }
+  function destOf(p, mode) {
+    var c = (p && p.coords) || {}, rep = repOf(p);
+    var ent = (c.entrance && c.entrance.la != null) ? c.entrance : null;
+    var pk = (c.parking && c.parking.la != null) ? c.parking : null;
+    var tr = (c.transit && c.transit.la != null) ? c.transit : null;
+    var r = rep ? { la: rep.la, ln: rep.ln, name: p.n, kind: 'rep' } : null;
+    if (mode === 'car') {
+      if (pk) return { la: pk.la, ln: pk.ln, name: (p.pkx && p.pkx.n) || (p.n + ' 주차장'), kind: 'parking' };
+      return r;
+    }
+    if (mode === 'bus') {
+      if (tr) return { la: tr.la, ln: tr.ln, name: p.n + ' 하차', kind: 'transit' };
+      if (ent) return { la: ent.la, ln: ent.ln, name: ent.name || (p.n + ' 입구'), kind: 'entrance' };
+      return r;
+    }
+    if (ent) return { la: ent.la, ln: ent.ln, name: ent.name || (p.n + ' 입구'), kind: 'entrance' };
+    return r;
+  }
+  function nDir(d, mode) {
+    var md = mode === 'bus' ? 'transit' : (mode === 'walk' ? 'walk' : 'car');
+    return 'https://map.naver.com/p/directions/-/' + Number(d.ln).toFixed(6) + ',' + Number(d.la).toFixed(6) + ',' + enc(d.name) + ',/-/' + md;
+  }
+  function kDir(d) {
+    return 'https://map.kakao.com/link/to/' + enc(d.name) + ',' + Number(d.la).toFixed(6) + ',' + Number(d.ln).toFixed(6);
+  }
+  function modeOf() { try { if (window.__gw25 && window.__gw25.mode) return window.__gw25.mode() || 'car'; } catch (e) {} return 'car'; }
+  function kindLabel(dest, mode) {
+    if (!dest) return T('📍 좌표 없음');
+    if (dest.kind === 'parking') return T('🅿️ 주차장 도착');
+    if (dest.kind === 'transit') return T('🚌 하차지 도착');
+    if (dest.kind === 'entrance') return T('🚪 입구 도착');
+    if (mode === 'car') return T('📍 대표 좌표(주차장 미확인)');
+    return T('📍 대표 좌표(입구 미확인)');
+  }
+
+  /* ②-1 일정표·AI 결과의 .v42-nav 링크를 현재 이동수단에 맞는 목적지 좌표로 */
+  function upgradeNaves() {
+    var mode = modeOf(), n = 0;
+    qsa('.v42-nav[data-v42place]').forEach(function (nav) {
+      var p = placeOfNav(nav); if (!p || !p.coords) return;
+      var d = destOf(p, mode); if (!d) return;
+      var sig = lang() + '|' + mode + '|' + d.kind + '|' + d.la + ',' + d.ln;
+      if (nav.getAttribute('data-v49bk') === sig) return;
+      var a = nav.querySelector('.v42-na'), b = nav.querySelector('.v42-ka');
+      if (a) { a.setAttribute('href', nDir(d, mode)); a.setAttribute('title', T('네이버 길찾기') + ' · ' + kindLabel(d, mode)); }
+      if (b) { b.setAttribute('href', kDir(d)); b.setAttribute('title', T('카카오 길찾기') + ' · ' + kindLabel(d, mode)); }
+      var lb = nav.querySelector('.v49b-dest');
+      if (!lb) { lb = document.createElement('span'); lb.className = 'v49b-dest'; nav.insertBefore(lb, nav.firstChild); }
+      lb.textContent = kindLabel(d, mode);
+      lb.setAttribute('data-v49bk', d.kind);
+      nav.setAttribute('data-v49bk', sig);
+      n++;
+    });
+    return n;
+  }
+
+  /* ②-2 카드 상세 — 수단별 추천 도착지(대표/입구/주차장 분리 · 미등록은 정직하게 표시) */
+  function modeRowsHtml(p) {
+    var modes = [['car', '🚗 자가용'], ['bus', '🚌 대중교통'], ['walk', '🚶 도보']];
+    var h = '<div class="v49b-modes" data-v49bmodes="1"><p class="v49b-mh"><b>' + esc(T('🎯 수단별 추천 도착지')) + '</b> <small>' + esc(T('다중 좌표(대표·입구·주차장)에서 수단별로 자동 선택합니다')) + '</small></p><ul class="v49b-mlist">';
+    for (var i = 0; i < modes.length; i++) {
+      var m = modes[i][0], d = destOf(p, m);
+      var k = d ? d.kind : 'none';
+      h += '<li class="v49b-mrow" data-v49bm="' + m + '" data-v49bk="' + k + '"><span class="v49b-mlab">' + esc(T(modes[i][1])) + '</span>' +
+        '<span class="v49b-mkind">' + esc(kindLabel(d, m)) + '</span>';
+      if (d) {
+        h += '<b class="v49b-mnm">' + esc(d.name) + '</b>' +
+          '<span class="v49b-mlks"><a class="v49b-na" href="' + esc(nDir(d, m)) + '" target="_blank" rel="noopener">' + esc(T('네이버 지도')) + ' ↗</a>' +
+          '<a class="v49b-ka" href="' + esc(kDir(d)) + '" target="_blank" rel="noopener">' + esc(T('카카오맵')) + ' ↗</a></span>';
+      } else h += '<span class="v49b-mna">' + esc(T('좌표 미등록 · 현장 확인')) + '</span>';
+      h += '</li>';
+    }
+    h += '</ul><p class="v49b-mnote">' + esc(T('자가용은 주차장 →(없으면) 대표, 대중교통은 하차지 → 입구 → 대표, 도보는 입구 → 대표 순으로 도착지를 정합니다.')) + '</p></div>';
+    return h;
+  }
+  function richestByName(nm) {
+    var all = PLARR(), best = null, bs = -1;
+    for (var i = 0; i < all.length; i++) {
+      var q = all[i]; if (!q || q.n !== nm || !q.coords) continue;
+      var c = q.coords, sc = (c.rep && c.rep.la != null ? 1 : 0) + (c.parking && c.parking.la != null ? 1 : 0) + (c.entrance && c.entrance.la != null ? 2 : 0) + (c.transit && c.transit.la != null ? 2 : 0);
+      if (sc > bs) { bs = sc; best = q; }
+    }
+    return best;
+  }
+  function upgradePickers() {
+    var lg = lang();
+    qsa('.v28-coordpick').forEach(function (pk) {
+      var id = pk.getAttribute('data-v28pick');
+      var cur = pk.querySelector('.v49b-modes');
+      if (cur && cur.getAttribute('data-v49blang') === lg) return;
+      var p = richestByName(id) || idx()[id] || null;
+      if (!p || !p.coords) return;
+      if (cur) cur.parentNode.removeChild(cur);
+      pk.insertAdjacentHTML('beforeend', modeRowsHtml(p));
+      var w = pk.querySelector('.v49b-modes');
+      if (w) w.setAttribute('data-v49blang', lg);
+    });
+  }
+
+  /* ②-3 .v28-stopnav(주차장·입구 줄) 링크도 수단에 맞게: 주차장=자가용, 입구=도보 */
+  function upgradeStopnav() {
+    qsa('.v28-stopnav .v28-sn').forEach(function (sn) {
+      var k = sn.getAttribute('data-v28coord');
+      if (k !== 'parking' && k !== 'entrance') return;
+      if (sn.getAttribute('data-v49bk')) return;
+      sn.setAttribute('data-v49bk', '1');
+      var md = k === 'entrance' ? 'walk' : 'car';
+      var na = sn.querySelector('.v28-na'), ka = sn.querySelector('.v28-ka');
+      [na, ka].forEach(function (a) { if (!a) return; var href = a.getAttribute('href') || ''; if (md === 'walk') { if (/\/car$/.test(href)) a.setAttribute('href', href.replace(/\/car$/, '/walk')); } });
+    });
+  }
+
+  /* ②-4 언어·데이터 갱신 시 다시 적용 */
+  function applyAll() {
+    try { renderLegal(); } catch (e1) {}
+    try { upgradeNaves(); } catch (e2) {}
+    try { upgradePickers(); } catch (e3) {}
+    try { upgradeStopnav(); } catch (e4) {}
+  }
+  function hookMode() {
+    try {
+      if (window.__gw25 && window.__gw25.setMode && !window.__gw25.__v49bhook) {
+        var orig = window.__gw25.setMode;
+        window.__gw25.setMode = function () { var r = orig.apply(this, arguments); setTimeout(applyAll, 90); return r; };
+        window.__gw25.__v49bhook = 1;
+      }
+    } catch (e) {}
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t && t.closest && (t.closest('[data-v25mode]') || t.closest('[data-plmode]') || t.closest('[data-gw23lang]'))) setTimeout(applyAll, 150);
+    }, true);
+  }
+  var tmr = 0;
+  function schedule() { if (tmr) return; tmr = setTimeout(function () { tmr = 0; applyAll(); }, 120); }
+
+  function boot() {
+    hookMode();
+    applyAll();
+    setTimeout(applyAll, 300);
+    setTimeout(applyAll, 1200);
+    try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    try { new MutationObserver(function () { setTimeout(applyAll, 60); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e2) {}
+    window.addEventListener('load', function () { setTimeout(applyAll, 250); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+  window.__gw49b = { version: 'v49b', apply: applyAll, destOf: destOf, nDir: nDir, kDir: kDir, t: T, legal: LEGAL };
+})();
+/* v49b:built */

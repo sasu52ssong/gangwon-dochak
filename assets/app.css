@@ -10734,3 +10734,24 @@ html[data-theme="dark"] .v49-authmsg.is-err { color: #FF9C7D; }
 body.v33-large-text .v49-chip, body.v33-large-text .v49-tab, body.v33-large-text .v49-btn { min-height: 44px; }
 body.v33-large-text .v49-card-t { font-size: 16px; }
 body.v33-large-text .v49-card-b, body.v33-large-text .v49-sub, body.v33-large-text .v49-authbar { font-size: 14px; }
+/* v49b:css */
+/* v49b: 다중 좌표 수단별 추천 도착지(대표·입구·주차장) · 일정표 링크 목적지 배지 */
+.v49b-dest { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 6px; border: 1px dashed var(--v43-hair-2, var(--line-2)); font-size: 10.5px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+.v49b-dest[data-v49bk="parking"], .v49b-dest[data-v49bk="entrance"], .v49b-dest[data-v49bk="transit"] { color: var(--ink-2); border-style: solid; }
+.v49b-modes { margin-top: 8px; padding: 8px 9px; border-radius: 10px; border: 1px solid var(--v43-hair-2, var(--line-2)); background: var(--paper-2, var(--card)); }
+.v49b-mh { margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.v49b-mh b { font-family: var(--round); font-weight: 400; font-size: 12.5px; color: var(--ink); }
+.v49b-mh small { font-size: 10.5px; color: var(--muted); word-break: keep-all; }
+.v49b-mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.v49b-mrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; min-width: 0; font-size: 11.5px; line-height: 1.4; }
+.v49b-mlab { font-family: var(--round); color: var(--ink); white-space: nowrap; }
+.v49b-mkind { color: var(--ink-2); font-size: 11px; }
+.v49b-mnm { font-weight: 400; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; min-width: 0; }
+.v49b-mlks { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.v49b-mlks a { display: inline-flex; align-items: center; min-height: 26px; padding: 2px 8px; border-radius: 8px; border: 1px solid var(--v43-hair-2, var(--line-2)); color: var(--ink-2); font-family: var(--round); font-size: 11px; line-height: 1.3; text-decoration: none; white-space: nowrap; }
+.v49b-mlks a:hover, .v49b-mlks a:focus-visible { border-color: var(--v43-teal, #00C4B4); color: var(--ink); }
+.v49b-mna { color: var(--muted); font-size: 11px; }
+.v49b-mnote { margin: 6px 0 0; font-size: 10.8px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+.v49b-mcnote { margin: 8px 0 0; padding: 8px 9px; border-radius: 10px; border: 1px dashed var(--line-2); font-size: 11.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+.v49b-foot2 { display: block; margin-top: 6px; color: var(--muted); }
+@media (max-width: 400px) { .v49b-mlks { margin-left: 0; } .v49b-dest { font-size: 10px; } }
