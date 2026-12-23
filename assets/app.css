@@ -10981,3 +10981,54 @@ html[data-theme="dark"] .v49g-act-del { color: #FF9C7D; }
 body.v33-large-text .v49g-c-b { font-size: 15px; }
 body.v33-large-text .v49g-act, body.v33-large-text .v49g-sortb { font-size: 13px; min-height: 42px; }
 body.v33-large-text .v49g-cin { font-size: 15px; }
+/* v49h:css */
+/* ══ 강원도착 v49h CSS — 신뢰도 4단계 배지 · 마지막 확인 줄 · 4단계 범례 · 실측 정류장 라벨 ══ */
+.v28-rel .v28-tier-4 { border-color: rgba(34, 197, 94, .52); background: color-mix(in srgb, #16a34a 10%, var(--card)); }
+.v28-rel .v28-tier-3 { border-color: rgba(59, 130, 246, .5); background: color-mix(in srgb, #3b82f6 10%, var(--card)); }
+.v28-rel .v28-tier-2 { border-color: rgba(234, 179, 8, .52); background: color-mix(in srgb, #eab308 10%, var(--card)); }
+.v28-rel .v28-tier-1 { border-color: var(--line-2); background: color-mix(in srgb, var(--paper-2) 55%, var(--card)); }
+
+.v28-rel-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin: 5px 0 6px; padding: 5px 8px; border-radius: 8px; border: 1px dashed var(--line-2); background: color-mix(in srgb, var(--paper-2) 45%, transparent); font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+.v28-rel-last .v49h-lastk { font-family: var(--round); color: var(--ink-2); white-space: nowrap; }
+.v28-rel-last .v49h-lastv { font-weight: 400; color: var(--ink); font-family: var(--num); letter-spacing: .01em; }
+
+.v49h-dist { display: inline-flex; align-items: center; padding: 1px 5px; border-radius: 6px; border: 1px solid var(--line-2); font-size: 10px; line-height: 1.3; color: var(--muted); white-space: nowrap; }
+
+.v49h-legend { margin: 6px 0 8px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--paper-2, var(--card)); min-width: 0; }
+.v49h-lg-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+.v49h-lg-h b { font-family: var(--round); font-weight: 400; font-size: 12.5px; color: var(--ink); }
+.v49h-lg-h small { font-size: 10.5px; color: var(--muted); }
+.v49h-lg-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.v49h-lg-item { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--card); font-size: 11px; line-height: 1.3; color: var(--ink-2); white-space: nowrap; }
+.v49h-lg-item .v49h-lg-ic { font-size: 11.5px; line-height: 1; }
+.v49h-lg-item .v49h-lg-tx { font-family: var(--round); font-weight: 400; }
+.v49h-lg-4 { border-color: rgba(34, 197, 94, .52); background: color-mix(in srgb, #16a34a 10%, var(--card)); }
+.v49h-lg-3 { border-color: rgba(59, 130, 246, .5); background: color-mix(in srgb, #3b82f6 10%, var(--card)); }
+.v49h-lg-2 { border-color: rgba(234, 179, 8, .52); background: color-mix(in srgb, #eab308 10%, var(--card)); }
+.v49h-lg-1 { border-color: var(--line-2); background: color-mix(in srgb, var(--paper-2) 55%, var(--card)); }
+.v49h-lg-note { margin: 6px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.v49h-lg-note span { display: inline; }
+
+.v49h-tierlist { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 5px; }
+.v49h-tierlist li { display: flex; align-items: flex-start; gap: 6px; padding: 6px 8px; border-radius: 9px; border: 1px solid var(--line-2); font-size: 12px; line-height: 1.45; color: var(--ink-2); word-break: keep-all; }
+.v49h-tierlist li .v49h-ti { flex: 0 0 auto; font-size: 12.5px; line-height: 1.35; }
+.v49h-tierlist li[data-v49h-t="4"] { border-color: rgba(34, 197, 94, .5); background: color-mix(in srgb, #16a34a 8%, var(--card)); }
+.v49h-tierlist li[data-v49h-t="3"] { border-color: rgba(59, 130, 246, .48); background: color-mix(in srgb, #3b82f6 8%, var(--card)); }
+.v49h-tierlist li[data-v49h-t="2"] { border-color: rgba(234, 179, 8, .5); background: color-mix(in srgb, #eab308 8%, var(--card)); }
+.v49h-tierlist li[data-v49h-t="1"] { border-color: var(--line-2); }
+
+.v28-cp-item[data-v28coord="transit"] .v28-cp-lab { color: var(--ink); }
+.v28-stopnav .v28-sn-l { white-space: normal; overflow-wrap: anywhere; }
+
+/* v49h: 실측 정류장·주차장 이름이 길어져도 .v42-nav 가 가로로 넘치지 않게 줄바꿈 허용 */
+.v42-nav { flex-wrap: wrap; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.v42-nav .v49b-dest { white-space: normal; overflow-wrap: anywhere; word-break: keep-all; max-width: 100%; height: auto; line-height: 1.35; }
+.v49b-modes { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.v49b-mkind { overflow-wrap: anywhere; word-break: keep-all; }
+.v49b-mnm { overflow-wrap: anywhere; }
+html[data-theme="light"] .v49h-lg-item, html[data-theme="light"] .v28-rel .v28-tier-4,
+html[data-theme="light"] .v28-rel .v28-tier-3, html[data-theme="light"] .v28-rel .v28-tier-2 { color: var(--ink); }
+@media (max-width: 380px) {
+  .v49h-lg-item { font-size: 10.5px; padding: 3px 6px; }
+  .v49h-legend { padding: 7px 8px; }
+}
