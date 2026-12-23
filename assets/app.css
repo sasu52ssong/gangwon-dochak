@@ -10887,10 +10887,17 @@ body.v33-large-text .gw49f-bigc b { font-size: 20px; }
   .gw49f-svg { max-height: 42vh; }
 }
 /* v49g:css */
-/* ══ 강원도착 v49g — 커뮤니티 별점·추천·신고·베스트 댓글·활동 배지 + 로그인 비번 보기/로그인 유지 ══ */
+/* ══ 강원도착 v49g — 커뮤니티 별점·추천·좋아요·신고·베스트 댓글·활동 배지 + 로그인 비번 보기/로그인 유지 ══ */
 /* 상세 모달 위에서 인증 모달·신고 모달이 열리므로 모달 층을 올린다 */
 #v49AuthModal, #v49WriteModal, #v49gReportModal { z-index: 300; }
 .v49g-cbox { margin-top: 12px; min-width: 0; }
+.v49g-preact { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+.v49g-preact:empty { display: none; }
+.v49g-pbtn { min-height: 42px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font-family: var(--body); font-size: 13px; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+.v49g-pbtn:hover, .v49g-pbtn:focus-visible { border-color: var(--gw-on-edge, #009589); }
+.v49g-pbtn.is-rec.is-on { background: color-mix(in srgb, var(--gw-on) 22%, var(--card)); border-color: var(--gw-on-edge, #009589); }
+.v49g-pbtn.is-heart.is-on { background: color-mix(in srgb, #E9537A 18%, var(--card)); border-color: color-mix(in srgb, #E9537A 60%, var(--line)); }
+.v49g-act.is-heart.is-on { background: color-mix(in srgb, #E9537A 18%, var(--card)); border-color: color-mix(in srgb, #E9537A 60%, var(--line)); }
 .v49g-rate { border-radius: 16px; border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); background: linear-gradient(160deg, color-mix(in srgb, var(--gold) 17%, var(--card)), color-mix(in srgb, var(--gold) 6%, var(--card))); padding: 12px 12px 10px; display: grid; gap: 6px; min-width: 0; }
 .v49g-rate-empty { display: flex; align-items: center; gap: 8px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
 .v49g-rate-empty p { margin: 0; }
