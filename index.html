@@ -23,12 +23,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=49o">
+<link rel="stylesheet" href="assets/app.css?v=49p">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>강원도착 | 강원도 18개 시·군 여행지·맛집·맞춤 여행코스</title>
 <meta name="description" content="강원 18개 시·군 892곳(관광 명소 362곳 · 맛집·카페·숙소·주차 등 530곳) — 명소·맛집·카페·숙소·공영주차·액티비티. 지도 동선, 자가용·대중교통·도보 길찾기, 여행 날짜를 고르면 휴무일을 빼고 점심·저녁까지 짜 주는 맞춤 일정, 장소별 공유 링크.">
 <meta name="keywords" content="강원도 여행, 강원도착, 속초, 강릉, 춘천, 설악산, 남이섬, 강원도 지도, 맞춤 일정, 공영주차장">
 <meta name="robots" content="index,follow">
+<!-- v49p: 검색엔진 소유확인 — 네이버 서치어드바이저에서 받은 확인 코드로 naver-site-verification content="" 를 채우세요 (work_gangwon/seo_console_setup.md) -->
+<meta name="naver-site-verification" content="">
+<!-- v49p: 구글 서치콘솔 소유확인 코드 (2026-12-25 발급) -->
+<meta name="google-site-verification" content="1vElaH2EbE5k81tgSJbFjbcFpCd8xTkqaDDi7xDcSgM">
 <link rel="canonical" href="https://sasu52ssong.github.io/gangwon-dochak/">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://sasu52ssong.github.io/gangwon-dochak/sitemap.xml">
 <meta property="og:type" content="website">
@@ -5697,6 +5701,23 @@
 </footer>
 </main>
 <!--v49:modals-->
+<div class="v33-modal v49-modal" id="v49pRecModal" role="dialog" aria-modal="true" aria-labelledby="v49pRecTitle" hidden data-v23-notr>
+  <div class="v33-modal-back" data-v49p-recclose></div>
+  <div class="v33-modal-in" role="document">
+    <div class="v33-modal-h"><b id="v49pRecTitle" data-v49p-t="🔑 새 비밀번호 설정">🔑 새 비밀번호 설정</b><button type="button" class="v33-modal-x" data-v49p-recclose aria-label="닫기" data-v49p-al="닫기">✕</button></div>
+    <div class="v33-modal-b">
+      <form id="v49pRecForm" class="v49-form" novalidate>
+        <p class="v49-formhint" id="v49pRecHint" data-v49p-t="새 비밀번호를 정해 주세요 — 8자 이상이면 돼요.">새 비밀번호를 정해 주세요 — 8자 이상이면 돼요.</p>
+        <label class="v49-fl" for="v49pRecPw" data-v49p-t="새 비밀번호 (8자 이상)">새 비밀번호 (8자 이상)</label>
+        <div class="v49g-pw"><input class="v49-input" type="password" id="v49pRecPw" autocomplete="new-password" placeholder="8자 이상" data-v49p-ph="8자 이상"><button type="button" class="v49g-eye" data-v49p-eye="v49pRecPw" aria-pressed="false" aria-label="비밀번호 보이기" data-v49p-al="비밀번호 보이기">👁️</button></div>
+        <label class="v49-fl" for="v49pRecPw2" data-v49p-t="새 비밀번호 확인">새 비밀번호 확인</label>
+        <div class="v49g-pw"><input class="v49-input" type="password" id="v49pRecPw2" autocomplete="new-password"><button type="button" class="v49g-eye" data-v49p-eye="v49pRecPw2" aria-pressed="false" aria-label="비밀번호 보이기" data-v49p-al="비밀번호 보이기">👁️</button></div>
+        <button class="v49-btn v49-btn-p v49-btn-wide" type="submit" id="v49pRecSubmit" data-v49p-t="비밀번호 변경">비밀번호 변경</button>
+      </form>
+      <p class="v49-authmsg" id="v49pRecMsg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
 <div class="v33-modal v49-modal" id="v49AuthModal" role="dialog" aria-modal="true" aria-labelledby="v49AuthTitle" hidden data-v23-notr>
   <div class="v33-modal-back" data-v49mclose></div>
   <div class="v33-modal-in" role="document">
@@ -5714,7 +5735,7 @@
         <label class="v49g-keep"><input type="checkbox" id="v49gKeepLogin" checked><span data-v49gt="로그인 상태 유지">로그인 상태 유지</span></label>
         <p class="v49g-keephint" data-v49gt="체크 해제 시 브라우저를 닫으면 자동 로그아웃돼요 (비밀번호는 저장하지 않아요)">체크 해제 시 브라우저를 닫으면 자동 로그아웃돼요 (비밀번호는 저장하지 않아요)</p>
         <button class="v49-btn v49-btn-p v49-btn-wide" type="submit" id="v49LoginSubmit" data-v49t="로그인">로그인</button>
-        <button class="v49-linkbtn" type="button" id="v49ForgotBtn" data-v49t="비밀번호 재설정 메일 보내기">비밀번호 재설정 메일 보내기</button>
+        <button class="v49-linkbtn" type="button" id="v49ForgotBtn" data-v49t="비밀번호를 잊으셨어요?">비밀번호를 잊으셨어요?</button>
       </form>
       <form id="v49SignupForm" class="v49-form" novalidate hidden>
         <label class="v49-fl" for="v49SignEmail" data-v49t="이메일">이메일</label>
@@ -6025,22 +6046,22 @@
   function startApp() {
     if (done) return; done = true;
     window.__GW35_BOOT = { mode: window.__GW35_BOOT ? window.__GW35_BOOT.mode : '?', ms: Date.now() - t0 };
-    loadScript('assets/app.js?v=49o');
+    loadScript('assets/app.js?v=49p');
   }
   function fallback() {
     if (done) return;
     window.__GW35_BOOT = { mode: 'script', ms: Date.now() - t0 };
-    loadScript('data/places.js?v=49o', function () {
+    loadScript('data/places.js?v=49p', function () {
       if (!window.PL) window.PL = window.__GW_PL_RAW || [];
-      loadScript('data/platform.js?v=49o', startApp, startApp);
-    }, function () { loadScript('data/platform.js?v=49o', startApp, startApp); });
+      loadScript('data/platform.js?v=49p', startApp, startApp);
+    }, function () { loadScript('data/platform.js?v=49p', startApp, startApp); });
   }
   var http = /^https?:$/.test(location.protocol) && typeof fetch === 'function';
   if (!http) { fallback(); return; }
   var to = setTimeout(function () { fallback(); }, 3500);
   Promise.all([
-    fetch('data/places.json?v=49o', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('places ' + r.status); return r.json(); }),
-    fetch('data/platform.json?v=49o', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('platform ' + r.status); return r.json(); })
+    fetch('data/places.json?v=49p', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('places ' + r.status); return r.json(); }),
+    fetch('data/platform.json?v=49p', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('platform ' + r.status); return r.json(); })
   ]).then(function (res) {
     if (done) return;
     clearTimeout(to);
@@ -6083,6 +6104,7 @@
 <!--v49m:built-->
 <!--v49n:built-->
 <!--v49o:built-->
+<!--v49p:built-->
 <!--v34:built-->
 
 <script>
