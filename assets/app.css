@@ -11691,3 +11691,6 @@ html[data-theme="dark"] .v49p-off { background: color-mix(in srgb, #58D6C7 26%, 
   html:not([data-theme="light"]) .v49p-rec { background: color-mix(in srgb, var(--gold) 30%, var(--card)); }
   html:not([data-theme="light"]) .v49p-off { background: color-mix(in srgb, #58D6C7 26%, var(--card)); }
 }
+/* v49r:css */
+/* v49r: 스팸 방지 — 보이지 않는 허니팟 입력칸 (화면·포커스·스크린리더에서 제외) */
+.v49r-hp{position:absolute !important;left:-9999px !important;top:auto !important;width:1px !important;height:1px !important;opacity:0 !important;pointer-events:none !important;overflow:hidden !important;border:0 !important;padding:0 !important;margin:0 !important;}
