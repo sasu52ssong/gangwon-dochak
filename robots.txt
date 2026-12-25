@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sasu52ssong.github.io/gangwon-dochak/sitemap.xml

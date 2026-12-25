@@ -11483,3 +11483,18 @@ html[data-theme="dark"] .v49m-rep-a { color: var(--gold); }
 .v49m-admin-body, .v49m-adm-list { display: grid; gap: 8px; min-width: 0; }
 .v49m-adm-filters { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
 .v49m-rep .v49m-note { min-height: 40px; }
+/* v49n:css */
+/* ══ 강원도착 v49n CSS — 관리자 제보 삭제(2단계 확인) · 숫자 안내 · 접근성(포커스·모션 최소화) ══ */
+.v49n-delrow { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line-2); min-width: 0; }
+.v49n-delrow.is-confirm { padding: 8px 10px; margin-top: 2px; border: 1px solid color-mix(in srgb, #E0643B 55%, var(--line)); border-radius: 12px; background: color-mix(in srgb, #E0643B 10%, var(--card)); }
+.v49n-delmsg { font-size: 12.5px; line-height: 1.5; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.v49n-delacts { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.v49n-del { min-height: 44px; font-size: 12.5px; }
+@media (min-width: 721px) { .v49n-del { min-height: 36px; } }
+.mast-lede .v49n-cnt { display: block; margin-top: 2px; font-size: 12px; line-height: 1.45; color: rgba(245,240,227,.78); overflow-wrap: anywhere; word-break: keep-all; }
+/* 접근성 마무리 — 키보드 포커스 윤곽선 · 모션 최소화 */
+.v49m-fbtn:focus-visible, .v49n-del:focus-visible, .gw20-top:focus-visible, .v49-btn:focus-visible, .v49n-cnt:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
