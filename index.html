@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=49l">
+<link rel="stylesheet" href="assets/app.css?v=49m">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>강원도착</title>
 <meta name="description" content="강원 18개 시·군 892곳 명소·맛집·카페·숙소·공영주차·액티비티. 지도 동선, 자가용·대중교통·도보 길찾기, 여행 날짜를 고르면 휴무일을 빼고 점심·저녁까지 짜 주는 맞춤 일정, 장소별 공유 링크.">
@@ -5257,7 +5257,7 @@
     <div class="v23-cost" id="gwpCost" data-v23cost="planner" hidden></div>
   <h3 class="v37-budget-sub" data-v37budsub="route">🗺️ 내 동선 기준</h3>
     <div class="v23-cost" id="routeCost" data-v23cost="route"></div>
-  <div class="v29-routebox" id="v29RouteBox" role="group" aria-label="데모 계정 · 여행 일정 코드"><p class="v29-rb-tx"><b>👤 내 계정 · 🗂 일정 코드</b> — 이메일 회원 로그인·커뮤니티는 커뮤니티 섹션에서 운영 중입니다. 일정 코드로 담은 곳·지도 동선을 다른 기기에 그대로 옮길 수 있고, 클라우드 일정 동기화는 준비 중입니다.</p><button type="button" class="v29-rbtn pri" data-v29open="auth"><span data-v29usertx data-v29anon="👤 내 계정">👤 내 계정</span></button><button type="button" class="v29-rbtn" data-v29open="code">🗂 일정 코드 백업·불러오기</button><button type="button" class="v29-rbtn v49k-entry" id="v49kEntryBtn" data-v49k-open="list" data-v49k-t="📂 내 저장 일정">📂 내 저장 일정</button></div>
+  <div class="v29-routebox" id="v29RouteBox" role="group" aria-label="데모 계정 · 여행 일정 코드"><p class="v29-rb-tx"><b>👤 내 계정 · 🗂 일정 코드</b> — 이메일 회원 로그인·커뮤니티는 커뮤니티 섹션에서 운영 중입니다. 일정 코드로 담은 곳·지도 동선을 다른 기기에 그대로 옮길 수 있고, 클라우드 일정 동기화는 준비 중입니다.</p><button type="button" class="v29-rbtn pri" data-v29open="auth"><span data-v29usertx data-v29anon="👤 내 계정">👤 내 계정</span></button><button type="button" class="v29-rbtn" data-v29open="code">🗂 일정 코드 백업·불러오기</button><button type="button" class="v29-rbtn v49k-entry" id="v49kEntryBtn" data-v49k-open="list" data-v49k-t="📂 내 저장 일정">📂 내 저장 일정</button><button type="button" class="v29-rbtn v49m-myentry" data-v49m-open="my" data-v49m-t="📋 내 정보 제보">📋 내 정보 제보</button></div>
 </section>
 <!--/v37:budget-->
 <!--v23c:ad-mid-->
@@ -5594,6 +5594,10 @@
   <div class="v31-adm-h"><b>🛡️ 7대 관광정보 검증 현황 · 오류·폐업 제보</b><small>관리자 잠금 해제 시 표시 · 이 브라우저(localStorage)</small></div>
   <div id="v31AdmBody"></div>
 </section>
+<section class="v31-adm v49m-admin" id="v49mAdminSec" hidden aria-label="정보 오류 제보 관리" data-v49m-al="정보 오류 제보 관리">
+<div class="v31-adm-h"><b>🛡️ <span data-v49m-t="정보 오류 제보 관리">정보 오류 제보 관리</span></b><small data-v49m-t="관리자 잠금 + Supabase 관리자(role=admin) 이중 확인">관리자 잠금 + Supabase 관리자(role=admin) 이중 확인</small></div>
+<div class="v49m-admin-body" id="v49mAdminBody"></div>
+</section>
 <section class="v30-admreq" id="v30AdminReq" hidden aria-label="입점·제휴 접수 내역 (관리자)">
   <div class="v30-admreq-h"><b>📥 입점·제휴 접수 내역</b><small>관리자 잠금 해제 시 표시 · Google 시트 실시간 접수 · 이 브라우저 임시 접수함 <b id="v30AdminReqCount">0</b>건</small></div>
   <div class="v30-admreq-list" id="v30AdminReqList"></div>
@@ -5685,6 +5689,7 @@
         <button class="v49-btn v49-btn-p v49-btn-wide" type="submit" id="v49ProfSave" data-v49t="저장">저장</button>
       </form>
       <button type="button" class="v49k-entry v49k-authentry" data-v49k-open="list" data-v49k-t="📂 내 저장 일정">📂 내 저장 일정</button>
+      <button type="button" class="v49k-entry v49m-myentry" data-v49m-open="my" data-v49m-t="📋 내 정보 제보">📋 내 정보 제보</button>
       <p class="v49-authmsg" id="v49AuthMsg" role="status" aria-live="polite"></p>
       <p class="v49-authnote" data-v49t="이메일 로그인 운영 중 · 소셜 로그인(Google·카카오) 추가 예정">이메일 로그인 운영 중 · 소셜 로그인(Google·카카오) 추가 예정</p>
     </div>
@@ -5745,6 +5750,7 @@
   </div>
 </div>
 <!--/v49:modals-->
+<!--v49m:modals--><div class="v33-modal v49-modal" id="v49mReportModal" role="dialog" aria-modal="true" aria-labelledby="v49mRepTitle" hidden data-v23-notr><div class="v33-modal-back" data-v49m-close></div><div class="v33-modal-in" role="document"><div class="v33-modal-h"><b id="v49mRepTitle"><span data-v49m-t="🚩 정보 오류 제보">🚩 정보 오류 제보</span></b><button type="button" class="v33-modal-x" data-v49m-close aria-label="닫기" data-v49m-al="닫기">✕</button></div><div class="v33-modal-b"><p class="v49m-place" id="v49mRepPlace"></p><div class="v49m-gate" id="v49mRepGate" hidden><p data-v49m-t="로그인 후 제보할 수 있어요.">로그인 후 제보할 수 있어요.</p><button type="button" class="v49-btn v49-btn-p v49-btn-wide" data-v49m-login data-v49m-t="로그인 / 회원가입">로그인 / 회원가입</button></div><form id="v49mRepForm" class="v49-form" novalidate><span class="v49-fl" data-v49m-t="어떤 정보가 잘못됐나요?">어떤 정보가 잘못됐나요?</span><div class="v49-chips v49m-cats" id="v49mRepCats" role="group" aria-label="제보 항목" data-v49m-al="제보 항목"></div><span class="v49-fl" data-v49m-t="현재 표시된 내용">현재 표시된 내용</span><p class="v49m-cur" id="v49mRepCur"></p><label class="v49-fl" for="v49mRepSuggested" data-v49m-t="수정 제안 내용 (필수 · 2~500자)">수정 제안 내용 (필수 · 2~500자)</label><textarea class="v49-input v49-textarea" id="v49mRepSuggested" rows="3" maxlength="500" placeholder="예: 평일 09:00~18:00, 월요일 휴무" data-v49m-ph="예: 평일 09:00~18:00, 월요일 휴무"></textarea><label class="v49-fl" for="v49mRepSource" data-v49m-t="근거 링크 (선택 · 공식 홈페이지 등)">근거 링크 (선택 · 공식 홈페이지 등)</label><input class="v49-input" type="url" id="v49mRepSource" inputmode="url" maxlength="500" placeholder="https://example.com"><p class="v49-authmsg" id="v49mRepMsg" role="status" aria-live="polite"></p><div class="v49-search"><button class="v49-btn v49-btn-p" type="submit" id="v49mRepSend" data-v49m-t="제보 제출">제보 제출</button><button class="v49-btn" type="button" data-v49m-close data-v49m-t="취소">취소</button></div></form></div></div></div><div class="v33-modal v49-modal" id="v49mMyModal" role="dialog" aria-modal="true" aria-labelledby="v49mMyTitle" hidden data-v23-notr><div class="v33-modal-back" data-v49m-close></div><div class="v33-modal-in" role="document"><div class="v33-modal-h"><b id="v49mMyTitle"><span data-v49m-t="📋 내 정보 제보">📋 내 정보 제보</span></b><button type="button" class="v33-modal-x" data-v49m-close aria-label="닫기" data-v49m-al="닫기">✕</button></div><div class="v33-modal-b"><div class="v49-list" id="v49mMyBody" aria-live="polite"></div></div></div></div><!--/v49m:modals-->
 <!--v49k:modal-->
 <div class="v33-modal v49-modal" id="v49kListModal" role="dialog" aria-modal="true" aria-labelledby="v49kListTitle" hidden data-v23-notr>
   <div class="v33-modal-back" data-v49k-close></div>
@@ -5870,7 +5876,7 @@
 <!--v19:lb--><div class="gw19-lb" id="gw19Lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden><div class="gw19-lb-in"><div class="gw19-lb-top"><b class="gw19-lb-nm"></b><span class="gw19-lb-role"></span><button type="button" class="gw19-lb-x" data-gw19-lbclose aria-label="사진 크게 보기 닫기">✕</button></div><div class="gw19-lb-stage"><img class="gw19-lb-img" alt="" decoding="async"><button type="button" class="gw19-lb-nav" data-gw19-lbstep="-1" aria-label="이전 사진">‹</button><button type="button" class="gw19-lb-nav" data-gw19-lbstep="1" aria-label="다음 사진">›</button></div><p class="gw19-lb-foot"><b class="gw19-lb-idx"></b><span class="gw19-lb-note"></span><span class="gw19-lb-swipe">← 옆으로 밀어 넘기기</span></p></div></div><!--/v19:lb-->
 
 
-<!--v20:chrome--><div class="gw20-sbar" id="gw20Sbar" aria-hidden="true"><i class="gw20-sb-thumb" id="gw20Sthumb"></i></div><button class="gw20-top" type="button" id="gw20Top" aria-label="맨 위로" hidden><span aria-hidden="true">⬆️</span> 맨 위로</button><div class="gw20-png" id="gw20Png" role="dialog" aria-modal="true" aria-labelledby="gw20PngT" hidden><div class="gw20-png-in"><div class="gw20-png-h"><b id="gw20PngT">🖼️ 강원도착 내 동선</b><button type="button" data-gw20-pngclose aria-label="동선 이미지 닫기">✕</button></div><div class="gw20-png-box"><img id="gw20PngImg" alt="강원도착 내 동선 요약 카드" decoding="async"></div><div class="gw20-png-acts"><button type="button" class="pri" id="gw20PngSave">⬇️ 이미지 저장</button><button type="button" data-gw20-pngclose>닫기</button></div><p class="gw20-png-note">이미지를 길게 눌러 ‘이미지 저장’해도 됩니다. 카톡·인스타에 그대로 붙여넣을 수 있어요.</p></div></div></div><!--/v20:chrome--><!--v20:drawer--><div class="gw20-drawer" id="gw20Drawer" role="dialog" aria-modal="true" aria-labelledby="gw20DrawerT" hidden><div class="gw20-dr-bd" data-gw20-drclose></div><div class="gw20-dr-panel" role="document"><div class="gw20-dr-h"><b id="gw20DrawerT">☰ 전체 메뉴</b><button type="button" class="gw20-dr-x" data-gw20-drclose aria-label="메뉴 닫기">✕</button></div><div class="gw20-dr-body">
+<!--v20:chrome--><div class="gw20-sbar" id="gw20Sbar" aria-hidden="true"><i class="gw20-sb-thumb" id="gw20Sthumb"></i></div><button class="gw20-top" type="button" id="gw20Top" aria-label="맨 위로" data-v49m-al="맨 위로" hidden><span aria-hidden="true">⬆️</span><span class="v49m-top-lb" data-v49m-t="맨 위로">맨 위로</span></button><div class="gw20-png" id="gw20Png" role="dialog" aria-modal="true" aria-labelledby="gw20PngT" hidden><div class="gw20-png-in"><div class="gw20-png-h"><b id="gw20PngT">🖼️ 강원도착 내 동선</b><button type="button" data-gw20-pngclose aria-label="동선 이미지 닫기">✕</button></div><div class="gw20-png-box"><img id="gw20PngImg" alt="강원도착 내 동선 요약 카드" decoding="async"></div><div class="gw20-png-acts"><button type="button" class="pri" id="gw20PngSave">⬇️ 이미지 저장</button><button type="button" data-gw20-pngclose>닫기</button></div><p class="gw20-png-note">이미지를 길게 눌러 ‘이미지 저장’해도 됩니다. 카톡·인스타에 그대로 붙여넣을 수 있어요.</p></div></div></div><!--/v20:chrome--><!--v20:drawer--><div class="gw20-drawer" id="gw20Drawer" role="dialog" aria-modal="true" aria-labelledby="gw20DrawerT" hidden><div class="gw20-dr-bd" data-gw20-drclose></div><div class="gw20-dr-panel" role="document"><div class="gw20-dr-h"><b id="gw20DrawerT">☰ 전체 메뉴</b><button type="button" class="gw20-dr-x" data-gw20-drclose aria-label="메뉴 닫기">✕</button></div><div class="gw20-dr-body">
 <div class="v48-am" id="v48AllMenu">
   <button type="button" class="v48-am-toggle" id="v48AmBtn" aria-expanded="true" aria-controls="v48AmBody">
     <span class="v48-am-ic" aria-hidden="true">▦</span> <span class="v48-am-tx">전체메뉴 — 모든 기능 한눈에</span> <span class="v48-am-caret" aria-hidden="true">▾</span>
@@ -5972,22 +5978,22 @@
   function startApp() {
     if (done) return; done = true;
     window.__GW35_BOOT = { mode: window.__GW35_BOOT ? window.__GW35_BOOT.mode : '?', ms: Date.now() - t0 };
-    loadScript('assets/app.js?v=49l');
+    loadScript('assets/app.js?v=49m');
   }
   function fallback() {
     if (done) return;
     window.__GW35_BOOT = { mode: 'script', ms: Date.now() - t0 };
-    loadScript('data/places.js?v=49l', function () {
+    loadScript('data/places.js?v=49m', function () {
       if (!window.PL) window.PL = window.__GW_PL_RAW || [];
-      loadScript('data/platform.js?v=49l', startApp, startApp);
-    }, function () { loadScript('data/platform.js?v=49l', startApp, startApp); });
+      loadScript('data/platform.js?v=49m', startApp, startApp);
+    }, function () { loadScript('data/platform.js?v=49m', startApp, startApp); });
   }
   var http = /^https?:$/.test(location.protocol) && typeof fetch === 'function';
   if (!http) { fallback(); return; }
   var to = setTimeout(function () { fallback(); }, 3500);
   Promise.all([
-    fetch('data/places.json?v=49l', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('places ' + r.status); return r.json(); }),
-    fetch('data/platform.json?v=49l', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('platform ' + r.status); return r.json(); })
+    fetch('data/places.json?v=49m', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('places ' + r.status); return r.json(); }),
+    fetch('data/platform.json?v=49m', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('platform ' + r.status); return r.json(); })
   ]).then(function (res) {
     if (done) return;
     clearTimeout(to);
@@ -6027,6 +6033,7 @@
 <!--v49j:built-->
 <!--v49k:built-->
 <!--v49l:built-->
+<!--v49m:built-->
 <!--v34:built-->
 
 <script>

@@ -11449,3 +11449,37 @@ body:not(.v33-large-text) .gw19-bnav button { min-height: 52px; padding: 6px 2px
   .v49i-cta-tx b { font-size: 17.5px; }
   .hub-ic { width: 32px !important; height: 32px !important; }
 }
+/* v49m:css */
+/* ══ 강원도착 v49m CSS — 정보 오류 신고 · 승인 오버레이 · 관리자 제보 관리 · 맨 위로 캡슐 복원 ══ */
+@media (max-width: 720px) {
+  .gw20-top { width: auto !important; height: auto !important; min-height: 44px !important; padding: 0 15px 0 11px !important; gap: 5px !important; font-size: 12.5px !important; line-height: 1.1 !important; border-radius: 999px !important; justify-content: center; max-width: calc(100vw - 20px); }
+  .gw20-top > span:first-child { font-size: 15px !important; }
+  body.v33-large-text .gw20-top { width: auto !important; height: auto !important; min-height: 46px !important; padding: 0 16px 0 12px !important; font-size: 13px !important; }
+  .v49m-top-lb { white-space: nowrap; }
+}
+.v49m-frow { display: flex; justify-content: flex-end; margin-top: 6px; min-width: 0; }
+.v49m-fbtn { display: inline-flex; align-items: center; min-height: 38px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); font-family: var(--body); font-size: 12px; line-height: 1.2; cursor: pointer; max-width: 100%; white-space: nowrap; }
+.v49m-fbtn:hover, .v49m-fbtn:focus-visible { border-color: var(--gw-on-edge, #009589); color: var(--ink); }
+@media (max-width: 720px) { .v49m-fbtn { min-height: 44px; padding: 6px 12px; font-size: 12.5px; } }
+.v49m-ov { border-left: 2px solid #00C4B4; padding-left: 6px; }
+.v49m-ovb { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, #00C4B4 55%, var(--line)); background: color-mix(in srgb, #00C4B4 16%, var(--card)); color: var(--ink); font-size: 10.5px; line-height: 1.5; white-space: nowrap; vertical-align: middle; max-width: 100%; }
+.v49m-ovnote { margin-top: 6px; padding: 8px 10px; border-radius: 12px; border: 1px solid color-mix(in srgb, #00C4B4 55%, var(--line)); background: color-mix(in srgb, #00C4B4 10%, var(--card)); font-size: 12.5px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; word-break: keep-all; }
+.v49m-ovnote.is-closed { border-color: color-mix(in srgb, #E0643B 60%, var(--line)); background: color-mix(in srgb, #E0643B 12%, var(--card)); }
+.v49m-ovnote b { font-weight: 400; color: var(--ink-2); margin-right: 4px; }
+.v49m-place, .v49m-rep-t { font-family: var(--display); font-size: 14px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; word-break: keep-all; }
+.v49m-place { margin-bottom: 8px; }
+.v49m-gate { display: grid; gap: 8px; padding: 10px 0; min-width: 0; }
+.v49m-gate[hidden] { display: none !important; }
+.v49m-gate p, .v49m-rep-v { font-size: 13px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.v49m-cats { margin-bottom: 4px; }
+.v49m-cur { padding: 8px 10px; border-radius: 11px; border: 1px solid var(--line-2); background: var(--paper-2); font-size: 12.5px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; word-break: keep-all; }
+.v49m-rep { display: grid; gap: 5px; padding: 11px 12px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--card); box-shadow: var(--shadow-sm); min-width: 0; }
+.v49m-rep-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.v49m-rep-m { font-size: 11.5px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; word-break: keep-all; }
+.v49m-rep-a { align-self: flex-start; font-size: 11.5px; line-height: 1.5; color: var(--pine-2); overflow-wrap: anywhere; word-break: anywhere; }
+html[data-theme="dark"] .v49m-rep-a { color: var(--gold); }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .v49m-rep-a { color: var(--gold); } }
+.v49m-admin { scroll-margin-top: 70px; }
+.v49m-admin-body, .v49m-adm-list { display: grid; gap: 8px; min-width: 0; }
+.v49m-adm-filters { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.v49m-rep .v49m-note { min-height: 40px; }
