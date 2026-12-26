@@ -21,7 +21,7 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=49u">
+<link rel="stylesheet" href="assets/app.css?v=49v">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>강원도착 | 강원도 18개 시·군 여행지·맛집·맞춤 여행코스</title>
 <meta name="description" content="강원 18개 시·군 892곳(관광 명소 362곳 · 맛집·카페·숙소·주차 등 530곳) — 명소·맛집·카페·숙소·공영주차·액티비티. 지도 동선, 자가용·대중교통·도보 길찾기, 여행 날짜를 고르면 휴무일을 빼고 점심·저녁까지 짜 주는 맞춤 일정, 장소별 공유 링크.">
@@ -5785,7 +5785,7 @@
 </div>
 <!--v33:built--><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script id="gw-v49u-stub">
 /* 강원도착 v49u — i18n 사전 지연 로더
-   ko(기본) 첫 로딩은 사전 0B. EN/日/中 은 언어별 외부 파일 assets/i18n.{lang}.js?v=49u 를
+   ko(기본) 첫 로딩은 사전 0B. EN/日/中 은 언어별 외부 파일 assets/i18n.{lang}.js?v=49v 를
    부팅 시(이미 비한국어로 저장된 경우) 또는 언어 전환 시에만 내려받아 기존 사전 객체에 채운다. */
 (function () {
   if (window.__gwI18N) return;
@@ -5835,11 +5835,28 @@
     }
     return out || def;
   };
+  /* v49v: v23 사전(GW23_DICT·HTML·ATTR·T)의 언어별 조각 + 강제 병합 키(*_FORCE)를 창 전역에 채운다 */
+  I.vars = function (lang, payload) {
+    if (!payload) return;
+    if (payload.v) for (var n in payload.v) if (has.call(payload.v, n)) {
+      var o = window[n]; if (!o || typeof o !== 'object') o = window[n] = {};
+      var src = payload.v[n], merged = {}, k;
+      for (k in src) if (has.call(src, k)) merged[k] = src[k];
+      var old = o[lang]; if (old && typeof old === 'object') for (k in old) if (has.call(old, k)) merged[k] = old[k];
+      o[lang] = merged;
+    }
+    if (payload.f) for (var fn in payload.f) if (has.call(payload.f, fn)) {
+      var arr = payload.f[fn], ob = {};
+      for (var i = 0; i < arr.length; i++) ob[arr[i]] = 1;
+      window[fn] = ob;
+    }
+  };
   I.add = function (lang, payload) {
     if (!has.call(LI, lang)) return false;
     I.loaded[lang] = payload || {};
     I.built[lang] = I.build(lang, payload);
     I.tr[lang] = (payload && payload.tr) || {};
+    I.vars(lang, payload);
     if (I.ready) { I.mergeAll(lang, I.built[lang]); I.applyTr(lang); I.replay(); I.refresh(); }
     return true;
   };
@@ -5906,6 +5923,7 @@
     all([A36], window.__GW49S_PH);
   };
   I.refresh = function () {
+    try { if (window.__gw49v && !window.__gw49v.loaded) window.__gw49v.load(); } catch (e0v) {}
     I.hold = false;
     function loc() { try { if (window.__gwTranslateApi && window.__gwTranslateApi.localize) window.__gwTranslateApi.localize(document.body); } catch (e) {} try { if (window.__gw38 && window.__gw38.brand) window.__gw38.brand(false); } catch (e2) {} }
     try { if (window.__gwTranslateApi && window.__gwTranslateApi.rebuildDict) window.__gwTranslateApi.rebuildDict(); } catch (e) {}
@@ -5949,7 +5967,7 @@
     if (I.pending[lang]) return I.pending[lang];
     var p = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = 'assets/i18n.' + lang + '.js?v=49u';
+      s.src = 'assets/i18n.' + lang + '.js?v=49v';
       s.async = true;
       s.onload = function () { res(!!I.loaded[lang]); };
       s.onerror = function () { delete I.pending[lang]; rej(new Error('i18n ' + lang)); };
@@ -5979,23 +5997,23 @@
   function startApp() {
     if (done) return; done = true;
     window.__GW35_BOOT = { mode: window.__GW35_BOOT ? window.__GW35_BOOT.mode : '?', ms: Date.now() - t0 };
-    var goApp = function () { loadScript('assets/app.js?v=49u'); };
+    var goApp = function () { loadScript('assets/app.js?v=49v'); };
     if (i18nP) i18nP.then(goApp, goApp); else goApp();
   }
   function fallback() {
     if (done) return;
     window.__GW35_BOOT = { mode: 'script', ms: Date.now() - t0 };
-    loadScript('data/places.js?v=49u', function () {
+    loadScript('data/places.js?v=49v', function () {
       if (!window.PL) window.PL = window.__GW_PL_RAW || [];
-      loadScript('data/platform.js?v=49u', startApp, startApp);
-    }, function () { loadScript('data/platform.js?v=49u', startApp, startApp); });
+      loadScript('data/platform.js?v=49v', startApp, startApp);
+    }, function () { loadScript('data/platform.js?v=49v', startApp, startApp); });
   }
   var http = /^https?:$/.test(location.protocol) && typeof fetch === 'function';
   if (!http) { fallback(); return; }
   var to = setTimeout(function () { fallback(); }, 3500);
   Promise.all([
-    fetch('data/places.json?v=49u', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('places ' + r.status); return r.json(); }),
-    fetch('data/platform.json?v=49u', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('platform ' + r.status); return r.json(); })
+    fetch('data/places.json?v=49v', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('places ' + r.status); return r.json(); }),
+    fetch('data/platform.json?v=49v', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('platform ' + r.status); return r.json(); })
   ]).then(function (res) {
     if (done) return;
     clearTimeout(to);
@@ -6043,6 +6061,7 @@
 <!--v49s:built-->
 <!--v49t:built-->
 <!--v49u:built-->
+<!--v49v:built-->
 <!--v34:built-->
 
 <script>
