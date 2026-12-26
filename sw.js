@@ -1,5 +1,5 @@
 /* 강원도착 PWA 서비스워커 — 앱 셸 오프라인 캐시 */
-const CACHE = 'gangwon-dochak-v49s';
+const CACHE = 'gangwon-dochak-v49t';
 /* v49b:r2 — EN/日/中 다중 좌표 도착지 이름 번역 보강 */
 const ASSETS = [
   './',
@@ -10,10 +10,10 @@ const ASSETS = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon-180.png',
   './icons/favicon-32.png',
-  './assets/app.css?v=49s',
-  './assets/app.js?v=49s',
-  './data/places.json?v=49s',
-  './data/platform.json?v=49s'
+  './assets/app.css?v=49t',
+  './assets/app.js?v=49t',
+  './data/places.json?v=49t',
+  './data/platform.json?v=49t'
 ];
 
 self.addEventListener('install', (event) => {
