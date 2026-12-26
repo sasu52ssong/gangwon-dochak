@@ -11694,3 +11694,31 @@ html[data-theme="dark"] .v49p-off { background: color-mix(in srgb, #58D6C7 26%, 
 /* v49r:css */
 /* v49r: 스팸 방지 — 보이지 않는 허니팟 입력칸 (화면·포커스·스크린리더에서 제외) */
 .v49r-hp{position:absolute !important;left:-9999px !important;top:auto !important;width:1px !important;height:1px !important;opacity:0 !important;pointer-events:none !important;overflow:hidden !important;border:0 !important;padding:0 !important;margin:0 !important;}
+/* v49s:css */
+/* ══ 강원도착 v49s — 사진 출처 크레딧(클릭 가능한 링크) ══ */
+.v49s-credit { margin: 6px 0 0; font-family: var(--body); font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.v49s-credit .v49s-ic { margin-right: 1px; }
+.v49s-credit a { color: var(--p-teal, var(--v43-teal, #237E78)); text-decoration: underline; text-underline-offset: 2px; border-radius: 3px; }
+.v49s-credit a:hover, .v49s-credit a:focus-visible { color: var(--ink); outline: 2px solid #00C4B4; outline-offset: 1px; }
+.v49s-credit .v49s-au { font-weight: 700; color: var(--ink-2); }
+.v49s-credit .v49s-lic { font-family: var(--num); white-space: nowrap; }
+.v49s-credit .v49s-mod { color: var(--muted); }
+.v49s-credit-det { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line); }
+.v49s-credit.v49s-mini { margin: 0; padding: 4px 10px 8px; font-size: 11px; line-height: 1.45; background: var(--p-card-2, var(--card-2, var(--card))); }
+.v49s-lb-credit { margin: 8px 0 0; color: rgba(245, 240, 227, .92); font-size: 12px; line-height: 1.5; }
+.v49s-lb-credit .v49s-au, .v49s-lb-credit .v49s-mod { color: rgba(245, 240, 227, .96); }
+.v49s-lb-credit a { color: #8EE6DA; }
+.v49s-lb-credit a:hover, .v49s-lb-credit a:focus-visible { color: #FFFFFF; }
+.v49s-foot-src { max-width: 1100px; margin: 10px auto 0; padding: 0 16px; font-family: var(--body); font-size: 12px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.v49s-credlist { margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--p-card-2, var(--card-2, var(--card))); }
+.v49s-credlist .v49s-cl-h { margin: 0 0 4px; font-family: var(--display); font-size: 15px; color: var(--ink); }
+.v49s-credlist .v49s-cl-intro { margin: 0 0 8px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.v49s-credlist .v49s-cl-list { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.6; color: var(--ink-2); }
+.v49s-credlist .v49s-cl-list li { margin: 0 0 5px; overflow-wrap: anywhere; }
+.v49s-credlist .v49s-cl-list a { color: var(--p-teal, var(--v43-teal, #237E78)); text-decoration: underline; text-underline-offset: 2px; }
+.v49s-credlist .v49s-cl-list b { color: var(--ink); font-weight: 700; }
+@media (max-width: 480px) {
+  .v49s-credit { font-size: 11px; }
+  .v49s-credit .v49s-lic { white-space: normal; }
+  .v49s-foot-src { font-size: 11.5px; padding: 0 12px; }
+}
