@@ -66,6 +66,15 @@
   .v49zb-tier-n{font-size:13.5px}
   .v49zb-tier-d{font-size:12.5px}
 }
+@media (max-width:560px){
+  .v49zb-biz{padding:12px 11px 11px}
+  .v49zb-bizgrid{gap:8px;margin-top:9px}
+  .v49zb-bcard{gap:5px;padding:11px 11px 10px}
+  .v49zb-blist{gap:2px}
+  .v49zb-bstep{padding:6px 8px;font-size:11.8px;line-height:1.45}
+  .v49zb-tier{padding:6px 9px}
+  .v49zb-bnote{margin:8px 0 0}
+}
 @media (max-width:374px){
   .v49zb-niche-grid{gap:8px}
   .v49zb-ncard{padding:11px 11px 10px}
