@@ -21,7 +21,7 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=49y">
+<link rel="stylesheet" href="assets/app.css?v=49z">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>강원도착 | 강원도 18개 시·군 여행지·맛집·맞춤 여행코스</title>
 <meta name="description" content="강원 18개 시·군 892곳(관광 명소 362곳 · 맛집·카페·숙소·주차 등 530곳) — 명소·맛집·카페·숙소·공영주차·액티비티. 지도 동선, 자가용·대중교통·도보 길찾기, 여행 날짜를 고르면 휴무일을 빼고 점심·저녁까지 짜 주는 맞춤 일정, 장소별 공유 링크.">
@@ -277,15 +277,7 @@
 </g>
 </svg>
 <div class="wrap mast-in">
-<div class="v33-easybar" role="group" aria-label="쉬운 화면 도구">
-<div class="v47-sizes" role="group" aria-label="글자 크기 고르기">
-<span class="v47-sizes-ic" aria-hidden="true">🔍</span>
-<button type="button" class="v33-bigbtn v47-size" id="v33LargeBtn" data-v47size="big" aria-pressed="false" aria-label="큰 글씨로 보기"><span id="v33LargeTx">큰 글씨</span></button>
-<button type="button" class="v33-bigbtn v47-size" id="v33MidBtn" data-v47size="mid" aria-pressed="true" aria-label="중간 글씨로 보기"><span id="v33MidTx">중간 글씨</span></button>
-<button type="button" class="v33-bigbtn v47-size" id="v33SmallBtn" data-v47size="small" aria-pressed="false" aria-label="작은 글씨로 보기"><span id="v33SmallTx">작은 글씨</span></button>
-</div>
-<span class="v33-easyhint" id="v33EasyHint">기본 중간 글씨 — 위에서 크기를 바꿀 수 있어요</span>
-</div><script id="gw-v47-bigboot">
+<script id="gw-v47-bigboot">
     /* v47: 기본 = 중간 글씨. 저장값이 큰/작은 글씨일 때만 첫 페인트 전에 버튼·힌트·본문 클래스를 바꾼다(1→big, 0→small, 없음→mid) */
     (function () {
       try {
@@ -297,13 +289,12 @@
           if (b) { if (lv === 'small') b.classList.remove('v33-large-text'); else b.classList.add('v33-large-text'); }
           for (var k in ids) { var el = document.getElementById(ids[k]); if (el) el.setAttribute('aria-pressed', k === lv ? 'true' : 'false'); }
           var hint = document.getElementById('v33EasyHint');
-          if (hint) hint.textContent = lv === 'big' ? '큰 글씨 — 위에서 크기를 바꿀 수 있어요' : '작은 글씨 — 위에서 크기를 바꿀 수 있어요';
+          if (hint) hint.textContent = lv === 'big' ? '큰 글씨로 보는 중' : '작은 글씨로 보는 중';
         } else if (b) { b.classList.add('v33-large-text'); }
       } catch (e) {}
     })();
     </script><h1 class="mast-title v22-title v49y-hero-t" data-v23h="heroTitle">강원도 여행, 어디로 떠나볼까요?</h1>
-<p class="mast-line v22-line v49y-hero-sub">원하는 여행지를 검색하거나, 나만의 일정으로 떠나보세요</p>
-<p class="mast-lede v22-lede"><span aria-hidden="true">📍</span> 18개 시·군의 여행을 한곳에서<span class="v49n-cnt"> · 전체 892곳 중 관광 명소 362곳 · 맛집·카페·숙소·주차 등 530곳</span></p>
+<p class="mast-line v22-line v49y-hero-sub v49z-hero-sub">18개 시·군 892곳 · 검색부터 맞춤 일정까지</p>
 <figure class="v31-hero-photo" aria-label="강원도 메인 사진 — 경포해변" data-v23-notr data-v36-notr data-v46bhero="1">
 <img src="img/gangneung-gyeongpo.webp" alt="경포해변 · 강릉해 — 겨울 동해 바다" width="600" height="338" decoding="async" fetchpriority="high">
 <figcaption><b>경포해변 · 강릉해</b><span>겨울 동해 바다</span></figcaption>
@@ -330,8 +321,8 @@
 <section class="v49y-make" id="v49yMake" aria-labelledby="v49yMakeT">
 <h2 class="v49y-h" id="v49yMakeT">나만의 여행 만들기</h2>
 <div class="v49y-make-grid">
-<button type="button" class="v49y-mcard v49y-mcard-plan" id="v41StartAi" data-v49i-step="2" aria-label="여행 일정 만들기 — AI로 맞춤 여행 일정"><span class="v49y-mcard-ic" aria-hidden="true">🗓️</span><span class="v49y-mcard-t">여행 일정 만들기</span><span class="v49y-mcard-s">AI로 맞춤 여행 일정 만들기</span></button>
-<button type="button" class="v49y-mcard v49y-mcard-map" id="v41StartMap" data-v49i-step="3" aria-label="지도 코스 만들기 — 지도에서 여행 동선 구성"><span class="v49y-mcard-ic" aria-hidden="true">🗺️</span><span class="v49y-mcard-t">지도 코스 만들기</span><span class="v49y-mcard-s">지도에서 여행 동선 구성하기</span></button>
+<button type="button" class="v49y-mcard v49y-mcard-plan" id="v41StartAi" data-v49i-step="2" aria-label="여행 일정 만들기 — AI로 맞춤 여행 일정"><span class="v49y-mcard-ic" aria-hidden="true">🗓️</span><span class="v49y-mcard-t">여행 일정 만들기</span><span class="v49y-mcard-s">AI로 맞춤 여행 일정</span></button>
+<button type="button" class="v49y-mcard v49y-mcard-map" id="v41StartMap" data-v49i-step="3" aria-label="지도 코스 만들기 — 지도에서 여행 동선 구성"><span class="v49y-mcard-ic" aria-hidden="true">🗺️</span><span class="v49y-mcard-t">지도 코스 만들기</span><span class="v49y-mcard-s">지도에서 동선 구성</span></button>
 </div>
 </section>
 <section class="v49y-popsec" id="v49yPopular" aria-labelledby="v49yPopT">
@@ -343,36 +334,37 @@
 <article class="v49y-pop">
 <button type="button" class="v49y-pop-btn" data-v49y-city="gangneung" aria-label="강릉 — 인기 여행지 보기">
 <img src="assets/img/safe-gangneung-gyeongpodae.webp" alt="" width="360" height="202" loading="lazy" decoding="async">
-<span class="v49y-pop-tx"><b>강릉</b><small>경포대 · 정동진 바다</small></span>
+<span class="v49y-pop-tx"><b>강릉</b><small>경포대 · 정동진</small></span>
 </button>
-<a class="v49y-cr" href="https://commons.wikimedia.org/wiki/File:%EA%B2%BD%ED%8F%AC%EB%8C%80.jpg" target="_blank" rel="noopener"><span>사진</span> Cuhullin · CC BY-SA 4.0</a>
+<a class="v49y-cr" href="https://commons.wikimedia.org/wiki/File:%EA%B2%BD%ED%8F%AC%EB%8C%80.jpg" target="_blank" rel="noopener"><span>사진</span> Cuhullin<span class="v49z-cr-lic">CC BY-SA 4.0</span></a>
 </article>
 <article class="v49y-pop">
 <button type="button" class="v49y-pop-btn" data-v49y-city="sokcho" aria-label="속초 — 인기 여행지 보기">
 <img src="assets/img/safe-sokcho-yeonggeumjeong.webp" alt="" width="360" height="202" loading="lazy" decoding="async">
 <span class="v49y-pop-tx"><b>속초</b><small>영금정 · 속초등대</small></span>
 </button>
-<a class="v49y-cr" href="https://commons.wikimedia.org/wiki/File:%EC%98%81%EA%B8%88%EC%A0%95_(163539159).jpeg" target="_blank" rel="noopener"><span>사진</span> Ha Sung Kyu · CC BY 3.0</a>
+<a class="v49y-cr" href="https://commons.wikimedia.org/wiki/File:%EC%98%81%EA%B8%88%EC%A0%95_(163539159).jpeg" target="_blank" rel="noopener"><span>사진</span> Ha Sung Kyu<span class="v49z-cr-lic">CC BY 3.0</span></a>
 </article>
 <article class="v49y-pop">
 <button type="button" class="v49y-pop-btn" data-v49y-city="pyeongchang" aria-label="평창 — 인기 여행지 보기">
 <img src="assets/img/safe-v24-pyeongchang-spot-21e873.webp" alt="" width="360" height="202" loading="lazy" decoding="async">
-<span class="v49y-pop-tx"><b>평창</b><small>월정사 · 대관령 양떼목장</small></span>
+<span class="v49y-pop-tx"><b>평창</b><small>월정사 · 양떼목장</small></span>
 </button>
-<a class="v49y-cr" href="https://commons.wikimedia.org/wiki/File:Korea-Gangwon-Woljeongsa_Entrance_1751-07.JPG" target="_blank" rel="noopener"><span>사진</span> Steve46814 · CC BY-SA 3.0</a>
+<a class="v49y-cr" href="https://commons.wikimedia.org/wiki/File:Korea-Gangwon-Woljeongsa_Entrance_1751-07.JPG" target="_blank" rel="noopener"><span>사진</span> Steve46814<span class="v49z-cr-lic">CC BY-SA 3.0</span></a>
 </article>
 <article class="v49y-pop">
 <button type="button" class="v49y-pop-btn" data-v49y-city="chuncheon" aria-label="춘천 — 인기 여행지 보기">
 <img src="assets/img/safe-chuncheon-uiam-sky.webp" alt="" width="360" height="202" loading="lazy" decoding="async">
-<span class="v49y-pop-tx"><b>춘천</b><small>의암호 스카이워크 · 남이섬</small></span>
+<span class="v49y-pop-tx"><b>춘천</b><small>의암호 · 남이섬</small></span>
 </button>
-<a class="v49y-cr" href="https://commons.wikimedia.org/wiki/File:%EC%9D%98%EC%95%94%ED%98%B8_%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC_2.jpg" target="_blank" rel="noopener"><span>사진</span> Sadopaul · CC BY 4.0</a>
+<a class="v49y-cr" href="https://commons.wikimedia.org/wiki/File:%EC%9D%98%EC%95%94%ED%98%B8_%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC_2.jpg" target="_blank" rel="noopener"><span>사진</span> Sadopaul<span class="v49z-cr-lic">CC BY 4.0</span></a>
 </article>
 </div>
 </section>
 <section class="v49y-banner" id="v49yCityBanner" aria-labelledby="v49yBannerT">
 <h2 class="v49y-banner-t" id="v49yBannerT">강원도 18개 시·군의 매력을 만나보세요</h2>
 <button type="button" class="v49y-banner-btn" data-v49y-go="places">시·군별 여행지 둘러보기 →</button>
+<p class="v49z-banner-sub">전체 892곳 중 관광 명소 362곳 · 맛집·카페·숙소·주차 등 530곳</p>
 </section>
 <section class="v22-recs v41-top6" id="v22Recs" data-v30step="4" data-v49i-step="4" aria-labelledby="v22RecsT">
 <div class="v22-sec-h">
@@ -5780,6 +5772,15 @@
 <button type="button" class="v49y-drq-btn" data-v48amgo="lang"><span aria-hidden="true">🌐</span> 언어 설정</button>
 <button type="button" class="v49y-drq-btn" data-v48amgo="size"><span aria-hidden="true">🔍</span> 글씨 크기</button>
 </div>
+<div class="v49z-size" id="v49zSize" role="group" aria-label="글씨 크기">
+<span class="v49z-size-t"><span aria-hidden="true">🔍</span> 글씨 크기</span>
+<div class="v47-sizes" role="group" aria-label="글자 크기 고르기">
+<button type="button" class="v33-bigbtn v47-size" id="v33LargeBtn" data-v47size="big" aria-pressed="false" aria-label="큰 글씨로 보기"><span id="v33LargeTx">큰</span></button>
+<button type="button" class="v33-bigbtn v47-size" id="v33MidBtn" data-v47size="mid" aria-pressed="true" aria-label="중간 글씨로 보기"><span id="v33MidTx">중간</span></button>
+<button type="button" class="v33-bigbtn v47-size" id="v33SmallBtn" data-v47size="small" aria-pressed="false" aria-label="작은 글씨로 보기"><span id="v33SmallTx">작은</span></button>
+</div>
+<span class="v33-easyhint" id="v33EasyHint">기본 중간 글씨</span>
+</div>
 <div class="v49y-recent" id="v49yRecent" hidden></div>
 </div>
 <div class="v48-am" id="v48AllMenu">
@@ -5844,7 +5845,7 @@
 </div>
 <!--v33:built--><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script id="gw-v49u-stub">
 /* 강원도착 v49u — i18n 사전 지연 로더
-   ko(기본) 첫 로딩은 사전 0B. EN/日/中 은 언어별 외부 파일 assets/i18n.{lang}.js?v=49y 를
+   ko(기본) 첫 로딩은 사전 0B. EN/日/中 은 언어별 외부 파일 assets/i18n.{lang}.js?v=49z 를
    부팅 시(이미 비한국어로 저장된 경우) 또는 언어 전환 시에만 내려받아 기존 사전 객체에 채운다. */
 (function () {
   if (window.__gwI18N) return;
@@ -6026,7 +6027,7 @@
     if (I.pending[lang]) return I.pending[lang];
     var p = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = 'assets/i18n.' + lang + '.js?v=49y';
+      s.src = 'assets/i18n.' + lang + '.js?v=49z';
       s.async = true;
       s.onload = function () { res(!!I.loaded[lang]); };
       s.onerror = function () { delete I.pending[lang]; rej(new Error('i18n ' + lang)); };
@@ -6056,23 +6057,23 @@
   function startApp() {
     if (done) return; done = true;
     window.__GW35_BOOT = { mode: window.__GW35_BOOT ? window.__GW35_BOOT.mode : '?', ms: Date.now() - t0 };
-    var goApp = function () { loadScript('assets/app.js?v=49y'); };
+    var goApp = function () { loadScript('assets/app.js?v=49z'); };
     if (i18nP) i18nP.then(goApp, goApp); else goApp();
   }
   function fallback() {
     if (done) return;
     window.__GW35_BOOT = { mode: 'script', ms: Date.now() - t0 };
-    loadScript('data/places.js?v=49y', function () {
+    loadScript('data/places.js?v=49z', function () {
       if (!window.PL) window.PL = window.__GW_PL_RAW || [];
-      loadScript('data/platform.js?v=49y', startApp, startApp);
-    }, function () { loadScript('data/platform.js?v=49y', startApp, startApp); });
+      loadScript('data/platform.js?v=49z', startApp, startApp);
+    }, function () { loadScript('data/platform.js?v=49z', startApp, startApp); });
   }
   var http = /^https?:$/.test(location.protocol) && typeof fetch === 'function';
   if (!http) { fallback(); return; }
   var to = setTimeout(function () { fallback(); }, 3500);
   Promise.all([
-    fetch('data/places.json?v=49y', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('places ' + r.status); return r.json(); }),
-    fetch('data/platform.json?v=49y', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('platform ' + r.status); return r.json(); })
+    fetch('data/places.json?v=49z', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('places ' + r.status); return r.json(); }),
+    fetch('data/platform.json?v=49z', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('platform ' + r.status); return r.json(); })
   ]).then(function (res) {
     if (done) return;
     clearTimeout(to);
@@ -6124,6 +6125,7 @@
 <!--v49w:built-->
 <!--v49x:built-->
 <!--v49y:built-->
+<!--v49z:built-->
 <!--v34:built-->
 
 <script>

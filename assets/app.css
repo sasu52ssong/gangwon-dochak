@@ -118,3 +118,134 @@ html[data-theme="dark"] .v49y-more:hover,html[data-theme="dark"] .v49y-more:focu
   .v49y-banner-t{font-size:20px}
   .v49y-h{font-size:22px}
 }
+/* v49z:css */
+/* ══ v49z — 첫 화면 가독성 대수술: 제목 Jua + 본문 고딕 분리 · 상단 1줄 · 히어로 슬림 · 인기 카드 위계 · 드로어 글씨 크기 ══ */
+
+/* ① 폰트 분리 — 제목·브랜드(--display)만 Jua, 본문·부제·입력·버튼·칩·카드 설명·출처·하단 탭·드로어는 고딕 산세리프 */
+:root{
+  --v49z-sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --body:var(--v49z-sans);
+  --round:var(--v49z-sans);
+  --num:var(--v49z-sans);
+  --serif:var(--v49z-sans);
+}
+body{font-family:var(--body);line-height:1.55;letter-spacing:-.01em;word-break:keep-all}
+body.v33-large-text{line-height:1.55}
+body,body *{letter-spacing:-.01em !important}
+h1,h2{font-family:var(--display) !important;font-weight:400}
+h3{font-family:var(--body);font-weight:700;letter-spacing:-.02em}
+button,input,select,textarea{font-family:var(--body)}
+.mast-line,.mast-lede{font-family:var(--body)}
+
+/* ② 상단 날씨·위치 띠 — 슬림 1줄 */
+.v14-status{flex-wrap:nowrap;justify-content:center;gap:0 6px;padding:2px clamp(12px,3.6vw,40px);min-height:24px;font-size:12px !important;line-height:1.3;overflow:hidden}
+.v14-status .v14s-date{flex:0 0 auto;font-weight:600;letter-spacing:-.01em}
+.v14-status .v14s-sep{flex:0 0 auto}
+.v14-status .v14s-wx{flex:0 1 auto;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v14-status .v14s-loc{flex:0 1 auto;min-width:0;max-width:34%;font-size:11.5px !important;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v14-status .v27-info{flex:none;margin-left:0;width:20px;height:20px;min-width:20px;font-size:11px;line-height:1}
+body.v33-large-text .v14-status .v27-info{width:20px !important;height:20px !important;min-width:20px !important;min-height:20px !important;font-size:11px !important}
+
+/* ③ 히어로 슬림화 — 390×844 첫 화면 위계 */
+.mast-title.v49y-hero-t{line-height:1.25;letter-spacing:-.02em}
+.mast-line.v49y-hero-sub{font-family:var(--body);font-weight:500;letter-spacing:-.01em;color:#F5F0E3}
+.mast .gw19-q{font-size:14px;letter-spacing:-.01em}
+.mast .v21-step{font-weight:500}
+
+/* ④ 나만의 여행 만들기 2열 카드 · 인기 여행지 2×2 */
+.v49y-h{font-size:19px;line-height:1.3}
+.v49y-make-grid{gap:10px;margin-top:10px}
+.v49y-mcard{min-height:104px;padding:12px 12px 11px;border-radius:16px;font-weight:500}
+.v49y-mcard-ic{width:34px;height:34px;border-radius:10px;font-size:18px;margin-bottom:4px}
+.v49y-mcard-t{font-size:16.5px;font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.v49y-mcard-s{font-size:12.5px;font-weight:500;line-height:1.4}
+.v49y-popsec{margin-top:6px}
+.v49y-sech{gap:10px}
+.v49y-more{font-weight:600;color:var(--ink-2)}
+.v49y-popgrid{gap:12px;margin-top:12px}
+.v49y-pop{border-radius:16px}
+.v49y-pop-tx{padding:10px 12px 2px}
+.v49y-pop-tx b{font-size:18px;line-height:1.22;letter-spacing:-.01em}
+.v49y-pop-tx small{display:block;margin-top:3px;font-family:var(--body);font-size:12px;font-weight:500;line-height:1.4;letter-spacing:-.01em;color:var(--ink-2);word-break:keep-all}
+.v49y-cr{padding:5px 12px 10px;font-family:var(--body);font-size:11px;font-weight:400;line-height:1.45;letter-spacing:-.005em;color:var(--ink-2);text-decoration:none}
+.v49y-cr>span:first-child{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,var(--ink-2) 45%,transparent)}
+.v49z-cr-lic{display:block;margin-top:1px;font-size:10.5px;font-weight:400;line-height:1.4;letter-spacing:0;color:var(--ink-2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,var(--ink-2) 40%,transparent)}
+.v49y-cr:hover>span:first-child,.v49y-cr:focus-visible>span:first-child,.v49y-cr:hover .v49z-cr-lic,.v49y-cr:focus-visible .v49z-cr-lic{color:var(--ink);text-decoration-color:currentColor}
+
+/* ⑤ 18개 시·군 CTA 배너 — 상세 내역(362/530) 유지 */
+.v49y-banner{padding:16px 15px 14px;gap:8px 12px}
+.v49y-banner-t{font-size:18px;line-height:1.3}
+.v49y-banner-btn{font-weight:600}
+.v49z-banner-sub{position:relative;flex:1 1 100%;order:3;margin:0;font-family:var(--body);font-size:12.5px;font-weight:500;line-height:1.5;letter-spacing:-.01em;color:rgba(247,242,230,.88);word-break:keep-all}
+
+/* ⑥ 하단 5탭 · 드로어 · 상단 버튼 위계 */
+.gw19-bnav .lb{font-weight:500}
+.gw19-bnav button[aria-current="true"] .lb{font-weight:700}
+.gw20-dr-h b{font-weight:700}
+.v49y-drq-btn{font-weight:500}
+.v48-am-toggle{font-weight:600}
+.v48-am-gh{font-weight:700 !important;letter-spacing:0}
+.v48-am-tile{font-weight:500}
+.top-btn,.v14-ico,.gw23-lang-btn{font-weight:500}
+.v49y-chip{font-weight:500}
+.v49y-chips{gap:6px;margin-top:10px}
+.v49y-chip{min-height:40px;padding:6px 11px;gap:4px;font-size:12.5px}
+html:not([lang="ko"]) .v49y-chip{font-size:11.5px;padding:6px 9px}
+.v49y-planbar-btn,.v49y-rc-it,.v49y-rc-h{font-weight:500}
+
+/* ⑦ 전체 메뉴(드로어) 글씨 크기 — 히어로에서 옮긴 3버튼 토글 */
+.v49z-size{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--card)}
+.v49z-size-t{display:inline-flex;align-items:center;gap:5px;font-family:var(--body);font-size:13px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.v49z-size .v47-sizes{gap:6px;flex:1 1 auto}
+.v49z-size .v47-size.v33-bigbtn,body.v33-large-text .v49z-size .v47-size.v33-bigbtn{min-height:44px;padding:8px 14px;font-family:var(--body);font-weight:600;font-size:13.5px;line-height:1.1;border:1px solid var(--line-2) !important;background:var(--paper-2) !important;color:var(--ink) !important;box-shadow:none !important}
+.v49z-size .v47-size.v33-bigbtn:hover,.v49z-size .v47-size.v33-bigbtn:focus-visible{border-color:var(--v43-teal,#00C4B4) !important;background:color-mix(in srgb,#00C4B4 10%,var(--card)) !important}
+.v49z-size .v47-size.v33-bigbtn[aria-pressed="true"]{background:var(--v43-teal,#00C4B4) !important;border-color:var(--v43-teal,#00C4B4) !important;color:#05231F !important}
+.v49z-size .v33-easyhint{flex:1 1 100%;min-width:0;font-family:var(--body);font-size:12px;font-weight:500;line-height:1.45;color:var(--ink-2);word-break:keep-all}
+.v49z-size.v49z-flash{animation:v49zFlash 1.4s ease-out 1}
+@keyframes v49zFlash{0%{box-shadow:0 0 0 0 rgba(0,196,180,.55)}100%{box-shadow:0 0 0 12px rgba(0,196,180,0)}}
+@media (prefers-reduced-motion:reduce){.v49z-size.v49z-flash{animation:none}}
+
+/* ⑧ 모바일(≤560) 첫 화면 간격 */
+@media (max-width:560px){
+  html:not([lang="ko"]) .v14-status .v14s-loc{display:none}
+  html:not([lang="ko"]) .v14-status{gap:0 5px}
+  #top .mast-in{padding-top:10px;padding-bottom:6px}
+  #top .mast-title.v22-title,html:not([lang="ko"]) #top .mast-title.v22-title{font-size:26px !important;line-height:1.28 !important;letter-spacing:-.02em;font-family:var(--display) !important}
+  #top .mast-line.v22-line.v49y-hero-sub{margin-top:8px;font-size:15px;line-height:1.45}
+  html:not([lang="ko"]) #top .mast-line.v22-line.v49y-hero-sub{font-size:13.5px}
+  #top .v31-hero-photo{margin:10px 0 4px}
+  #top .v31-hero-photo img{aspect-ratio:16 / 4.5 !important}
+  #top .v31-hero-photo figcaption{padding:14px 10px 6px;font-size:11.5px}
+  #top .v31-hero-photo figcaption b{font-size:13px;font-weight:700}
+  #top .v30-hero-search{margin-top:10px}
+  #top .v39-hero-step{margin-bottom:6px}
+  .mast-ridge{height:46px}
+  .shell{padding-top:12px}
+  .v49y-make-grid{margin-top:9px}
+  .v49y-popgrid{margin-top:10px}
+}
+@media (max-width:374px){
+  #top .mast-title.v22-title,html:not([lang="ko"]) #top .mast-title.v22-title{font-size:25px !important}
+  .v14-status{font-size:11.5px !important;gap:0 4px}
+  .v14-status .v14s-loc{font-size:11px !important}
+}
+
+/* ⑨ 태블릿(561~979) 제목 크기 정리 */
+@media (min-width:561px) and (max-width:979px){
+  .mast-title.v22-title.v49y-hero-t{font-size:clamp(32px,5.6vw,44px) !important;line-height:1.25 !important}
+  .mast-line.v49y-hero-sub{font-size:17px}
+}
+
+/* ⑩ 넓은 화면(≥980) */
+@media (min-width:980px){
+  .mast-title.v49y-hero-t{line-height:1.24}
+  .mast-line.v49y-hero-sub{font-size:19px}
+  .v49z-banner-sub{font-size:13.5px}
+  .v49y-pop-tx b{font-size:19px}
+  .v49y-pop-tx small{font-size:12.5px}
+  .v49y-cr{font-size:11.5px}
+  .v49z-cr-lic{font-size:11px}
+  .v49y-mcard{min-height:104px}
+  .v49y-mcard-t{font-size:18px}
+  .v49y-mcard-s{font-size:13px}
+}
