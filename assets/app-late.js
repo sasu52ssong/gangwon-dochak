@@ -212,8 +212,13 @@ function extTrack(a){
   if(a.closest&&a.closest("#v40SheetPanel,#v30AdminReqList,#v49mAdminBody")) return false;
   var type=hostType(host,u.pathname||"");
   if(a.matches&&a.matches("a.v28-book, a.v29-book")) type="booking";
+  /* v49zi: 한달살이·워케이션 연결 링크 — link_type · city 지정 */
+  var zlt=a.getAttribute("data-v49zi-lt")||"";
+  if(zlt) type=zlt;
   var label=str(a.getAttribute("aria-label")||a.textContent||"",90);
-  send("external_link_click",{link_type:type,host:host,label:label});
+  var zep={link_type:type,host:host,label:label};
+  if(zlt){ var zcity=a.getAttribute("data-v49zi-city")||""; if(zcity) zep.city=str(zcity,40); }
+  send("external_link_click",zep);
   return true;
 }
 document.addEventListener("click",function(ev){
@@ -287,6 +292,230 @@ document.addEventListener("click",function(ev){
   };
   G.__gw49zgSub=1;
 })();
-window.__gw49zg=T;
+T.send=send;T.str=str;T.curLang=curLang;window.__gw49zg=T;
 }();
 /* v49zh:late */
+
+/* ══ 강원도착 v49zi — 한달살이 · 워케이션 허브 ══ */
+!function(){
+"use strict";
+if(window.__gw49zi) return;
+var CITY={"sokcho":["겉바속초","속초","속초시","Sokcho","束草","束草"],
+"inje":["인제가자","인제","인제군","Inje","麟蹄","麟蹄"],
+"goseong":["고성방가","고성","고성군","Goseong","高城","高城"],
+"yangyang":["의기양양","양양","양양군","Yangyang","襄陽","襄阳"],
+"donghae":["동해번쩍","동해","동해시","Donghae","東海","东海"],
+"jeongseon":["정선넘네","정선","정선군","Jeongseon","旌善","旌善"],
+"samcheok":["삼척동자","삼척","삼척시","Samcheok","三陟","三陟"],
+"wonju":["원주율","원주","원주시","Wonju","原州","原州"],
+"gangneung":["강릉해","강릉","강릉시","Gangneung","江陵","江陵"],
+"chuncheon":["춘천천히","춘천","춘천시","Chuncheon","春川","春川"],
+"pyeongchang":["앞날평창","평창","평창군","Pyeongchang","平昌","平昌"],
+"taebaek":["태백점","태백","태백시","Taebaek","太白","太白"],
+"hongcheon":["홍천만별","홍천","홍천군","Hongcheon","洪川","洪川"],
+"hoengseong":["횡성수설","횡성","횡성군","Hoengseong","橫城","横城"],
+"yeongwol":["세월영월","영월","영월군","Yeongwol","寧越","宁越"],
+"cheorwon":["철두철원","철원","철원군","Cheorwon","鐵原","铁原"],
+"hwacheon":["화천만개","화천","화천군","Hwacheon","華川","华川"],
+"yanggu":["양구만족","양구","양구군","Yanggu","楊口","杨口"]};
+var ORDER=["sokcho","inje","goseong","yangyang","donghae","jeongseon","samcheok","wonju","gangneung","chuncheon","pyeongchang","taebaek","hongcheon","hoengseong","yeongwol","cheorwon","hwacheon","yanggu"];
+var CAFE_RE=/카페|커피|로스터리|베이커리|북카페|디저트|찻집|제과/;
+var BRAND={
+ko:{mrmention:"미스터멘션",liveanywhere:"리브애니웨어","naver-stay":"네이버 숙소 검색",airbnb:"에어비앤비",socar:"쏘카",carmore:"카모아",lotte:"롯데렌터카",skrent:"SK렌터카","naver-rent":"네이버 렌트카 검색",worcation:"강원 워케이션","worcation-notice":"강원 워케이션 공지사항","gangwon-state":"강원특별자치도청",gwto:"강원관광재단"},
+en:{mrmention:"Mr. Mention",liveanywhere:"LiveAnywhere","naver-stay":"Naver stay search",airbnb:"Airbnb",socar:"SOCAR",carmore:"Carmore",lotte:"Lotte Rent-a-Car",skrent:"SK Rent-a-Car","naver-rent":"Naver rental car search",worcation:"Gangwon Workation","worcation-notice":"Gangwon Workation notices","gangwon-state":"Gangwon State Office",gwto:"Gangwon Tourism Organization"},
+ja:{mrmention:"ミスターメンション",liveanywhere:"リブエニウェア","naver-stay":"Naver 宿泊検索",airbnb:"Airbnb",socar:"SOCAR",carmore:"カモア",lotte:"ロッテレンタカー",skrent:"SKレンタカー","naver-rent":"Naver レンタカー検索",worcation:"江原ワーケーション","worcation-notice":"江原ワーケーション お知らせ","gangwon-state":"江原特別自治道庁",gwto:"江原観光財団"},
+zh:{mrmention:"Mr. Mention",liveanywhere:"LiveAnywhere","naver-stay":"Naver 住宿搜索",airbnb:"Airbnb",socar:"SOCAR",carmore:"Carmore",lotte:"乐天租车",skrent:"SK租车","naver-rent":"Naver 租车搜索",worcation:"江原工作度假","worcation-notice":"江原工作度假公告","gangwon-state":"江原特别自治道厅",gwto:"江原观光财团"}
+};
+var TX={
+ko:{stay:"🏨 숙소",cafe:"💻 작업하기 좋은 카페",infra:"🛒 생활 인프라",mart:"🛒 마트·시장",park:"🅿️ 주차",fuel:"⛽ 주유·휴게소",
+ n:"{n}곳",pn:"({n}곳)",city:"🏡 {city} 한달살이",sum:"숙소 {a}곳 · 작업 카페 {b}곳 · 생활 인프라 {c}곳",
+ petOn:"🐾 반려견 동반 가능만 표시 중 — 숙소 {s}곳 · 카페 {c}곳",legend:"🐾 = 반려견 동반 가능",none:"등록 없음",
+ noStay:"이 시·군에 등록된 숙소가 아직 없어요. 아래 외부 예약처에서 확인해 보세요.",
+ noCafe:"이 시·군에 등록된 카페가 아직 없어요.",
+ petNoStay:"이 시·군에는 반려견 동반 가능 숙소 등록이 없어요. 외부 예약처에서 동반 여부를 확인해 보세요.",
+ petNoCafe:"이 시·군에는 반려견 동반 가능 카페 등록이 없어요."},
+en:{stay:"🏨 Stays",cafe:"💻 Work-friendly cafés",infra:"🛒 Everyday amenities",mart:"🛒 Marts · markets",park:"🅿️ Parking",fuel:"⛽ Fuel · rest stops",
+ n:"· {n}",pn:"({n})",city:"🏡 {city} long stay",sum:"{a} stays · {b} work cafés · {c} everyday amenities",
+ petOn:"🐾 Pet-friendly only — {s} stays · {c} cafés",legend:"🐾 = pet-friendly",none:"None listed",
+ noStay:"No stays registered in this city or county yet. Check the booking sites below.",
+ noCafe:"No cafés registered in this city or county yet.",
+ petNoStay:"No pet-friendly stays registered in this city or county yet. Check pet policy on the booking sites below.",
+ petNoCafe:"No pet-friendly cafés registered in this city or county yet."},
+ja:{stay:"🏨 宿泊",cafe:"💻 作業しやすいカフェ",infra:"🛒 生活インフラ",mart:"🛒 スーパー・市場",park:"🅿️ 駐車場",fuel:"⛽ ガソリンスタンド・休憩所",
+ n:"{n}か所",pn:"({n}か所)",city:"🏡 {city}の1か月滞在",sum:"宿泊{a}か所・作業カフェ{b}か所・生活インフラ{c}か所",
+ petOn:"🐾 ペット同伴可のみ表示中 — 宿泊{s}か所・カフェ{c}か所",legend:"🐾 = ペット同伴可",none:"登録なし",
+ noStay:"この市・郡に登録された宿泊はまだありません。下の予約サイトでご確認ください。",
+ noCafe:"この市・郡に登録されたカフェはまだありません。",
+ petNoStay:"この市・郡にはペット同伴可の宿泊の登録がありません。下の予約サイトで同伴の可否をご確認ください。",
+ petNoCafe:"この市・郡にはペット同伴可のカフェの登録がありません。"},
+zh:{stay:"🏨 住宿",cafe:"💻 适合工作的咖啡厅",infra:"🛒 生活设施",mart:"🛒 超市·市场",park:"🅿️ 停车场",fuel:"⛽ 加油站·服务区",
+ n:"{n}处",pn:"({n}处)",city:"🏡 {city}长住",sum:"住宿{a}处·工作咖啡{b}处·生活设施{c}处",
+ petOn:"🐾 仅显示可携宠物 — 住宿{s}处·咖啡{c}处",legend:"🐾 = 可携宠物",none:"暂无登记",
+ noStay:"该市·郡尚无登记的住宿。请在下方预订网站查看。",
+ noCafe:"该市·郡尚无登记的咖啡厅。",
+ petNoStay:"该市·郡暂无登记的宠物友好住宿。请在下方预订网站确认是否允许携带宠物。",
+ petNoCafe:"该市·郡暂无登记的宠物友好咖啡厅。"}
+};
+function lang(){
+  try{ if(window.__GW23&&typeof window.__GW23.lang==="function"){ var l=window.__GW23.lang(); if(l==="ko"||l==="en"||l==="ja"||l==="zh") return l; } }catch(e){}
+  try{ var v=localStorage.getItem("gw.lang.v23"); if(v==="ko"||v==="en"||v==="ja"||v==="zh") return v; }catch(e){}
+  return "ko";
+}
+function tx(k){ var l=lang(), d=TX[l]||TX.ko; return (d&&d[k]!=null)?d[k]:TX.ko[k]; }
+function brand(plat){ var l=lang(), b=BRAND[l]||BRAND.ko; return b[plat]||BRAND.ko[plat]||plat; }
+function fmt(s,o){ return String(s).replace(/\{(\w+)\}/g,function(m,k){ return o[k]!=null?o[k]:m; }); }
+function cityName(cid){ var c=CITY[cid]; if(!c) return cid; var l=lang(); return l==="ko"?c[0]:l==="en"?c[3]:l==="ja"?c[4]:c[5]; }
+function cityShort(cid){ var c=CITY[cid]; return c?c[1]:cid; }
+function cityFull(cid){ var c=CITY[cid]; return c?c[2]:cid; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function plAll(){ try{ var a=window.__GW_PL_RAW||window.PL||window.__gwPL||[]; return a&&a.length?a:[]; }catch(e){ return []; } }
+function isCafe(p){ return !!p && p.c==="eat" && CAFE_RE.test((p.x||"")+" "+(p.n||"")+" "+(p.rv||"")); }
+function dataFor(cid){
+  var a=plAll(), o={stays:[],cafes:[],mart:[],park:[],fuel:[]};
+  for(var i=0;i<a.length;i++){
+    var p=a[i]; if(!p||p.r!==cid) continue;
+    if(p.c==="stay") o.stays.push(p);
+    else if(isCafe(p)) o.cafes.push(p);
+    else if(p.c==="mart"||p.c==="market") o.mart.push(p);
+    else if(p.c==="park") o.park.push(p);
+    else if(p.c==="fuel") o.fuel.push(p);
+  }
+  return o;
+}
+function pName(p){ var l=lang(); if(l!=="ko"&&p.tr&&p.tr[l]&&p.tr[l].n) return p.tr[l].n; return p.n||""; }
+function pTag(p){ var l=lang(); if(l!=="ko"&&p.tr&&p.tr[l]&&p.tr[l].k) return p.tr[l].k; return p.k||(p.x&&p.x!=="미확인"?p.x:""); }
+function pDesc(p){ var l=lang(); if(l!=="ko"&&p.tr&&p.tr[l]&&p.tr[l].d) return p.tr[l].d; return p.rv||p.pt||""; }
+function liHtml(p,kind){
+  var ko=lang()==="ko", t=pTag(p), d=pDesc(p);
+  if(ko&&p.pet===true&&p.pnote) d=p.pnote;
+  var h='<li class="v49zi-it"><span class="v49zi-it-h"><b class="v49zi-it-n">'+esc(pName(p))+'</b>';
+  if(t) h+='<span class="v49zi-it-tag">'+esc(t)+'</span>';
+  if(p.pet===true) h+='<span class="v49zi-it-pet" aria-hidden="true">🐾</span>';
+  h+='</span>';
+  if(d) h+='<span class="v49zi-it-m">'+esc(d)+'</span>';
+  return h+'</li>';
+}
+function q(s){ return encodeURIComponent(s); }
+function linkFor(plat,cid){
+  var c=CITY[cid]||CITY.sokcho, short=c[1], full=c[2];
+  switch(plat){
+    case "mrmention": return (cid==="sokcho"||cid==="gangneung")?"https://www.mrmention.co.kr/monthly-stay/"+cid:"https://www.mrmention.co.kr/monthly-stay/gangwon";
+    case "liveanywhere": return "https://www.liveanywhere.me/ko/accommodations/search-result?view-category-id=4";
+    case "naver-stay": return "https://search.naver.com/search.naver?where=nexearch&sm=top_hty&fbm=0&ie=utf8&query="+q(short+" 한달살이 숙소");
+    case "airbnb": return "https://www.airbnb.co.kr/s/"+q(full+"--강원도")+"/homes";
+    case "socar": return "https://www.socar.kr/";
+    case "carmore": return "https://carmore.kr/home/rent";
+    case "lotte": return "https://www.lotterentacar.net/hp/kor/main/index.do";
+    case "skrent": return "https://rent.skdirect.co.kr/short-rent/";
+    case "naver-rent": return "https://search.naver.com/search.naver?where=nexearch&sm=top_hty&fbm=0&ie=utf8&query="+q(short+" 렌트카");
+    case "worcation": return "https://worcation.co.kr/gw";
+    case "worcation-notice": return "https://worcation.co.kr/gw/community/notice";
+    case "gangwon-state": return "https://state.gwd.go.kr/portal";
+    case "gwto": return "https://www.gwto.or.kr/www/index.do";
+  }
+  return "";
+}
+var S={cid:"sokcho",pet:false};
+try{ var sr=sessionStorage.getItem("gw.region"); if(sr&&CITY[sr]) S.cid=sr; }catch(e){}
+function setPressed(){
+  var cs=document.querySelectorAll(".v49zi-chip[data-v49zi-city]");
+  for(var i=0;i<cs.length;i++) cs[i].setAttribute("aria-pressed", cs[i].getAttribute("data-v49zi-city")===S.cid?"true":"false");
+  var pb=document.getElementById("v49ziPetToggle");
+  if(pb) pb.setAttribute("aria-pressed", S.pet?"true":"false");
+}
+function updateLinks(){
+  var cid=S.cid, as=document.querySelectorAll("a[data-v49zi-lt]");
+  for(var i=0;i<as.length;i++){
+    var a=as[i], plat=a.getAttribute("data-v49zi-plat")||"";
+    var href=linkFor(plat,cid); if(href) a.setAttribute("href",href);
+    a.setAttribute("data-v49zi-city",cid);
+    a.setAttribute("aria-label", brand(plat)+" · "+cityName(cid));
+  }
+}
+function render(){
+  var body=document.getElementById("v49ziBody"); if(!body) return;
+  var cid=S.cid, all=dataFor(cid);
+  var stays=all.stays, cafes=all.cafes;
+  var petStays=stays.filter(function(p){return p.pet===true;});
+  var petCafes=cafes.filter(function(p){return p.pet===true&&p.petv==="ok";});
+  if(S.pet){ stays=petStays; cafes=petCafes; }
+  var infraN=all.mart.length+all.park.length+all.fuel.length;
+  var h='<p class="v49zi-cur"><span class="v49zi-cur-c">'+esc(fmt(tx("city"),{city:cityName(cid)}))+'</span> <span class="v49zi-cur-s">'+esc(fmt(tx("sum"),{a:stays.length,b:cafes.length,c:infraN}))+'</span></p>';
+  if(S.pet) h+='<p class="v49zi-petnote">'+esc(fmt(tx("petOn"),{s:petStays.length,c:petCafes.length}))+'</p>';
+  h+='<div class="v49zi-grid">';
+  h+='<section class="v49zi-col"><h3 class="v49zi-ch">'+esc(tx("stay"))+' <b class="v49zi-n">'+esc(fmt(tx("pn"),{n:stays.length}))+'</b></h3>';
+  h+=stays.length?('<ul class="v49zi-list">'+stays.map(function(p){return liHtml(p,"stay");}).join("")+'</ul>'):('<p class="v49zi-empty">'+esc(S.pet?tx("petNoStay"):tx("noStay"))+'</p>');
+  h+='</section>';
+  h+='<section class="v49zi-col"><h3 class="v49zi-ch">'+esc(tx("cafe"))+' <b class="v49zi-n">'+esc(fmt(tx("pn"),{n:cafes.length}))+'</b></h3>';
+  h+=cafes.length?('<ul class="v49zi-list">'+cafes.map(function(p){return liHtml(p,"cafe");}).join("")+'</ul>'):('<p class="v49zi-empty">'+esc(S.pet?tx("petNoCafe"):tx("noCafe"))+'</p>');
+  h+='</section>';
+  h+='<section class="v49zi-col v49zi-col-infra"><h3 class="v49zi-ch">'+esc(tx("infra"))+' <b class="v49zi-n">'+esc(fmt(tx("pn"),{n:infraN}))+'</b></h3>';
+  var groups=[["mart",all.mart],["park",all.park],["fuel",all.fuel]];
+  for(var g=0;g<groups.length;g++){
+    var gk=groups[g][0], arr=groups[g][1];
+    h+='<div class="v49zi-ing"><p class="v49zi-inh">'+esc(tx(gk))+' <b class="v49zi-n">'+esc(fmt(tx("pn"),{n:arr.length}))+'</b></p>';
+    h+=arr.length?('<ul class="v49zi-list v49zi-list-sm">'+arr.map(function(p){return liHtml(p,gk);}).join("")+'</ul>'):('<p class="v49zi-empty v49zi-empty-sm">'+esc(tx("none"))+'</p>');
+    h+='</div>';
+  }
+  h+='</section>';
+  h+='</div>';
+  h+='<p class="v49zi-legend">'+esc(tx("legend"))+'</p>';
+  body.innerHTML=h;
+  setPressed();
+  updateLinks();
+  S.ready=true;
+}
+function ga(name,params){
+  try{
+    if(window.__gw49zg&&typeof window.__gw49zg.send==="function"){ window.__gw49zg.send(name,params); return true; }
+    if(window.__GW_ANALYTICS&&typeof window.__GW_ANALYTICS.send==="function"){ window.__GW_ANALYTICS.send(name,params); return true; }
+  }catch(e){}
+  return false;
+}
+function scrollHub(){
+  try{ var sec=document.getElementById("v49ziMonthStay"); if(sec&&sec.scrollIntoView) sec.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){}
+}
+function goMonth(source){
+  if(source==="drawer"){ try{ if(window.__GW20&&window.__GW20.drawerClose) window.__GW20.drawerClose(); }catch(e){} setTimeout(scrollHub,90); }
+  else scrollHub();
+}
+document.addEventListener("click",function(ev){
+  var t=ev.target; if(!t||!t.closest) return;
+  var ch=t.closest(".v49zi-chip[data-v49zi-city]");
+  if(ch){ var c=ch.getAttribute("data-v49zi-city"); if(CITY[c]&&c!==S.cid){ S.cid=c; render(); } return; }
+  var pt=t.closest("#v49ziPetToggle");
+  if(pt){ S.pet=!S.pet; render(); return; }
+},false);
+document.addEventListener("click",function(ev){
+  var t=ev.target; if(!t||!t.closest) return;
+  var e1=t.closest('[data-v49zi-go="month"]');
+  if(e1){ ga("month_stay_open",{source:"niche_card"}); goMonth("niche_card"); return; }
+  var e2=t.closest('[data-v49zi-drawer="month"]');
+  if(e2){ ga("month_stay_open",{source:"drawer"}); goMonth("drawer"); return; }
+},true);
+function directMonth(){
+  try{ if(location.hash==="#v49ziMonthStay") ga("month_stay_open",{source:"direct"}); }catch(e){}
+}
+try{ window.addEventListener("hashchange",directMonth); }catch(e){}
+try{
+  if(window.__GW23&&window.__GW23.setLang&&!window.__GW23.__gw49ziHook){
+    var oSL=window.__GW23.setLang;
+    window.__GW23.setLang=function(){ var r=oSL.apply(this,arguments); setTimeout(render,90); setTimeout(render,540); return r; };
+    window.__GW23.__gw49ziHook=1;
+  }
+}catch(e){}
+document.addEventListener("click",function(t){ var e=t.target; if(e&&e.closest&&e.closest("[data-gw23lang]")){ setTimeout(render,150); setTimeout(render,580); } },true);
+try{ if(window.MutationObserver) new MutationObserver(function(){ render(); }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]}); }catch(e){}
+var tries=0;
+function boot(){
+  if(!document.getElementById("v49ziMonthStay")) return;
+  if(!plAll().length && tries<80){ tries++; setTimeout(boot,150); return; }
+  render();
+  directMonth();
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
+window.__gw49zi={version:"v49zi",city:function(){return S.cid;},pet:function(){return S.pet;},
+  setCity:function(c){ if(CITY[c]){ S.cid=c; render(); } },setPet:function(v){ S.pet=!!v; render(); },
+  dataFor:dataFor,aggregate:dataFor,render:render,lang:lang,linkFor:linkFor,ready:function(){return !!S.ready;}};
+}();
+/* v49zi:late */
