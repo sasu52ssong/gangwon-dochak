@@ -236,3 +236,21 @@ html[data-theme="dark"] .v49zj-ek[data-v49zj-ek="c"]{color:#EAD3A8;border-color:
   html:not([data-theme="light"]) .v49zj-ek[data-v49zj-ek="r"]{color:#F0B58A;border-color:#7D4B25;background:#2B1E15}
   html:not([data-theme="light"]) .v49zj-ek[data-v49zj-ek="c"]{color:#EAD3A8;border-color:#6D5730;background:#262117}
 }
+
+/* v49zm: 전체 메뉴 관광객 / 운영·제휴·안내 분리 */
+.v49zm-grp{display:grid;gap:12px;min-width:0}
+.v49zm-grp-head{display:grid;gap:3px;padding:2px 0 2px 10px;border-left:3px solid var(--line-2);min-width:0}
+.v49zm-grp-t{margin:0;display:flex;align-items:center;gap:6px;font-family:var(--round);font-weight:700;font-size:16px;line-height:1.3;color:var(--ink);letter-spacing:-.01em}
+.v49zm-grp-ic{flex:none;font-size:17px;line-height:1}
+.v49zm-grp-s{margin:0;font-family:var(--body);font-size:12px;line-height:1.45;color:var(--muted);word-break:keep-all}
+.v49zm-grp-travel>.v49zm-grp-head{border-left-color:#0E8F84}
+.v49zm-grp-ops>.v49zm-grp-head{border-left-color:#B9661F}
+.v49zm-sep{border:0;height:1px;margin:2px 0;background:var(--line-2)}
+.v49zm-tools-extra{margin-top:8px}
+.v49zm-theme[aria-pressed="true"]{border-color:#E0A63B;background:color-mix(in srgb,#E0A63B 14%,var(--card))}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .v49zm-grp-travel>.v49zm-grp-head{border-left-color:#4FD1C5}
+  html:not([data-theme="light"]) .v49zm-grp-ops>.v49zm-grp-head{border-left-color:#E0A63B}
+}
+html[data-theme="dark"] .v49zm-grp-travel>.v49zm-grp-head{border-left-color:#4FD1C5}
+html[data-theme="dark"] .v49zm-grp-ops>.v49zm-grp-head{border-left-color:#E0A63B}
