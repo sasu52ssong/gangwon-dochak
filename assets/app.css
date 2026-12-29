@@ -250,3 +250,43 @@ html:not([lang="ko"]) .v49y-chip{font-size:11.5px;padding:6px 9px}
   .v49y-mcard-s{font-size:13px}
 }
 /* v49zf:css */
+/* v49zk:css */
+/* ══ v49zk ① EN 상단 브랜드 잘림 수정 — 좁은 화면 헤더 여백·아이콘 버튼 폭(터치 44px 유지) + EN 브랜드 크기 ══ */
+html[lang="en"] body.v33-large-text header.top .top-in > .brand > .brand-name{font-size:12.5px !important}
+html[lang="en"] body:not(.v33-large-text) header.top .top-in > .brand > .brand-name{font-size:12.5px !important}
+@media (max-width:430px){
+  html[lang="en"] header.top .top-in{padding-left:8px;padding-right:8px;gap:2px}
+  html[lang="en"] header.top .top-in .v14-ico,
+  html[lang="en"] header.top .top-in .gw20-menu{width:32px !important}
+  html[lang="en"] header.top .top-in .v14-ico::after,
+  html[lang="en"] header.top .top-in .gw20-menu::after{left:-6px;right:-6px}
+  html[lang="en"] header.top .top-in .gw23-lang-btn{padding-left:5px;padding-right:5px}
+  html[lang="en"] body.v33-large-text header.top .top-in > .brand > .brand-name{font-size:11px !important}
+  html[lang="en"] body:not(.v33-large-text) header.top .top-in > .brand > .brand-name{font-size:11px !important}
+}
+@media (max-width:380px){
+  html[lang="en"] header.top .top-in{padding-left:6px;padding-right:6px;gap:1px}
+  html[lang="en"] body.v33-large-text header.top .top-in > .brand > .brand-name{font-size:9.5px !important}
+  html[lang="en"] body:not(.v33-large-text) header.top .top-in > .brand > .brand-name{font-size:9.5px !important}
+}
+/* ══ v49zk ② 첫 화면 테마별 여행 5칩 ══ */
+.v49zk-themes{margin:14px 0 0;min-width:0}
+.v49zk-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.v49zk-h{display:flex;align-items:center;gap:6px;min-width:0}
+.v49zk-hic{flex:none;font-size:17px;line-height:1}
+.v49zk-swipe{flex:none;font-family:var(--body);font-weight:500;font-size:11.5px;line-height:1.2;color:var(--muted);white-space:nowrap}
+.v49zk-swipe[hidden]{display:none}
+.v49zk-chips{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:8px -2px 0 0;padding:2px 26px 4px 2px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;min-width:0;max-width:100%;scrollbar-width:none;-ms-overflow-style:none;-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 24px),transparent 100%)}
+.v49zk-chips::-webkit-scrollbar{display:none;width:0;height:0}
+.v49zk-chips.v49zk-fit{padding-right:2px;-webkit-mask-image:none;mask-image:none}
+.v49zk-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink);font-family:var(--round);font-weight:400;font-size:13.5px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:none}
+.v49zk-chip:hover,.v49zk-chip:focus-visible{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card));color:var(--ink)}
+.v49zk-chip:active{transform:scale(.98)}
+.v49zk-chip[aria-pressed="true"]{border-color:#E0A63B;background:linear-gradient(135deg,#E0A63B 0%,#F2C96D 100%);color:#14230F}
+.v49zk-chip[aria-pressed="true"]:hover,.v49zk-chip[aria-pressed="true"]:focus-visible{color:#14230F}
+.v49zk-ic{flex:none;font-size:16px;line-height:1}
+.v49zk-tx{display:inline-block;line-height:1.15}
+.v49zk-flash{animation:v49zkFlash 1.2s ease-out 1;border-radius:16px}
+@keyframes v49zkFlash{0%{box-shadow:0 0 0 0 rgba(224,166,59,.65)}100%{box-shadow:0 0 0 14px transparent}}
+@media (prefers-reduced-motion:reduce){.v49zk-flash{animation:none}}
+@media (min-width:720px){.v49zk-chip{font-size:14px;padding:9px 16px}}
