@@ -21,7 +21,7 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=49zm">
+<link rel="stylesheet" href="assets/app.css?v=49zn">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>강원도착 | 강원도 18개 시·군 여행지·맛집·맞춤 여행코스</title>
 <meta name="description" content="강원 18개 시·군 1,009곳(관광 명소 370곳 · 맛집·카페 331곳 · 숙소 114곳 · 주차·액티비티 등 194곳) — 명소·맛집·카페·숙소·공영주차·액티비티. 지도 동선, 자가용·대중교통·도보 길찾기, 여행 날짜를 고르면 휴무일을 빼고 점심·저녁까지 짜 주는 맞춤 일정, 장소별 공유 링크.">
@@ -6006,7 +6006,7 @@
 </div>
 <!--v33:built--><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script id="gw-v49u-stub">
 /* 강원도착 v49u — i18n 사전 지연 로더
-   ko(기본) 첫 로딩은 사전 0B. EN/日/中 은 언어별 외부 파일 assets/i18n.{lang}.js?v=49zm 를
+   ko(기본) 첫 로딩은 사전 0B. EN/日/中 은 언어별 외부 파일 assets/i18n.{lang}.js?v=49zn 를
    부팅 시(이미 비한국어로 저장된 경우) 또는 언어 전환 시에만 내려받아 기존 사전 객체에 채운다. */
 (function () {
   if (window.__gwI18N) return;
@@ -6193,7 +6193,7 @@
     if (I.pending[lang]) return I.pending[lang];
     var p = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = 'assets/i18n.' + lang + '.js?v=49zm';
+      s.src = 'assets/i18n.' + lang + '.js?v=49zn';
       s.async = true;
       s.onload = function () { res(!!I.loaded[lang]); };
       s.onerror = function () { delete I.pending[lang]; rej(new Error('i18n ' + lang)); };
@@ -6223,23 +6223,23 @@
   function startApp() {
     if (done) return; done = true;
     window.__GW35_BOOT = { mode: window.__GW35_BOOT ? window.__GW35_BOOT.mode : '?', ms: Date.now() - t0 };
-    var goApp = function () { loadScript('assets/app.js?v=49zm'); };
+    var goApp = function () { loadScript('assets/app.js?v=49zn'); };
     if (i18nP) i18nP.then(goApp, goApp); else goApp();
   }
   function fallback() {
     if (done) return;
     window.__GW35_BOOT = { mode: 'script', ms: Date.now() - t0 };
-    loadScript('data/places.js?v=49zm', function () {
+    loadScript('data/places.js?v=49zn', function () {
       if (!window.PL) window.PL = window.__GW_PL_RAW || [];
-      loadScript('data/platform.js?v=49zm', startApp, startApp);
-    }, function () { loadScript('data/platform.js?v=49zm', startApp, startApp); });
+      loadScript('data/platform.js?v=49zn', startApp, startApp);
+    }, function () { loadScript('data/platform.js?v=49zn', startApp, startApp); });
   }
   var http = /^https?:$/.test(location.protocol) && typeof fetch === 'function';
   if (!http) { fallback(); return; }
   var to = setTimeout(function () { fallback(); }, 3500);
   Promise.all([
-    fetch('data/places.json?v=49zm', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('places ' + r.status); return r.json(); }),
-    fetch('data/platform.json?v=49zm', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('platform ' + r.status); return r.json(); })
+    fetch('data/places.json?v=49zn', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('places ' + r.status); return r.json(); }),
+    fetch('data/platform.json?v=49zn', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('platform ' + r.status); return r.json(); })
   ]).then(function (res) {
     if (done) return;
     clearTimeout(to);
@@ -6305,6 +6305,7 @@
 <!--v49zk:built-->
 <!--v49zl:built-->
 <!--v49zm:built-->
+<!--v49zn:built-->
 <!--v34:built-->
 
 <script>
